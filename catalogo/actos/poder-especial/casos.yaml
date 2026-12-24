@@ -1,0 +1,65 @@
+simple:
+  actos: [poder-especial]
+  documentos:
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+  papeles: { poder-especial: { poderdante: ["persona:cc-51234567"] } }
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-79111222: { nombre: DARÍO PEÑA EJEMPLO }
+    negocio: { apoderados: "persona:cc-79111222", poder_asunto: reclamar y recibir el diploma de grado de LA PARTE PODERDANTE en la Universidad de Muestra, facultades: "1. Presentar la solicitud y pagar los derechos.\n2. Recibir el diploma y firmar las constancias de entrega.", poder_inmueble: "No", poder_sustituir: "false" }
+vender-un-inmueble-con-certificado: # el certificado trae los datos del inmueble
+  actos: [poder-especial]
+  expediente: 36
+  sin: [identidad, promesa-compraventa, predial, paz-y-salvo-municipal, consulta-redam, paz-y-salvo-administracion, escritura-anterior]
+  documentos:
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-28553605, nombre: BERNARDO IVÁN CIFUENTES QUINTERO } }
+  papeles: { poder-especial: { poderdante: ["persona:cc-28553605"] } }
+  datos:
+    persona:cc-28553605: { estado_civil: divorciado, domicilio: BUCARAMANGA }
+    persona:cc-79111222: { nombre: DARÍO PEÑA EJEMPLO }
+    negocio: { apoderados: "persona:cc-79111222", poder_asunto: la venta del inmueble que se identifica en este instrumento, facultades: "1. Vender el inmueble y firmar la promesa y la escritura pública.\n2. Recibir el precio y entregar el inmueble.", poder_condiciones: "El precio no puede ser menor de doscientos millones de pesos ($200.000.000).", poder_inmueble: "Sí, para venderlo, gravarlo o limitarlo", inmuebles_poder: "inmueble:300-3174379", poder_sustituir: "false", poder_hasta: "2027-06-30" }
+hipotecar-un-inmueble-afectado: # una pareja, sin certificado y con dos apoderados
+  actos: [poder-especial]
+  documentos:
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-16555444, nombre: SERGIO HOYOS FICTICIO } }
+  papeles: { poder-especial: { poderdante: ["persona:cc-51234567", "persona:cc-16555444"] } }
+  datos:
+    persona:cc-51234567: { estado_civil: casado, domicilio: CALI }
+    persona:cc-16555444: { estado_civil: casado, domicilio: CALI }
+    persona:cc-79111222: { nombre: DARÍO PEÑA EJEMPLO }
+    persona:cc-43999888: { nombre: INÉS YEPES EJEMPLO }
+    inmueble:370-777777: { direccion: KR 5 6 7 CASA 3, municipio: CALI, codigo_catastral: "760010001", afectacion_vivienda: "true" }
+    negocio: { apoderados: "persona:cc-43999888 | persona:cc-79111222", apoderados_actuan: Cada uno por separado, poder_asunto: la hipoteca del inmueble que se identifica en este instrumento, facultades: "Constituir hipoteca sobre el inmueble a favor de la entidad que apruebe el crédito, y firmar la escritura pública.", poder_inmueble: "Sí, para venderlo, gravarlo o limitarlo", inmuebles_poder: "inmueble:370-777777", poder_sustituir: "true" }
+    "persona:cc-43999888 | persona:cc-79111222": { numero: cc-43999888 } # escribir() toma la lista como una sola entidad
+da-el-poder-una-sociedad-para-comprar:
+  actos: [poder-especial]
+  documentos:
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900123456, nombre: PROMOTORA HENAO FICTICIA S.A.S., naturaleza: sociedad por acciones simplificada, domicilio: CALI, representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+  papeles: { poder-especial: { poderdante: ["persona:nit-900123456"] } }
+  datos:
+    persona:cc-79111222: { nombre: DARÍO PEÑA EJEMPLO }
+    inmueble:370-777777: { direccion: KR 5 6 7 CASA 3, municipio: CALI }
+    negocio: { apoderados: "persona:cc-79111222", poder_asunto: la compra del inmueble que se identifica en este instrumento, facultades: "Comprar el inmueble, pagar el precio y firmar la escritura pública.", poder_inmueble: "Sí, para otro fin", inmuebles_poder: "inmueble:370-777777", poder_sustituir: "false" }
+faltan-datos:
+  actos: [poder-especial]
+  papeles: { poder-especial: { poderdante: ["persona:cc-51234567"] } }
+  datos:
+    persona:cc-51234567: { nombre: ALBA RINCÓN MUESTRA }
+    negocio: { poder_inmueble: "Sí, para venderlo, gravarlo o limitarlo" }
+apoderado-de-si-mismo:
+  actos: [poder-especial]
+  documentos:
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+  papeles: { poder-especial: { poderdante: ["persona:cc-51234567"] } }
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    negocio: { apoderados: "persona:cc-51234567", poder_asunto: representarla en una asamblea de copropietarios, facultades: Votar en la asamblea., poder_inmueble: "No", poder_sustituir: "false", poder_hasta: "2026-12-01" }
