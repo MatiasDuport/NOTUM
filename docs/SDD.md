@@ -46,7 +46,7 @@ Claude interpreta, extrae y redacta; el código controla las reglas, permisos y 
 
 ## Datos y seguridad
 
-Entidades: notarías, usuarios, sesiones, actos, versiones del catálogo (guardadas en Git), solicitudes, documentos, consumo y eventos. Aislamiento por notaría y permisos en servidor. API Keys cifradas, archivos privados y límites aplicados antes de llamar a Claude. Proteger datos sensibles y aplicar conservación y eliminación conforme a la normativa aplicable: conservación configurable, 90 días por defecto. NOTUM no es archivo notarial. Desarrollador y Notario no ven el contenido de los expedientes en la aplicación. La suspensión bloquea acceso y procesamiento.
+Entidades: notarías, usuarios, sesiones, actos, versiones del catálogo (guardadas en Git), solicitudes, documentos, consumo y eventos. Aislamiento por notaría y permisos en servidor. API Keys cifradas, archivos privados y límites aplicados antes de llamar a Claude. Proteger datos sensibles y aplicar conservación y eliminación conforme a la normativa aplicable: conservación configurable, 90 días por defecto (política de producto, no plazo legal: [PRIVACIDAD.md](PRIVACIDAD.md)). NOTUM no es archivo notarial. Desarrollador y Notario no ven el contenido de los expedientes en la aplicación. La suspensión bloquea acceso y procesamiento.
 
 ## Calidad y eficiencia
 

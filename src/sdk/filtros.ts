@@ -1,4 +1,5 @@
 import type { Liquid } from "liquidjs";
+import { ordinal } from "#shared/minuta.ts";
 import { digitoNit } from "./valores.ts";
 
 const HASTA_29 =
@@ -46,7 +47,30 @@ export function pesos(valor: string): string {
   return `${enLetras(n)} ${unidad} ($${cifras(valor)}) MONEDA CORRIENTE`;
 }
 
-/** Un número de escritura en letras y cifras; un radicado o un número con letras queda igual. */
+const SIGNOS: Record<string, string> = { "-": "GUION", "/": "BARRA", ".": "PUNTO", ",": "COMA" };
+/** Dígito por dígito si empieza por cero o es muy largo: así no se pierde ninguno. */
+const digitosEnLetras = (d: string): string =>
+  /^0|^\d{13}/.test(d)
+    ? [...d].map((x) => (x === "0" ? "CERO" : sueltoEnLetras(Number(x)))).join(" ")
+    : sueltoEnLetras(Number(d));
+/** Un número o un identificador, leído como está escrito: CINCUENTA C GUION CIENTO DOS. */
+const leer = (valor: string): string => {
+  const orden = /^(\d{1,2})([oaºª])$/.exec(valor);
+  if (orden && Number(orden[1]) > 0 && Number(orden[1]) < 60) {
+    const femenino = ordinal(Number(orden[1]));
+    return /[oº]/.test(orden[2] ?? "") ? femenino.replace(/A\b/g, "O") : femenino;
+  }
+  return (
+    valor
+      // 51.234.567 es un solo número; con un solo grupo, como 72.500, no se sabe si son miles o decimales.
+      .replace(/(?<!\d)\d{1,3}([.,])\d{3}(?:\1\d{3})+(?!\d)/g, (n) => n.replace(/\D/g, ""))
+      .replace(/\d+|[-/.,]/g, (x) => ` ${SIGNOS[x] ?? digitosEnLetras(x)} `)
+      .trim()
+      .replace(/ {2,}/g, " ")
+  );
+};
+
+/** Un número de escritura en letras y cifras; un radicado o un número con letras lo escribe `enLetrasYCifras`. */
 export const numero = (valor: string): string =>
   /^\d{1,6}$/.test(valor) && Number(valor) > 0
     ? `${sueltoEnLetras(Number(valor))} (${cifras(valor)})`
@@ -69,11 +93,10 @@ const CLASES: Record<string, string> = {
   pa: "pasaporte número",
   nit: "NIT",
 };
-/** Solo en cifras, por costumbre: el art. 19 del Decreto 960 de 1970 no los exceptúa. Por confirmar con el notario. */
 export function documento(valor: string): string {
   const [clase = "", n = ""] = valor.split("-");
-  if (clase === "nit") return `NIT ${cifras(n)}-${digitoNit(n)}`;
-  return `${CLASES[clase] ?? clase} ${/^\d+$/.test(n) ? cifras(n) : n}`;
+  const dv = clase === "nit" ? `-${digitoNit(n)}` : "";
+  return `${CLASES[clase] ?? clase} ${leer(n + dv)} (${/^\d+$/.test(n) ? cifras(n) : n}${dv})`;
 }
 
 /** Años cumplidos en una fecha. */
@@ -98,14 +121,30 @@ export function area(valor: string): string {
   return `${letras} METROS CUADRADOS (${entera}${decimales ? `,${decimales}` : ""} M2)`;
 }
 
-/** La forma de pago de una promesa, dicha en la escritura: con las cantidades en letras (Decreto 960, art. 19). */
+/** La forma de pago de una promesa, dicha en la escritura. */
 export const formaPago = (valor: string): string =>
-  valor
-    .replace(/\b(la|esta|dicha) promesa\b(?! de)/gi, "la promesa de compraventa")
-    // Lo que va entre paréntesis ya está escrito en letras.
-    .replace(/(?<!\()\$\s?(\d{1,3}(?:[.,]\d{3})+|\d+)(?:[.,]00)?(?![\d.,]*\d)/g, (_, n: string) =>
-      pesos(n.replace(/\D/g, "")),
-    );
+  valor.replace(/\b(la|esta|dicha) promesa\b(?! de)/gi, "la promesa de compraventa");
+
+// Lo que ya está en letras: una sola cifra entre paréntesis, con su unidad. También lo que está pendiente.
+const ESCRITO = String.raw`\(\$?(?=[^()\s]*\d)[^()\s]+(?: ?(?:M2|%))?\)|\[PENDIENTE:[^\]]*\]`;
+const PLATA = String.raw`\$\s?(\d{1,3}(?:[.,]\d{3})+|\d+)(?:[.,]00)?(?![\d.,]*\d)`;
+const NUMERO = String.raw`((?=[\p{L}/-]*\d)[\p{L}\d]+(?:(?:[-/]|(?<=\d)[.,](?=\d))[\p{L}\d]+)*)( ?%)?`;
+const UNIDAD = /^(m|mt|mts)[23]$/i;
+const enExpresion = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Todo número de una cláusula, en letras y la cifra entre paréntesis (Decreto 960 de 1970, art. 19). La norma no
+ * exceptúa identificadores ni direcciones. `intactos`: nombres y textos que se copian tal cual.
+ */
+export function enLetrasYCifras(texto: string, intactos: string[] = []): string {
+  const tal = intactos.toSorted((a, b) => b.length - a.length).map((s) => `${enExpresion(s)}(?![\\p{L}\\d])`);
+  const buscar = new RegExp(`(?<![\\p{L}\\d])(?:(${[...tal, ESCRITO].join("|")})|${PLATA}|${NUMERO})`, "gu");
+  return texto.replace(buscar, (todo, igual?: string, plata?: string, n?: string, por?: string) => {
+    if (igual || UNIDAD.test(n ?? "")) return todo;
+    if (plata) return Number(plata.replace(/\D/g, "")) > 0 ? pesos(plata.replace(/\D/g, "")) : todo;
+    return `${leer(n ?? "")}${por ? " POR CIENTO" : ""} (${todo})`;
+  });
+}
 
 /** Un porcentaje, un saldo o una cantidad sin cifras: no se sabe cuánto suma. */
 const SIN_CIFRA =

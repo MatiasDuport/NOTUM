@@ -510,3 +510,31 @@ describe("un menor de edad que actúa por sus padres", () => {
     expect(rogado("persona:cc-42177389")).toContain("requisito/rogado-es-el-mismo/persona:cc-42177389");
   });
 });
+
+test("todo número de la minuta va en letras y cifras, salvo en nombres y textos que se copian tal cual", () => {
+  const { simple } = parse(readFileSync("catalogo/actos/arrendamiento/casos.yaml", "utf8"));
+  const otras = "Entrega de 2 llaves";
+  const caso = escribir(armarCaso(simple, catalogo), catalogo, "negocio", {
+    "negocio.otras_estipulaciones": [otras],
+  });
+  const t = `${texto(caso)}\n${texto(armar())}`;
+  expect(t).toContain(
+    "TRESCIENTOS GUION TRES MILLONES CIENTO SETENTA Y CUATRO MIL TRESCIENTOS SETENTA Y NUEVE (300-3174379)",
+  );
+  expect(t).toContain(otras);
+  const sueltos = t.replace(otras, "").replace(/\([^()]*\)|\[[^\]]*\]/g, "");
+  expect(sueltos.match(/.{0,30}\d+.{0,10}/g)).toBeNull();
+});
+
+test.each([
+  ["87545250", false],
+  ["87545251", true],
+])("una donación de %s, con el salario en 1.750.905, ¿necesita insinuación? %s", (valor, insinua) => {
+  const casos = parse(readFileSync("catalogo/actos/donacion/casos.yaml", "utf8"));
+  const d: Definicion = structuredClone(casos.simple);
+  Object.assign(d.datos?.negocio ?? {}, { valor_transferencia: valor });
+  const c = armarCaso(d, catalogo);
+  expect(ids(c).some((id) => id === "requisito/insinuacion-pruebas")).toBe(insinua);
+  expect(texto(c).includes("el notario autoriza la donación")).toBe(insinua);
+  expect(texto(c).includes("no requiere insinuación")).toBe(!insinua);
+});

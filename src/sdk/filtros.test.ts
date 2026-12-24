@@ -5,6 +5,7 @@ import {
   documento,
   edad,
   enLetras,
+  enLetrasYCifras,
   estadoCivil,
   fecha,
   formaPago,
@@ -32,7 +33,7 @@ test("no escribe lo que no sabe escribir", () => {
   for (const n of [0, -1, 1.5, 1e12]) expect(() => enLetras(n)).toThrow();
 });
 
-test("escribe cantidades en letras y cifras, y las identificaciones solo en cifras", () => {
+test("escribe cantidades e identificaciones en letras y cifras", () => {
   expect(pesos("180000000")).toBe("CIENTO OCHENTA MILLONES DE PESOS ($180.000.000) MONEDA CORRIENTE");
   expect(pesos("180500000")).toBe(
     "CIENTO OCHENTA MILLONES QUINIENTOS MIL PESOS ($180.500.000) MONEDA CORRIENTE",
@@ -42,10 +43,19 @@ test("escribe cantidades en letras y cifras, y las identificaciones solo en cifr
   expect(numero("2019-00123")).toBe("2019-00123");
   expect(fecha("2015-03-10")).toBe("diez (10) de marzo de dos mil quince (2015)");
   expect(fecha("2021-12-01")).toBe("primero (1) de diciembre de dos mil veintiuno (2021)");
-  expect(documento("cc-1012345678")).toBe("cédula de ciudadanía número 1.012.345.678");
-  expect(documento("nit-900123456")).toBe("NIT 900.123.456-8");
-  expect(documento("pa-AB12345")).toBe("pasaporte número AB12345");
-  expect(documento("rc-1140555666")).toBe("registro civil de nacimiento con NUIP 1.140.555.666");
+  expect(documento("cc-1012345678")).toBe(
+    "cédula de ciudadanía número MIL DOCE MILLONES TRESCIENTOS CUARENTA Y CINCO MIL SEISCIENTOS SETENTA Y OCHO (1.012.345.678)",
+  );
+  expect(documento("nit-900123456")).toBe(
+    "NIT NOVECIENTOS MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS GUION OCHO (900.123.456-8)",
+  );
+  expect(documento("cc-23456")).toBe(
+    "cédula de ciudadanía número VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS (23.456)",
+  );
+  expect(documento("pa-AB12345")).toBe("pasaporte número AB DOCE MIL TRESCIENTOS CUARENTA Y CINCO (AB12345)");
+  expect(documento("rc-1140555666")).toBe(
+    "registro civil de nacimiento con NUIP MIL CIENTO CUARENTA MILLONES QUINIENTOS CINCUENTA Y CINCO MIL SEISCIENTOS SESENTA Y SEIS (1.140.555.666)",
+  );
 });
 
 test.each([
@@ -67,19 +77,62 @@ test.each([
   ["2 HECTÁREAS 300 M2", "2 HECTÁREAS 300 M2"],
 ])("área %s", (valor, dice) => expect(area(valor)).toBe(dice));
 
+// Decreto 960 de 1970, art. 19: no exceptúa identificadores ni direcciones.
+test.each([
+  [
+    "matrícula 50C-1234567",
+    "matrícula CINCUENTA C GUION UN MILLÓN DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (50C-1234567)",
+  ],
+  ["código 0125", "código CERO UNO DOS CINCO (0125)"],
+  [
+    "05001000000000",
+    "CERO CINCO CERO CERO UNO CERO CERO CERO CERO CERO CERO CERO CERO CERO (05001000000000)",
+  ],
+  ["Carrera 45A # 12-30", "Carrera CUARENTA Y CINCO A (45A) # DOCE GUION TREINTA (12-30)"],
+  ["Ley 675 de 2001", "Ley SEISCIENTOS SETENTA Y CINCO (675) de DOS MIL UNO (2001)"],
+  [
+    "resolución LC-2023-0456/9",
+    "resolución LC GUION DOS MIL VEINTITRÉS GUION CERO CUATRO CINCO SEIS BARRA NUEVE (LC-2023-0456/9)",
+  ],
+  ["en 12,05 metros.", "en DOCE COMA CERO CINCO (12,05) metros."],
+  // No se sabe si son miles o decimales: se lee como está escrito.
+  ["72.500 M2", "SETENTA Y DOS PUNTO QUINIENTOS (72.500) M2"],
+  ["el 50 % y el 12,5%", "el CINCUENTA POR CIENTO (50 %) y el DOCE COMA CINCO POR CIENTO (12,5%)"],
+  ["la Notaría 2a y el artículo 5º", "la Notaría SEGUNDA (2a) y el artículo QUINTO (5º)"],
+  ["saldo de $ 1.500.000,00", "saldo de UN MILLÓN QUINIENTOS MIL PESOS ($1.500.000) MONEDA CORRIENTE"],
+])("%s, en letras y cifras", (texto, dice) => {
+  expect(enLetrasYCifras(texto)).toBe(dice);
+  // Lo que ya está en letras no se repite.
+  expect(enLetrasYCifras(dice)).toBe(dice);
+});
+
+test("deja igual lo ya escrito en letras, los pendientes y lo que se copia tal cual", () => {
+  for (const t of [
+    "seis (6) meses",
+    "setenta por ciento (70 %)",
+    "CIEN METROS (100 M2)",
+    "[PENDIENTE: Ley 70]",
+  ])
+    expect(enLetrasYCifras(t)).toBe(t);
+  expect(enLetrasYCifras("INVERSIONES 2000 S.A.S., piso 20", ["INVERSIONES 2000 S.A.S."])).toBe(
+    "INVERSIONES 2000 S.A.S., piso VEINTE (20)",
+  );
+});
+
 test("sin saber el género escribe las dos formas", () => {
   expect(estadoCivil("casado")).toBe("casado(a)");
   expect(estadoCivil("unión marital de hecho")).toBe("unión marital de hecho");
 });
 
 test("la forma de pago de la promesa se dice en la escritura, con cantidades en letras", () => {
-  expect(formaPago("la suma de $31.000.000 como arras, a la firma de esta promesa")).toBe(
+  const escrita = (v: string) => enLetrasYCifras(formaPago(v));
+  expect(escrita("la suma de $31.000.000 como arras, a la firma de esta promesa")).toBe(
     "la suma de TREINTA Y UN MILLONES DE PESOS ($31.000.000) MONEDA CORRIENTE como arras, a la firma de la promesa de compraventa",
   );
-  expect(formaPago("DIEZ MIL PESOS ($10.000) según la promesa de compraventa")).toBe(
+  expect(escrita("DIEZ MIL PESOS ($10.000) según la promesa de compraventa")).toBe(
     "DIEZ MIL PESOS ($10.000) según la promesa de compraventa",
   );
-  expect(formaPago("$ 5,000,000.00 en cheque.")).toBe(
+  expect(escrita("$ 5,000,000.00 en cheque.")).toBe(
     "CINCO MILLONES DE PESOS ($5.000.000) MONEDA CORRIENTE en cheque.",
   );
 });

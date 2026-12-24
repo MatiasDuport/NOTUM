@@ -23,11 +23,11 @@ MINUTA
 
 **PERSONAS QUE INTERVIENEN EN EL ACTO:**
 
-SOCIEDAD QUE SE REFORMA: **[PENDIENTE: Nombre]**, cédula de ciudadanía número 51.234.567
+SOCIEDAD QUE SE REFORMA: **[PENDIENTE: Nombre]**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
 
 En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
 
-Comparece **[PENDIENTE: Nombre]**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 51.234.567 y obra en nombre propio. En este instrumento se denomina **LA SOCIEDAD QUE SE REFORMA**.
+Comparece **[PENDIENTE: Nombre]**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y obra en nombre propio. En este instrumento se denomina **LA SOCIEDAD QUE SE REFORMA**.
 
 **REFORMA DE SOCIEDAD**
 
@@ -51,7 +51,7 @@ Esta escritura se otorgó en las hojas de papel notarial números ________.
 
 **[PENDIENTE: Nombre]**
 
-cédula de ciudadanía número 51.234.567
+cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
 
 En nombre propio
 

@@ -4,7 +4,7 @@ import { Drop, Liquid } from "liquidjs";
 import type { Caso, Hecho } from "#shared/caso.ts";
 import type { Entorno } from "#shared/minuta.ts";
 import type { Acto, Catalogo } from "./catalogo.ts";
-import { registrarFiltros } from "./filtros.ts";
+import { enLetrasYCifras, registrarFiltros } from "./filtros.ts";
 import { unirHechos } from "./unirHechos.ts";
 import type { TipoCampo } from "./valores.ts";
 
@@ -34,6 +34,9 @@ const llave = (entidad: string, campo: string) => `${entidad}\n${campo}`;
 export const claseDeEntidad = (entidad: string): string => entidad.split(":", 1)[0] as string;
 export const sePuedeUsar = (h: Hecho): boolean => h.respaldo !== null && !h.enConflicto;
 const APUNTAN: TipoCampo[] = ["persona", "inmueble", "titulo"];
+// Se imprimen tal cual, también con sus números: un nombre propio y lo que redacta una persona o un banco.
+const TAL_CUAL: TipoCampo[] = ["nombre", "literal"];
+const NOMBRES = ["negocio.ph_nombre", "negocio.sociedad_nombre", "negocio.urbanizacion_nombre"];
 
 export type Dato = { entidad: string; campo: string };
 
@@ -114,6 +117,7 @@ export class Contexto {
   readonly #documentos = new Map<string, Set<string>>();
   readonly #caso: Caso;
   readonly #papeles = new Map<string, string[]>();
+  readonly #intactos = new Set<string>();
   #huecos = 0;
 
   constructor(caso: Caso, catalogo: Catalogo, notaria: Entorno) {
@@ -173,6 +177,11 @@ export class Contexto {
   #valor(campo: string, valores: string[]): unknown {
     const def = this.catalogo.campos[campo];
     if (!def) throw new Error(`No existe el campo ${campo}`);
+    if (TAL_CUAL.includes(def.tipo) || NOMBRES.includes(campo))
+      for (const linea of valores.flatMap((v) => v.replace(/\*{2,}/g, "*").split("\n"))) {
+        const limpia = linea.replace(/\s+/g, " ").trim();
+        if (/\d/.test(limpia)) this.#intactos.add(limpia).add(limpia.toLocaleUpperCase("es"));
+      }
     const uno = (v: string) =>
       APUNTAN.includes(def.tipo)
         ? this.entidad(v)
@@ -466,7 +475,8 @@ export class Contexto {
       )
       .filter(Boolean)
       .join("\n\n");
-    if (!texto || !c.titulo) return texto;
-    return `**${c.titulo}:** ${texto}${/[.:]$/.test(texto) ? "" : "."}`;
+    const escrito = enLetrasYCifras(texto, [...this.#intactos]);
+    if (!texto || !c.titulo) return escrito;
+    return `**${c.titulo}:** ${escrito}${/[.:]$/.test(texto) ? "" : "."}`;
   }
 }

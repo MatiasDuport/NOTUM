@@ -39,7 +39,7 @@ Entre **[nombre]**, identificado con [documento], notario [número] del círculo
 
 EL ENCARGADO les exige por contrato una protección equivalente y avisa a EL RESPONSABLE antes de cambiar o sumar alguno, con [15] días para oponerse.
 
-**SEXTA. CONSERVACIÓN.** Cada expediente se borra [90] días después de su última actividad, o antes si EL RESPONSABLE lo elimina, y desaparece de las copias a más tardar 31 días después. NOTUM no es archivo notarial: EL RESPONSABLE descarga y conserva lo que deba conservar.
+**SEXTA. CONSERVACIÓN.** Cada expediente se borra [90] días después de su última actividad, o antes si EL RESPONSABLE lo elimina, y desaparece de las copias a más tardar 31 días después. Las partes acuerdan ese plazo por ser el necesario para preparar la minuta (Decreto 1074 de 2015, art. 2.2.2.25.2.8); la ley no fija uno. NOTUM no es archivo notarial: EL RESPONSABLE descarga y conserva lo que por ley deba conservar.
 
 **SÉPTIMA. EXPEDIENTES YA FIRMADOS (opcional).** EL RESPONSABLE entrega hasta [300] expedientes firmados solo para medir la exactitud de la lectura. EL ENCARGADO los guarda en un equipo cifrado, los envía únicamente a Anthropic, conserva solo cifras sin datos personales y los borra al terminar la medición, a más tardar el [fecha].
 
