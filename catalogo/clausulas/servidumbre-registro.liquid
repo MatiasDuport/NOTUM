@@ -1,0 +1,6 @@
+---
+titulo: REGISTRO
+fuente: "Ley 1579 de 2012, arts. 4 y 8 (2026-12-23)"
+---
+{% case negocio.clase_servidumbre %}{% when 'Tránsito' %}{% assign activa = '0343' %}{% assign pasiva = '0344' %}{% when 'Acueducto' %}{% assign activa = '0334' %}{% assign pasiva = '0335' %}{% when 'Aguas negras' %}{% assign activa = '0336' %}{% assign pasiva = '0337' %}{% else %}{% assign activa = negocio.clase_servidumbre %}{% assign pasiva = negocio.clase_servidumbre %}{% endcase %}
+Se solicita al Registrador de Instrumentos Públicos inscribir la servidumbre como activa, código {{ activa }}, en el folio de matrícula {{ papeles.dominante | map: "matricula" | lista }}, y como pasiva, código {{ pasiva }}, en el folio de matrícula {{ papeles.inmueble | map: "matricula" | lista }}.

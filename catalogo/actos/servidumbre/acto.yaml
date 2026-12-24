@@ -1,0 +1,37 @@
+nombre: Constitución de servidumbre
+familia: Usufructo, fideicomiso civil y servidumbres
+sinonimos: [servidumbre de tránsito, servidumbre de acueducto, paso, predio sirviente, predio dominante]
+# Sin código en el encabezado: cada folio lleva el suyo, activa o pasiva, según la clase. Los dice la cláusula de registro.
+valor: negocio.valor_acto # Resolución SNR RES-2026-001726-6, art. 1, par. 7
+orden: 44
+admite: [cancelacion-afectacion, cancelacion-patrimonio]
+incluye: [disposicion]
+requisitos:
+  - { documento: certificado-tradicion, cada: dominante, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 4, 8 y 16 (2026-12-23)" }
+  - { id: mismo-predio, mensaje: El predio que soporta la servidumbre y el que se beneficia deben ser distintos, si: "papeles.inmueble[0].matricula == papeles.dominante[0].matricula", efecto: bloquea, fuente: "Código Civil, art. 879 (2026-12-23)" }
+  - { id: mismo-dueno, mensaje: Los dos predios son del mismo dueño y la servidumbre exige dueños distintos, si: ["papeles.transferente.size == 1", "papeles.beneficiario.size == 1", "papeles.transferente[0].numero == papeles.beneficiario[0].numero"], efecto: bloquea, fuente: "Código Civil, art. 879 (2026-12-23)" }
+  - { id: servidumbre-con-insinuacion, mensaje: "Lo que se da gratis y vale más de 50 salarios mínimos mensuales necesita insinuación ante notario, y esta minuta aún no la cubre", si: ["negocio.contraprestacion == 'No se paga nada'", negocio.supera_insinuacion], efecto: bloquea, fuente: "Código Civil, art. 1458; Decreto 1712 de 1989, art. 1 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Predio sirviente, tipo: inmueble, origen: [negocio.predio_sirviente] }
+  dominante: { etiqueta: Predio dominante, tipo: inmueble, origen: [negocio.predio_dominante] }
+  transferente: { etiqueta: Parte que constituye la servidumbre, tipo: persona, origen: [inmueble.propietarios] }
+  beneficiario: { etiqueta: Parte beneficiaria, tipo: persona, origen: [dominante.propietarios] }
+sugiere:
+  - { acto: cancelacion-afectacion, cada: inmueble, si: inmueble.afectacion_vivienda, efecto: bloquea, mensaje: "El inmueble está afectado a vivienda familiar, y otro derecho real sobre él exige la firma de los dos cónyuges o compañeros", fuente: "Ley 258 de 1996, art. 3 (2026-12-23)" }
+  - { acto: cancelacion-patrimonio, cada: inmueble, si: inmueble.patrimonio_familia, efecto: bloquea, mensaje: El inmueble tiene patrimonio de familia y esta minuta no cubre los consentimientos para disponer de él, fuente: "Ley 70 de 1931, art. 23 (2026-12-23)" }
+clausulas:
+  - servidumbre-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: identificacion-inmueble, cada: dominante, una_vez: true }
+  - { usar: dominio-tradicion, cada: inmueble }
+  - { usar: dominio-libertad, cada: inmueble }
+  - servidumbre-trazado
+  - servidumbre-ejercicio
+  - servidumbre-pago
+  - valor-acto
+  - { usar: sociedad-conyugal, cada: transferente, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - { usar: dominio-vivienda-familiar, cada: transferente, si: "persona.tipo == 'natural'" }
+  - servidumbre-registro
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - aceptacion

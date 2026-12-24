@@ -1,0 +1,53 @@
+# El segundo certificado da el otro predio.
+simple:
+  actos: [servidumbre]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 300-888888, direccion: LOTE 2 VEREDA EL EJEMPLO, municipio: BUCARAMANGA, codigo_catastral: "680010002", linderos: "POR EL NORTE, EN 20 METROS, CON LA VÍA PÚBLICA; POR EL SUR, EN 20 METROS, CON EL LOTE 1", area: 400 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-42177389, nombre: BERNARDO VÍCTOR ACOSTA CIFUENTES }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE BUCARAMANGA }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "9000000", de: p2, a: p1, cancela: "" }
+  datos:
+    negocio: { predio_sirviente: "inmueble:300-888888", predio_dominante: "inmueble:300-3174379", clase_servidumbre: Tránsito, trazado: "Una franja de 3 metros de ancho y 20 metros de largo, junto al lindero norte del predio sirviente.", contraprestacion: Se paga un precio, valor_acto: "15000000", forma_pago: "de contado, a la firma de la escritura pública" }
+    persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-42177389: { estado_civil: divorciado, domicilio: BOGOTÁ D.C., sociedad_conyugal: Es un bien propio y no hace parte de ella }
+acueducto-gratis:
+  actos: [servidumbre]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 300-888888, direccion: LOTE 2 VEREDA EL EJEMPLO, municipio: BUCARAMANGA, codigo_catastral: "680010002", linderos: "POR EL NORTE, EN 20 METROS, CON LA VÍA PÚBLICA; POR EL SUR, EN 20 METROS, CON EL LOTE 1", area: 400 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-42177389, nombre: BERNARDO VÍCTOR ACOSTA CIFUENTES }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE BUCARAMANGA }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "9000000", de: p2, a: p1, cancela: "" }
+  datos:
+    negocio: { predio_sirviente: "inmueble:300-888888", predio_dominante: "inmueble:300-3174379", clase_servidumbre: Acueducto, trazado: "Una franja de 3 metros de ancho y 20 metros de largo, junto al lindero norte del predio sirviente.", contraprestacion: No se paga nada, supera_insinuacion: "false", valor_acto: "15000000" }
+    persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-42177389: { estado_civil: divorciado, domicilio: BOGOTÁ D.C., sociedad_conyugal: Es un bien propio y no hace parte de ella }
+del-mismo-dueno:
+  actos: [servidumbre]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 300-888888, direccion: LOTE 2 VEREDA EL EJEMPLO, municipio: BUCARAMANGA, codigo_catastral: "680010002", linderos: "POR EL NORTE, EN 20 METROS, CON LA VÍA PÚBLICA; POR EL SUR, EN 20 METROS, CON EL LOTE 1", area: 400 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-28553605, nombre: BERNARDO IVÁN CIFUENTES QUINTERO }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE BUCARAMANGA }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "9000000", de: p2, a: p1, cancela: "" }
+  datos:
+    negocio: { predio_sirviente: "inmueble:300-888888", predio_dominante: "inmueble:300-3174379", clase_servidumbre: Tránsito, trazado: "Una franja de 3 metros de ancho y 20 metros de largo, junto al lindero norte del predio sirviente.", contraprestacion: Se paga un precio, valor_acto: "15000000", forma_pago: "de contado, a la firma de la escritura pública" }
+    persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-42177389: { estado_civil: divorciado, domicilio: BOGOTÁ D.C., sociedad_conyugal: Es un bien propio y no hace parte de ella }
+un-solo-certificado: { actos: [servidumbre], expediente: 36, sin: [promesa-compraventa] }
