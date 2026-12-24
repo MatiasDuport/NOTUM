@@ -16,5 +16,4 @@ export const COLAS: Queue[] = [
   { name: "leer", policy: "exclusive", deadLetter: "abandonados", ...comun },
   /** Relectura y revisión: por solicitud, una en curso y otra esperando. */
   { name: "repasar", policy: "stately", deadLetter: "abandonados", ...comun },
-  { name: "purgar", policy: "exclusive", ...comun },
 ];

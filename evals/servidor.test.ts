@@ -1,9 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vitest";
+import { purgar, repetirEliminaciones } from "#api/eliminar.ts";
 import { withNotaria } from "#db/contexto.ts";
 import { hayBD } from "#db/pruebas.ts";
-import { sesiones } from "#db/schema.ts";
+import { sesiones, solicitudes } from "#db/schema.ts";
 import type { Cambio, Rol, SolicitudVista } from "#shared/api.ts";
 import { expediente } from "./expediente.ts";
 import { CLAVE, enUnaFoto, foto, type Servidor, servidorDePrueba } from "./servidor.ts";
@@ -446,6 +447,7 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
       const borrar = (nombre: string) => dev.pedir("DELETE", `/api/notarias/${notaria}`, { nombre });
       expect((await borrar("otra")).statusCode).toBe(422);
       expect((await borrar("Notaría por Borrar")).statusCode).toBe(204);
+      expect((await s.servicios.copias.listar(`eliminados/${notaria}/`)).join()).toContain("/notaria/");
       const { bd, almacen } = s.servicios;
       const quedan = await bd.transaction(async (tx) => {
         await tx.execute(sql`select set_config('notum.notaria', ${notaria}, true)`);
@@ -503,6 +505,46 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
       sql`select singleton_key from pgboss.job where singleton_key in (${no}, ${si})`,
     );
     expect(rows).toEqual([{ singleton_key: si }]);
+  });
+
+  test("la purga borra lo vencido y nada más, y tras restaurar una copia lo eliminado no vuelve", async () => {
+    const { bd, almacen, copias } = s.servicios;
+    const { correo, id: notaria } = await s.notaria();
+    const n = await adentro(correo);
+    const [vieja, nueva, quitada] = [
+      await crear(n, ["compraventa"]),
+      await crear(n, ["compraventa"]),
+      await crear(n, ["compraventa"]),
+    ];
+    for (const id of [vieja, nueva]) await cargar(n, id, 55, (t) => t === "identidad");
+    await hasta(n, vieja, quieta);
+    await hasta(n, nueva, quieta);
+    const pasaron = (id: string, dias: number) =>
+      withNotaria(bd, notaria, (tx) =>
+        tx
+          .update(solicitudes)
+          .set({ actualizada: sql`now() - make_interval(days => ${dias})` })
+          .where(eq(solicitudes.id, id)),
+      );
+    await pasaron(vieja, 91);
+    await pasaron(nueva, 89);
+    const filas = () => withNotaria(bd, notaria, (tx) => tx.select().from(solicitudes));
+    const ids = async () => (await filas()).map((f) => f.id).sort();
+
+    // La copia nocturna tiene las tres; después se purga una y alguien borra otra.
+    const copia = await filas();
+    await purgar(s.servicios);
+    expect(await ids()).toEqual([nueva, quitada].sort());
+    expect(await almacen.listar(`${notaria}/${vieja}/`)).toEqual([]);
+    expect(await almacen.listar(`${notaria}/${nueva}/`)).not.toEqual([]);
+    expect((await n.pedir("DELETE", `/api/solicitudes/${quitada}`)).statusCode).toBe(204);
+
+    await withNotaria(bd, notaria, (tx) => tx.insert(solicitudes).values(copia).onConflictDoNothing());
+    expect(await ids()).toHaveLength(3);
+    await repetirEliminaciones(s.servicios);
+    expect(await ids()).toEqual([nueva]);
+    // Lo anotado no dice de quién era.
+    expect((await copias.listar(`eliminados/${notaria}/`)).join("/")).not.toMatch(/[^\w/-]/);
   });
 
   test("los registros no llevan direcciones con datos ni cuerpos", async () => {

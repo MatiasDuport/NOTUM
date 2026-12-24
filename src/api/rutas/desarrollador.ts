@@ -16,6 +16,7 @@ import {
 } from "#shared/api.ts";
 import { crearEnlace, crearUsuario, restablecer } from "../acceso.ts";
 import { cifrar } from "../cifrado.ts";
+import { eliminarNotaria } from "../eliminar.ts";
 import { ErrorApi, noExiste } from "../errores.ts";
 import type { Servicios } from "../server.ts";
 import { catalogoVigente } from "../solicitudes.ts";
@@ -50,7 +51,7 @@ export const ponerClaveIA = async (bd: BD | Tx, llave: Buffer, id: string, clave
 
 /** Configuración y consumo de todas las notarías; nunca sus expedientes. */
 export function rutasDesarrollador(app: FastifyInstance, servicios: Servicios): void {
-  const { bd, llave, almacen, catalogo: base } = servicios;
+  const { bd, llave, catalogo: base } = servicios;
   const desarrollador = { config: { roles: ["desarrollador" as const] } };
   const suId = (req: FastifyRequest) => esUuid((req.params as { id: string }).id);
 
@@ -149,8 +150,7 @@ export function rutasDesarrollador(app: FastifyInstance, servicios: Servicios): 
     if (nombre.trim() !== n.datos.nombre)
       throw new ErrorApi(422, "nombre", "Escribe el nombre de la notaría tal como aparece.");
     await actualizar(id, { estado: "suspendida" });
-    await almacen.borrar(`${id}/`);
-    await bd.delete(notarias).where(eq(notarias.id, id));
+    await eliminarNotaria(servicios, id);
     return res.status(204).send();
   });
 

@@ -1,0 +1,45 @@
+name: desplegar
+on:
+  workflow_dispatch:
+    inputs:
+      etiqueta:
+        description: Etiqueta de Git que se pone en servicio (para volver atrás, la anterior)
+        required: true
+
+permissions:
+  contents: read
+
+concurrency: desplegar
+
+jobs:
+  desplegar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: produccion
+    env:
+      VERSION: ${{ inputs.etiqueta }}
+    steps:
+      - name: Comprobar la etiqueta
+        run: '[[ "$VERSION" =~ ^v[0-9]+(\.[0-9]+)*$ ]]'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.etiqueta }}
+          persist-credentials: false
+      - name: Construir las imágenes
+        run: |
+          docker build --target app --build-arg VERSION="$VERSION" -t "notum-app:$VERSION" .
+          docker build --target copias -t "notum-copias:$VERSION" .
+      - name: Preparar el acceso al servidor
+        env:
+          LLAVE: ${{ secrets.SSH_LLAVE }}
+          HUELLA: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SERVIDOR: ${{ secrets.SSH_SERVIDOR }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$LLAVE" > ~/.ssh/llave; printf '%s\n' "$HUELLA" > ~/.ssh/known_hosts)
+          printf 'Host notum\n  HostName %s\n  User notum\n  IdentityFile ~/.ssh/llave\n  StrictHostKeyChecking yes\n' "$SERVIDOR" > ~/.ssh/config
+      - name: Enviar y poner en servicio
+        run: |
+          docker save "notum-app:$VERSION" "notum-copias:$VERSION" | gzip | ssh notum docker load
+          scp despliegue/compose.prod.yaml despliegue/Caddyfile despliegue/*.sh notum:/srv/notum/
+          ssh notum sh /srv/notum/desplegar.sh "$VERSION"

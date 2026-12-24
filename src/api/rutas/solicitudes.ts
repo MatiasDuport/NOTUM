@@ -16,7 +16,7 @@ import {
   type SolicitudVista,
 } from "#shared/api.ts";
 import type { Usuario } from "../acceso.ts";
-import type { Almacen } from "../almacen.ts";
+import { eliminarSolicitud, prefijo } from "../eliminar.ts";
 import { ErrorApi, noExiste } from "../errores.ts";
 import type { Servicios } from "../server.ts";
 import {
@@ -37,18 +37,7 @@ const NITIDEZ_MINIMA = 1.5;
 const RECIENTES = 50;
 const AVISAR_DIAS = 7;
 
-const prefijo = (notaria: string, solicitud: string) => `${notaria}/${solicitud}/`;
 const fecha = sql`${solicitudes.actualizada}`;
-
-/** Los archivos primero: si algo falla a la mitad, la solicitud sigue ahí para volver a borrarla. */
-export async function eliminarSolicitud(
-  { bd, almacen }: Pick<Servicios, "bd"> & { almacen: Pick<Almacen, "borrar"> },
-  notaria: string,
-  solicitud: string,
-): Promise<void> {
-  await almacen.borrar(prefijo(notaria, solicitud));
-  await withNotaria(bd, notaria, (tx) => tx.delete(solicitudes).where(eq(solicitudes.id, solicitud)));
-}
 
 export function rutasSolicitudes(app: FastifyInstance, servicios: Servicios): void {
   const { bd, almacen, trabajos, config, catalogo: base } = servicios;

@@ -43,6 +43,7 @@ export async function servidorDePrueba(op: { catalogo?: Catalogo; puerto?: numbe
     ...parseEnv(readFileSync(new URL("../.env.example", import.meta.url), "utf8")),
     DATABASE_URL: base.url,
     S3_BUCKET: "pruebas",
+    S3_BUCKET_COPIAS: "pruebas-copias",
     ...(op.puerto ? { PUERTO: String(op.puerto) } : {}),
   });
   const control: Control = { hallazgos: [], llamadas: [] };
@@ -78,6 +79,7 @@ export async function servidorDePrueba(op: { catalogo?: Catalogo; puerto?: numbe
       destino: { write: (l) => void registros.push(l) },
     });
     await r.servicios.almacen.crearSiFalta();
+    await r.servicios.copias.crearSiFalta();
     await r.servicios.trabajos.iniciar();
     return r;
   };

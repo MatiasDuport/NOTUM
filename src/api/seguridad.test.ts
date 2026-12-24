@@ -43,4 +43,6 @@ test("un error saneado no lleva su mensaje ni los datos de la consulta", () => {
 test("una configuración inválida nombra la variable, no su valor", () => {
   expect(() => leerConfig({ CLAVE_MAESTRA: "corta" })).toThrow(/DATABASE_URL.*CLAVE_MAESTRA/);
   expect(() => leerConfig({ CLAVE_MAESTRA: "corta" })).not.toThrow(/corta/);
+  // Compose pasa vacío lo opcional que no se configuró.
+  expect(() => leerConfig({ AVISO_PURGA: "" })).not.toThrow(/AVISO_PURGA/);
 });
