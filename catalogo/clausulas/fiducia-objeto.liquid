@@ -1,0 +1,6 @@
+---
+titulo: CONSTITUCIÓN Y TRANSFERENCIA
+fuente: "Código de Comercio, arts. 1226, 1228, 1230 y 1233 (2026-12-23)"
+---
+LA PARTE FIDEICOMITENTE transfiere a título de fiducia mercantil a favor de LA PARTE FIDUCIARIA, que recibe al mismo título, el derecho de dominio que tiene sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}el inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}, para que lo destine a la finalidad que se señala en este instrumento.
+Lo transferido forma el patrimonio autónomo denominado {{ negocio.patrimonio_autonomo | mayusculas }}, separado de los bienes propios de LA PARTE FIDUCIARIA y de los demás negocios que administra.

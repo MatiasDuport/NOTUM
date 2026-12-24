@@ -1,0 +1,6 @@
+---
+titulo: OBJETO
+fuente: "Código Civil, arts. 824, 832, 1849 y 1857 (2026-12-23)"
+---
+LA PARTE VENDEDORA transfiere a título de compraventa a favor de LA PARTE COMPRADORA, que adquiere al mismo título, la nuda propiedad que tiene sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}el inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}. {% if papeles.inmueble.size > 1 %}Las ventas se hacen como cuerpos ciertos{% else %}La venta se hace como cuerpo cierto{% endif %}, sin perjuicio de la cabida y los linderos expresados.
+{% if actos contains 'reserva-usufructo' %}La venta no comprende el usufructo, que LA PARTE VENDEDORA se reserva en este mismo instrumento.{% else %}{% for inmueble in papeles.inmueble %}{% assign titulo = inmueble.titulo_usufructo %}La venta no comprende el usufructo del inmueble con matrícula {{ inmueble.matricula }}, que pertenece a {% for persona in inmueble.usufructuarios %}{% unless forloop.first %}{% if forloop.last %} y {% else %}, {% endif %}{% endunless %}**{{ persona.nombre | mayusculas }}**{% endfor %} por el título número {{ titulo.numero | numero }} del {{ titulo.fecha | fecha }}, de {{ titulo.despacho }}, inscrito en ese folio. {% endfor %}{% endif %}

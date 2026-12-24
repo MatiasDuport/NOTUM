@@ -1,0 +1,5 @@
+---
+titulo: BENEFICIARIOS
+fuente: "Código de Comercio, art. 1226 (2026-12-23)"
+---
+{% if negocio.beneficiarios.size > 1 %}Son beneficiarios{% else %}Es beneficiario(a){% endif %} de la fiducia {% for persona in negocio.beneficiarios %}{% unless forloop.first %}{% if forloop.last %} y {% else %}, {% endif %}{% endunless %}**{{ persona.nombre | mayusculas }}**, {{ persona.numero | documento }}{% endfor %}.

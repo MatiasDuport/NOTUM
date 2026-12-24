@@ -1,0 +1,5 @@
+simple: { actos: [nuda-propiedad, reserva-usufructo], expediente: 36, datos: { negocio: { duracion_derecho: Por toda la vida de quien lo recibe, exonera_caucion: "true" } } }
+una-sociedad-que-reserva-de-por-vida: { actos: [nuda-propiedad, reserva-usufructo], expediente: 10, datos: { negocio: { duracion_derecho: Por toda la vida de quien lo recibe, exonera_caucion: "false" } } }
+fecha-que-ya-paso: { actos: [nuda-propiedad, reserva-usufructo], expediente: 36, datos: { negocio: { duracion_derecho: Hasta una fecha, fecha_terminacion: "2020-01-01", exonera_caucion: "true" } } }
+faltan-datos: { actos: [nuda-propiedad, reserva-usufructo], expediente: 36 }
+sin-nuda-propiedad: { actos: [compraventa, reserva-usufructo], expediente: 36 }

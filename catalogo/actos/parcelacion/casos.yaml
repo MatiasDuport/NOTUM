@@ -1,0 +1,42 @@
+simple:
+  actos: [parcelacion]
+  expediente: 51
+  sin: [identidad, promesa-compraventa, consulta-redam]
+  documentos:
+    - &cedula { tipo: identidad, entidades: { persona p1: { numero: cc-1068880487, nombre: OSCAR BARRERA CÁRDENAS } } }
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de parcelación, licencia_numero: 68001-1-26-0101, licencia_fecha: "2026-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: null } } }
+    - &planos { tipo: planos, entidades: { inmueble i1: { matricula: 300-5126799 } } }
+  datos: &datos
+    parcelacion.propietario: { estado_civil: divorciado, domicilio: BUCARAMANGA }
+    parcelacion.inmueble: { rural: "true", linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2; POR EL SUR, EN 6 METROS, CON LA CALLE 97" }
+    negocio:
+      urbanizacion_nombre: Parcelación Los Sauces Muestra
+      numero_lotes: "2"
+      unidad_agricola: Su fin principal no es la explotación agrícola
+      fin_no_agricola: vivienda campestre
+      lotes: |-
+        MANZANA A, LOTE 1. Área: 40,00 M2. Linderos: por el norte, con el lote 2 vecino; por el sur, con el lote 2 de la manzana A.
+        MANZANA A, LOTE 2. Área: 40,00 M2. Linderos: por el norte, con el lote 1 de la manzana A; por el sur, con la vía local 1.
+      cesiones: "VÍA LOCAL 1. Área: 34,36 M2. Linderos: por el norte, con el lote 2 de la manzana A; por el sur, con la calle 97."
+varios-propietarios-sin-comprobantes:
+  actos: [parcelacion]
+  expediente: 60
+  sin: [identidad, promesa-compraventa, predial, paz-y-salvo-municipal, consulta-redam, cancelacion-banco, escritura-anterior]
+  documentos:
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de parcelación, licencia_numero: 11001-1-26-0404, licencia_fecha: "2026-05-04", licencia_autoridad: CURADURÍA URBANA 1 DE BOGOTÁ D.C., licencia_vence: "2029-05-19" } } }
+  datos:
+    parcelacion.propietario: { estado_civil: soltero, domicilio: BOGOTÁ D.C. }
+    parcelacion.inmueble: { rural: "true", linderos: "POR EL NORTE, CON LA CALLE 94" }
+    negocio: { urbanizacion_nombre: Muestra Norte, unidad_agricola: Todos igualan o superan la Unidad Agrícola Familiar, numero_lotes: "2", lotes: "LOTE 1 y LOTE 2, de 30 M2 cada uno. Linderos: los que muestran los planos.", cesiones: "PARQUE 1. Área: 41,62 M2.", lotes_titularidad: "De todos los propietarios, en las mismas proporciones" }
+faltan-documentos: { actos: [parcelacion], expediente: 51, sin: &venta [identidad, promesa-compraventa, predial, paz-y-salvo-municipal, consulta-redam] }
+licencia-de-subdivision:
+  actos: [parcelacion]
+  expediente: 51
+  sin: *venta
+  documentos:
+    - *cedula
+    - *planos
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de subdivisión urbana, licencia_numero: 68001-1-26-0101, licencia_fecha: "2026-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: "2027-03-25" } } }
+  datos: *datos
+con-embargo-sin-autorizacion: { actos: [parcelacion], expediente: 31, sin: [promesa-compraventa, consulta-redam, autorizacion-embargo] }
+con-patrimonio-de-familia: { actos: [parcelacion], expediente: 49, sin: [promesa-compraventa, consulta-redam] }

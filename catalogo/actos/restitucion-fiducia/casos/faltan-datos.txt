@@ -1,0 +1,45 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble que se restituye (restitución de fiducia mercantil).
+- bloquea: Falta decir quién o qué es: parte que recibe (restitución de fiducia mercantil).
+- bloquea: Falta: valor que las partes dan al acto.
+- bloquea: Falta: nombre del patrimonio autónomo.
+- bloquea: Falta: número y fecha del contrato de fiducia.
+- bloquea: Falta: motivo de la restitución.
+- bloquea: Falta: certificado de tradición y libertad.
+- constancia: Falta: consulta REDAM.
+- advierte: INÉS LAURA ARDILA SALDARRIAGA tiene documento de identidad y no interviene en la minuta.
+- advierte: OLGA YEPES CORREDOR tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0155 RESTITUCIÓN DE FIDUCIA MERCANTIL. **VALOR:** [PENDIENTE: Valor que las partes dan al acto]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**RESTITUCIÓN DE FIDUCIA MERCANTIL**
+
+PRIMERA. **TRADICIÓN Y ANTECEDENTE:** LA PARTE FIDUCIARIA adquirió el inmueble con matrícula [PENDIENTE: Inmueble que se restituye] por el título número [PENDIENTE: Inmueble que se restituye] del [PENDIENTE: Inmueble que se restituye], de [PENDIENTE: Inmueble que se restituye], inscrito en ese folio de matrícula inmobiliaria. LA PARTE FIDUCIARIA actúa en calidad de vocera y administradora del patrimonio autónomo denominado [PENDIENTE: Nombre del patrimonio autónomo], en el que tiene lo que restituye separado de sus bienes propios, en desarrollo del contrato de fiducia mercantil [PENDIENTE: Número y fecha del contrato de fiducia].
+
+SEGUNDA. **RESTITUCIÓN:** LA PARTE FIDUCIARIA transfiere a título de restitución en fiducia mercantil a favor de LA PARTE QUE RECIBE, que adquiere al mismo título, el derecho de dominio que tiene sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria [PENDIENTE: Inmueble que se restituye]. El motivo de la restitución es: [PENDIENTE: Motivo de la restitución]. El inmueble sale así del patrimonio autónomo.
+
+TERCERA. **VALOR DEL ACTO:** Las partes fijan el valor de este acto en [PENDIENTE: Valor que las partes dan al acto].
+
+CUARTA. **ACEPTACIÓN:** Las partes aceptan esta escritura y los derechos y obligaciones que contiene para cada una.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

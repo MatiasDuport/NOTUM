@@ -1,0 +1,9 @@
+---
+titulo: EXPENSAS COMUNES
+fuente: "Ley 675 de 2001, art. 29 (2026-12-23)"
+---
+{% for inmueble in negocio.inmuebles_masa %}{% if inmueble.propiedad_horizontal %}
+
+{% if inmueble.documentos contains 'paz-y-salvo-administracion' %}Se protocoliza el paz y salvo de las expensas comunes del inmueble con matrícula {{ inmueble.matricula }}, expedido por la administración, con corte al {{ inmueble.administracion_paz_y_salvo | fecha }}.{% else %}No se aportó el paz y salvo de las expensas comunes del inmueble con matrícula {{ inmueble.matricula }}. Se deja constancia de que se solicitó a la administración y de que el nuevo propietario responde solidariamente por las expensas comunes no pagadas.{% endif %}
+
+{% endif %}{% endfor %}

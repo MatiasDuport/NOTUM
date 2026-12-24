@@ -1,0 +1,62 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble (transacción que transfiere un inmueble).
+- bloquea: Falta decir quién o qué es: parte que recibe (transacción que transfiere un inmueble).
+- bloquea: Falta: valor que las partes le dan a lo que se transfiere.
+- bloquea: Falta: qué discuten las partes: hechos y lo que pide cada una.
+- bloquea: Falta: estado de la controversia.
+- bloquea: Falta: qué cede o se obliga a hacer cada parte, además de transferir el inmueble.
+- bloquea: Falta: certificado de tradición y libertad.
+- bloquea: Falta: impuesto predial o Paz y salvo municipal.
+- advierte: Verifica que el acuerdo no trate del estado civil de las personas, sobre el que no se puede transigir, ni de alimentos futuros debidos por ley, que necesitan aprobación judicial.
+- advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.
+- advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0163 TRANSACCIÓN QUE TRANSFIERE UN INMUEBLE. **VALOR:** [PENDIENTE: Valor que las partes le dan a lo que se transfiere]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**TRANSACCIÓN QUE TRANSFIERE UN INMUEBLE**
+
+PRIMERA. **CONTROVERSIA:** Las partes exponen así la controversia que las enfrenta:
+
+[PENDIENTE: Qué discuten las partes: hechos y lo que pide cada una]
+
+Estado de la controversia: [PENDIENTE: Estado de la controversia].
+
+SEGUNDA. **TRANSFERENCIA:** Como parte del acuerdo, LA PARTE QUE TRANSFIERE transfiere a título de transacción a favor de LA PARTE QUE RECIBE, que adquiere al mismo título, el derecho de dominio y la posesión que tiene y ejerce sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria [PENDIENTE: Inmueble].
+
+TERCERA. **DEMÁS ACUERDOS:** Las partes acuerdan, además:
+
+[PENDIENTE: Qué cede o se obliga a hacer cada parte, además de transferir el inmueble].
+
+CUARTA. **EFECTOS:** Las partes conocen que esta transacción produce el efecto de cosa juzgada en última instancia, sin perjuicio de que pueda pedirse su nulidad o su rescisión en los casos de ley; que solo obliga a quienes la celebran, y que las renuncias que contiene se limitan a la controversia descrita.
+
+QUINTA. **VALOR:** Las partes estiman lo que se transfiere en [PENDIENTE: Valor que las partes le dan a lo que se transfiere].
+
+SEXTA. **DECLARACIÓN SOBRE EL VALOR:** Las partes declaran, bajo la gravedad de juramento, que el valor incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale uno diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
+
+SÉPTIMA. **ENTREGA:** El inmueble se entrega real y materialmente a quien lo recibe, con sus usos, costumbres y servidumbres, el día ________.
+
+OCTAVA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a quien transfiere sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y este declaró bajo la gravedad de juramento que el inmueble con matrícula [PENDIENTE: Inmueble] estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento.
+
+NOVENA. **ACEPTACIÓN:** LA PARTE QUE RECIBE acepta esta escritura y la transferencia que contiene, y ambas partes se obligan a cumplir lo acordado.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

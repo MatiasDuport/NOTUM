@@ -1,0 +1,5 @@
+---
+titulo: ANTECEDENTE
+fuente: "Decreto 960 de 1970, arts. 102 a 104; Ley 1579 de 2012, art. 16, par. 1 (2026-12-23)"
+---
+{% assign titulo = papeles.escritura[0] %}La escritura pública número {{ titulo.numero | numero }} del {{ titulo.fecha | fecha }}, de {{ titulo.despacho }}, está inscrita en {% if papeles.inmueble.size > 1 %}los folios{% else %}el folio{% endif %} de matrícula inmobiliaria {{ papeles.inmueble | map: "matricula" | lista }} y contiene un error que se corrige por este instrumento.

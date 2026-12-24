@@ -1,0 +1,5 @@
+---
+titulo: FUSIÓN
+fuente: "Código de Comercio, arts. 172, 178 y 179 (2026-12-23)"
+---
+LA SOCIEDAD ABSORBENTE absorbe a LA PARTE ABSORBIDA, que se disuelve sin liquidarse: {% for persona in papeles.absorbida %}{% unless forloop.first %}; {% endunless %}**{{ persona.nombre | mayusculas }}**, {{ persona.numero | documento }}{% endfor %}. LA SOCIEDAD ABSORBENTE adquiere los bienes y derechos de LA PARTE ABSORBIDA y se hace cargo de todo su pasivo, interno y externo. El valor del patrimonio que recibe es {{ negocio.patrimonio_valor | pesos }}. El representante legal de LA SOCIEDAD ABSORBENTE asume la representación de LA PARTE ABSORBIDA hasta que termine de cumplirse la fusión.

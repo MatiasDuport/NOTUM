@@ -1,0 +1,32 @@
+nombre: Adjudicación por liquidación de sociedad
+familia: Sociedades
+sinonimos: [liquidación de sociedad, liquidador, cuenta final, reparto a los socios]
+codigo: "0111"
+valor: negocio.valor_adjudicado
+orden: 29
+incluye: [disposicion, decision-social]
+requisitos:
+  # La liquidación privada se inscribe con el acta y no se protocoliza (Ley 1429 de 2010, art. 31): la escritura solo hace falta para adjudicar inmuebles.
+  - { documento: [predial, paz-y-salvo-municipal], cada: inmueble, inicial: true, efecto: bloquea, clausula: comprobantes-fiscales, fuente: "Ley 1430 de 2010, art. 60 (2026-12-23)" }
+  - { documento: paz-y-salvo-administracion, variante: propiedad-horizontal, efecto: constancia, clausula: constancia-administracion, fuente: "Ley 675 de 2001, art. 29 (2026-12-23)" }
+  - { id: varios-propietarios, mensaje: El inmueble tiene más propietarios que la sociedad y esta minuta aún no cubre ese caso, si: "papeles.sociedad.size > 1", efecto: bloquea, fuente: "Decreto 960 de 1970, art. 30 (2026-12-23)" }
+  - { id: usufructo-vigente, mensaje: El inmueble tiene usufructo inscrito y esta minuta aún no cubre ese caso, cada: inmueble, si: inmueble.usufructo, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 33 (2026-12-23)" }
+  - { id: deudas-sin-cubrir, mensaje: No se puede repartir nada entre los socios mientras queden deudas con terceros sin cubrir, si: "negocio.pasivo_externo == 'Quedan deudas sin cubrir'", efecto: bloquea, fuente: "Código de Comercio, art. 241 (2026-12-23)" }
+  - { id: sin-en-liquidacion, mensaje: "El nombre de una sociedad disuelta debe llevar la expresión «en liquidación», y este no la lleva", cada: sociedad, si: ["not persona.nombre contains 'LIQUIDACI'", "not persona.nombre contains 'iquidaci'"], efecto: advierte, fuente: "Código de Comercio, art. 222 (2026-12-23)" }
+  - { id: liquidador-sin-inscribir, mensaje: "El certificado no muestra la disolución o al liquidador, que solo puede actuar desde que está inscrito. Trae un certificado que lo muestre", cada: sociedad, si: persona.en_liquidacion == false, efecto: bloquea, fuente: "Código de Comercio, arts. 219, 222 y 228; Ley 1258 de 2008, art. 36 (2026-12-23)" }
+  - { id: sin-balance, mensaje: "Falta el balance de la liquidación, firmado por contador y con el pasivo declarado: se protocoliza en todo caso", si: negocio.balance_listo == false, efecto: bloquea, fuente: &cuantia "Decreto 1069 de 2015, art. 2.2.6.13.2.3.1, lit. f (2026-12-23)" }
+  - { id: activo-liquido, mensaje: "La cuantía de esta minuta es el valor adjudicado, pero los derechos notariales se liquidan sobre el activo líquido que muestra el balance. Verifícalo", si: negocio.conocido.valor_adjudicado, efecto: advierte, fuente: *cuantia }
+  - { id: vivienda-del-adjudicatario, mensaje: "Si lo adjudicado es vivienda, pregunta a quien lo recibe por su matrimonio o unión marital y deja constancia de si queda afectada a vivienda familiar", cada: adjudicatario, si: "persona.tipo == 'natural'", efecto: advierte, fuente: "Ley 258 de 1996, arts. 1 y 6 (Ley 854 de 2003, art. 1) (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [certificado-tradicion] }
+  sociedad: { etiqueta: Sociedad en liquidación, tipo: persona, origen: [inmueble.propietarios] }
+  adjudicatario: { etiqueta: Parte adjudicataria, tipo: persona, origen: [negocio.adjudicatarios] }
+clausulas:
+  - { usar: liquidacion-antecedente, cada: sociedad }
+  - { usar: sociedad-decision, cada: sociedad }
+  - liquidacion-adjudicacion
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: liquidacion-tradicion, cada: inmueble }
+  - { usar: liquidacion-libertad, cada: inmueble }
+  - liquidacion-aceptacion

@@ -1,0 +1,27 @@
+nombre: Constitución de parcelación
+familia: Englobe, desenglobe y loteo
+sinonimos: [loteo rural, parcelar, lotes campestres]
+codigo: "0976"
+orden: 54
+incluye: [predio, fraccionamiento, cesion-publica]
+requisitos:
+  - { id: licencia-de-otra-clase, mensaje: La licencia no es de parcelación y no sirve para este acto, si: "negocio.licencia_clase | no_dice: 'parcelaci'", efecto: bloquea, fuente: "Ley 810 de 2003, art. 7; Decreto 1077 de 2015, arts. 2.2.6.1.1.5 y 2.2.6.1.4.6 (2026-12-23)" }
+  - { id: cesiones-sin-linderos, mensaje: La descripción de las áreas de cesión no menciona sus linderos, si: "negocio.cesiones | no_dice: 'linder'", efecto: advierte, fuente: "Decreto 1077 de 2015, art. 2.2.6.1.4.6 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se parcela, tipo: inmueble, origen: [certificado-tradicion] }
+  propietario: { etiqueta: Parte propietaria, tipo: persona, origen: [inmueble.propietarios] }
+clausulas:
+  - urbanizacion-constitucion
+  - { usar: identificacion-inmueble, cada: inmueble }
+  - { usar: predio-tradicion, cada: inmueble }
+  - { usar: predio-libertad, cada: inmueble }
+  - licencia-urbanistica
+  - { usar: predio-planos, si: "documentos contains 'planos'" }
+  - lotes
+  - urbanizacion-cesiones
+  - urbanizacion-cesion-gratuita
+  - urbanizacion-condicion
+  - { usar: unidad-agricola, cada: inmueble, si: inmueble.rural }
+  - { usar: lotes-en-comun, si: papeles.propietario.size > 1 }
+  - lotes-registro
+  - { usar: comprobantes-fiscales, cada: inmueble, si: "inmueble.documentos contains 'predial' or inmueble.documentos contains 'paz-y-salvo-municipal'" }

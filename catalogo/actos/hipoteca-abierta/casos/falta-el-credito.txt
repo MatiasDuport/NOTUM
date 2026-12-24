@@ -3,6 +3,7 @@ PENDIENTES
 - bloquea: Falta: valor del crédito.
 - bloquea: Falta: estado civil (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: domicilio (BERNARDO IVÁN CIFUENTES QUINTERO).
+- advierte: Verifica que quien hipoteca sea también quien debe. Garantizar una deuda ajena es posible, pero esta minuta aún no lo cubre.
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
 MINUTA

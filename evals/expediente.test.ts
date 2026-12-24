@@ -78,7 +78,22 @@ test("leído sin errores, cada expediente se une sin conflictos y con los dueño
 
 test("aparecen todos los tipos de documento, los diseños de cédula y lo poco frecuente", () => {
   const tipos = new Set(piezas.map((p) => p.verdad.tipo));
-  expect([...tipos].sort()).toEqual([...Object.keys(catalogo.documentos), "otro"].sort());
+  // Sin muestra no se mide su lectura: siguen en modo asistido hasta que el generador los produzca.
+  const sinMuestra = Object.keys(catalogo.documentos).filter((t) => !tipos.has(t));
+  expect(sinMuestra.sort()).toEqual([
+    "acta-asamblea",
+    "acuerdo-conyuges",
+    "concepto-defensor",
+    "edicto",
+    "inventario-hijos",
+    "inventario-particion",
+    "licencia-urbanistica",
+    "planos",
+    "solicitud-notarial",
+  ]);
+  const automaticos = Object.values(catalogo.fiabilidad).flatMap((f) => f.automatica);
+  expect(automaticos.filter((t) => sinMuestra.includes(t))).toEqual([]);
+  expect([...tipos].filter((t) => !(t in catalogo.documentos))).toEqual(["otro"]);
   for (const campo of ["embargo", "afectacion_vivienda", "patrimonio_familia", "usufructo"]) {
     const n = todos.filter((e) => e.estado[`inmueble.${campo}`]?.[0] === "true").length;
     expect(n, campo).toBeGreaterThan(5);

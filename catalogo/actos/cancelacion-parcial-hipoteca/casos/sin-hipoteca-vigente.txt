@@ -1,0 +1,46 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: hipoteca que se cancela en parte (cancelación parcial de hipoteca).
+- bloquea: Falta decir quién o qué es: parte acreedora que libera (cancelación parcial de hipoteca).
+- bloquea: Falta: valor de la garantía que corresponde a lo que se libera.
+- bloquea: Falta: documento de identidad.
+- advierte: Si la hipoteca solo grava este inmueble, o se pagó toda la deuda, corresponde la cancelación de hipoteca, no la parcial.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** 300-3174379
+
+**CÓDIGO CATASTRAL:** 698925934789026117350171896472
+
+**UBICACIÓN DEL INMUEBLE:** DG 125 # 71 - 53 TO 6 AP 404, BUCARAMANGA
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0855 CANCELACIÓN PARCIAL DE HIPOTECA. **VALOR:** [PENDIENTE: Valor de la garantía que corresponde a lo que se libera]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**CANCELACIÓN PARCIAL DE HIPOTECA**
+
+PRIMERA. **INMUEBLE QUE SE LIBERA:** Entre los inmuebles gravados está el ubicado en DG 125 # 71 - 53 TO 6 AP 404, municipio de BUCARAMANGA, con matrícula inmobiliaria 300-3174379, donde está inscrita la hipoteca.
+
+SEGUNDA. **CANCELACIÓN PARCIAL:** LA PARTE ACREEDORA QUE LIBERA declara ser la titular actual del crédito garantizado con la hipoteca mencionada y la cancela solo en cuanto al inmueble con matrícula 300-3174379. En consecuencia, queda libre de ella. La hipoteca sigue vigente sobre los demás inmuebles gravados, y esta cancelación no extingue lo que se deba.
+
+TERCERA. **VALOR DE LO QUE SE LIBERA:** Se deja constancia de que a lo que se libera le corresponden [PENDIENTE: Valor de la garantía que corresponde a lo que se libera] del valor de la garantía.
+
+CUARTA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos cancelar la inscripción de esa hipoteca solo en el folio de matrícula 300-3174379. En los folios de los demás inmuebles gravados la inscripción queda como está.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

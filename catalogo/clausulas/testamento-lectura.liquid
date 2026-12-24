@@ -1,0 +1,5 @@
+---
+titulo: TESTIGOS Y LECTURA
+fuente: "Código Civil, arts. 1070, 1072, 1073, 1074 y 1075; Ley 1579 de 2012, art. 4, lit. c (2026-12-23)"
+---
+Son testigos {% for persona in papeles.testigo %}{% unless forloop.first %}; {% endunless %}**{{ persona.nombre | mayusculas }}**, con domicilio en {{ persona.domicilio }}{% endfor %}. El notario lee todo el testamento en voz alta, a la vista de LA PARTE TESTADORA y en presencia de los mismos testigos, quienes presencian el acto completo. El acto termina con la firma de LA PARTE TESTADORA, de los testigos y del notario. Este testamento está sujeto a registro conforme a la ley.

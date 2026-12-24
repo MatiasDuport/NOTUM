@@ -1,0 +1,91 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: hipoteca que se amplía (ampliación de hipoteca).
+- bloquea: Falta decir quién o qué es: parte acreedora (ampliación de hipoteca).
+- bloquea: Falta: suma en que se amplía la hipoteca.
+- bloquea: Falta: estado civil (CÉSAR FORERO ARDILA).
+- bloquea: Falta: domicilio (CÉSAR FORERO ARDILA).
+- bloquea: Falta: estado civil (ÓSCAR SERGIO JARAMILLO GAITÁN).
+- bloquea: Falta: domicilio (ÓSCAR SERGIO JARAMILLO GAITÁN).
+- bloquea: Falta: todas las personas que hipotecan son deudoras.
+- advierte: El inmueble tiene usufructo vigente (50N-2492743).
+- bloquea: Un inmueble con patrimonio de familia no se puede hipotecar (50N-2492743). Marca cancelación de patrimonio de familia.
+- advierte: LAURA CAMILA VILLAMIZAR MUÑOZ tiene documento de identidad y no interviene en la minuta.
+- advierte: LUCÍA OLGA QUINTERO ECHEVERRI tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** 50N-2492743
+
+**CÓDIGO CATASTRAL:** 451911945929421736946117214267
+
+**UBICACIÓN DEL INMUEBLE:** TV 21 # 47 - 81 TO 5 AP 1004, BOGOTÁ D.C.
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0201 AMPLIACIÓN DE HIPOTECA. **VALOR:** [PENDIENTE: Suma en que se amplía la hipoteca]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE HIPOTECANTE: **CÉSAR FORERO ARDILA**, cédula de ciudadanía número 1.051.887.146
+
+PARTE HIPOTECANTE: **ÓSCAR SERGIO JARAMILLO GAITÁN**, cédula de ciudadanía número 42.551.093
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **CÉSAR FORERO ARDILA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 1.051.887.146 y obra en nombre propio. En este instrumento se denomina **LA PARTE HIPOTECANTE**.
+
+Comparece **ÓSCAR SERGIO JARAMILLO GAITÁN**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 42.551.093 y obra en nombre propio. En este instrumento se denomina **LA PARTE HIPOTECANTE**.
+
+**AMPLIACIÓN DE HIPOTECA**
+
+PRIMERA. **AMPLIACIÓN:** LA PARTE HIPOTECANTE amplía en [PENDIENTE: Suma en que se amplía la hipoteca] la cuantía de esa hipoteca, que grava el inmueble ubicado en TV 21 # 47 - 81 TO 5 AP 1004, municipio de BOGOTÁ D.C., con matrícula inmobiliaria 50N-2492743. LA PARTE ACREEDORA acepta la ampliación.
+
+SEGUNDA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en TV 21 # 47 - 81 TO 5 AP 1004, municipio de BOGOTÁ D.C., identificado con la matrícula inmobiliaria 50N-2492743 y con el código catastral 451911945929421736946117214267, con un área de OCHENTA Y SIETE PUNTO SESENTA Y DOS METROS CUADRADOS (87,62 M2). Sus linderos son: Por el norte, en 17.79 metros, con zona común; por el sur, en 19.42 metros, con predio vecino; por el oriente, en 21.39 metros, con vía pública; por el occidente, en 9.41 metros, con muro medianero.
+
+TERCERA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula 50N-2492743 está sometido al régimen de propiedad horizontal, según la escritura pública número CINCO MIL SETECIENTOS CINCUENTA Y CINCO (5.755) del primero (1) de agosto de dos mil (2000), de NOTARIA 29 DE BOGOTA D.C. Comprende, además del bien privado, el derecho sobre los bienes comunes en la proporción que señala el reglamento.
+
+CUARTA. **TRADICIÓN:** LA PARTE HIPOTECANTE adquirió el inmueble con matrícula 50N-2492743 por el título número MIL SETECIENTOS NOVENTA Y UNO (1.791) del ocho (8) de agosto de dos mil once (2011), de NOTARIA 2 DE CALI, inscrito en ese folio de matrícula inmobiliaria.
+
+QUINTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE HIPOTECANTE declara que el inmueble con matrícula 50N-2492743 no tiene más gravámenes ni limitaciones del dominio que los siguientes: el usufructo inscrito; el patrimonio de familia inscrito; fuera de ellos, está libre, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que no lo ha enajenado antes y que no tiene su tenencia material, que corresponde a quien tiene el usufructo.
+
+SEXTA. **ALCANCE:** La suma en que se amplía la hipoteca garantiza las obligaciones de LA PARTE HIPOTECANTE con LA PARTE ACREEDORA, por capital, intereses y gastos de cobranza, en los términos de los documentos en que consten. La hipoteca inicial conserva su fecha; lo que se amplía tiene la de su propia inscripción. En lo demás, la escritura de constitución queda como está.
+
+SÉPTIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE HIPOTECANTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de CÉSAR FORERO ARDILA es [PENDIENTE: Estado civil], que el estado civil de ÓSCAR SERGIO JARAMILLO GAITÁN es [PENDIENTE: Estado civil], y que el inmueble con matrícula 50N-2492743 no está afectado a vivienda familiar.
+
+OCTAVA. **VALOR DE LA AMPLIACIÓN:** Para liquidar los derechos notariales se toma como base [PENDIENTE: Suma en que se amplía la hipoteca], según la comunicación de LA PARTE ACREEDORA que se protocoliza con este instrumento.
+
+NOVENA. **REGISTRO:** La ampliación solo vale si se inscribe en el registro de instrumentos públicos, dentro de los noventa (90) días hábiles siguientes al otorgamiento de esta escritura. Se solicita al Registrador inscribirla en el folio de matrícula 50N-2492743.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**CÉSAR FORERO ARDILA**
+
+cédula de ciudadanía número 1.051.887.146
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ÓSCAR SERGIO JARAMILLO GAITÁN**
+
+cédula de ciudadanía número 42.551.093
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

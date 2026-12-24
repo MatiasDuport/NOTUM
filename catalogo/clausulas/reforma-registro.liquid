@@ -1,0 +1,5 @@
+---
+titulo: REGISTRO
+fuente: "Ley 675 de 2001, arts. 4 y 51, num. 9; Ley 1579 de 2012, art. 52 (2026-12-23)"
+---
+Se solicita al Registrador de Instrumentos Públicos inscribir esta reforma en {% if papeles.inmueble.size > 1 %}los folios{% else %}el folio{% endif %} de matrícula {{ papeles.inmueble | map: "matricula" | lista }}{% assign cambia = negocio.reforma_texto | dice: 'coeficiente' %}{% if cambia %} y en los de las unidades privadas cuyo coeficiente cambie{% endif %}.

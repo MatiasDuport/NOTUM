@@ -1,4 +1,5 @@
 PENDIENTES
+- advierte: Verifica que quien hipoteca sea también quien debe. Garantizar una deuda ajena es posible, pero esta minuta aún no lo cubre.
 - advierte: MARCELA BEATRIZ DUQUE VALBUENA tiene documento de identidad y no interviene en la minuta.
 
 MINUTA

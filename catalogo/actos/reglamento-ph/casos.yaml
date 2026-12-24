@@ -1,0 +1,34 @@
+simple:
+  actos: [reglamento-ph]
+  expediente: 51
+  sin: &venta [identidad, promesa-compraventa, predial, paz-y-salvo-municipal, consulta-redam]
+  documentos:
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-1068880487, nombre: OSCAR BARRERA CÁRDENAS } } }
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de construcción en la modalidad de obra nueva, licencia_numero: 68001-1-26-0101, licencia_fecha: "2026-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: null } } }
+    - { tipo: planos, entidades: { inmueble i1: { matricula: 300-5126799 } } }
+  datos:
+    reglamento-ph.propietario: { estado_civil: divorciado, domicilio: BUCARAMANGA }
+    reglamento-ph.inmueble: { linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2; POR EL SUR, EN 6 METROS, CON LA CALLE 97; POR EL ORIENTE, EN 19,06 METROS, CON EL LOTE 4; POR EL OCCIDENTE, EN 19,06 METROS, CON LA CARRERA 49" }
+    negocio:
+      ph_nombre: Edificio Los Sauces Muestra
+      ph_unidades: |-
+        APARTAMENTO 101. Área privada: 80,00 M2. Linderos: por el norte, con el lote 2; por el sur, con el hall común; por el nadir, con el terreno; por el cenit, con el apartamento 201.
+        APARTAMENTO 201. Área privada: 80,00 M2. Linderos: por el norte, con vacío sobre el lote 2; por el sur, con el hall común; por el nadir, con el apartamento 101; por el cenit, con la cubierta.
+      ph_reglamento: |-
+        ARTÍCULO 1. Bienes comunes. Son bienes comunes esenciales el terreno, los cimientos, la estructura, las fachadas, la cubierta, el hall y las escaleras.
+        ARTÍCULO 2. Coeficientes de copropiedad. Apartamento 101: 50 %. Apartamento 201: 50 %.
+        ARTÍCULO 3. Destinación. Los apartamentos se destinan a vivienda.
+        ARTÍCULO 4. Construcción, seguridad y salubridad. Estructura en concreto reforzado, con red contra incendios y ventilación natural en todos los espacios.
+        ARTÍCULO 5. Administración. La dirección corresponde a la asamblea general de propietarios, y la representación legal, a quien ella nombre como administrador.
+sociedad-con-hipoteca-y-reglamento-incompleto:
+  actos: [reglamento-ph]
+  expediente: 1
+  sin: [identidad, promesa-compraventa, predial, paz-y-salvo-municipal, carta-banco, cancelacion-banco, rut]
+  documentos:
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de subdivisión urbana, licencia_numero: 11001-2-26-0202, licencia_fecha: "2026-04-08", licencia_autoridad: CURADURÍA URBANA 2 DE BOGOTÁ D.C., licencia_vence: "2027-04-22" } } }
+    - { tipo: planos, entidades: { inmueble i1: { matricula: 50C-5192927 } } }
+  datos:
+    reglamento-ph.inmueble: { linderos: "POR EL NORTE, EN 8 METROS, CON EL LOTE 7" }
+    negocio: { ph_nombre: Edificio Muestra Dos, ph_unidades: "LOCAL 1. Área privada: 60,00 M2.", ph_reglamento: "El administrador se elige cada año." }
+faltan-documentos: { actos: [reglamento-ph], expediente: 51, sin: *venta }
+ya-sometido: { actos: [reglamento-ph], expediente: 36, sin: *venta }

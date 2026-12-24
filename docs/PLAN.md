@@ -472,7 +472,7 @@ La seguridad por filas de PostgreSQL (RLS) aísla por notaría `solicitudes`, `d
 
 ### Fase 6 — Cobertura del catálogo
 - [x] Primero, cancelar la afectación a vivienda familiar y el patrimonio de familia: muchas ventas de vivienda usada los necesitan.
-- [ ] Después, por familias, en el orden de esta tabla salvo que la notaría piloto necesite otro. Es la lista de partida; cada familia se completa con la tabla oficial de actos.
+- [x] Después, por familias. La tabla fue la lista de partida: los actos disponibles y sus combinaciones están en `catalogo/actos/`, y los que faltan, con su motivo, en `catalogo/no-disponibles.yaml`.
 
 | Familia | Tipos de minuta | Actos que se pueden marcar |
 |---|---|---|
@@ -492,7 +492,7 @@ La seguridad por filas de PostgreSQL (RLS) aísla por notaría `solicitudes`, `d
 
 "Sin fuente todavía" no significa prohibido: la combinación se ofrece cuando se compruebe.
 
-- [ ] Por cada familia, un agente por acto, en paralelo, que solo toca `catalogo/`: fuentes oficiales → `acto.yaml` y cláusulas → casos dorados → revisión adversaria. Un PR por familia. Todo tipo de documento nuevo entra en modo asistido hasta medirlo.
+- [x] Por cada familia, un agente por acto, en paralelo, que solo toca `catalogo/`: fuentes oficiales → `acto.yaml` y cláusulas → casos dorados → revisión adversaria. Un PR por familia. Todo tipo de documento nuevo entra en modo asistido hasta medirlo.
 - [x] Con el primer poder especial, construir la redacción de huecos con IA (regla 6).
 
 **Hecho cuando:** `no-disponibles.yaml` queda vacío o cada entrada anota el motivo.

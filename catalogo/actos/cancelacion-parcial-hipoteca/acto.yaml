@@ -1,0 +1,22 @@
+nombre: Cancelación parcial de hipoteca
+familia: Hipotecas y cancelaciones
+sinonimos: [mayor extensión, liberación, liberar una unidad]
+codigo: "0855"
+valor: negocio.hipoteca_liberada
+sin_cuantia: titulo.credito_vivienda # Ley 546 de 1999, art. 23
+orden: 13
+requisitos:
+  - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 51, 61 y 62 (2026-12-23)" }
+  - { documento: cancelacion-banco, inicial: true, efecto: apoya, fuente: "Decreto 960 de 1970, art. 50 (2026-12-23)" }
+  - { id: parcial-o-total, mensaje: "Si la hipoteca solo grava este inmueble, o se pagó toda la deuda, corresponde la cancelación de hipoteca, no la parcial", si: papeles.hipoteca.size > 0, efecto: advierte, fuente: "Código Civil, arts. 2433 y 2457 (2026-12-23)" }
+  - { id: libera-mas-que-la-hipoteca, mensaje: El valor de lo que se libera es mayor que el de la hipoteca. Verifícalo, cada: hipoteca, si: [titulo.cuantia, "negocio.hipoteca_liberada | mayor_que: titulo.cuantia"], efecto: advierte, fuente: "Decreto 1069 de 2015, art. 2.2.6.13.2.6.5 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se libera, tipo: inmueble, origen: [certificado-tradicion] }
+  hipoteca: { etiqueta: Hipoteca que se cancela en parte, tipo: titulo, origen: [inmueble.hipotecas] }
+  acreedor: { etiqueta: Parte acreedora que libera, tipo: persona, origen: [hipoteca.acreedor] }
+clausulas:
+  - { usar: cancelacion-antecedente, cada: hipoteca }
+  - parcial-inmueble
+  - parcial-declaracion
+  - parcial-valor
+  - parcial-registro

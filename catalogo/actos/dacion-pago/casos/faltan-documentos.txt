@@ -1,0 +1,53 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble (dación en pago).
+- bloquea: Falta decir quién o qué es: parte acreedora (dación en pago).
+- bloquea: Falta: valor que las partes le dan a lo que se transfiere.
+- bloquea: Falta: valor de la obligación hoy, con sus intereses.
+- bloquea: Falta: obligación que se paga: qué documento la contiene, su fecha y su concepto.
+- bloquea: Falta: qué parte de la obligación queda pagada.
+- bloquea: Falta: certificado de tradición y libertad.
+- bloquea: Falta: impuesto predial o Paz y salvo municipal.
+- advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.
+- advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0129 DACIÓN EN PAGO. **VALOR:** [PENDIENTE: Valor que las partes le dan a lo que se transfiere]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**DACIÓN EN PAGO**
+
+PRIMERA. **OBLIGACIÓN QUE SE PAGA:** LA PARTE DEUDORA reconoce que debe a LA PARTE ACREEDORA [PENDIENTE: Valor de la obligación hoy, con sus intereses], por esta obligación: [PENDIENTE: Obligación que se paga: qué documento la contiene, su fecha y su concepto].
+
+SEGUNDA. **DACIÓN EN PAGO:** Para pagar esa obligación, LA PARTE DEUDORA transfiere a título de dación en pago a favor de LA PARTE ACREEDORA, que lo recibe al mismo título en lugar de lo que se le debe, el derecho de dominio y la posesión que tiene y ejerce sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria [PENDIENTE: Inmueble].
+
+TERCERA. **VALOR Y EFECTO:** Las partes estiman lo que se transfiere en [PENDIENTE: Valor que las partes le dan a lo que se transfiere]. [PENDIENTE: Qué parte de la obligación queda pagada].
+
+CUARTA. **DECLARACIÓN SOBRE EL VALOR:** Las partes declaran, bajo la gravedad de juramento, que el valor incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale uno diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
+
+QUINTA. **ENTREGA:** El inmueble se entrega real y materialmente a quien lo recibe, con sus usos, costumbres y servidumbres, el día ________.
+
+SEXTA. **SANEAMIENTO:** Quien transfiere el inmueble se obliga al saneamiento por evicción y por vicios redhibitorios en los términos de la ley.
+
+SÉPTIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a quien transfiere sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y este declaró bajo la gravedad de juramento que el inmueble con matrícula [PENDIENTE: Inmueble] estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento.
+
+OCTAVA. **ACEPTACIÓN:** LA PARTE ACREEDORA acepta esta escritura y la dación en pago que contiene.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

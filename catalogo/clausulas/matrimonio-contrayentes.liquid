@@ -1,0 +1,5 @@
+---
+titulo: CONTRAYENTES
+fuente: "Decreto 2668 de 1988, arts. 3 y 6 (2026-12-23)"
+---
+{% for persona in papeles.pareja %}**{{ persona.nombre | mayusculas }}** es de nacionalidad {{ persona.nacionalidad }}{% if persona.estado_civil == "divorciado" or persona.estado_civil == "viudo" %}. Su matrimonio anterior terminó, según el registro civil que se protocoliza{% endif %}. {% endfor %}Quienes contraen matrimonio se hallan en su entero y cabal juicio.

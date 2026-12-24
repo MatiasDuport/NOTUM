@@ -1,0 +1,5 @@
+---
+titulo: ANTECEDENTE
+fuente: "Ley 675 de 2001, arts. 4 y 52 (2026-12-23)"
+---
+El inmueble ubicado en {{ inmueble.direccion }}, municipio de {{ inmueble.municipio }}, con matrícula inmobiliaria {{ inmueble.matricula }}, está sometido al régimen de propiedad horizontal, según {% for titulo in inmueble.reglamento %}{% unless forloop.first %} y {% endunless %}la escritura pública número {{ titulo.numero | numero }} del {{ titulo.fecha | fecha }}, de {{ titulo.despacho }}{% endfor %}, con inscripción en ese folio. Su persona jurídica es **{{ negocio.copropiedad.nombre | mayusculas }}**.

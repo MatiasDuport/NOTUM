@@ -1,5 +1,16 @@
+import { Liquid } from "liquidjs";
 import { expect, test } from "vitest";
-import { area, documento, enLetras, estadoCivil, fecha, formaPago, numero, pesos } from "./filtros.ts";
+import {
+  area,
+  documento,
+  enLetras,
+  estadoCivil,
+  fecha,
+  formaPago,
+  numero,
+  pesos,
+  registrarFiltros,
+} from "./filtros.ts";
 
 test.each([
   [1, "UN"],
@@ -60,4 +71,25 @@ test("la forma de pago de la promesa se dice en la escritura, con cantidades en 
   expect(formaPago("$ 5,000,000.00 en cheque.")).toBe(
     "CINCO MILLONES DE PESOS ($5.000.000) MONEDA CORRIENTE en cheque.",
   );
+});
+
+test("no_dice encuentra la palabra aunque cierre el texto, y no opina de un texto que falta", () => {
+  const liquid = new Liquid();
+  registrarFiltros(liquid, () => false);
+  const no = (texto?: string) => liquid.parseAndRenderSync("{{ t | no_dice: 'linder' }}", { t: texto });
+  expect([no("Lote 1, sin más"), no("Lote 1 con sus LINDER"), no()]).toEqual(["true", "false", "false"]);
+});
+
+test("despues_de compara días con años de por medio, y no opina de una fecha que falta", () => {
+  const liquid = new Liquid();
+  registrarFiltros(liquid, () => false);
+  const pasa = (fecha: string | undefined, anios: number) =>
+    liquid.parseAndRenderSync("{{ f | despues_de: hoy, n }}", { f: fecha, hoy: "2026-12-23", n: anios });
+  expect([pasa("2056-12-23", 30), pasa("2056-12-24", 30), pasa(undefined, 30)]).toEqual([
+    "false",
+    "true",
+    "false",
+  ]);
+  // Dos años cumplidos: la fecha de hace dos años exactos ya no es posterior.
+  expect([pasa("2024-12-23", -2), pasa("2024-12-24", -2)]).toEqual(["false", "true"]);
 });

@@ -1,0 +1,83 @@
+PENDIENTES
+- bloquea: Los documentos no coinciden: estado civil (ALBA RINCÓN MUESTRA).
+- bloquea: Los documentos no coinciden: estado civil (BRUNO SALAS EJEMPLO).
+- advierte: Un inmueble que se adjudica tiene afectación a vivienda familiar o patrimonio de familia. Verifica si sigue vigente y si debe cancelarse antes.
+- bloquea: Se dijo que la sociedad no tiene bienes ni deudas, pero hay inmuebles o un valor. Corrige uno de los dos datos.
+- bloquea: Ninguno de los dos figura como propietario de alguno de los inmuebles.
+- bloquea: La adjudicación no nombra la matrícula de alguno de los inmuebles.
+- advierte: EDUARDO DARÍO URIBE NARANJO tiene documento de identidad y no interviene en la minuta.
+- advierte: IRENE BARRERA CORREDOR tiene documento de identidad y no interviene en la minuta.
+- advierte: CAMILA PATRICIA PINZÓN LONDOÑO tiene documento de identidad y no interviene en la minuta.
+- advierte: NATALIA CAMILA IBÁÑEZ ARDILA tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** 300-5287387
+
+**CÓDIGO CATASTRAL:** 867989101963293158446151006037
+
+**UBICACIÓN DEL INMUEBLE:** KR 94 # 81 - 50 TO 4 AP 803, BUCARAMANGA
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0112 LIQUIDACIÓN DE SOCIEDAD CONYUGAL O PATRIMONIAL. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE QUE LIQUIDA LA SOCIEDAD: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número 51.234.567
+
+PARTE QUE LIQUIDA LA SOCIEDAD: **BRUNO SALAS EJEMPLO**, cédula de ciudadanía número 79.234.568
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en CALI, quien se identifica con cédula de ciudadanía número 51.234.567 y obra en nombre propio. En este instrumento se denomina **LA PARTE QUE LIQUIDA LA SOCIEDAD**.
+
+Comparece **BRUNO SALAS EJEMPLO**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en CALI, quien se identifica con cédula de ciudadanía número 79.234.568 y obra en nombre propio. En este instrumento se denomina **LA PARTE QUE LIQUIDA LA SOCIEDAD**.
+
+**LIQUIDACIÓN DE SOCIEDAD CONYUGAL O PATRIMONIAL**
+
+PRIMERA. **DISOLUCIÓN:** **ALBA RINCÓN MUESTRA Y BRUNO SALAS EJEMPLO** tienen sociedad conyugal por el matrimonio que consta en el registro civil (indicativo serial 0000001, Notaría Primera de Muestra) que se protocoliza. Por mutuo acuerdo, disuelven esa sociedad mediante esta escritura. Proceden de común acuerdo a liquidarla.
+
+SEGUNDA. **INMUEBLES:** Inmueble ubicado en KR 94 # 81 - 50 TO 4 AP 803, municipio de BUCARAMANGA, identificado con la matrícula inmobiliaria 300-5287387 y con el código catastral 867989101963293158446151006037, con un área de SETENTA Y UNO PUNTO SESENTA METROS CUADRADOS (71,60 M2). Se adquirió por el título número SEIS MIL OCHOCIENTOS VEINTIOCHO (6.828) del seis (6) de agosto de dos mil uno (2001), de NOTARIA 18 DE CALI, inscrito en ese folio. Está sometido al régimen de propiedad horizontal, según la escritura pública número SEIS MIL CUATROCIENTOS SETENTA (6.470) del veintiocho (28) de octubre de dos mil (2000), de NOTARIA 10 DE CALI. Sus linderos son: Por el norte, en 10.57 metros, con zona común; por el sur, en 18.96 metros, con predio vecino; por el oriente, en 16.28 metros, con vía pública; por el occidente, en 9.28 metros, con muro medianero.
+
+TERCERA. **INVENTARIO Y LIQUIDACIÓN:** LA PARTE QUE LIQUIDA LA SOCIEDAD declara que la sociedad no tiene bienes ni deudas. En consecuencia, no hay nada que adjudicar y la sociedad queda liquidada.
+
+CUARTA. **EFECTOS Y REGISTRO:** La liquidación no perjudica a los acreedores con título anterior al registro de esta escritura, ante quienes las dos personas responden solidariamente. Para que sea oponible a terceros, la escritura debe registrarse conforme a la ley. El notario advirtió que también debe inscribirse en el registro civil de matrimonio y en el de nacimiento de cada cónyuge.
+
+**COMPROBANTES FISCALES:** Sobre el inmueble con matrícula 300-5287387 se protocolizan estos comprobantes fiscales: paz y salvo municipal número 7627846, expedido el seis (6) de diciembre de dos mil veintiséis (2026) por Tesorería de BUCARAMANGA, a nombre de CAMILA PATRICIA PINZÓN LONDOÑO, válido hasta el treinta y uno (31) de diciembre de dos mil veintiséis (2026).
+
+**EXPENSAS COMUNES:** Se protocoliza el paz y salvo de las expensas comunes del inmueble con matrícula 300-5287387, expedido por la administración, con corte al treinta y uno (31) de diciembre de dos mil veintiséis (2026).
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número 51.234.567
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**BRUNO SALAS EJEMPLO**
+
+cédula de ciudadanía número 79.234.568
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

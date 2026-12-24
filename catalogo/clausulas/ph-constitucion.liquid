@@ -1,0 +1,5 @@
+---
+titulo: CONSTITUCIÓN
+fuente: "Ley 675 de 2001, arts. 3 a 5 (2026-12-23)"
+---
+LA PARTE PROPIETARIA somete al régimen de propiedad horizontal de la Ley 675 de 2001 el edificio o conjunto denominado **{{ negocio.ph_nombre | mayusculas }}**, que se levanta sobre {% if papeles.inmueble.size > 1 %}los inmuebles con matrículas inmobiliarias{% else %}el inmueble con matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}, y adopta el reglamento contenido en este instrumento.

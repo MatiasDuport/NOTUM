@@ -1,0 +1,10 @@
+---
+titulo: OBJETO
+fuente: "Decreto 2555 de 2010, arts. 2.28.1.1.1, 2.28.1.1.2 y 2.28.1.2.1 (2026-12-23)"
+---
+LA PARTE QUE TRANSFIERE transfiere a título de leasing habitacional destinado a la adquisición de vivienda familiar, por el ejercicio de la opción de adquisición, a favor de LA PARTE ADQUIRENTE, que adquiere al mismo título, el derecho de dominio que tiene sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}el inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}.
+La transferencia se hace en desarrollo del contrato de leasing habitacional {{ negocio.contrato_leasing }}. {% case negocio.calidad_adquirente %}
+{% when 'Como locataria del contrato' %}LA PARTE ADQUIRENTE ejerce la opción como locataria de ese contrato.
+{% when 'Como cesionaria de la opción, aceptada por la entidad' %}LA PARTE ADQUIRENTE ejerce la opción como cesionaria, y LA PARTE QUE TRANSFIERE acepta esa cesión.
+{% else %}LA PARTE ADQUIRENTE adquiere así: {{ negocio.calidad_adquirente }}.
+{% endcase %}

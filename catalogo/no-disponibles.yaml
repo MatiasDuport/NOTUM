@@ -1,59 +1,8 @@
 # Tipos de minuta que se muestran como "aún no disponible". Al crear actos/<acto>/acto.yaml se quita de aquí.
 
-venta-cuota: { nombre: Compraventa de cuota o derecho, familia: Compraventas }
-venta-vis: { nombre: Compraventa de vivienda de interés social o prioritario, familia: Compraventas, sinonimos: [VIS, VIP] }
-venta-retroventa: { nombre: Compraventa con pacto de retroventa, familia: Compraventas }
-venta-posesion: { nombre: Venta de posesión o de mejoras, familia: Compraventas }
-venta-parcial: { nombre: Venta parcial de un inmueble, familia: Compraventas, sinonimos: [segregación] }
-hipoteca-cerrada: { nombre: Hipoteca de cuantía determinada, familia: Hipotecas y cancelaciones, sinonimos: [hipoteca cerrada] }
-ampliacion-hipoteca: { nombre: Ampliación o modificación de hipoteca, familia: Hipotecas y cancelaciones }
-cancelacion-parcial-hipoteca: { nombre: Cancelación parcial de hipoteca, familia: Hipotecas y cancelaciones, sinonimos: [mayor extensión, liberación] }
-afectacion-vivienda: { nombre: Afectación a vivienda familiar, familia: Vivienda familiar y patrimonio de familia }
-patrimonio-voluntario: { nombre: Patrimonio de familia voluntario, familia: Vivienda familiar y patrimonio de familia }
-sustitucion-patrimonio: { nombre: Sustitución de patrimonio de familia, familia: Vivienda familiar y patrimonio de familia }
-aclaracion: { nombre: Aclaración de escritura, familia: "Aclaración, resciliación y ratificación", sinonimos: [corrección] }
-actualizacion-inmueble: { nombre: "Actualización de área, linderos o nomenclatura", familia: "Aclaración, resciliación y ratificación" }
-resciliacion: { nombre: Resciliación, familia: "Aclaración, resciliación y ratificación", sinonimos: [deshacer, mutuo acuerdo] }
-ratificacion: { nombre: Ratificación, familia: "Aclaración, resciliación y ratificación" }
-donacion: { nombre: Donación, familia: "Donación, permuta y dación", sinonimos: [insinuación] }
-permuta: { nombre: Permuta, familia: "Donación, permuta y dación" }
-dacion-pago: { nombre: Dación en pago, familia: "Donación, permuta y dación" }
-renta-vitalicia: { nombre: Renta vitalicia, familia: "Donación, permuta y dación" }
-transaccion: { nombre: Transacción, familia: "Donación, permuta y dación" }
-reglamento-ph: { nombre: Reglamento de propiedad horizontal, familia: Propiedad horizontal }
-reforma-ph: { nombre: Reforma o adición del reglamento, familia: Propiedad horizontal }
-extincion-ph: { nombre: Extinción de la propiedad horizontal, familia: Propiedad horizontal }
-englobe: { nombre: Englobe, familia: "Englobe, desenglobe y loteo" }
-desenglobe: { nombre: Desenglobe, familia: "Englobe, desenglobe y loteo" }
-division-material: { nombre: División material, familia: "Englobe, desenglobe y loteo" }
-loteo: { nombre: "Loteo, urbanización o parcelación", familia: "Englobe, desenglobe y loteo" }
-declaracion-construccion: { nombre: Declaración de construcción, familia: "Englobe, desenglobe y loteo", sinonimos: [mejoras] }
-usufructo: { nombre: Constitución de usufructo, familia: "Usufructo, fideicomiso civil y servidumbres" }
-cancelacion-usufructo: { nombre: Cancelación de usufructo, familia: "Usufructo, fideicomiso civil y servidumbres" }
-nuda-propiedad: { nombre: Venta de la nuda propiedad, familia: "Usufructo, fideicomiso civil y servidumbres" }
-uso-habitacion: { nombre: Uso o habitación, familia: "Usufructo, fideicomiso civil y servidumbres" }
-fideicomiso-civil: { nombre: Fideicomiso civil, familia: "Usufructo, fideicomiso civil y servidumbres" }
-servidumbre: { nombre: Servidumbre, familia: "Usufructo, fideicomiso civil y servidumbres" }
-transferencia-leasing: { nombre: Transferencia por leasing habitacional, familia: "Leasing, comodato y fiducia" }
-comodato: { nombre: Comodato, familia: "Leasing, comodato y fiducia", sinonimos: [préstamo de uso] }
-arrendamiento: { nombre: Arrendamiento, familia: "Leasing, comodato y fiducia" }
-fiducia-mercantil: { nombre: Fiducia mercantil, familia: "Leasing, comodato y fiducia" }
-restitucion-fiducia: { nombre: Restitución de fiducia mercantil, familia: "Leasing, comodato y fiducia" }
-constitucion-sociedad: { nombre: Constitución de sociedad, familia: Sociedades }
-reforma-sociedad: { nombre: Reforma de sociedad, familia: Sociedades, sinonimos: [estatutos] }
-cesion-cuotas: { nombre: Cesión de cuotas sociales, familia: Sociedades }
-transformacion-sociedad: { nombre: Transformación de sociedad, familia: Sociedades }
-fusion: { nombre: Fusión, familia: Sociedades }
-escision: { nombre: Escisión, familia: Sociedades }
-liquidacion-sociedad: { nombre: Liquidación de sociedad, familia: Sociedades }
-matrimonio-civil: { nombre: Matrimonio civil, familia: Familia y estado civil }
-capitulaciones: { nombre: Capitulaciones matrimoniales, familia: Familia y estado civil }
-union-marital: { nombre: Declaración de unión marital de hecho, familia: Familia y estado civil }
-divorcio: { nombre: Divorcio o cesación de efectos civiles, familia: Familia y estado civil }
-liquidacion-conyugal: { nombre: Liquidación de sociedad conyugal o patrimonial, familia: Familia y estado civil }
-cambio-nombre: { nombre: Cambio de nombre, familia: Familia y estado civil }
-correccion-registro: { nombre: Corrección del registro civil, familia: Familia y estado civil }
-sucesion: { nombre: Liquidación de herencia, familia: Sucesión y testamento, sinonimos: [sucesión] }
-particion-adicional: { nombre: Partición adicional, familia: Sucesión y testamento }
-testamento: { nombre: Testamento abierto, familia: Sucesión y testamento }
-derechos-herenciales: { nombre: Venta de derechos herenciales, familia: Sucesión y testamento }
+sustitucion-patrimonio: { nombre: Sustitución de patrimonio de familia, familia: Vivienda familiar y patrimonio de familia, motivo: "Lleva dos inmuebles con papeles distintos, el que se libera y el que queda protegido, y NOTUM todavía no puede separarlos ni poner un código registral a cada uno (Decreto 19 de 2012, arts. 84 a 88)" }
+actualizacion-linderos: { nombre: Actualización de área o linderos, familia: "Aclaración, resciliación y ratificación", motivo: "La decide el gestor catastral con un acto administrativo, no una escritura (Resolución Conjunta IGAC 1101 y SNR 11344 de 2020). Un error de transcripción se corrige con una aclaración" }
+venta-mejoras: { nombre: Venta de mejoras en suelo ajeno, familia: Compraventas, motivo: "Tiene otro código registral que la venta de posesión, y falta definir cómo se acreditan las mejoras y qué debe decir el dueño del suelo" }
+permuta: { nombre: Permuta, familia: "Donación, permuta y dación", motivo: "Cada parte transfiere un inmueble y recibe otro, pero la vivienda familiar y el valor se responden una sola vez por escritura" }
+adicion-ph: { nombre: Adición al régimen de propiedad horizontal, familia: Propiedad horizontal, sinonimos: [etapas, integrar una etapa], motivo: "La otorga el propietario inicial por etapas, con licencia, planos y coeficientes provisionales" }
+cancelacion-usufructo-muerte: { nombre: Cancelación de usufructo por muerte, familia: "Usufructo, fideicomiso civil y servidumbres", sinonimos: [consolidación], motivo: "Falta confirmar con la Superintendencia de Notariado quién la pide, con qué prueba y con qué código registral" }

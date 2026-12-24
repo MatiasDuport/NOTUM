@@ -1,0 +1,33 @@
+nombre: Constitución de uso o habitación
+familia: Usufructo, fideicomiso civil y servidumbres
+sinonimos: [derecho de uso, derecho de habitación]
+# Sin código en el encabezado: es 0320 (uso) o 0319 (habitación), y un acto solo admite uno. Lo dice la cláusula de registro.
+orden: 42
+admite: [cancelacion-afectacion, cancelacion-patrimonio]
+incluye: [disposicion]
+requisitos:
+  - { id: uso-con-usufructo, mensaje: El inmueble tiene un usufructo inscrito. Cancélalo antes, cada: inmueble, si: inmueble.usufructo, efecto: bloquea, fuente: "Código Civil, arts. 823 y 870 (2026-12-23)" }
+  - { id: uso-con-precio, mensaje: "Esta minuta solo cubre el derecho que se da gratis, no el que se vende", si: "negocio.contraprestacion == 'Se paga un precio'", efecto: bloquea, fuente: "Código Civil, arts. 825 y 871 (2026-12-23)" }
+  - { id: uso-con-insinuacion, mensaje: "Lo que se da gratis y vale más de 50 salarios mínimos mensuales necesita insinuación ante notario, y esta minuta aún no la cubre", si: ["negocio.contraprestacion == 'No se paga nada'", negocio.supera_insinuacion], efecto: bloquea, fuente: "Código Civil, art. 1458; Decreto 1712 de 1989, art. 1 (2026-12-23)" }
+  - { id: uso-de-persona-juridica, mensaje: "El uso y la habitación se limitan a las necesidades personales y de la familia, y quien los recibe aquí es una persona jurídica", cada: titular, si: "persona.tipo == 'juridica'", efecto: bloquea, fuente: "Código Civil, art. 874 (2026-12-23)" }
+  - { id: uso-vencido, mensaje: La fecha en que termina el derecho ya pasó, si: ["negocio.duracion_derecho == 'Hasta una fecha'", negocio.fecha_terminacion <= hoy], efecto: bloquea, fuente: "Código Civil, arts. 829 y 871 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [certificado-tradicion] }
+  transferente: { etiqueta: Parte constituyente, tipo: persona, origen: [inmueble.propietarios] }
+  titular: { etiqueta: Parte titular del derecho, tipo: persona, origen: [negocio.otra_parte] }
+sugiere:
+  - { acto: cancelacion-afectacion, cada: inmueble, si: inmueble.afectacion_vivienda, efecto: bloquea, mensaje: "El inmueble está afectado a vivienda familiar, y otro derecho real sobre él exige la firma de los dos cónyuges o compañeros", fuente: "Ley 258 de 1996, art. 3 (2026-12-23)" }
+  - { acto: cancelacion-patrimonio, cada: inmueble, si: inmueble.patrimonio_familia, efecto: bloquea, mensaje: El inmueble tiene patrimonio de familia y esta minuta no cubre los consentimientos para disponer de él, fuente: "Ley 70 de 1931, art. 23 (2026-12-23)" }
+clausulas:
+  - uso-constitucion
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: dominio-tradicion, cada: inmueble }
+  - { usar: dominio-libertad, cada: inmueble }
+  - derecho-duracion
+  - uso-condiciones
+  - { usar: sociedad-conyugal, cada: transferente, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - { usar: dominio-vivienda-familiar, cada: transferente, si: "persona.tipo == 'natural'" }
+  - uso-registro
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - aceptacion

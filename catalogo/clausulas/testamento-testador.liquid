@@ -1,0 +1,5 @@
+---
+titulo: DATOS PERSONALES
+fuente: "Código Civil, arts. 1061 y 1073 (2026-12-23)"
+---
+{% for persona in papeles.testador %}**{{ persona.nombre | mayusculas }}** declara que nació en {{ persona.nacimiento_lugar }} el {{ persona.nacimiento_fecha | fecha }}, que tiene {{ persona.edad }} años, que es de nacionalidad {{ persona.nacionalidad }} y que está domiciliado(a) en {{ persona.domicilio }}. {% endfor %}LA PARTE TESTADORA se halla en su entero juicio y otorga este testamento abierto.

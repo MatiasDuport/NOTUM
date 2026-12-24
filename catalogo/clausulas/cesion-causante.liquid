@@ -1,0 +1,5 @@
+---
+titulo: SUCESIÓN
+fuente: "Código Civil, arts. 1520 (Ley 1934 de 2018, art. 19) y 1857 (2026-12-23)"
+---
+Los derechos que se ceden provienen de la sucesión de **{{ negocio.causante.nombre | mayusculas }}**, quien se identificaba con {{ negocio.causante.numero | documento }} y falleció en {{ negocio.causante_lugar }} el {{ negocio.causante_fecha | fecha }}, según el registro civil de defunción que se protocoliza.{% if negocio.sucesion_iliquida == true %} LA PARTE CEDENTE declara que esa sucesión aún no se ha liquidado.{% endif %} {% for persona in papeles.cedente %}**{{ persona.nombre | mayusculas }}** cede los derechos que tiene como {{ persona.interes_sucesion }}. {% endfor %}

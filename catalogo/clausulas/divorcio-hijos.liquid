@@ -1,0 +1,5 @@
+---
+titulo: HIJOS MENORES DE EDAD
+fuente: "Ley 962 de 2005, art. 34, par.; Decreto 1069 de 2015, arts. 2.2.6.8.2 y 2.2.6.8.3 (2026-12-23)"
+---
+{% if negocio.hijos_menores == false %}Los cónyuges declaran que no tienen hijos en común menores de edad.{% elsif negocio.hijos_menores == true %}Los cónyuges tienen en común estos hijos menores de edad: {{ negocio.hijos_menores_quienes }}. El acuerdo se notificó al Defensor de Familia del lugar donde ellos residen. Se deja constancia de su respuesta: {{ negocio.divorcio_defensor }}.{% else %}{{ negocio.hijos_menores }}{% endif %}

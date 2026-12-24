@@ -1,0 +1,24 @@
+nombre: Englobe
+familia: Englobe, desenglobe y loteo
+sinonimos: [unir lotes, unificar matrículas]
+codigo: "0919"
+orden: 50
+incluye: [predio]
+requisitos:
+  - { id: un-solo-inmueble, mensaje: "Para englobar se necesitan al menos dos inmuebles. Carga el certificado de cada uno", si: papeles.inmueble.size < 2, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.1.2.1.12 (2026-12-23)" }
+  # La parte propietaria reúne a los dueños de todos: si un inmueble tiene menos, no son los mismos.
+  - { id: propietarios-distintos, mensaje: "No es de todos los propietarios. Esta minuta solo une inmuebles de los mismos dueños", cada: inmueble, si: inmueble.propietarios.size < papeles.propietario.size, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.1.2.1.12 (2026-12-23)" }
+  - { id: cuotas-distintas, mensaje: Verifica que los propietarios tengan la misma proporción en todos los inmuebles, si: papeles.propietario.size > 1, efecto: advierte, fuente: "Decreto 1069 de 2015, art. 2.2.6.1.2.1.12 (2026-12-23)" }
+  - { id: no-contiguos, mensaje: Solo se engloban inmuebles que formen un solo terreno, si: negocio.englobe_contiguos == false, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.1.2.1.12 (2026-12-23)" }
+  - { id: sin-codigo-catastral, mensaje: "Falta el código catastral, que la escritura de englobe debe citar", cada: inmueble, si: inmueble.codigo_catastral == nil, efecto: advierte, fuente: "Decreto 1069 de 2015, art. 2.2.6.1.2.1.12 (2026-12-23)" }
+  - { id: englobar-propiedad-horizontal, mensaje: "El inmueble está sometido a propiedad horizontal: unirlo a otro exige reformar el reglamento, y esta minuta no lo cubre", cada: inmueble, si: inmueble.propiedad_horizontal, efecto: bloquea, fuente: "Ley 675 de 2001, arts. 5 y 46 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmuebles que se engloban, tipo: inmueble, origen: [certificado-tradicion] }
+  propietario: { etiqueta: Parte propietaria, tipo: persona, origen: [inmueble.propietarios] }
+clausulas:
+  - englobe-objeto
+  - { usar: identificacion-inmueble, cada: inmueble }
+  - { usar: predio-tradicion, cada: inmueble }
+  - { usar: predio-libertad, cada: inmueble }
+  - englobe-predio
+  - englobe-registro

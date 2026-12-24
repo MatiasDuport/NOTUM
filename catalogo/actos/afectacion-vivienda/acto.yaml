@@ -1,0 +1,29 @@
+nombre: Afectación a vivienda familiar
+familia: Vivienda familiar y patrimonio de familia
+sinonimos: [afectar vivienda, doble firma, Ley 258]
+codigo: "0304"
+orden: 41
+requisitos:
+  - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 258 de 1996, arts. 1 y 5; Ley 1579 de 2012, art. 8 (2026-12-23)" }
+  - { id: afectar-persona-juridica, mensaje: Solo se afecta la vivienda de cónyuges o compañeros permanentes; el dueño es una persona jurídica, cada: titular, si: "persona.tipo == 'juridica'", efecto: bloquea, fuente: "Ley 258 de 1996, arts. 1 y 12 (2026-12-23)" }
+  - { id: afectar-sin-pareja, mensaje: "La afectación protege la vivienda de cónyuges o compañeros permanentes, y quien es dueño no los tiene", cada: titular, si: ["persona.tipo == 'natural'", "persona.estado_civil == 'soltero' or persona.estado_civil == 'divorciado' or persona.estado_civil == 'viudo'"], efecto: bloquea, fuente: "Ley 258 de 1996, arts. 1 y 12 (2026-12-23)" }
+  - { id: afectar-varios, mensaje: &comun "El inmueble debe ser en su totalidad de uno o de ambos cónyuges o compañeros, y hay otra persona dueña", si: papeles.titular.size > 2, efecto: bloquea, fuente: &fuentecomun "Ley 258 de 1996, art. 1 (Ley 854 de 2003, art. 1) (2026-12-23)" }
+  - { id: afectar-en-comun, mensaje: *comun, si: [papeles.titular.size == 2, "papeles.titular[0].tipo == 'natural'", "papeles.titular[0].conyuge.numero != papeles.titular[1].numero"], efecto: bloquea, fuente: *fuentecomun }
+  - { id: afectar-varios-inmuebles, mensaje: "Se afecta la casa o el apartamento. Verifica con el notario si puedes incluir otro inmueble, como un garaje o un depósito con matrícula propia", si: papeles.inmueble.size > 1, efecto: advierte, fuente: "Ley 258 de 1996, art. 1; Instrucción SNR 01-46 de 2001, num. VI.4, transcrita en el Concepto 94 de 2003 de la Procuraduría (2026-12-23)" }
+  - { id: ya-afectado, mensaje: El inmueble ya está afectado a vivienda familiar, cada: inmueble, si: inmueble.afectacion_vivienda, efecto: bloquea, fuente: "Ley 258 de 1996, arts. 1 y 5 (2026-12-23)" }
+  - { id: pareja-otro-afectado, mensaje: La pareja ya tiene otro inmueble afectado a vivienda familiar. Primero hay que levantar esa afectación, si: negocio.pareja_otro_afectado, efecto: bloquea, fuente: "Ley 258 de 1996, arts. 1 y 6 (2026-12-23)" }
+  - { id: afectar-union-reciente, mensaje: Los compañeros permanentes pueden afectar su vivienda cuando su unión lleva al menos dos años, cada: titular, si: ["persona.tipo == 'natural'", "persona.estado_civil == 'unión marital de hecho'", "negocio.union_dos_anos == false"], efecto: bloquea, fuente: "Ley 258 de 1996, art. 12 (2026-12-23)" }
+  - { id: afectar-domicilio, mensaje: Se otorga ante notario del domicilio de la familia. Verifica que sea esta notaría, si: papeles.titular.size > 0, efecto: advierte, fuente: "Ley 258 de 1996, art. 9 (2026-12-23)" }
+  - { id: afectar-embargado, mensaje: El inmueble tiene un embargo vigente y la afectación no lo levanta, cada: inmueble, si: inmueble.embargo, efecto: advierte, fuente: "Ley 258 de 1996, arts. 5 y 7 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se afecta, tipo: inmueble, origen: [certificado-tradicion] }
+  titular: { etiqueta: Parte que constituye la afectación, tipo: persona, origen: [inmueble.propietarios] }
+  conyuge: { etiqueta: Parte que constituye la afectación, tipo: persona, origen: [titular.conyuge], si: ["persona.tipo == 'natural'", "persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho'"] } # Ley 258 de 1996, art. 9: por escritura, los dos de acuerdo
+clausulas:
+  - afectacion-constitucion
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: adquisicion, cada: inmueble }
+  - afectacion-declaraciones
+  - afectacion-efectos
+  - afectacion-inscripcion

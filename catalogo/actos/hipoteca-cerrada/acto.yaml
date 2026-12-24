@@ -1,0 +1,34 @@
+nombre: Hipoteca de cuantía determinada
+familia: Hipotecas y cancelaciones
+sinonimos: [hipoteca cerrada, préstamo con hipoteca, saldo del precio con hipoteca]
+codigo: "0203"
+valor: negocio.credito_valor
+orden: 31
+admite: [compraventa, cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
+incluye: [disposicion]
+requisitos:
+  - { id: deuda-ajena, mensaje: Alguien hipoteca para garantizar una deuda ajena y esta minuta aún no lo cubre, si: negocio.deuda_de_hipotecante == false, efecto: bloquea, fuente: "Código Civil, art. 2439 (2026-12-23)" }
+  - { id: usufructo-vigente, mensaje: El inmueble tiene usufructo vigente, cada: inmueble, si: inmueble.usufructo, efecto: advierte, fuente: "Decreto 960 de 1970, art. 33 (2026-12-23)" }
+  - { documento: carta-banco, cada: acreedor, efecto: apoya, fuente: "Decreto 960 de 1970, arts. 28 y 34 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se hipoteca, tipo: inmueble, origen: [compraventa.inmueble, certificado-tradicion] }
+  hipotecante: { etiqueta: Parte hipotecante, tipo: persona, origen: [compraventa.adquirente, inmueble.propietarios] }
+  acreedor: { etiqueta: Parte acreedora, tipo: persona, origen: [negocio.credito_banco] }
+sugiere:
+  - { acto: cancelacion-hipoteca, cada: inmueble, si: "inmueble.hipotecas.size > 0", mensaje: El inmueble tiene otra hipoteca vigente, fuente: "Decreto 960 de 1970, art. 33 (2026-12-23)" }
+  - { acto: cancelacion-afectacion, cada: inmueble, si: inmueble.afectacion_vivienda, efecto: bloquea, mensaje: "El inmueble está afectado a vivienda familiar. La ley permite este acto si firman ambos cónyuges o compañeros, pero esta minuta aún no lo cubre", fuente: "Ley 258 de 1996, arts. 3 y 4 (2026-12-23)" }
+  - { acto: cancelacion-patrimonio, cada: inmueble, si: inmueble.patrimonio_familia, efecto: bloquea, mensaje: Un inmueble con patrimonio de familia no se puede hipotecar, fuente: "Ley 70 de 1931, art. 22 (2026-12-23)" }
+clausulas:
+  - hipoteca-cerrada-constitucion
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: hipoteca-tradicion, cada: inmueble }
+  - { usar: hipoteca-libertad, cada: inmueble }
+  - hipoteca-cerrada-obligacion
+  - hipoteca-cerrada-condiciones
+  - hipoteca-extension
+  - { usar: sociedad-conyugal, cada: hipotecante, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - { usar: hipoteca-vivienda-familiar, si: "not actos contains 'compraventa'" }
+  - { usar: clausulas-banco, si: negocio.clausulas_banco }
+  - hipoteca-registro
+  - hipoteca-aceptacion

@@ -1,0 +1,5 @@
+---
+titulo: AFECTACIÓN A VIVIENDA FAMILIAR
+fuente: "Ley 258 de 1996, art. 6 (Ley 854 de 2003) (2026-12-23)"
+---
+El notario indagó a **{{ persona.nombre | mayusculas }}** sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y declaró bajo la gravedad de juramento{% if persona.conocido.apoderado %}, por medio de su apoderado(a) y según lo declarado en el poder,{% endif %} que su estado civil es {{ persona.estado_civil | estado_civil }} y que {% for inmueble in papeles.inmueble %}{% unless forloop.first %} y {% endunless %}el inmueble con matrícula {{ inmueble.matricula }} {% if inmueble.afectacion_vivienda %}estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento{% else %}no está afectado a vivienda familiar{% endif %}{% endfor %}.

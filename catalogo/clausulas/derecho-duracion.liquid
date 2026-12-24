@@ -1,0 +1,17 @@
+---
+titulo: DURACIÓN
+fuente: "Código Civil, arts. 829, 839, 863, 865 y 871 (2026-12-23)"
+---
+{% assign natural = false %}{% for persona in papeles.titular %}{% if persona.tipo == 'natural' %}{% assign natural = true %}{% endif %}{% endfor %}
+{% capture quienes %}{% for persona in papeles.titular %}{% unless forloop.first %}{% if forloop.last %} y {% else %}, {% endif %}{% endunless %}**{{ persona.nombre | mayusculas }}**{% endfor %}{% endcapture %}
+{% case negocio.duracion_derecho %}
+{% when 'Por toda la vida de quien lo recibe' %}El derecho dura toda la vida de {{ quienes }}.
+{% when 'Hasta una fecha' %}El derecho dura hasta el {{ negocio.fecha_terminacion | fecha }}{% if natural %}, pero termina antes si {% if papeles.titular.size > 1 %}fallecen{% else %}fallece{% endif %} {{ quienes }}{% endif %}.
+{% else %}El derecho dura: {{ negocio.duracion_derecho }}.
+{% endcase %}
+{% if papeles.titular.size > 1 %}{% case negocio.parte_del_que_falte %}
+{% when 'Acrece a los demás titulares' %}Si falta uno de los titulares, su parte acrece a los demás, y el derecho dura hasta que falte el último.
+{% when 'Vuelve a la propiedad' %}Si falta uno de los titulares, su parte no acrece a los demás y se consolida con la propiedad.
+{% else %}Si falta uno de los titulares, su parte: {{ negocio.parte_del_que_falte }}.
+{% endcase %}{% endif %}
+{% if actos contains 'uso-habitacion' %}Al terminar, la propiedad queda libre de ese derecho.{% else %}Al terminar, el derecho se consolida con la propiedad.{% endif %}

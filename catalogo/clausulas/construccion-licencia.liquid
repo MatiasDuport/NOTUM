@@ -1,0 +1,5 @@
+---
+titulo: LICENCIA DE LA CONSTRUCCIÓN
+fuente: "Decreto 1077 de 2015, arts. 2.2.6.1.1.7 y 2.2.6.4.1.1 (2026-12-23)"
+---
+{% if aportado %}Se protocoliza con este instrumento este acto de la autoridad urbanística: {{ negocio.licencia_clase }}, número {{ negocio.licencia_numero }}, del {{ negocio.licencia_fecha | fecha }}, de {{ negocio.licencia_autoridad }}.{% else %}No se aportó licencia de construcción ni acto de reconocimiento de la edificación. Esta escritura no los reemplaza.{% endif %}

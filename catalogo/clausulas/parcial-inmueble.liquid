@@ -1,0 +1,5 @@
+---
+titulo: INMUEBLE QUE SE LIBERA
+fuente: "Ley 1579 de 2012, arts. 16, par. 1, y 51 (2026-12-23)"
+---
+{% for inmueble in papeles.inmueble %}{% unless forloop.first %}; {% endunless %}{% if forloop.first %}Entre los inmuebles gravados está{% else %}también está{% endif %} el ubicado en {{ inmueble.direccion }}, municipio de {{ inmueble.municipio }}, con matrícula inmobiliaria {{ inmueble.matricula }}, donde {% if inmueble.hipotecas.size > 1 %}están inscritas esas hipotecas{% else %}está inscrita la hipoteca{% endif %}{% endfor %}.

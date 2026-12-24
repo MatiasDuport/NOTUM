@@ -1,0 +1,51 @@
+# Sin promesa, el estado civil, el domicilio y la otra parte los escribe una persona.
+simple:
+  actos: [usufructo]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    negocio: { otra_parte: "persona:cc-42177389", contraprestacion: No se paga nada, supera_insinuacion: "false", duracion_derecho: Por toda la vida de quien lo recibe, exonera_caucion: "true" }
+    usufructo.transferente: { estado_civil: soltero, domicilio: CALI }
+    usufructo.titular: { estado_civil: divorciado, domicilio: BOGOTÁ D.C. }
+a-una-fecha-para-dos-personas:
+  actos: [usufructo]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos:
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+  papeles: { usufructo: { titular: ["persona:cc-42177389", "persona:cc-51234567"] } }
+  datos:
+    negocio: { contraprestacion: No se paga nada, supera_insinuacion: "false", duracion_derecho: Hasta una fecha, fecha_terminacion: "2040-06-30", parte_del_que_falte: Acrece a los demás titulares, exonera_caucion: "false", otras_estipulaciones: LA PARTE USUFRUCTUARIA no podrá ceder el usufructo. }
+    usufructo.transferente: { estado_civil: casado, domicilio: CALI, sociedad_conyugal: Es un bien propio y no hace parte de ella }
+    usufructo.titular: { estado_civil: soltero, domicilio: CALI }
+con-precio-y-de-una-sociedad:
+  actos: [usufructo]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos:
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900123456, nombre: SOCIEDAD DE MUESTRA S.A.S., naturaleza: sociedad por acciones simplificada, domicilio: CALI, representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+  datos:
+    negocio: { otra_parte: "persona:nit-900123456", contraprestacion: Se paga un precio, duracion_derecho: Por toda la vida de quien lo recibe, exonera_caucion: "true" }
+    usufructo.transferente: { estado_civil: soltero, domicilio: CALI }
+sociedad-por-mas-de-treinta-anos:
+  actos: [usufructo]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    negocio: { otra_parte: "persona:nit-900123456", contraprestacion: No se paga nada, supera_insinuacion: "true", duracion_derecho: Hasta una fecha, fecha_terminacion: "2056-12-24", exonera_caucion: "true" }
+sociedad-hasta-el-ano-treinta:
+  actos: [usufructo]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    negocio: { otra_parte: "persona:nit-900123456", contraprestacion: No se paga nada, supera_insinuacion: "true", duracion_derecho: Hasta una fecha, fecha_terminacion: "2056-12-01", exonera_caucion: "true" }
+afectado-que-se-levanta-antes:
+  actos: [usufructo, cancelacion-afectacion]
+  expediente: 21
+  sin: [promesa-compraventa]
+faltan-datos: { actos: [usufructo], expediente: 36, sin: [promesa-compraventa, certificado-tradicion] }

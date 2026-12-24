@@ -1,0 +1,49 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble (compraventa de cuota o derecho).
+- bloquea: Falta decir quién o qué es: parte vendedora (compraventa de cuota o derecho).
+- bloquea: Falta decir quién o qué es: parte compradora (compraventa de cuota o derecho).
+- bloquea: Falta: precio.
+- bloquea: Falta: con esta compra, quien compra queda dueño de todo el inmueble.
+- bloquea: Falta: forma de pago.
+- bloquea: Falta: certificado de tradición y libertad.
+- bloquea: Falta: impuesto predial o Paz y salvo municipal.
+- advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.
+- advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0307 COMPRAVENTA DE CUOTA O DERECHO. **VALOR:** [PENDIENTE: Precio]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**COMPRAVENTA DE CUOTA O DERECHO**
+
+PRIMERA. **OBJETO:** LA PARTE VENDEDORA transfiere a título de compraventa a favor de LA PARTE COMPRADORA, que adquiere al mismo título, esta cuota del derecho de dominio y de la posesión sobre la totalidad del inmueble que se identifica en este instrumento con la matrícula inmobiliaria [PENDIENTE: Inmueble]: [PENDIENTE: Parte vendedora]. La venta recae sobre esa cuota y no sobre una parte determinada del inmueble; con ella, LA PARTE COMPRADORA reúne la totalidad del dominio.
+
+SEGUNDA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es [PENDIENTE: Precio], que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: [PENDIENTE: Forma de pago].
+
+TERCERA. **DECLARACIÓN SOBRE EL PRECIO:** Las partes declaran, bajo la gravedad de juramento, que el precio incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale un valor diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
+
+CUARTA. **ENTREGA:** LA PARTE VENDEDORA entrega real y materialmente lo vendido a LA PARTE COMPRADORA, con sus usos, costumbres y servidumbres, el día ________.
+
+QUINTA. **SANEAMIENTO:** LA PARTE VENDEDORA se obliga al saneamiento por evicción y por vicios redhibitorios en los términos de la ley.
+
+SEXTA. **ACEPTACIÓN:** LA PARTE COMPRADORA acepta esta escritura y la venta que contiene, y recibirá lo vendido en la fecha de entrega.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

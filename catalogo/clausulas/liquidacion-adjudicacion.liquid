@@ -1,0 +1,7 @@
+---
+titulo: ADJUDICACIÓN
+fuente: "Texto que aportan los interesados; Código de Comercio, arts. 238, 247 y 248 (2026-12-23)"
+---
+LA SOCIEDAD EN LIQUIDACIÓN transfiere a LA PARTE ADJUDICATARIA, a título de adjudicación por la liquidación de la sociedad, el dominio y la posesión de lo que se identifica en este instrumento: {% for inmueble in papeles.inmueble %}{% unless forloop.first %}; {% endunless %}el inmueble con matrícula inmobiliaria {{ inmueble.matricula }}{% endfor %}. El valor de la adjudicación es {{ negocio.valor_adjudicado | pesos }}. La parte pertinente del acta dice:
+
+{{ negocio.adjudicacion_texto | parrafos }}

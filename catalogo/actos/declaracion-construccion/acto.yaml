@@ -1,0 +1,23 @@
+nombre: Declaración de construcción
+familia: Englobe, desenglobe y loteo
+sinonimos: [mejoras, obra nueva, casa construida, edificación]
+codigo: "0911"
+valor: negocio.construccion_valor
+orden: 53
+incluye: [predio]
+requisitos:
+  - { documento: licencia-urbanistica, inicial: true, efecto: constancia, clausula: construccion-licencia, fuente: "Decreto 1077 de 2015, arts. 2.2.6.1.1.7 y 2.2.6.4.1.1 (2026-12-23)" }
+  - { id: un-solo-inmueble, mensaje: Esta minuta declara la construcción de un solo inmueble. Otorga una escritura por cada uno, si: papeles.inmueble.size > 1, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 31 (2026-12-23)" }
+  - { id: certificacion-ocupacion, mensaje: "Si la licencia se radicó desde el 1 de julio de 2017 y el proyecto tiene 2.000 m² o más, verifica que la certificación técnica de ocupación esté protocolizada e inscrita", si: ["documentos contains 'licencia-urbanistica'", "negocio.licencia_fecha >= '2017-07-01'"], efecto: advierte, fuente: "Ley 1796 de 2016, arts. 6, 10 y 34; Instrucción Administrativa SNR 12 de 2017; Minvivienda, respuesta sobre el Certificado Técnico de Ocupación (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble construido, tipo: inmueble, origen: [certificado-tradicion] }
+  propietario: { etiqueta: Parte propietaria, tipo: persona, origen: [inmueble.propietarios] }
+clausulas:
+  - construccion-declaracion
+  - { usar: identificacion-inmueble, cada: inmueble }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal }
+  - { usar: predio-tradicion, cada: inmueble }
+  - { usar: predio-libertad, cada: inmueble }
+  - construccion-descripcion
+  - construccion-valor
+  - construccion-registro

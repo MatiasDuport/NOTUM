@@ -1,0 +1,5 @@
+---
+titulo: DESENGLOBE
+fuente: "Decreto 1069 de 2015, art. 2.2.6.1.2.1.11; Ley 1579 de 2012, art. 51 (2026-12-23)"
+---
+LA PARTE PROPIETARIA segrega del inmueble con matrícula inmobiliaria {{ papeles.inmueble | map: "matricula" | lista }}, que es el de mayor extensión, {% if negocio.numero_lotes == '1' %}el lote que describe esta escritura, que forma un predio independiente{% else %}los lotes que describe esta escritura, que forman predios independientes{% endif %}, y conserva la parte restante. Número de lotes que se segregan: {{ negocio.numero_lotes | numero }}.

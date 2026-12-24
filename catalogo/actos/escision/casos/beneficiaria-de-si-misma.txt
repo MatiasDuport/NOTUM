@@ -1,0 +1,84 @@
+PENDIENTES
+- bloquea: Falta: valor del patrimonio que pasa a la otra sociedad.
+- bloquea: Falta: bienes, derechos y deudas que pasan a la sociedad beneficiaria, con sus valores.
+- bloquea: Falta: capital después de este acto y cómo queda repartido.
+- bloquea: Falta: la fusión o la escisión reforma los estatutos de una sociedad que ya existe.
+- bloquea: Falta: artículos de los estatutos que se reforman, como quedan; si son varias sociedades, di de cuál es cada uno.
+- bloquea: Falta: avisos del acuerdo: cada diario y su fecha (en una escisión, uno nacional y uno del domicilio de cada sociedad).
+- bloquea: Falta: además del aviso, el acuerdo se comunicó a los acreedores de cada sociedad.
+- bloquea: Falta: acreedores: qué pasó en los treinta días hábiles siguientes al último aviso.
+- bloquea: Falta: fecha de corte del balance o de los estados financieros.
+- bloquea: Falta: permiso de la autoridad de competencia.
+- bloquea: Falta: están el balance o los estados financieros que sirven de base, certificados y aprobados; en una escisión, con su dictamen; en una liquidación, con el pasivo y la firma del contador.
+- bloquea: Falta: con este acto se transfieren inmuebles o derechos sobre ellos.
+- bloquea: Falta: votos a favor de la decisión, sobre el total de la sociedad (CICLAS DEL VALLE FICTICIA S.A.).
+- advierte: Verifica en el acta que el proyecto estuvo a disposición de los socios quince días hábiles antes de la reunión y que la convocatoria incluyó el tema y mencionó el derecho de retiro: sin eso la decisión es ineficaz. Pueden retirarse los ausentes y los que votaron en contra, si quedan con más responsabilidad o con menos derechos patrimoniales.
+- bloquea: Falta la sociedad que recibe el patrimonio, o es la misma que se escinde. Escríbela en los datos de la escindida.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** ESCISIÓN PARCIAL DE SOCIEDAD. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+SOCIEDAD ESCINDIDA: **CICLAS DEL VALLE FICTICIA S.A.**, NIT 900.123.456-8
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil ________, con domicilio en ________, quien se identifica con cédula de ciudadanía número 51.234.567, y obra como representante legal de **CICLAS DEL VALLE FICTICIA S.A.**, sociedad anónima, NIT 900.123.456-8, con domicilio en CALI, según certificado de existencia y representación legal que se protocoliza con este instrumento. En este instrumento se denomina **LA SOCIEDAD ESCINDIDA**.
+
+**ESCISIÓN PARCIAL DE SOCIEDAD**
+
+PRIMERA. **EXISTENCIA Y REPRESENTACIÓN:** La constitución de **CICLAS DEL VALLE FICTICIA S.A.** y las reformas anteriores de sus estatutos constan en el certificado de existencia y representación legal que se protocoliza con este instrumento.
+
+SEGUNDA. **DECISIÓN DE LA SOCIEDAD:** La asamblea de accionistas de **CICLAS DEL VALLE FICTICIA S.A.** aprobó el proyecto de escisión que se cumple con este instrumento, en la reunión del diez (10) de septiembre de dos mil veintiséis (2026), según el acta número TREINTA Y TRES (33). La copia del acta, autorizada por el secretario o por un representante de la sociedad, se protocoliza con este instrumento.
+
+TERCERA. **ESCISIÓN:** LA SOCIEDAD ESCINDIDA, sin disolverse, transfiere en bloque una parte de su patrimonio a. El valor del patrimonio que se transfiere es [PENDIENTE: Valor del patrimonio que pasa a la otra sociedad]. Comprende los siguientes bienes, derechos y deudas:
+
+[PENDIENTE: Bienes, derechos y deudas que pasan a la sociedad beneficiaria, con sus valores].
+
+CUARTA. **CAPITAL Y PARTICIPACIÓN DE LOS SOCIOS:** Cumplida la escisión, el capital de las sociedades que participan en ella y la participación de los socios quedan así:
+
+[PENDIENTE: Capital después de este acto y cómo queda repartido].
+
+QUINTA. **REFORMA DE LOS ESTATUTOS:** Por la escisión se reforman los estatutos de LA SOCIEDAD ESCINDIDA. Los artículos reformados quedan así:
+
+[PENDIENTE: Artículos de los estatutos que se reforman, como quedan; si son varias sociedades, di de cuál es cada uno]
+
+Los demás artículos no cambian.
+
+SEXTA. **AVISO Y ACREEDORES:** El acuerdo se dio a conocer al público por aviso en [PENDIENTE: Avisos del acuerdo: cada diario y su fecha (en una escisión, uno nacional y uno del domicilio de cada sociedad)] [PENDIENTE: Además del aviso, el acuerdo se comunicó a los acreedores de cada sociedad]. Los comparecientes, en la representación en que obran, declaran que [PENDIENTE: Acreedores: qué pasó en los treinta días hábiles siguientes al último aviso].
+
+SÉPTIMA. **ANEXOS:** Se protocolizan con este instrumento los estados financieros que sirvieron de base para la escisión, certificados y dictaminados, de cada una de las sociedades participantes, con corte al [PENDIENTE: Fecha de corte del balance o de los estados financieros].
+
+OCTAVA. **AUTORIZACIÓN DE LA ENTIDAD QUE VIGILA:** El representante legal de **CICLAS DEL VALLE FICTICIA S.A.** declara que, por lo que respecta a esa sociedad, la escisión no necesita autorización particular, porque no está sometida a vigilancia ni control o porque la cobija el régimen de autorización general.
+
+NOVENA. **OBLIGACIONES:** Desde la inscripción de esta escritura en el registro mercantil, la sociedad beneficiaria asume las obligaciones que se le transfieren y adquiere los derechos correspondientes. Si ella incumple una de esas obligaciones, o si LA SOCIEDAD ESCINDIDA incumple una anterior a la escisión, la otra responde solidariamente, hasta el valor de los activos netos que le correspondieron.
+
+DÉCIMA. **REGISTRO MERCANTIL:** Una copia de esta escritura debe inscribirse en el registro mercantil de la cámara de comercio con jurisdicción en CALI, domicilio de **CICLAS DEL VALLE FICTICIA S.A.**, y en las cámaras de los lugares donde tenga sucursales. Antes de esa inscripción la escisión no produce efectos frente a terceros.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, los datos de la sociedad y los demás datos, y que deben inscribirla en el registro mercantil, en la cámara de comercio del domicilio social.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número 51.234.567
+
+En representación de CICLAS DEL VALLE FICTICIA S.A.
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

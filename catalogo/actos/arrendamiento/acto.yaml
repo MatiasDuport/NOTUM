@@ -1,0 +1,28 @@
+nombre: Arrendamiento
+familia: Leasing, comodato y fiducia
+sinonimos: [arriendo, contrato de arrendamiento, canon, inquilino]
+codigo: "0502"
+valor: negocio.valor_acto
+orden: 51
+requisitos:
+  - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 4, 8 y 16 (2026-12-23)" }
+  - { id: canon-por-meses, mensaje: El valor del acto no es igual al canon por el número de meses. Verifica los tres datos, si: "negocio.canon | times: negocio.meses | minus: negocio.valor_acto | abs | mayor_que: 0", efecto: advierte, fuente: "Resolución SNR RES-2026-001726-6, art. 1, par. 3 (2026-12-23)" }
+  - { id: canon-de-vivienda, mensaje: Verifica que el canon mensual no pase del uno por ciento del valor comercial del inmueble, si: "negocio.destino == 'Vivienda urbana'", efecto: advierte, fuente: "Ley 820 de 2003, art. 18 (2026-12-23)" }
+  - { id: arriendo-con-usufructo, mensaje: "El inmueble tiene usufructo inscrito, y arrendarlo corresponde a quien tiene el usufructo. Verifica quién arrienda", cada: inmueble, si: inmueble.usufructo, efecto: advierte, fuente: "Código Civil, art. 852 (2026-12-23)" }
+  - { id: arriendo-embargado, mensaje: El inmueble tiene un embargo inscrito. Verifica quién puede arrendarlo, cada: inmueble, si: inmueble.embargo, efecto: advierte, fuente: "Decreto 960 de 1970, art. 33 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se arrienda, tipo: inmueble, origen: [certificado-tradicion] }
+  transferente: { etiqueta: Parte arrendadora, tipo: persona, origen: [inmueble.propietarios] }
+  arrendatario: { etiqueta: Parte arrendataria, tipo: persona, origen: [negocio.otra_parte] }
+clausulas:
+  - arriendo-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - arriendo-canon
+  - arriendo-duracion
+  - valor-acto
+  - arriendo-servicios
+  - arriendo-obligaciones
+  - { usar: arriendo-notificaciones, si: "negocio.destino == 'Vivienda urbana'" }
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - aceptacion

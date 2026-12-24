@@ -1,0 +1,51 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: predio sirviente (constitución de servidumbre).
+- bloquea: Falta decir quién o qué es: predio dominante (constitución de servidumbre).
+- bloquea: Falta decir quién o qué es: parte que constituye la servidumbre (constitución de servidumbre).
+- bloquea: Falta decir quién o qué es: parte beneficiaria (constitución de servidumbre).
+- bloquea: Falta: valor que las partes dan al acto.
+- bloquea: Falta: clase de servidumbre.
+- bloquea: Falta: recorrido, ancho y largo de la servidumbre.
+- bloquea: Falta: qué se paga por el derecho.
+- advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.
+- advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** CONSTITUCIÓN DE SERVIDUMBRE. **VALOR:** [PENDIENTE: Valor que las partes dan al acto]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**CONSTITUCIÓN DE SERVIDUMBRE**
+
+PRIMERA. **CONSTITUCIÓN DE LA SERVIDUMBRE:** LA PARTE QUE CONSTITUYE LA SERVIDUMBRE constituye servidumbre de [PENDIENTE: Clase de servidumbre] sobre el inmueble con matrícula [PENDIENTE: Predio sirviente], que es el predio sirviente, en utilidad del inmueble con matrícula [PENDIENTE: Predio dominante], que es el predio dominante y pertenece a LA PARTE BENEFICIARIA. La servidumbre es inseparable de los dos predios.
+
+SEGUNDA. **RECORRIDO Y MEDIDAS:** [PENDIENTE: Recorrido, ancho y largo de la servidumbre].
+
+TERCERA. **EJERCICIO Y OBRAS:** LA PARTE BENEFICIARIA tiene los medios necesarios para ejercer la servidumbre y puede hacer, a su costa, las obras indispensables para ello. LA PARTE QUE CONSTITUYE LA SERVIDUMBRE no puede alterarla, disminuirla ni hacerla más incómoda para el predio dominante.
+
+CUARTA. **CONTRAPRESTACIÓN:** La contraprestación es: [PENDIENTE: Qué se paga por el derecho].
+
+QUINTA. **VALOR DEL ACTO:** Las partes fijan el valor de este acto en [PENDIENTE: Valor que las partes dan al acto].
+
+SEXTA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos inscribir la servidumbre como activa, código [PENDIENTE: Clase de servidumbre], en el folio de matrícula [PENDIENTE: Predio dominante], y como pasiva, código [PENDIENTE: Clase de servidumbre], en el folio de matrícula [PENDIENTE: Predio sirviente].
+
+SÉPTIMA. **ACEPTACIÓN:** Las partes aceptan esta escritura y los derechos y obligaciones que contiene para cada una.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

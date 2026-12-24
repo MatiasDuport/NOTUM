@@ -1,0 +1,41 @@
+simple:
+  actos: [restitucion-fiducia]
+  expediente: 10
+  sin: [promesa-compraventa, existencia-representacion]
+  documentos: &fiduciaria
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900654321, nombre: FIDUCIARIA DE MUESTRA S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+  papeles: { restitucion-fiducia: { transferente: ["persona:nit-900654321"] } }
+  datos:
+    negocio: { otra_parte: "persona:cc-1056422013", patrimonio_autonomo: Fideicomiso Muestra, contrato_fiducia: contenido en el mismo título, causa_restitucion: se cumplió la finalidad de la fiducia, valor_acto: "250000000" }
+    persona:cc-1056422013: { estado_civil: soltero, domicilio: BOGOTÁ D.C. }
+a-dos-personas:
+  actos: [restitucion-fiducia]
+  expediente: 36
+  sin: [identidad, promesa-compraventa, consulta-redam]
+  documentos:
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900654321, nombre: FIDUCIARIA DE MUESTRA S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-28553605, nombre: BERNARDO IVÁN CIFUENTES QUINTERO }
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-42177389, nombre: BERNARDO VÍCTOR ACOSTA CIFUENTES }
+  papeles: { restitucion-fiducia: { transferente: ["persona:nit-900654321"], adquirente: ["persona:cc-28553605", "persona:cc-42177389"] } }
+  datos:
+    negocio: { patrimonio_autonomo: Fideicomiso Muestra, contrato_fiducia: "número 55 del 2 de mayo de 2010", causa_restitucion: las partes terminaron la fiducia de común acuerdo, valor_acto: "400000000", otras_estipulaciones: Los gastos de esta escritura los pagan por partes iguales quienes reciben el inmueble. }
+    persona:cc-28553605: { mayor_edad: "true", estado_civil: soltero, domicilio: CALI }
+    persona:cc-42177389: { mayor_edad: "true", estado_civil: divorciado, domicilio: CALI }
+restituye-una-persona-natural: { actos: [restitucion-fiducia], expediente: 36, sin: [promesa-compraventa] }
+faltan-datos: { actos: [restitucion-fiducia], expediente: 10, sin: [promesa-compraventa, certificado-tradicion] }

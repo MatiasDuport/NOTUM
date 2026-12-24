@@ -1,0 +1,7 @@
+---
+titulo: DECISIÓN DE LA ASAMBLEA
+fuente: "Ley 675 de 2001, arts. 9, 10, 46 y 47 (2026-12-23)"
+---
+{% capture asi %}con el voto favorable de al menos el setenta por ciento (70 %) de los coeficientes de copropiedad que integran el edificio o conjunto{% endcapture %}
+La asamblea general de propietarios de **{{ negocio.copropiedad.nombre | mayusculas }}**, en reunión {{ negocio.asamblea_clase }} del {{ negocio.asamblea_fecha | fecha }}, decidió
+{% if actos contains 'extincion-ph' %}extinguir la propiedad horizontal {% if negocio.extincion_causa == 'Decisión unánime de los propietarios' %}por decisión unánime de los titulares de los bienes de dominio particular{% else %}{{ asi }}{% endif %}{% else %}reformar el reglamento {{ asi }}{% endif %}. Así consta en el acta número {{ negocio.asamblea_acta }}, que se protocoliza con este instrumento.

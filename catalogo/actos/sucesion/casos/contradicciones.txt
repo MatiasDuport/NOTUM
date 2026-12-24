@@ -1,0 +1,93 @@
+PENDIENTES
+- bloquea: Falta: escritura del testamento del causante.
+- advierte: El causante no figura como propietario de alguno de los inmuebles. Verifica si es un bien social o si sobra.
+- bloquea: La partición no nombra la matrícula de alguno de los inmuebles.
+- advierte: Un inmueble que se adjudica tiene afectación a vivienda familiar o patrimonio de familia. Verifica si sigue vigente y si debe cancelarse antes.
+- advierte: Verifica que el edicto también se haya difundido en una emisora del lugar, si la hay, y fijado diez días en la notaría, y que se haya avisado a la Superintendencia de Notariado y Registro.
+- bloquea: Falta: escritura anterior.
+- bloquea: Interviene como cónyuge o compañero sobreviviente, pero se dijo que el causante no lo tenía (ALBA RINCÓN MUESTRA).
+- advierte: Verifica la escritura con que se le cedieron los derechos herenciales (BRUNO RINCÓN MUESTRA).
+- bloquea: Deben pasar diez días hábiles desde la publicación del edicto, sin oposición.
+- bloquea: Los impuestos del causante deben estar pagados o con acuerdo de pago.
+- advierte: EDUARDO DARÍO URIBE NARANJO tiene documento de identidad y no interviene en la minuta.
+- advierte: IRENE BARRERA CORREDOR tiene documento de identidad y no interviene en la minuta.
+- advierte: CAMILA PATRICIA PINZÓN LONDOÑO tiene documento de identidad y no interviene en la minuta.
+- advierte: NATALIA CAMILA IBÁÑEZ ARDILA tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** 300-5287387
+
+**CÓDIGO CATASTRAL:** 867989101963293158446151006037
+
+**UBICACIÓN DEL INMUEBLE:** KR 94 # 81 - 50 TO 4 AP 803, BUCARAMANGA
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0109 LIQUIDACIÓN DE HERENCIA. **VALOR:** SESENTA MILLONES DE PESOS ($60.000.000) MONEDA CORRIENTE
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE ADJUDICATARIA: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número 51.234.567
+
+PARTE ADJUDICATARIA: **BRUNO RINCÓN MUESTRA**, cédula de ciudadanía número 79.234.568
+
+CAUSANTE: **DARÍO RINCÓN FICTICIO**, cédula de ciudadanía número 14.234.567
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **CLARA PINO SUPUESTO**, mayor de edad, de estado civil ________, con domicilio en ________, quien se identifica con cédula de ciudadanía número 52.345.678, y obra como apoderado(a) de **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil soltero(a), con domicilio en CALI, quien se identifica con cédula de ciudadanía número 51.234.567, según poder (autenticado en la Notaría Segunda de Muestra el 2 de octubre de 2026) que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE ADJUDICATARIA**.
+
+Comparece **CLARA PINO SUPUESTO**, mayor de edad, de estado civil ________, con domicilio en ________, quien se identifica con cédula de ciudadanía número 52.345.678, y obra como apoderado(a) de **BRUNO RINCÓN MUESTRA**, mayor de edad, de estado civil casado(a), con domicilio en PALMIRA, quien se identifica con cédula de ciudadanía número 79.234.568, según poder (autenticado en la Notaría Segunda de Muestra el 2 de octubre de 2026) que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE ADJUDICATARIA**.
+
+**LIQUIDACIÓN DE HERENCIA**
+
+PRIMERA. **CAUSANTE:** Se liquida la herencia de **DARÍO RINCÓN FICTICIO**, quien se identificaba con cédula de ciudadanía número 14.234.567. Falleció en Cali el quince (15) de enero de dos mil veintiséis (2026), según el registro civil de defunción que se protocoliza, y tuvo su último domicilio en Cali. Dejó testamento, contenido en la escritura pública número [PENDIENTE: Escritura del testamento del causante] del [PENDIENTE: Escritura del testamento del causante], de [PENDIENTE: Escritura del testamento del causante], cuya copia se protocoliza.
+
+SEGUNDA. **ABOGADO:** La solicitud se presentó por medio de **CLARA PINO SUPUESTO**, abogado(a) con cédula de ciudadanía número 52.345.678 y tarjeta profesional número 000000, según poder que se protocoliza.
+
+TERCERA. **PERSONAS CON DERECHO:** **ALBA RINCÓN MUESTRA** interviene como cónyuge sobreviviente. **BRUNO RINCÓN MUESTRA** interviene como cesionario(a) de derechos herenciales y acepta la herencia pura y simplemente.
+
+LA PARTE ADJUDICATARIA afirmó con la solicitud, bajo juramento, que no conoce otros interesados con igual o mejor derecho, ni más legatarios o acreedores que los relacionados en ella.
+
+CUARTA. **TRÁMITE:** El notario aceptó la solicitud mediante el acta 12 del 3 de noviembre de 2026. El edicto que citó a los interesados se fijó en la notaría y se publicó en el Diario de Muestra del 10 de noviembre de 2026. Sobre los impuestos del causante se deja constancia de lo siguiente: Hay impuestos sin pagar y sin acuerdo. Se protocolizan la solicitud, los documentos anexos y todo lo actuado.
+
+QUINTA. **INMUEBLES:** Inmueble ubicado en KR 94 # 81 - 50 TO 4 AP 803, municipio de BUCARAMANGA, identificado con la matrícula inmobiliaria 300-5287387 y con el código catastral 867989101963293158446151006037, con un área de SETENTA Y UNO PUNTO SESENTA METROS CUADRADOS (71,60 M2). Se adquirió por el título número SEIS MIL OCHOCIENTOS VEINTIOCHO (6.828) del seis (6) de agosto de dos mil uno (2001), de NOTARIA 18 DE CALI, inscrito en ese folio. Está sometido al régimen de propiedad horizontal, según la escritura pública número SEIS MIL CUATROCIENTOS SETENTA (6.470) del veintiocho (28) de octubre de dos mil (2000), de NOTARIA 10 DE CALI. Sus linderos son: Por el norte, en 10.57 metros, con zona común; por el sur, en 18.96 metros, con predio vecino; por el oriente, en 16.28 metros, con vía pública; por el occidente, en 9.28 metros, con muro medianero.
+
+SEXTA. **INVENTARIO Y AVALÚO:** Los bienes y las deudas de la sucesión son los siguientes, según el inventario presentado con la solicitud:
+
+Un apartamento. No hay deudas.
+
+SÉPTIMA. **PARTICIÓN Y ADJUDICACIÓN:** LA PARTE ADJUDICATARIA aprueba de común acuerdo la siguiente partición, por un valor líquido de SESENTA MILLONES DE PESOS ($60.000.000) MONEDA CORRIENTE:
+
+El apartamento se adjudica por mitades.
+
+OCTAVA. **EFECTOS Y REGISTRO:** Con esta escritura queda solemnizada y perfeccionada la liquidación de la herencia. Se solicita al Registrador de Instrumentos Públicos inscribir la adjudicación en el folio de matrícula 300-5287387. Los demás bienes sujetos a registro se inscriben en la oficina que corresponda.
+
+**COMPROBANTES FISCALES:** Sobre el inmueble con matrícula 300-5287387 se protocolizan estos comprobantes fiscales: paz y salvo municipal número 7627846, expedido el seis (6) de diciembre de dos mil veintiséis (2026) por Tesorería de BUCARAMANGA, a nombre de CAMILA PATRICIA PINZÓN LONDOÑO, válido hasta el treinta y uno (31) de diciembre de dos mil veintiséis (2026).
+
+**EXPENSAS COMUNES:** Se protocoliza el paz y salvo de las expensas comunes del inmueble con matrícula 300-5287387, expedido por la administración, con corte al treinta y uno (31) de diciembre de dos mil veintiséis (2026).
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**CLARA PINO SUPUESTO**
+
+cédula de ciudadanía número 52.345.678
+
+En representación de ALBA RINCÓN MUESTRA y BRUNO RINCÓN MUESTRA
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

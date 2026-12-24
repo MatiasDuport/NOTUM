@@ -1,0 +1,5 @@
+---
+titulo: OBJETO
+fuente: "Código Civil, arts. 756, 2287, 2290 y 2292 (2026-12-23)"
+---
+Las partes celebran un contrato de renta vitalicia. Como precio del derecho a recibir la renta, LA PARTE RENTISTA transfiere a favor de LA PARTE DEUDORA DE LA RENTA, que lo recibe al mismo título, el derecho de dominio y la posesión que tiene y ejerce sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican{% else %}el inmueble que se identifica{% endif %} en este instrumento con {% if papeles.inmueble.size > 1 %}las matrículas inmobiliarias{% else %}la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}.

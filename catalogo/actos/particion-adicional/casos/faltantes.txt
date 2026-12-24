@@ -1,0 +1,88 @@
+PENDIENTES
+- bloquea: Falta: valor líquido de lo que se adjudica (bienes menos deudas).
+- bloquea: Falta: escritura con que ya se liquidó la herencia.
+- bloquea: Falta: por qué hace falta otra partición.
+- bloquea: Falta: abogado que presenta la solicitud.
+- bloquea: Falta: con qué derecho interviene en la sucesión (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: con qué derecho interviene en la sucesión (BRUNO RINCÓN MUESTRA).
+- bloquea: Falta: inmuebles de la herencia o de la sociedad.
+- bloquea: Falta: inventario y avalúo de los bienes y relación de las deudas.
+- bloquea: Falta: trabajo de partición o adjudicación, con el número de matrícula de cada inmueble.
+- bloquea: Falta: esa escritura se otorgó en esta misma notaría.
+- bloquea: Falta: documento de identidad (BRUNO RINCÓN MUESTRA).
+- bloquea: Falta: poder (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: poder (BRUNO RINCÓN MUESTRA).
+- bloquea: Falta: escritura anterior.
+- advierte: Verifica que comparezcan todos los que recibieron en la primera liquidación, o quienes los reemplacen.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0115 PARTICIÓN ADICIONAL DE HERENCIA. **VALOR:** [PENDIENTE: Valor líquido de lo que se adjudica (bienes menos deudas)]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE ADJUDICATARIA: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número 51.234.567
+
+PARTE ADJUDICATARIA: **BRUNO RINCÓN MUESTRA**, cédula de ciudadanía número 79.234.568
+
+CAUSANTE: **DARÍO RINCÓN FICTICIO**, cédula de ciudadanía número 2.345.678
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil soltero(a), con domicilio en CALI, quien se identifica con cédula de ciudadanía número 51.234.567 y obra en nombre propio. En este instrumento se denomina **LA PARTE ADJUDICATARIA**.
+
+Comparece **BRUNO RINCÓN MUESTRA**, mayor de edad, de estado civil casado(a), con domicilio en CALI, quien se identifica con cédula de ciudadanía número 79.234.568 y obra en nombre propio. En este instrumento se denomina **LA PARTE ADJUDICATARIA**.
+
+**PARTICIÓN ADICIONAL DE HERENCIA**
+
+PRIMERA. **LIQUIDACIÓN ANTERIOR:** La herencia de **DARÍO RINCÓN FICTICIO**, quien se identificaba con cédula de ciudadanía número 2.345.678, se liquidó en la escritura pública número [PENDIENTE: Escritura con que ya se liquidó la herencia] del [PENDIENTE: Escritura con que ya se liquidó la herencia], de [PENDIENTE: Escritura con que ya se liquidó la herencia]. [PENDIENTE: Por qué hace falta otra partición], y por eso se solicitó esta liquidación adicional.
+
+SEGUNDA. **ABOGADO:** La solicitud se presentó por medio de **[PENDIENTE: Abogado que presenta la solicitud]**, abogado(a) con [PENDIENTE: Abogado que presenta la solicitud] y tarjeta profesional número [PENDIENTE: Abogado que presenta la solicitud], según poder que se protocoliza.
+
+TERCERA. **INTERESADOS:** **ALBA RINCÓN MUESTRA** interviene como [PENDIENTE: Con qué derecho interviene en la sucesión]. **BRUNO RINCÓN MUESTRA** interviene como [PENDIENTE: Con qué derecho interviene en la sucesión]. Se protocolizan la solicitud y sus anexos. Los documentos y el emplazamiento de la primera liquidación no se repiten.
+
+CUARTA. **INVENTARIO Y AVALÚO:** Los bienes y las deudas de la sucesión son los siguientes, según el inventario presentado con la solicitud:
+
+[PENDIENTE: Inventario y avalúo de los bienes y relación de las deudas].
+
+QUINTA. **PARTICIÓN Y ADJUDICACIÓN:** LA PARTE ADJUDICATARIA aprueba de común acuerdo la siguiente partición, por un valor líquido de [PENDIENTE: Valor líquido de lo que se adjudica (bienes menos deudas)]:
+
+[PENDIENTE: Trabajo de partición o adjudicación, con el número de matrícula de cada inmueble].
+
+SEXTA. **EFECTOS Y REGISTRO:** Esta liquidación completa la que consta en la escritura pública anterior, que en lo demás no cambia. Se solicita al Registrador de Instrumentos Públicos inscribir la adjudicación en el folio de matrícula [PENDIENTE: Inmuebles de la herencia o de la sociedad]. Los demás bienes sujetos a registro se inscriben en la oficina que corresponda.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número 51.234.567
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**BRUNO RINCÓN MUESTRA**
+
+cédula de ciudadanía número 79.234.568
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

@@ -1,0 +1,47 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: parte constituyente (constitución de sociedad).
+- bloquea: Falta: capital social; en una sociedad por acciones, el autorizado.
+- bloquea: Falta: clase de sociedad que resulta (una S.A.S. se hace en documento privado, no aquí).
+- bloquea: Falta: nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.).
+- bloquea: Falta: domicilio principal de la sociedad que resulta.
+- bloquea: Falta: estatutos completos.
+- bloquea: Falta: con este acto se transfieren inmuebles o derechos sobre ellos.
+- advierte: ALBA RINCÓN MUESTRA tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** CONSTITUCIÓN DE SOCIEDAD. **VALOR:** [PENDIENTE: Capital social; en una sociedad por acciones, el autorizado]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**CONSTITUCIÓN DE SOCIEDAD**
+
+PRIMERA. **CONSTITUCIÓN:** LA PARTE CONSTITUYENTE constituye una [PENDIENTE: Clase de sociedad que resulta (una S.A.S. se hace en documento privado, no aquí)], de carácter comercial, denominada **[PENDIENTE: Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)]**, con domicilio principal en [PENDIENTE: Domicilio principal de la sociedad que resulta]. La sociedad se rige por los estatutos que contiene este instrumento y, en lo que no prevean, por la ley.
+
+SEGUNDA. **SOCIOS:** Constituyen la sociedad: **[PENDIENTE: Parte constituyente]**, de nacionalidad [PENDIENTE: Parte constituyente], [PENDIENTE: Parte constituyente], con domicilio en [PENDIENTE: Parte constituyente].
+
+TERCERA. **CAPITAL:** El capital social es [PENDIENTE: Capital social; en una sociedad por acciones, el autorizado]. El aporte de cada socio y la forma de pagarlo constan en los estatutos.
+
+CUARTA. **ESTATUTOS:** Los estatutos de **[PENDIENTE: Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)]** son los siguientes:
+
+[PENDIENTE: Estatutos completos].
+
+QUINTA. **REGISTRO MERCANTIL:** Una copia de esta escritura debe inscribirse en el registro mercantil de la cámara de comercio con jurisdicción en [PENDIENTE: Domicilio principal de la sociedad que resulta] y, si se abren sucursales en otros lugares, también en las cámaras de esos lugares. Antes de esa inscripción la sociedad no puede iniciar actividades y el contrato no es oponible a terceros.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, los datos de la sociedad y los demás datos, y que deben inscribirla en el registro mercantil, en la cámara de comercio del domicilio social.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

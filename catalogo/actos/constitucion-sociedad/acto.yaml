@@ -1,0 +1,24 @@
+nombre: Constitución de sociedad
+familia: Sociedades
+sinonimos: [crear empresa, limitada, anónima, comandita, colectiva]
+valor: negocio.capital
+orden: 50
+incluye: [estatutos]
+requisitos:
+  # Una S.A.S. se constituye por documento privado, salvo que se aporten bienes que exigen escritura (Ley 1258 de 2008, art. 5): no está entre las opciones.
+  - { id: un-solo-socio, mensaje: Esta clase de sociedad necesita al menos dos socios. Agrega a quien falta, si: [negocio.sociedad_tipo, "not negocio.sociedad_tipo contains 'comandita'", "papeles.socio.size < 2"], efecto: bloquea, fuente: "Código de Comercio, art. 98 (2026-12-23)" } # en una comandita bastan los gestores (arts. 337 y 343)
+  - { id: anonima-sin-cinco, mensaje: Una sociedad anónima no puede constituirse con menos de cinco accionistas, si: ["negocio.sociedad_tipo == 'sociedad anónima'", "papeles.socio.size < 5"], efecto: bloquea, fuente: "Código de Comercio, art. 374 (2026-12-23)" }
+  - { id: suscrito-insuficiente, mensaje: "Al constituirse se suscribe por lo menos la mitad del capital autorizado, y este capital suscrito no alcanza", si: ["negocio.sociedad_tipo == 'sociedad anónima' or negocio.sociedad_tipo == 'sociedad en comandita por acciones'", "negocio.capital_suscrito | menos_de_la_mitad_de: negocio.capital"], efecto: bloquea, fuente: &acciones "Código de Comercio, arts. 345 y 376 (2026-12-23)" }
+  - { id: acciones-pagadas, mensaje: "Al constituirse se paga por lo menos la tercera parte de cada acción suscrita. Verifica que los estatutos lo cumplan", si: "negocio.sociedad_tipo == 'sociedad anónima' or negocio.sociedad_tipo == 'sociedad en comandita por acciones'", efecto: advierte, fuente: *acciones }
+  - { id: limitada-mas-de-veinticinco, mensaje: Una sociedad de responsabilidad limitada no puede tener más de veinticinco socios, si: ["negocio.sociedad_tipo == 'sociedad de responsabilidad limitada'", "papeles.socio.size > 25"], efecto: bloquea, fuente: "Código de Comercio, art. 356 (2026-12-23)" }
+  - { id: aporte-de-inmueble, mensaje: Un socio aporta un inmueble o un derecho sobre él y esta minuta aún no cubre su transferencia, si: negocio.transfiere_inmuebles, efecto: bloquea, fuente: "Código de Comercio, art. 111; Decreto 960 de 1970, arts. 12 y 31 (2026-12-23)" }
+  - { id: comanditarios, mensaje: "La escritura debe decir el nombre, el domicilio y la nacionalidad de los comanditarios y lo que aporta cada uno, aunque no comparezcan. Verifica que los estatutos lo digan y que comparezcan todos los socios gestores", si: "negocio.sociedad_tipo == 'sociedad en comandita simple' or negocio.sociedad_tipo == 'sociedad en comandita por acciones'", efecto: advierte, fuente: "Código de Comercio, arts. 337 y 343 (2026-12-23)" }
+  - { id: comandita-acciones-cinco, mensaje: Una sociedad en comandita por acciones no puede constituirse con menos de cinco accionistas. Verifica que los estatutos los nombren, si: "negocio.sociedad_tipo == 'sociedad en comandita por acciones'", efecto: advierte, fuente: "Código de Comercio, art. 343 (2026-12-23)" }
+papeles:
+  socio: { etiqueta: Parte constituyente, tipo: persona, origen: [negocio.socios] }
+clausulas:
+  - sociedad-constitucion
+  - sociedad-socios
+  - sociedad-capital
+  - sociedad-estatutos
+  - sociedad-constitucion-registro

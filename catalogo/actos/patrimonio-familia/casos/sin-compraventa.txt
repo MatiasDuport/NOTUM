@@ -4,6 +4,7 @@ PENDIENTES
 - bloquea: Falta decir quién o qué es: parte constituyente (patrimonio de familia inembargable).
 - bloquea: Falta: situación del inmueble frente a la sociedad conyugal o patrimonial (ÓSCAR NICOLÁS DUQUE VILLAMIZAR).
 - bloquea: Falta: existencia y representación legal (BANCO EJEMPLO DEL CENTRO S.A.).
+- advierte: Verifica que quien hipoteca sea también quien debe. Garantizar una deuda ajena es posible, pero esta minuta aún no lo cubre.
 - advierte: MARCELA BEATRIZ DUQUE VALBUENA tiene documento de identidad y no interviene en la minuta.
 
 MINUTA

@@ -1,0 +1,6 @@
+---
+titulo: DECLARACIONES
+fuente: "Ley 258 de 1996, arts. 1, 6 y 12 (2026-12-23)"
+---
+{% assign union = false %}{% for persona in papeles.titular %}{% if persona.tipo == 'natural' and persona.estado_civil == 'unión marital de hecho' %}{% assign union = true %}{% endif %}{% endfor %}
+LA PARTE QUE CONSTITUYE LA AFECTACIÓN declara bajo la gravedad de juramento que {% if union %}sus integrantes son compañeros permanentes entre sí, con una unión marital de hecho de dos años o más{% else %}sus integrantes están casados entre sí{% endif %}; que el inmueble es en su totalidad de uno o de ambos; y que no tienen otro inmueble afectado a vivienda familiar.

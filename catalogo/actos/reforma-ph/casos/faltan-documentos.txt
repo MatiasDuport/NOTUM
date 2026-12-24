@@ -1,0 +1,49 @@
+PENDIENTES
+- bloquea: Falta: artículos reformados, como quedan después de la reforma.
+- bloquea: Falta: votos con los que se aprobó.
+- bloquea: Falta: la reforma adiciona unidades privadas o una etapa, o desafecta un bien común.
+- bloquea: Falta: documento de identidad.
+- bloquea: Falta: acta de la asamblea de propietarios.
+- advierte: Los proyectos de vivienda de interés social o prioritario de cinco o menos unidades no necesitan el certificado de existencia, pero esta minuta aún no cubre ese caso.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** 300-888888
+
+**CÓDIGO CATASTRAL:** 680010002
+
+**UBICACIÓN DEL INMUEBLE:** KR 10 20 30 EDIFICIO LOS SAUCES MUESTRA, BUCARAMANGA
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0331 REFORMA DEL REGLAMENTO DE PROPIEDAD HORIZONTAL. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**REFORMA DEL REGLAMENTO DE PROPIEDAD HORIZONTAL**
+
+PRIMERA. **ANTECEDENTE:** El inmueble ubicado en KR 10 20 30 EDIFICIO LOS SAUCES MUESTRA, municipio de BUCARAMANGA, con matrícula inmobiliaria 300-888888, está sometido al régimen de propiedad horizontal, según la escritura pública número MIL CUATROCIENTOS CINCUENTA (1.450) del veinte (20) de agosto de dos mil catorce (2014), de NOTARIA 2 DE BUCARAMANGA, con inscripción en ese folio. Su persona jurídica es **[PENDIENTE: Persona jurídica de la propiedad horizontal]**.
+
+SEGUNDA. **DECISIÓN DE LA ASAMBLEA:** La asamblea general de propietarios de **[PENDIENTE: Persona jurídica de la propiedad horizontal]**, en reunión [PENDIENTE: Clase de reunión de la asamblea] del [PENDIENTE: Fecha de la asamblea], decidió reformar el reglamento con el voto favorable de al menos el setenta por ciento (70 %) de los coeficientes de copropiedad que integran el edificio o conjunto. Así consta en el acta número [PENDIENTE: Número del acta de asamblea], que se protocoliza con este instrumento.
+
+TERCERA. **REFORMA:** LA PARTE QUE REFORMA EL REGLAMENTO eleva a escritura pública la reforma aprobada, con este texto:
+
+[PENDIENTE: Artículos reformados, como quedan después de la reforma].
+
+CUARTA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos inscribir esta reforma en el folio de matrícula 300-888888.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

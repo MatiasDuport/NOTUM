@@ -1,0 +1,31 @@
+simple:
+  actos: [cancelacion-usufructo]
+  expediente: 16
+  sin: [identidad, promesa-compraventa, registro-civil, consulta-redam]
+  documentos:
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: ce-966948, nombre: SERGIO ALBERTO ECHEVERRI FORERO }
+  papeles: { cancelacion-usufructo: { usufructo: ["titulo:3068-2005-09-13"] } }
+  datos:
+    cancelacion-usufructo.inmueble: { usufructuarios: "persona:ce-966948" }
+    persona:ce-966948: { mayor_edad: "true", estado_civil: viudo, domicilio: CALI }
+por-apoderado:
+  actos: [cancelacion-usufructo]
+  expediente: 181
+  sin: [identidad, promesa-compraventa, registro-civil, consulta-redam]
+  documentos:
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-58767083, nombre: BERNARDO JULIÁN IBAÑEZ MONTOYA }
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+    - tipo: poder
+      entidades:
+        persona p1: { numero: cc-58767083, nombre: BERNARDO JULIÁN IBAÑEZ MONTOYA, apoderado: p2, representante: null, poder: "autenticado en la Notaría 1 de Muestra el 3 de noviembre de 2026" }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+  papeles: { cancelacion-usufructo: { usufructo: ["titulo:969-2004-01-22"], titular: ["persona:cc-58767083"] } }
+  datos: { persona:cc-58767083: { estado_civil: casado, domicilio: BUCARAMANGA } }
+sin-usufructo-vigente: { actos: [cancelacion-usufructo], expediente: 36, sin: [identidad, promesa-compraventa, consulta-redam] }
+faltan-datos: { actos: [cancelacion-usufructo], expediente: 16, sin: [identidad, promesa-compraventa, registro-civil, consulta-redam] }

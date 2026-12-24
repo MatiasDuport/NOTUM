@@ -1,0 +1,32 @@
+simple: # el dueño vive en unión marital y comparece también su pareja
+  actos: [afectacion-vivienda]
+  expediente: 43
+  sin: [promesa-compraventa, carta-banco]
+  documentos: &pareja
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+  datos:
+    afectacion-vivienda.titular: { conyuge: "persona:cc-51234567", estado_civil: unión marital de hecho, domicilio: CALI, apoderado: null }
+    "persona:cc-51234567": { estado_civil: unión marital de hecho, domicilio: CALI, apoderado: null }
+    negocio: { union_dos_anos: "true", pareja_otro_afectado: "false" }
+casados-con-hipoteca: # la hipoteca anterior no lo impide
+  actos: [afectacion-vivienda]
+  expediente: 53
+  sin: [promesa-compraventa, carta-banco]
+  documentos: *pareja
+  datos:
+    afectacion-vivienda.titular: { conyuge: "persona:cc-51234567", estado_civil: casado, domicilio: CALI, apoderado: null }
+    "persona:cc-51234567": { estado_civil: casado, domicilio: CALI, apoderado: null }
+    negocio: { pareja_otro_afectado: "false" }
+duenos-que-no-son-pareja:
+  actos: [afectacion-vivienda]
+  expediente: 49
+  sin: [promesa-compraventa, carta-banco]
+  documentos: *pareja
+  datos: { "persona:cc-1051887146": { estado_civil: casado, conyuge: "persona:cc-51234567" } }
+quien-es-dueno-es-soltero: { actos: [afectacion-vivienda], expediente: 36, sin: [promesa-compraventa], datos: { afectacion-vivienda.titular: { estado_civil: soltero } } }
+ya-afectado-y-union-reciente:
+  actos: [afectacion-vivienda]
+  expediente: 21
+  sin: [promesa-compraventa]
+  datos: { afectacion-vivienda.titular: { estado_civil: unión marital de hecho }, negocio: { union_dos_anos: "false", pareja_otro_afectado: "true" } }

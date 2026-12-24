@@ -1,0 +1,64 @@
+PENDIENTES
+- bloquea: Falta: estado civil (CC-51234567).
+- bloquea: Falta: domicilio (CC-51234567).
+- bloquea: Falta: órgano que tomó la decisión (CC-51234567).
+- bloquea: Falta: fecha de la reunión (CC-51234567).
+- bloquea: Falta: número del acta de la decisión (CC-51234567).
+- bloquea: Falta: artículos reformados, como quedan después de la reforma.
+- bloquea: Falta: qué pasa con el capital de la sociedad.
+- bloquea: Falta: está la copia del acta, autorizada por el secretario o por un representante de la sociedad (CC-51234567).
+- bloquea: Falta: votos a favor de la decisión, sobre el total de la sociedad (CC-51234567).
+- bloquea: Falta: documento de identidad (CC-51234567).
+- bloquea: Es una persona natural y aquí va una sociedad. Cámbiala (CC-51234567).
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** REFORMA DE SOCIEDAD. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+SOCIEDAD QUE SE REFORMA: **[PENDIENTE: Nombre]**, cédula de ciudadanía número 51.234.567
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **[PENDIENTE: Nombre]**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 51.234.567 y obra en nombre propio. En este instrumento se denomina **LA SOCIEDAD QUE SE REFORMA**.
+
+**REFORMA DE SOCIEDAD**
+
+PRIMERA. **EXISTENCIA Y REPRESENTACIÓN:** La constitución de **[PENDIENTE: Nombre]** y las reformas anteriores de sus estatutos constan en el certificado de existencia y representación legal que se protocoliza con este instrumento.
+
+SEGUNDA. **DECISIÓN DE LA SOCIEDAD:** La [PENDIENTE: Órgano que tomó la decisión] de **[PENDIENTE: Nombre]** aprobó la reforma de los estatutos que contiene este instrumento, en la reunión del [PENDIENTE: Fecha de la reunión], según el acta número [PENDIENTE: Número del acta de la decisión]. La copia del acta, autorizada por el secretario o por un representante de la sociedad, se protocoliza con este instrumento.
+
+TERCERA. **REFORMA:** LA SOCIEDAD QUE SE REFORMA eleva a escritura pública la reforma aprobada. Los artículos reformados de sus estatutos quedan así:
+
+[PENDIENTE: Artículos reformados, como quedan después de la reforma]
+
+Los demás artículos de los estatutos no cambian.
+
+CUARTA. **REGISTRO MERCANTIL:** Una copia de esta escritura debe inscribirse en el registro mercantil de la cámara de comercio con jurisdicción en [PENDIENTE: Domicilio], domicilio de **[PENDIENTE: Nombre]**, y en las cámaras de los lugares donde tenga sucursales. Antes de esa inscripción la reforma no produce efectos frente a terceros.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, los datos de la sociedad y los demás datos, y que deben inscribirla en el registro mercantil, en la cámara de comercio del domicilio social.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**[PENDIENTE: Nombre]**
+
+cédula de ciudadanía número 51.234.567
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

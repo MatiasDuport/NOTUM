@@ -1,0 +1,7 @@
+---
+titulo: PERSONAS CON DERECHO
+fuente: "Decreto 902 de 1988, art. 2 (Decreto 1729 de 1989, art. 2); Código Civil, art. 1298 (2026-12-23)"
+---
+{% for persona in papeles.adjudicatario %}**{{ persona.nombre | mayusculas }}** interviene como {{ persona.interes_sucesion }}{% unless persona.interes_sucesion contains "sobreviviente" or persona.interes_sucesion contains "legatari" %} y acepta la herencia {{ persona.aceptacion_herencia }}{% endunless %}. {% endfor %}
+
+LA PARTE ADJUDICATARIA afirmó con la solicitud, bajo juramento, que no conoce otros interesados con igual o mejor derecho, ni más legatarios o acreedores que los relacionados en ella.

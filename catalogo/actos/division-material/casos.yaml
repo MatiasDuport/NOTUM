@@ -1,0 +1,60 @@
+simple:
+  actos: [division-material]
+  expediente: 51
+  sin: &venta [identidad, promesa-compraventa, predial, paz-y-salvo-municipal, consulta-redam]
+  documentos:
+    - &cedula { tipo: identidad, entidades: { persona p1: { numero: cc-1068880487, nombre: OSCAR BARRERA CÁRDENAS } } }
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de subdivisión urbana, licencia_numero: 68001-1-26-0101, licencia_fecha: "2026-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: "2027-03-25" } } }
+    - &planos { tipo: planos, entidades: { inmueble i1: { matricula: 300-5126799 } } }
+  datos:
+    division-material.propietario: { estado_civil: divorciado, domicilio: BUCARAMANGA }
+    division-material.inmueble: &predio { rural: "false", linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2; POR EL SUR, EN 6 METROS, CON LA CALLE 97" }
+    negocio: &lotes
+      numero_lotes: "2"
+      lotes: |-
+        LOTE 1. Dirección: KR 49 # 97 - 2 LOTE 1. Área: 57,18 M2. Linderos: por el norte, en 6 metros, con el lote 2 de propiedad vecina; por el sur, en 6 metros, con el lote 2 de esta división.
+        LOTE 2. Dirección: KR 49 # 97 - 2 LOTE 2. Área: 57,18 M2. Linderos: por el norte, en 6 metros, con el lote 1 de esta división; por el sur, en 6 metros, con la calle 97.
+varios-propietarios-en-predio-rural:
+  actos: [division-material]
+  expediente: 41
+  sin: *venta
+  documentos:
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de subdivisión rural, licencia_numero: 11001-1-26-0404, licencia_fecha: "2026-05-04", licencia_autoridad: CURADURÍA URBANA 1 DE BOGOTÁ D.C., licencia_vence: "2027-05-19" } } }
+  datos:
+    division-material.propietario: { estado_civil: soltero, domicilio: BOGOTÁ D.C. }
+    division-material.inmueble: { rural: "true", linderos: "POR EL NORTE, CON EL PREDIO EL ROBLE; POR EL SUR, CON EL CAMINO VEREDAL" }
+    negocio: { numero_lotes: "3", lotes: "LOTE 1, LOTE 2 Y LOTE 3, de 25 M2 cada uno.", lotes_titularidad: "De todos los propietarios, en las mismas proporciones", unidad_agricola: Su fin principal no es la explotación agrícola, fin_no_agricola: vivienda campestre }
+faltan-documentos: { actos: [division-material], expediente: 51, sin: *venta }
+licencia-vencida-y-un-lote:
+  actos: [division-material]
+  expediente: 51
+  sin: *venta
+  documentos:
+    - *cedula
+    - *planos
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de subdivisión urbana, licencia_numero: 68001-1-24-0101, licencia_fecha: "2024-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: "2025-03-25" } } }
+  datos:
+    division-material.propietario: { estado_civil: divorciado, domicilio: BUCARAMANGA }
+    division-material.inmueble: *predio
+    negocio: { numero_lotes: "1", lotes: "LOTE 1. Área: 114,36 M2. Linderos: los del inmueble." }
+reparto-y-tamano-no-permitidos:
+  actos: [division-material]
+  expediente: 41
+  sin: *venta
+  documentos:
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de construcción en la modalidad de ampliación, licencia_numero: 11001-1-26-0505, licencia_fecha: "2026-05-04", licencia_autoridad: CURADURÍA URBANA 1 DE BOGOTÁ D.C., licencia_vence: null } } }
+  datos:
+    division-material.inmueble: { rural: "true" }
+    negocio: { lotes_titularidad: Se reparten entre los propietarios, unidad_agricola: Ninguna de las anteriores }
+licencia-de-reloteo:
+  actos: [division-material]
+  expediente: 51
+  sin: *venta
+  documentos:
+    - *cedula
+    - *planos
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de reloteo, licencia_numero: 68001-1-26-0606, licencia_fecha: "2026-05-04", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: "2027-05-19" } } }
+  datos:
+    division-material.propietario: { estado_civil: divorciado, domicilio: BUCARAMANGA }
+    division-material.inmueble: *predio
+    negocio: *lotes

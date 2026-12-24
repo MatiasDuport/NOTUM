@@ -1,0 +1,8 @@
+# La venta con reserva está en ../reserva-usufructo/casos.yaml.
+simple: # el usufructo ya es de otra persona
+  actos: [nuda-propiedad]
+  expediente: 16
+  datos: { nuda-propiedad.inmueble: { usufructuarios: "persona:ce-966948", titulo_usufructo: "titulo:3068-2005-09-13" } }
+sin-reserva: { actos: [nuda-propiedad], expediente: 36 }
+compradores-que-la-afectan: { actos: [nuda-propiedad], expediente: 51, datos: { negocio: { vivienda_familiar: Queda afectado } } }
+faltan-datos: { actos: [nuda-propiedad], expediente: 16, sin: [certificado-tradicion, predial, paz-y-salvo-municipal, consulta-redam] }

@@ -69,14 +69,21 @@ negocio.precio: { nombre: Precio, tipo: dinero, pide: "precio total de esta vent
 negocio.forma_pago: { nombre: Forma de pago, tipo: texto, pide: "el texto que dice cómo y cuándo se paga el precio, sin la cláusula de arras" }
 negocio.credito_banco: { nombre: Entidad que presta, tipo: persona, pide: "la entidad que presta" }
 negocio.credito_valor: { nombre: Valor del crédito, tipo: dinero, pide: "valor del crédito aprobado" }
+negocio.credito_condiciones: { nombre: "Origen, plazo, intereses y forma de pago de la deuda", tipo: literal } # solo en la hipoteca de cuantía determinada: se insertan tal cual
+negocio.deuda_de_hipotecante: { nombre: Todas las personas que hipotecan son deudoras, tipo: booleano } # Código Civil, art. 2439: también se hipoteca por una deuda ajena
 
 # Los escribe una persona: ningún documento los trae
 negocio.vivienda_familiar: { nombre: Afectación a vivienda familiar del inmueble que se compra, tipo: texto, opciones: [Queda afectado, Los cónyuges o compañeros acuerdan no afectarlo, No se destina a la vivienda de la familia, Ya tienen otro inmueble afectado, "No procede: se compra en común con otra persona", "No procede: es un lote"] } # Ley 258 de 1996, arts. 1 y 6; Instrucción SNR 01-46 de 2001
 negocio.inmueble_afectado: { nombre: Inmueble que queda afectado a vivienda familiar, tipo: inmueble } # solo si se compran varios
 negocio.otro_inmueble_afectado: { nombre: Quien compra tiene otro inmueble afectado a vivienda familiar, tipo: booleano } # Ley 258 de 1996, art. 6
+negocio.pareja_otro_afectado: { nombre: La pareja tiene otro inmueble afectado a vivienda familiar, tipo: booleano } # al afectar uno que ya es suyo: Ley 258 de 1996, arts. 1 y 6
+negocio.union_dos_anos: { nombre: La unión marital de hecho lleva dos años o más, tipo: booleano } # Ley 258 de 1996, art. 12
 negocio.interes_social: { nombre: Es vivienda de interés social, tipo: booleano } # Ley 9 de 1989, art. 60
 negocio.razon_cancelacion: { nombre: Razón para cancelar el patrimonio de familia, tipo: texto } # Decreto 19 de 2012, art. 88, lit. c
 negocio.autorizacion_judicial: { nombre: "Decisión del juez de familia que nombra curador y autoriza cancelar (juzgado, número y fecha)", tipo: texto } # solo con hijos menores: Consejo de Estado, concepto 2151 de 2013
+negocio.defensor_familia: { nombre: Respuesta del Defensor de Familia, tipo: texto, opciones: [Aceptó la cancelación, No se pronunció dentro del plazo, La negó o la condicionó] } # solo con hijos menores: Decreto 19 de 2012, art. 87
+negocio.hipoteca_ampliacion: { nombre: Suma en que se amplía la hipoteca, tipo: dinero } # lo que se agrega, no el total
+negocio.hipoteca_liberada: { nombre: Valor de la garantía que corresponde a lo que se libera, tipo: dinero } # cancelación parcial; en propiedad horizontal, según el coeficiente: Decreto 1069 de 2015, art. 2.2.6.13.2.6.5
 negocio.clausulas_banco: { nombre: Cláusulas que exige el banco, tipo: literal, si_falta: null } # se insertan tal cual
 
 # Poderes y apoyos: también los escribe una persona
@@ -119,6 +126,113 @@ negocio.decisiones_anticipadas: { nombre: Decisiones anticipadas, tipo: literal 
 negocio.voluntad_perenne: { nombre: La directiva vale aunque después el titular diga lo contrario (voluntad perenne), tipo: booleano } # Ley 1996 de 2019, art. 28
 negocio.directiva_salud: { nombre: La directiva incluye decisiones de salud, tipo: booleano }
 negocio.historia_clinica: { nombre: El titular pide incorporar la directiva a su historia clínica, tipo: booleano } # Ley 1996 de 2019, art. 30
+# Actos sobre el predio y propiedad horizontal
+inmueble.rural: { nombre: Es un predio rural, tipo: booleano } # Ley 160 de 1994, art. 44
+negocio.licencia_clase: { nombre: Clase de licencia o acto urbanístico, tipo: texto, pide: "clase y modalidad con las palabras del documento, como licencia de construcción en la modalidad de obra nueva, licencia de subdivisión urbana o acto de reconocimiento de una edificación" }
+negocio.licencia_numero: { nombre: Número de la licencia, tipo: texto, pide: "número de la licencia o de la resolución que la concede, no el de su radicación" }
+negocio.licencia_fecha: { nombre: Fecha de la licencia, tipo: fecha, pide: "fecha en que se expidió la licencia" }
+negocio.licencia_autoridad: { nombre: Autoridad que expidió la licencia, tipo: texto, pide: "curaduría u oficina que la expidió, con su ciudad" }
+negocio.licencia_vence: { nombre: Fecha hasta la que está vigente la licencia, tipo: fecha, pide: "fecha hasta la que está vigente, solo si el documento la dice" }
+negocio.numero_lotes: { nombre: Número de lotes que resultan, tipo: entero } # al segregar, sin contar la parte restante
+negocio.lotes: { nombre: "Descripción de cada lote: nombre o nomenclatura, área y linderos", tipo: literal } # Decreto 1069 de 2015, art. 2.2.6.1.2.1.11
+negocio.lotes_titularidad: { nombre: De quién quedan los lotes, tipo: texto, opciones: ["De todos los propietarios, en las mismas proporciones", Se reparten entre los propietarios] }
+negocio.unidad_agricola: { nombre: Tamaño de los predios rurales que resultan, tipo: texto, opciones: [Todos igualan o superan la Unidad Agrícola Familiar, Su fin principal no es la explotación agrícola, "Son Unidades Agrícolas Familiares por sus condiciones especiales, según el proyecto general de fraccionamiento", Ninguna de las anteriores] } # Ley 160 de 1994, arts. 44 y 45
+negocio.fin_no_agricola: { nombre: Fin principal de los predios que resultan, tipo: texto } # Ley 160 de 1994, art. 45, lit. b
+negocio.restante_area: { nombre: Área de la parte restante, tipo: texto }
+negocio.restante_linderos: { nombre: Linderos de la parte restante, tipo: texto }
+negocio.englobe_contiguos: { nombre: Los inmuebles son contiguos y forman un solo terreno, tipo: booleano }
+negocio.englobe_nombre: { nombre: Nombre o nomenclatura del predio englobado, tipo: texto }
+negocio.englobe_area: { nombre: Área del predio englobado, tipo: texto }
+negocio.englobe_linderos: { nombre: Linderos del predio englobado, tipo: texto }
+negocio.urbanizacion_nombre: { nombre: Nombre de la urbanización o parcelación, tipo: texto }
+negocio.cesiones: { nombre: "Áreas de cesión pública: ubicación, área y linderos de cada una", tipo: literal } # Decreto 1077 de 2015, art. 2.2.6.1.4.6
+negocio.construccion_descripcion: { nombre: "Descripción de la construcción: pisos, dependencias y materiales", tipo: literal }
+negocio.construccion_area: { nombre: Área construida, tipo: texto }
+negocio.construccion_valor: { nombre: "Valor de la construcción, sin el terreno", tipo: dinero }
+negocio.ph_nombre: { nombre: Nombre del edificio o conjunto, tipo: texto } # Ley 675 de 2001, art. 5, num. 2
+negocio.ph_unidades: { nombre: "Unidades privadas: nomenclatura, área y linderos de cada una", tipo: literal } # Ley 675 de 2001, art. 5, num. 4
+negocio.ph_reglamento: { nombre: "Texto del reglamento: bienes comunes, coeficientes, destinación, construcción y administración", tipo: literal } # Ley 675 de 2001, art. 5, nums. 5 a 8
+negocio.copropiedad: { nombre: Persona jurídica de la propiedad horizontal, tipo: persona, pide: "la persona jurídica del edificio o conjunto cuya asamblea se reunió" }
+negocio.asamblea_acta: { nombre: Número del acta de asamblea, tipo: texto, pide: "número del acta" }
+negocio.asamblea_fecha: { nombre: Fecha de la asamblea, tipo: fecha, pide: "fecha de la reunión, no la de la firma del acta" }
+negocio.asamblea_clase: { nombre: Clase de reunión de la asamblea, tipo: texto, pide: "clase de reunión: ordinaria, extraordinaria, de segunda convocatoria o no presencial" }
+negocio.asamblea_mayoria: { nombre: Votos con los que se aprobó, tipo: texto, opciones: [Al menos el 70 % de los coeficientes de todo el edificio o conjunto, Menos del 70 %] } # Ley 675 de 2001, art. 46
+negocio.reforma_adiciona: { nombre: "La reforma adiciona unidades privadas o una etapa, o desafecta un bien común", tipo: booleano } # Ley 675 de 2001, arts. 6, 7, 20 y 21
+negocio.extincion_total: { nombre: Se extingue toda la propiedad horizontal, tipo: booleano } # Ley 675 de 2001, art. 10
+negocio.extincion_causa: { nombre: Causa de la extinción, tipo: texto, opciones: [Decisión unánime de los propietarios, "Destrucción o deterioro de al menos el 75 % de la edificación, sin decisión de reconstruirla", Orden judicial o administrativa] } # Ley 675 de 2001, art. 9
+negocio.extincion_acreedores: { nombre: Acreedores con garantía real, tipo: texto, opciones: [No hay, Todos aceptaron por escrito la extinción, Falta la aceptación de alguno] } # Ley 675 de 2001, art. 9, num. 2
+# Patrimonio de familia voluntario: Decreto 1069 de 2015, arts. 2.2.6.9.1 a 2.2.6.9.6
+negocio.patrimonio_beneficiarios: { nombre: "Beneficiarios: nombre, documento, domicilio, estado civil y parentesco con quien constituye", tipo: literal }
+negocio.patrimonio_otro: { nombre: Quien constituye tiene vigente otro patrimonio de familia, tipo: booleano }
+negocio.patrimonio_acreedores: { nombre: Quien constituye tiene acreedores que pueden verse afectados, tipo: booleano }
+negocio.edicto_fijado: { nombre: Fecha en que se fijó el edicto, tipo: fecha }
+negocio.edicto_desfijado: { nombre: Fecha en que se desfijó el edicto, tipo: fecha }
+negocio.edicto_periodico: { nombre: Periódico en que se publicó el edicto, tipo: texto }
+negocio.edicto_publicado: { nombre: Fecha de la publicación del edicto, tipo: fecha }
+negocio.patrimonio_oposicion: { nombre: Resultado del edicto, tipo: texto, opciones: [Nadie se opuso, Un acreedor se opuso y luego dio su consentimiento, Un acreedor se opuso y no aceptó] }
+
+# Aclaración: Decreto 960 de 1970, arts. 102 a 104
+negocio.aclaracion_escritura: { nombre: Escritura que se aclara, tipo: titulo }
+negocio.aclaracion_error: { nombre: Qué error tiene la escritura, tipo: texto, opciones: ["Nomenclatura, descripción, código catastral, título citado o nombre, y se ve en los documentos", "Linderos o área mal transcritos, y se ve en los documentos", "Otro error, o uno que no se ve en los documentos", Se equivocaron de inmueble] } # decide quién firma
+negocio.aclaracion_firman_todos: { nombre: Firman todas las personas que otorgaron la escritura que se aclara, tipo: booleano } # solo si el error no se ve en los documentos
+negocio.aclaracion_dice: { nombre: "Lo que dice la escritura, tal como está", tipo: literal }
+negocio.aclaracion_correcto: { nombre: Lo que debe decir, tipo: literal }
+negocio.aclaracion_soporte: { nombre: Documentos que muestran el error, tipo: texto } # recibo, título anterior, documento de identidad…: se protocolizan
+
+# Actualización de nomenclatura: el cambio lo hace la autoridad catastral, no las partes
+negocio.nomenclatura_nueva: { nombre: Dirección nueva del inmueble, tipo: texto }
+negocio.nomenclatura_soporte: { nombre: "Certificado que trae la dirección nueva: quién lo expidió, número y fecha", tipo: texto }
+
+# Resciliación de una compraventa: Código Civil, arts. 1602 y 1625
+negocio.resciliacion_vendedores: { nombre: Quienes vendieron en la escritura que se deja sin efecto, tipo: persona, multiple: true }
+negocio.resciliacion_precio: { nombre: Precio de la compraventa que se deja sin efecto, tipo: dinero }
+negocio.resciliacion_restituciones: { nombre: Cómo se devuelven el precio y el inmueble, tipo: literal }
+
+# Ratificación: Código Civil, arts. 1742, 1752 a 1756, 1874 y 2186
+negocio.ratificacion_escritura: { nombre: Escritura que contiene el contrato que se ratifica, tipo: titulo }
+negocio.ratificacion_otorgantes: { nombre: Quienes ratifican, tipo: persona, multiple: true }
+negocio.ratificacion_contrato: { nombre: Qué contrato se ratifica y entre quiénes se hizo, tipo: texto } # la compraventa de… a…
+negocio.ratificacion_motivo: { nombre: Por qué se ratifica, tipo: texto, opciones: [Alguien obró en su nombre sin poder o más allá del poder, Se vendió un inmueble suyo sin que interviniera, El contrato tiene un vicio que se puede sanear, El objeto o la causa del contrato son ilícitos] }
+negocio.ratificacion_vicio: { nombre: Vicio que se sanea, tipo: texto }
+# Derechos sobre un inmueble ajeno: usufructo, uso, habitación, servidumbre, leasing, comodato, arrendamiento y fiducia. Los escribe una persona
+negocio.otra_parte: { nombre: Quienes reciben el derecho o el inmueble, tipo: persona, multiple: true } # la contraparte del dueño; cada acto la llama por su papel
+negocio.valor_acto: { nombre: Valor que las partes dan al acto, tipo: dinero } # Decreto 960 de 1970, art. 34
+negocio.contraprestacion: { nombre: Qué se paga por el derecho, tipo: texto, opciones: [No se paga nada, Se paga un precio] }
+negocio.supera_insinuacion: { nombre: El derecho que se da gratis vale más de 50 salarios mínimos mensuales, tipo: booleano } # Código Civil, art. 1458
+negocio.duracion_derecho: { nombre: Hasta cuándo dura el derecho, tipo: texto, opciones: [Por toda la vida de quien lo recibe, Hasta una fecha] } # Código Civil, art. 829
+negocio.fecha_terminacion: { nombre: Fecha en que termina, tipo: fecha }
+negocio.parte_del_que_falte: { nombre: "Si falta uno de los titulares, qué pasa con su parte", tipo: texto, opciones: [Acrece a los demás titulares, Vuelve a la propiedad] } # Código Civil, art. 839
+negocio.exonera_caucion: { nombre: Se exonera de prestar caución a quien recibe el usufructo, tipo: booleano } # Código Civil, art. 834
+negocio.otras_estipulaciones: { nombre: Otras estipulaciones de las partes, tipo: literal, si_falta: null }
+inmueble.usufructuarios: { nombre: Quienes tienen el usufructo, tipo: persona, multiple: true } # el certificado solo dice si lo hay
+inmueble.titulo_usufructo: { nombre: Título que constituyó el usufructo, tipo: titulo }
+negocio.calidad_adquirente: { nombre: En qué calidad adquiere, tipo: texto, opciones: [Como locataria del contrato, "Como cesionaria de la opción, aceptada por la entidad"] } # Decreto 2555 de 2010, art. 2.28.1.2.1
+negocio.contrato_leasing: { nombre: Número y fecha del contrato de leasing, tipo: texto }
+negocio.leasing_familiar: { nombre: El leasing es para la vivienda de la familia, tipo: booleano } # Decreto 2555 de 2010, arts. 2.28.1.1.2 y 2.28.1.1.3
+negocio.contrato_fiducia: { nombre: Número y fecha del contrato de fiducia, tipo: texto }
+negocio.patrimonio_autonomo: { nombre: Nombre del patrimonio autónomo, tipo: texto }
+negocio.beneficiarios: { nombre: Beneficiarios o fideicomisarios, tipo: persona, multiple: true }
+negocio.finalidad: { nombre: Finalidad de la fiducia, tipo: texto } # Código de Comercio, art. 1226
+negocio.instrucciones: { nombre: Instrucciones y facultades de la fiduciaria, tipo: literal } # Código de Comercio, arts. 1226 y 1234
+negocio.duracion_fiducia: { nombre: Duración de la fiducia, tipo: texto }
+negocio.remuneracion: { nombre: Remuneración de la fiduciaria, tipo: texto } # Código de Comercio, art. 1237
+negocio.causa_restitucion: { nombre: Motivo de la restitución, tipo: texto } # Código de Comercio, art. 1240
+negocio.destino: { nombre: Destino del inmueble arrendado, tipo: texto, opciones: [Vivienda urbana, Comercio, Otro uso] } # Ley 820 de 2003, arts. 2 y 3; Código de Comercio, art. 518
+negocio.canon: { nombre: Canon mensual, tipo: dinero }
+negocio.forma_pago_canon: { nombre: Cuándo y cómo se paga el canon, tipo: texto }
+negocio.fecha_inicio: { nombre: Fecha en que empieza, tipo: fecha }
+negocio.meses: { nombre: Meses que dura el arrendamiento, tipo: entero }
+negocio.servicios: { nombre: "Quién paga los servicios públicos y qué usos conexos o adicionales se incluyen", tipo: texto } # Ley 820 de 2003, art. 3
+negocio.uso_permitido: { nombre: Uso permitido del inmueble prestado, tipo: texto } # Código Civil, art. 2202
+negocio.derecho_personal: { nombre: Derecho que se constituye, tipo: texto, opciones: [Uso, Habitación] } # Código Civil, art. 870
+negocio.clase_servidumbre: { nombre: Clase de servidumbre, tipo: texto, opciones: [Tránsito, Acueducto, Aguas negras] }
+negocio.predio_sirviente: { nombre: Predio que soporta la servidumbre, tipo: inmueble } # Código Civil, art. 879
+negocio.predio_dominante: { nombre: Predio que se beneficia de la servidumbre, tipo: inmueble }
+negocio.trazado: { nombre: "Recorrido, ancho y largo de la servidumbre", tipo: literal }
+negocio.conserva_propiedad: { nombre: Quien constituye el fideicomiso conserva la propiedad hasta la restitución, tipo: booleano } # Código Civil, art. 807
+negocio.condicion: { nombre: Condición que hace pasar la propiedad al fideicomisario, tipo: texto } # Código Civil, art. 794
+negocio.condicion_incierta: { nombre: "La condición es un hecho futuro que puede ocurrir o no (la sola muerte de una persona no lo es)", tipo: booleano } # Código Civil, arts. 794 y 801
+negocio.sustitutos: { nombre: Fideicomisarios sustitutos, tipo: persona, multiple: true, si_falta: null } # Código Civil, arts. 803 y 804
 
 # Comprobantes fiscales: Decreto 960 de 1970, art. 44
 inmueble.predial_numero: { nombre: Número del recibo predial, tipo: texto, pide: "número del recibo, factura o declaración del impuesto predial" }
@@ -139,3 +253,179 @@ inmueble.administracion_paz_y_salvo: { nombre: Fecha hasta la que cubre el paz y
 
 inmueble.autorizacion_embargo: { nombre: Autorización para vender con embargo, tipo: texto, pide: "despacho que autoriza la venta y fecha de la autorización" } # autorización para vender con embargo: despacho y fecha
 persona.redam_consulta: { nombre: Fecha de la consulta REDAM, tipo: fecha, pide: "fecha en que se hizo la consulta; nunca su resultado" } # solo la fecha; su resultado no se extrae
+
+# Sociedades: Código de Comercio, Ley 222 de 1995. Los escribe una persona
+negocio.socios: { nombre: Socios que constituyen la sociedad, tipo: persona, multiple: true }
+negocio.sociedad_tipo: { nombre: "Clase de sociedad que resulta (una S.A.S. se hace en documento privado, no aquí)", tipo: texto, opciones: [sociedad de responsabilidad limitada, sociedad anónima, sociedad en comandita simple, sociedad en comandita por acciones, sociedad colectiva] } # Código de Comercio, art. 110; Ley 1258 de 2008, arts. 5 y 31
+negocio.sociedad_nombre: { nombre: "Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)", tipo: texto } # Código de Comercio, arts. 303, 324, 357 y 373
+negocio.sociedad_domicilio: { nombre: Domicilio principal de la sociedad que resulta, tipo: texto }
+negocio.capital: { nombre: "Capital social; en una sociedad por acciones, el autorizado", tipo: dinero } # Decreto 1069 de 2015, art. 2.2.6.13.2.3.1
+negocio.capital_suscrito: { nombre: Capital suscrito de la sociedad por acciones, tipo: dinero } # Código de Comercio, arts. 345 y 376
+negocio.capital_resultante: { nombre: "Capital de la sociedad absorbente o transformada, después del acto; en una por acciones, el suscrito", tipo: dinero } # Decreto 1069 de 2015, art. 2.2.6.13.2.3.1, lit. c
+negocio.estatutos: { nombre: Estatutos completos, tipo: literal } # se insertan tal cual
+negocio.transfiere_inmuebles: { nombre: Con este acto se transfieren inmuebles o derechos sobre ellos, tipo: booleano } # Código de Comercio, arts. 111 y 178; Ley 222 de 1995, art. 9
+persona.nacionalidad: { nombre: "Nacionalidad, en femenino: colombiana, española", tipo: texto } # Código de Comercio, art. 110, num. 1; Decreto 2668 de 1988, art. 6
+persona.origen_legal: { nombre: "Ley, decreto, escritura o documento que le dio existencia", tipo: texto } # de un socio persona jurídica (Código de Comercio, art. 110, num. 1)
+negocio.sociedad: { nombre: "Sociedad que se reforma, se transforma, absorbe o se escinde, o cuyas cuotas se ceden", tipo: persona }
+persona.acta_organo: { nombre: Órgano que tomó la decisión, tipo: texto, opciones: [junta de socios, asamblea de accionistas] }
+persona.acta_numero: { nombre: Número del acta de la decisión, tipo: numero }
+persona.acta_fecha: { nombre: Fecha de la reunión, tipo: fecha }
+persona.acta_copia: { nombre: "Está la copia del acta, autorizada por el secretario o por un representante de la sociedad", tipo: booleano } # Código de Comercio, art. 189
+persona.votos_reforma: { nombre: "Votos a favor de la decisión, sobre el total de la sociedad", tipo: texto, opciones: [Todos los socios o accionistas, "Varios que suman el 70 % o más, sin ser todos", "Menos del 70 %, o uno solo"] } # Código de Comercio, arts. 168 y 360; Ley 1258 de 2008, art. 31
+persona.en_liquidacion: { nombre: "El certificado muestra que está disuelta y quién es su liquidador", tipo: booleano } # Código de Comercio, arts. 222 y 228
+persona.autorizacion_vigilancia: { nombre: Autorización de la entidad que vigila a la sociedad, tipo: texto, opciones: [No requiere autorización previa, Se protocoliza la autorización, Falta la autorización] } # Ley 222 de 1995, art. 84, num. 7; Código de Comercio, art. 145
+negocio.reforma_texto: { nombre: "Artículos reformados, como quedan después de la reforma", tipo: literal } # se insertan tal cual
+negocio.cambian_estatutos: { nombre: La fusión o la escisión reforma los estatutos de una sociedad que ya existe, tipo: booleano } # Ley 222 de 1995, art. 8
+negocio.estatutos_reformados: { nombre: "Artículos de los estatutos que se reforman, como quedan; si son varias sociedades, di de cuál es cada uno", tipo: literal } # se insertan tal cual (Ley 222 de 1995, art. 8)
+negocio.capital_reforma: { nombre: Qué pasa con el capital de la sociedad, tipo: texto, opciones: [No cambia, Aumenta, Disminuye] }
+negocio.aumento_capital: { nombre: En cuánto aumenta el capital, tipo: dinero, si_falta: null } # solo si aumenta
+negocio.aumento_pagado: { nombre: El aumento del capital ya está pagado en su totalidad, tipo: booleano } # Código de Comercio, art. 354
+negocio.cedentes: { nombre: Quienes ceden las cuotas, tipo: persona, multiple: true }
+negocio.cesionarios: { nombre: Quienes reciben las cuotas, tipo: persona, multiple: true }
+persona.cuotas_cesion: { nombre: Número de cuotas que cede o recibe en esta cesión, tipo: numero }
+negocio.cuotas_libres: { nombre: "Las cuotas que se ceden están libres de embargos, prendas y demás gravámenes", tipo: booleano } # Código de Comercio, art. 361
+negocio.cesion_preferencia: { nombre: Derecho de los demás socios a comprar primero, tipo: texto, opciones: [Se les ofrecieron las cuotas y ninguno las quiso, Quienes reciben las cuotas son los socios que aceptaron la oferta, Los estatutos excluyen ese derecho, Falta ofrecerles las cuotas] } # Código de Comercio, arts. 363 y 367
+negocio.capital_distribucion: { nombre: Capital después de este acto y cómo queda repartido, tipo: literal } # se inserta tal cual
+negocio.balance_listo: { nombre: "Están el balance o los estados financieros que sirven de base, certificados y aprobados; en una escisión, con su dictamen; en una liquidación, con el pasivo y la firma del contador", tipo: booleano } # Código de Comercio, arts. 170 y 177; Ley 222 de 1995, art. 4; Decreto 1069 de 2015, art. 2.2.6.13.2.3.1, lit. f
+negocio.balance_fecha: { nombre: Fecha de corte del balance o de los estados financieros, tipo: fecha }
+negocio.balance_texto: { nombre: Balance general que sirve de base para la transformación, tipo: literal } # se inserta tal cual (Código de Comercio, art. 170)
+negocio.adjudicatarios: { nombre: Quienes reciben los inmuebles de la sociedad liquidada, tipo: persona, multiple: true }
+negocio.valor_adjudicado: { nombre: Valor por el que se adjudican los inmuebles, tipo: dinero }
+negocio.adjudicacion_texto: { nombre: "Parte del acta que adjudica los inmuebles: a quién, en qué proporción y por qué valor", tipo: literal } # se inserta tal cual (Código de Comercio, art. 247)
+negocio.pasivo_externo: { nombre: Deudas de la sociedad con terceros, tipo: texto, opciones: [Están pagadas, No hay, Quedan deudas y solo se adjudica lo que excede del doble de ellas, Quedan deudas sin cubrir] } # Código de Comercio, art. 241
+negocio.absorbidas: { nombre: Sociedades absorbidas, tipo: persona, multiple: true }
+negocio.patrimonio_valor: { nombre: Valor del patrimonio que pasa a la otra sociedad, tipo: dinero }
+negocio.aviso: { nombre: "Avisos del acuerdo: cada diario y su fecha (en una escisión, uno nacional y uno del domicilio de cada sociedad)", tipo: texto } # Código de Comercio, art. 174; Ley 222 de 1995, art. 5
+negocio.acreedores_comunicados: { nombre: "Además del aviso, el acuerdo se comunicó a los acreedores de cada sociedad", tipo: booleano } # Ley 222 de 1995, arts. 5 y 11
+negocio.acreedores: { nombre: "Acreedores: qué pasó en los treinta días hábiles siguientes al último aviso", tipo: texto, opciones: [Vencieron y nadie pidió garantías, Se dieron las garantías que pidieron, "En una escisión, los activos son al menos el doble de las deudas externas", No han vencido o hay garantías pendientes] } # Código de Comercio, art. 175; Ley 222 de 1995, art. 6
+negocio.permiso_competencia: { nombre: Permiso de la autoridad de competencia, tipo: texto, opciones: [No se requiere, Se protocoliza el permiso, Falta el permiso] } # Código de Comercio, art. 177, num. 1
+negocio.escision_beneficiaria: { nombre: Quién recibe el patrimonio que se escinde, tipo: texto, opciones: [Una sociedad nueva, Una sociedad que ya existe, Varias sociedades] } # Ley 222 de 1995, art. 3
+persona.beneficiaria: { nombre: Sociedad que recibe el patrimonio que se escinde, tipo: persona }
+negocio.escision_patrimonio: { nombre: "Bienes, derechos y deudas que pasan a la sociedad beneficiaria, con sus valores", tipo: literal } # se inserta tal cual (Ley 222 de 1995, art. 4)
+# Venta de cuota
+persona.cuota_vendida: { nombre: "Cuota que vende, sobre todo el inmueble (en letras y cifras)", tipo: texto } # Código Civil, art. 1868; la cuantía de registro se liquida sobre ella
+persona.cuota_adquirida: { nombre: "Cuota que adquiere, sobre todo el inmueble (en letras y cifras)", tipo: texto } # solo si compran varios
+negocio.completa_dominio: { nombre: "Con esta compra, quien compra queda dueño de todo el inmueble", tipo: booleano } # Ley 258 de 1996, art. 1: solo se afecta lo adquirido en su totalidad
+
+# Transferencias que no son venta
+negocio.valor_transferencia: { nombre: Valor que las partes le dan a lo que se transfiere, tipo: dinero } # Decreto 960 de 1970, art. 34; en la donación, el comercial
+negocio.donacion_condicionada: { nombre: "La donación tiene plazo, condición, carga o reserva de usufructo, o abarca todos los bienes de quien dona o una cuota de ellos", tipo: booleano } # Código Civil, arts. 1460 a 1465
+negocio.salario_minimo: { nombre: Salario mínimo mensual vigente, tipo: dinero } # cambia cada año; Código Civil, art. 1458: la donación de más de 50 requiere insinuación; Ley 70 de 1931, art. 4: el patrimonio de familia no pasa de 250
+negocio.donante_en_circulo: { nombre: "El domicilio de quien dona, o el asiento principal de sus negocios si tiene varios, está en el círculo de esta notaría", tipo: booleano } # Decreto 1712 de 1989, art. 2
+negocio.prueba_valor: { nombre: "Prueba del valor comercial: documento, quién lo hizo y fecha", tipo: texto } # Decreto 1712 de 1989, art. 3
+negocio.prueba_subsistencia: { nombre: Prueba de que quien dona conserva lo necesario para vivir, tipo: texto } # Decreto 1712 de 1989, art. 3
+
+# Dación en pago
+negocio.deuda: { nombre: "Obligación que se paga: qué documento la contiene, su fecha y su concepto", tipo: texto }
+negocio.deuda_valor: { nombre: "Valor de la obligación hoy, con sus intereses", tipo: dinero }
+negocio.dacion_alcance: { nombre: Qué parte de la obligación queda pagada, tipo: texto, opciones: [Toda la obligación, Solo hasta el valor de lo que se transfiere] }
+
+# Venta parcial: la parte que se segrega y lo que queda (Ley 1579 de 2012, art. 16, par. 1)
+negocio.parte_nombre: { nombre: "Cómo se identifica la parte que se vende: lote, nombre o nomenclatura", tipo: texto }
+negocio.parte_area: { nombre: Área de la parte que se vende, tipo: texto }
+negocio.parte_linderos: { nombre: Linderos de la parte que se vende, tipo: texto }
+negocio.resto_area: { nombre: Área restante del inmueble de mayor extensión, tipo: texto }
+negocio.resto_linderos: { nombre: Linderos de la parte restante, tipo: texto }
+negocio.subdivision: { nombre: Qué permite dividir el inmueble, tipo: texto, opciones: [Licencia de subdivisión, Licencia de urbanización o parcelación, Sentencia judicial en firme, Ejecución de una obra de utilidad pública, Ninguna de las anteriores] } # Decreto 1077 de 2015, art. 2.2.6.1.1.6
+negocio.subdivision_acto: { nombre: "Ese acto: número, fecha y autoridad", tipo: texto }
+negocio.suelo: { nombre: Clase de suelo, tipo: texto, opciones: [Urbano, De expansión urbana, Rural] }
+negocio.parcial_unidad_agricola: { nombre: La división frente a la unidad agrícola familiar, tipo: texto, opciones: [Ninguna de las partes queda por debajo de ella, "La parte que se vende se destina a un fin principal distinto a la explotación agrícola, y la restante no queda por debajo de ella", Otro caso] } # Ley 160 de 1994, arts. 44 y 45
+negocio.parte_destino: { nombre: Destino que tendrá la parte que se vende, tipo: texto } # Ley 160 de 1994, art. 45, lit. b
+
+# Pacto de retroventa
+negocio.retroventa_valor: { nombre: Lo que se debe devolver para recobrar el inmueble, tipo: dinero } # Código Civil, art. 1939
+negocio.retroventa_meses: { nombre: "Plazo para recobrar el inmueble, en meses", tipo: entero } # Código Civil, art. 1943: no más de cuatro años
+
+# Venta de posesión: de dónde viene el derecho de quien no tiene título inscrito (Decreto 960 de 1970, art. 32)
+negocio.posesion_origen: { nombre: "De dónde viene la posesión: cómo la obtuvo quien vende, de quién y con qué documento", tipo: texto }
+negocio.posesion_desde: { nombre: Fecha desde la que posee, tipo: fecha }
+negocio.posesion_inscrita: { nombre: "La posesión de quien vende, o de aquel de quien la recibió, está inscrita en el folio", tipo: booleano } # Ley 1579 de 2012, art. 8, pars. 2 y 3: solo así se inscribe la venta
+
+# Renta vitalicia
+negocio.renta_valor: { nombre: Valor de cada pensión, tipo: dinero } # Código Civil, art. 2290: solo en dinero
+negocio.renta_periodo: { nombre: Cada cuánto se paga la pensión, tipo: texto, opciones: [Cada mes, Cada tres meses, Cada seis meses, Cada año] }
+negocio.renta_momento: { nombre: Cuándo se paga la pensión, tipo: texto, opciones: ["Por anticipado, al comenzar cada período", "Vencida, al terminar cada período"] } # Código Civil, art. 2299
+negocio.renta_reajuste: { nombre: Reajuste anual de la pensión, tipo: texto, opciones: [Sube cada año con el índice de precios al consumidor, No se reajusta] }
+negocio.renta_incumplimiento: { nombre: Si no se paga la pensión, tipo: texto, opciones: [Solo se cobra lo atrasado y se piden garantías, También se puede deshacer el contrato y recobrar el inmueble] } # Código Civil, arts. 2294 y 2295
+
+# Transacción
+negocio.controversia: { nombre: "Qué discuten las partes: hechos y lo que pide cada una", tipo: literal } # Código Civil, art. 2469
+negocio.controversia_estado: { nombre: Estado de la controversia, tipo: texto, opciones: [Ya hay un proceso judicial, Todavía no hay proceso judicial] }
+negocio.controversia_proceso: { nombre: "El proceso: juzgado, radicado, demandante y demandado", tipo: texto }
+negocio.transaccion_acuerdos: { nombre: "Qué cede o se obliga a hacer cada parte, además de transferir el inmueble", tipo: literal }
+# Familia y sucesión. Lo que redactan las partes o su abogado es literal
+persona.nacimiento_fecha: { nombre: Fecha de nacimiento, tipo: fecha, manda: [registro-civil], pide: "fecha de nacimiento de esta persona" }
+persona.nacimiento_lugar: { nombre: Lugar de nacimiento, tipo: texto, manda: [registro-civil], pide: "municipio y departamento donde nació, o municipio y país si fue en el exterior" }
+persona.tarjeta_profesional: { nombre: Tarjeta profesional de abogado, tipo: texto } # Decreto 902 de 1988, art. 1; Ley 962 de 2005, art. 34
+persona.hijos_otra_pareja: { nombre: "Tiene, de otra pareja, hijos menores de edad o mayores con discapacidad a su cargo", tipo: booleano } # Decreto 1069 de 2015, art. 2.2.6.15.2.3.1
+persona.impedimento: { nombre: Impedimento para casarse y sociedad conyugal anterior, tipo: texto, opciones: [No tiene impedimento para casarse, Tiene un impedimento y su sociedad conyugal anterior está disuelta, Su sociedad conyugal anterior sigue vigente] } # Ley 54 de 1990, art. 2
+negocio.pareja: { nombre: "Cónyuges, contrayentes o compañeros", tipo: persona, multiple: true, pide: "las dos personas que se casan, se divorcian, declaran su unión o liquidan su sociedad" }
+negocio.pareja_residencia: { nombre: Dirección donde vive la pareja, tipo: direccion } # Decreto 1069 de 2015, art. 2.2.6.15.2.5.1
+negocio.union_desde: { nombre: Fecha en que comenzó la unión marital, tipo: fecha }
+negocio.sociedad_patrimonial: { nombre: Declaran también la sociedad patrimonial (la unión lleva dos años o más), tipo: booleano } # Ley 54 de 1990, art. 2
+negocio.sociedad_patrimonial_bienes: { nombre: "Bienes con su avalúo y deudas de la sociedad patrimonial, o que no hay", tipo: literal } # Decreto 1069 de 2015, art. 2.2.6.15.2.5.7
+negocio.abogados: { nombre: Abogado que presenta la solicitud, tipo: persona, multiple: true, pide: "el abogado o los abogados que presentan la solicitud" }
+negocio.inmuebles_masa: { nombre: Inmuebles de la herencia o de la sociedad, tipo: inmueble, multiple: true } # sin ninguno, la escritura no va a la Oficina de Registro
+negocio.herederos: { nombre: "Herederos, legatarios, cesionarios y cónyuge o compañero sobreviviente", tipo: persona, multiple: true, pide: "todas las personas que piden la herencia o a quienes se adjudica, con el cónyuge o compañero sobreviviente" }
+persona.interes_sucesion: { nombre: Con qué derecho interviene en la sucesión, tipo: texto, opciones: [hijo(a), cónyuge sobreviviente, compañero(a) permanente sobreviviente, padre o madre, hermano(a), "heredero(a) en representación de su padre o madre", heredero(a) por testamento, legatario(a), cesionario(a) de derechos herenciales] } # Decreto 902 de 1988, arts. 1 y 2
+persona.aceptacion_herencia: { nombre: Cómo acepta la herencia, tipo: texto, opciones: [con beneficio de inventario, pura y simplemente] } # Decreto 902 de 1988, art. 2
+negocio.causante: { nombre: Causante (la persona que falleció), tipo: persona, pide: "la persona fallecida cuya herencia se liquida" }
+negocio.causante_fecha: { nombre: Fecha en que falleció el causante, tipo: fecha, pide: "fecha del fallecimiento" }
+negocio.causante_lugar: { nombre: Municipio donde falleció el causante, tipo: texto, pide: "municipio donde falleció" }
+negocio.causante_domicilio: { nombre: "Último domicilio del causante, que debe ser de este círculo notarial", tipo: texto, pide: "municipio del último domicilio de la persona fallecida" } # Decreto 902 de 1988, art. 1
+negocio.causante_pareja: { nombre: Cónyuge o compañero permanente del causante, tipo: texto, opciones: [No tenía, Comparece en esta escritura, "Murió antes, o la sociedad ya estaba disuelta"] } # Decreto 902 de 1988, art. 2
+negocio.testamento: { nombre: Escritura del testamento del causante, tipo: titulo }
+negocio.hay_testamento: { nombre: El causante dejó testamento, tipo: booleano }
+negocio.sucesion_acta: { nombre: Número y fecha del acta que aceptó la solicitud, tipo: texto }
+negocio.sucesion_edicto: { nombre: Periódico y fecha en que se publicó el edicto, tipo: texto, pide: "periódico de circulación nacional que publicó el edicto y fecha de la publicación" }
+negocio.sucesion_sin_oposicion: { nombre: Pasaron diez días hábiles desde la publicación del edicto sin oposición, tipo: booleano } # Decreto 902 de 1988, art. 3, num. 3; Ley 4 de 1913, art. 62
+negocio.sucesion_dian: { nombre: Respuesta de la DIAN sobre los impuestos del causante, tipo: texto, opciones: [No hay impuestos pendientes, Hay acuerdo de pago, La DIAN no se hizo parte dentro del plazo, "Los bienes no superan 700 UVT, así que no hubo que informar a la DIAN", Hay impuestos sin pagar y sin acuerdo] } # Estatuto Tributario, art. 844
+negocio.sucesion_valor: { nombre: "Valor líquido de lo que se adjudica (bienes menos deudas)", tipo: dinero } # Decreto 902 de 1988, art. 12
+negocio.sucesion_inventario: { nombre: Inventario y avalúo de los bienes y relación de las deudas, tipo: literal } # lo redacta el abogado
+negocio.sucesion_particion: { nombre: "Trabajo de partición o adjudicación, con el número de matrícula de cada inmueble", tipo: literal } # lo redacta el abogado
+negocio.matrimonio_clase: { nombre: Clase de matrimonio, tipo: texto, opciones: [civil, religioso] } # Decreto 1069 de 2015, art. 2.2.6.8.1
+negocio.matrimonio_fecha: { nombre: Fecha del matrimonio, tipo: fecha, pide: "fecha en que se celebró el matrimonio" }
+negocio.matrimonio_registro: { nombre: "Registro civil de matrimonio: indicativo serial y oficina", tipo: texto, pide: "indicativo serial del registro civil de matrimonio y notaría u oficina donde está" }
+negocio.hijos_menores: { nombre: La pareja tiene hijos menores de edad, tipo: booleano }
+negocio.hijos_menores_quienes: { nombre: Hijos menores de edad de la pareja, tipo: texto, pide: "nombre y documento de cada hijo menor de edad de la pareja" }
+negocio.divorcio_acuerdo: { nombre: "Acuerdo de los cónyuges sobre los alimentos entre ellos y, con hijos menores, alimentos, custodia y visitas", tipo: literal } # Decreto 1069 de 2015, art. 2.2.6.8.2; lo redacta el abogado
+negocio.divorcio_sociedad: { nombre: Estado de la sociedad conyugal, tipo: texto, opciones: [Se liquida en esta misma escritura, Se liquidará después, Ya estaba disuelta y liquidada] }
+negocio.divorcio_defensor: { nombre: Respuesta del Defensor de Familia sobre el acuerdo, tipo: texto, opciones: [Dio concepto favorable, Hizo observaciones y los cónyuges las incorporaron al acuerdo, No respondió dentro de los quince días, Hizo observaciones y los cónyuges no las aceptaron] } # Decreto 1069 de 2015, art. 2.2.6.8.3
+negocio.sociedad_clase: { nombre: Sociedad que se liquida, tipo: texto, opciones: [conyugal, patrimonial entre compañeros permanentes] }
+negocio.sociedad_disolucion: { nombre: Cómo se disuelve la sociedad, tipo: texto, opciones: [Por mutuo acuerdo en esta escritura, Ya se disolvió antes] } # Código Civil, art. 1820; Ley 54 de 1990, art. 5
+negocio.sociedad_disolucion_titulo: { nombre: "Escritura, acta o sentencia con que se disolvió la sociedad", tipo: texto }
+negocio.union_prueba: { nombre: "Escritura, acta de conciliación o sentencia que declaró la unión y la sociedad patrimonial", tipo: texto } # Ley 54 de 1990, art. 4
+negocio.sociedad_sin_bienes: { nombre: La sociedad no tiene bienes ni deudas, tipo: booleano }
+negocio.sociedad_valor: { nombre: "Valor líquido de la sociedad que se liquida (bienes menos deudas)", tipo: dinero, si_falta: null } # sin bienes, el acto no tiene cuantía
+negocio.sociedad_inventario: { nombre: Inventario de los bienes y deudas de la sociedad, tipo: literal } # lo redactan las partes
+negocio.sociedad_adjudicacion: { nombre: "Liquidación y adjudicación a cada uno, con el número de matrícula de cada inmueble", tipo: literal } # la redactan las partes
+negocio.matrimonio_edicto: { nombre: Fechas en que se fijó y se desfijó el edicto del matrimonio, tipo: texto } # Decreto 2668 de 1988, art. 4
+negocio.matrimonio_tramite: { nombre: "El edicto estuvo fijado cinco días hábiles, nadie se opuso y la solicitud tiene menos de seis meses", tipo: booleano } # Decreto 2668 de 1988, arts. 4, 8 y 9
+negocio.matrimonio_legitimados: { nombre: Hijos en común que se legitiman con el matrimonio, tipo: texto, si_falta: null } # Decreto 2668 de 1988, arts. 2 y 6
+negocio.inscrito: { nombre: Persona que otorga la escritura sobre el registro civil, tipo: persona }
+negocio.registro_civil: { nombre: "Registro civil que cambia: de nacimiento, matrimonio o defunción, con su indicativo serial y oficina", tipo: texto }
+negocio.nombre_nuevo: { nombre: "Nombre completo que llevará, con apellidos", tipo: nombre }
+negocio.nombre_cambiado_antes: { nombre: Ya cambió antes su nombre por escritura pública, tipo: booleano } # Decreto 1260 de 1970, art. 94
+negocio.nombre_razon: { nombre: Razón por la que necesita cambiar otra vez su nombre, tipo: literal } # Sentencia C-114 de 2017
+negocio.correccion_clase: { nombre: Qué se corrige, tipo: texto, opciones: [Un error que se prueba con documentos, "Un error de escritura u ortografía, que se nota al leer el folio o compararlo con su antecedente", El sexo de la persona inscrita, Un dato que cambia el estado civil] } # Decreto 1260 de 1970, arts. 91 y 95; Decreto 1069 de 2015, art. 2.2.6.12.4.1
+negocio.correccion_calidad: { nombre: Calidad de quien pide la corrección, tipo: texto, opciones: [la persona inscrita, representante legal de la persona inscrita, heredero(a) de la persona inscrita] } # Decreto 1260 de 1970, art. 90
+negocio.correccion_titular: { nombre: Persona a la que se refiere el registro, tipo: nombre }
+negocio.correccion_dice: { nombre: Lo que dice hoy el registro, tipo: literal }
+negocio.correccion_debe: { nombre: Lo que debe decir el registro, tipo: literal }
+negocio.correccion_razones: { nombre: Razones de la corrección, tipo: literal } # Decreto 1260 de 1970, art. 91
+negocio.correccion_pruebas: { nombre: Documentos que prueban el error y se protocolizan, tipo: literal } # Decreto 1260 de 1970, art. 91
+negocio.cesion_alcance: { nombre: Qué derechos se ceden, tipo: texto, opciones: [Todos los que le corresponden en la sucesión, Solo los que le corresponden sobre los inmuebles indicados] } # Código Civil, arts. 1857 y 1967
+negocio.sucesion_iliquida: { nombre: La sucesión aún no se ha liquidado, tipo: booleano }
+persona.edad: { nombre: Edad en años cumplidos, tipo: entero } # Código Civil, art. 1073
+negocio.testamento_matrimonios: { nombre: "Personas con quienes el testador ha contraído matrimonio, o que no lo ha contraído", tipo: literal } # Código Civil, art. 1073
+negocio.testamento_hijos: { nombre: "Hijos del testador, de cada matrimonio y fuera de él, y si viven, o que no tiene", tipo: literal } # Código Civil, art. 1073
+negocio.testamento_disposiciones: { nombre: "Disposiciones del testador: herederos, legados, albacea y demás", tipo: literal } # las dicta el testador
+negocio.testamento_revoca: { nombre: Revoca los testamentos anteriores, tipo: booleano } # Código Civil, art. 1270
+negocio.testador: { nombre: Persona que otorga el testamento, tipo: persona }
+negocio.testigos: { nombre: Testigos del testamento, tipo: persona, multiple: true }
+persona.capitulaciones_bienes: { nombre: "Bienes que aporta al matrimonio, con su valor, y relación detallada de sus deudas, o que no tiene", tipo: literal } # Código Civil, art. 1780
+negocio.capitulaciones_valor: { nombre: "Valor total de los bienes que se incluyen en las capitulaciones, no menor que el avalúo catastral", tipo: dinero, si_falta: null } # Decreto 1069 de 2015, art. 2.2.6.13.2.2.2; sin bienes, el acto no tiene cuantía
+negocio.capitulaciones_acuerdos: { nombre: "Acuerdos de los futuros contrayentes sobre sus bienes, donaciones y concesiones", tipo: literal } # Código Civil, art. 1771; los redactan ellos o su abogado
+negocio.sucesion_anterior: { nombre: Escritura con que ya se liquidó la herencia, tipo: titulo }
+negocio.adicional_mismo_notario: { nombre: Esa escritura se otorgó en esta misma notaría, tipo: booleano } # Decreto 902 de 1988, art. 3, num. 8
+negocio.adicional_motivo: { nombre: Por qué hace falta otra partición, tipo: texto, opciones: [Aparecieron nuevos bienes del causante o de la sociedad conyugal, Se dejaron de incluir bienes que ya estaban inventariados] } # Decreto 902 de 1988, art. 3, num. 8

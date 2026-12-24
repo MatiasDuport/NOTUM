@@ -1,0 +1,68 @@
+# Cada caso arma un expediente (evals/casos.ts); sus pendientes y su minuta esperados están en casos/<nombre>.txt.
+simple:
+  actos: [donacion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    persona:cc-28553605: &dona { estado_civil: soltero, domicilio: CALI }
+    persona:cc-42177389: &recibe { estado_civil: divorciado, domicilio: BOGOTÁ D.C. }
+    negocio:
+      valor_transferencia: "400000000"
+      donacion_condicionada: "false"
+      salario_minimo: "1750000" # de ejemplo
+      donante_en_circulo: "true"
+      prueba_valor: "avalúo comercial elaborado por Carla Ejemplo Ficticia, avaluadora, el 1 de diciembre de 2026"
+      prueba_subsistencia: "certificación de ingresos y bienes suscrita por contador público el 1 de diciembre de 2026"
+  papeles: { donacion: { adquirente: ["persona:cc-42177389"] } }
+# Un lote de poco valor, de dos dueños, a una pareja; quien dona es casado y otorga por apoderado.
+sin-insinuacion:
+  actos: [donacion]
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 LOTE 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 200 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: "p1 | p2", cancela: "" }
+    - tipo: predial
+      entidades:
+        inmueble i1: { matricula: 370-555111, predial_numero: "555001", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA, predial_titular: ALBA RINCÓN MUESTRA, predial_vigencia: "2026", predial_avaluo: "45000000" }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234571, nombre: ELENA SUPUESTO EJEMPLO } } }
+    - tipo: poder
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, apoderado: p2, poder: "autenticado en la Notaría 2 de Cali el 1 de diciembre de 2026" }
+        persona p2: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA }
+  datos:
+    persona:cc-51234567: { estado_civil: casado, domicilio: CALI, sociedad_conyugal: Es un bien propio y no hace parte de ella, poder_vivienda_familiar: "true" }
+    persona:cc-51234568: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-51234570: { estado_civil: casado, domicilio: CALI, conyuge: "persona:cc-51234571" }
+    persona:cc-51234571: { estado_civil: casado, domicilio: CALI, conyuge: "persona:cc-51234570" }
+    negocio: { valor_transferencia: "50000000", donacion_condicionada: "false", salario_minimo: "1750000", vivienda_familiar: Queda afectado }
+  papeles: { donacion: { adquirente: ["persona:cc-51234570", "persona:cc-51234571"] } }
+faltan-documentos: { actos: [donacion], expediente: 36, sin: [promesa-compraventa, certificado-tradicion, predial, paz-y-salvo-municipal] }
+# Requiere insinuación y quien dona tiene su domicilio en otro círculo.
+insinuacion-en-otro-circulo:
+  actos: [donacion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    persona:cc-28553605: { estado_civil: soltero, domicilio: PASTO }
+    persona:cc-42177389: *recibe
+    negocio: { valor_transferencia: "400000000", donacion_condicionada: "false", salario_minimo: "1750000", donante_en_circulo: "false", prueba_valor: "avalúo comercial elaborado por Carla Ejemplo Ficticia, avaluadora, el 1 de diciembre de 2026", prueba_subsistencia: "certificación de ingresos y bienes suscrita por contador público el 1 de diciembre de 2026" }
+  papeles: { donacion: { adquirente: ["persona:cc-42177389"] } }
+# Además, el valor declarado es menor que el avalúo catastral.
+con-reserva-de-usufructo:
+  actos: [donacion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    persona:cc-28553605: *dona
+    persona:cc-42177389: *recibe
+    negocio: { valor_transferencia: "80000000", donacion_condicionada: "true", salario_minimo: "1750000" }
+  papeles: { donacion: { adquirente: ["persona:cc-42177389"] } }

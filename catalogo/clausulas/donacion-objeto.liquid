@@ -1,0 +1,5 @@
+---
+titulo: DONACIÓN
+fuente: "Código Civil, arts. 1443, 1457 y 1460 (2026-12-23)"
+---
+LA PARTE DONANTE transfiere gratuita e irrevocablemente, a título de donación entre vivos, a favor de LA PARTE DONATARIA, que adquiere al mismo título, el derecho de dominio y la posesión que tiene y ejerce sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican{% else %}el inmueble que se identifica{% endif %} en este instrumento con {% if papeles.inmueble.size > 1 %}las matrículas inmobiliarias{% else %}la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}. La donación es de presente y no tiene plazo, condición, carga ni reserva de usufructo.

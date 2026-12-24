@@ -1,0 +1,5 @@
+---
+titulo: INTERESADOS
+fuente: "Decreto 902 de 1988, art. 3, num. 8 (Decreto 1729 de 1989, art. 4) (2026-12-23)"
+---
+{% for persona in papeles.adjudicatario %}**{{ persona.nombre | mayusculas }}** interviene como {{ persona.interes_sucesion }}. {% endfor %}Se protocolizan la solicitud y sus anexos. Los documentos y el emplazamiento de la primera liquidación no se repiten.

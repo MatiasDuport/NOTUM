@@ -1,0 +1,9 @@
+---
+titulo: SOCIEDAD PATRIMONIAL
+fuente: "Ley 54 de 1990, arts. 2 y 3 (Ley 979 de 2005, art. 1; Sentencias C-700 de 2013 y C-193 de 2016); Decreto 1069 de 2015, arts. 2.2.6.15.2.5.6 y 2.2.6.15.2.5.7 (2026-12-23)"
+---
+**{{ papeles.pareja | map: "nombre" | lista | mayusculas }}** declaran que entre ellos existe sociedad patrimonial, porque la unión ha durado dos años o más. {% for persona in papeles.pareja %}**{{ persona.nombre | mayusculas }}** declara que {% if persona.impedimento == "No tiene impedimento para casarse" %}no tiene impedimento legal para contraer matrimonio{% elsif persona.impedimento contains "está disuelta" %}tiene un impedimento legal para contraer matrimonio y que su sociedad conyugal anterior se disolvió antes de que comenzara la unión, según la prueba que se protocoliza{% elsif persona.impedimento contains "sigue vigente" %}su sociedad conyugal anterior sigue vigente{% else %}{{ persona.impedimento }}{% endif %}. {% endfor %}
+
+Bienes y deudas de la sociedad patrimonial:
+
+{{ negocio.sociedad_patrimonial_bienes | parrafos }}

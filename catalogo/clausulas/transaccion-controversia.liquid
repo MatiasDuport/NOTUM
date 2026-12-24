@@ -1,0 +1,12 @@
+---
+titulo: CONTROVERSIA
+fuente: "Código Civil, art. 2469; Código General del Proceso, art. 312 (2026-12-23)"
+---
+Las partes exponen así la controversia que las enfrenta:
+
+{{ negocio.controversia }}
+
+{% case negocio.controversia_estado %}{% when 'Ya hay un proceso judicial' %}Sobre ella existe este proceso judicial: {{ negocio.controversia_proceso }}. Con la presente transacción las partes terminan ese litigio. Para que el proceso termine, cualquiera de ellas presentará esta transacción al juez que lo conoce.
+{% when 'Todavía no hay proceso judicial' %}Sobre ella no existe todavía un proceso judicial. Con la presente transacción las partes precaven ese litigio eventual.
+{% else %}Estado de la controversia: {{ negocio.controversia_estado }}.
+{% endcase %}

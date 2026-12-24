@@ -1,0 +1,26 @@
+nombre: Cesión de cuotas sociales
+familia: Sociedades
+sinonimos: [venta de cuotas, cambio de socios, limitada]
+valor: negocio.precio
+orden: 52
+incluye: [decision-social, mayoria]
+requisitos:
+  - { id: sin-cuotas, mensaje: "Esta minuta solo cede cuotas de una sociedad de responsabilidad limitada. Las acciones no se transfieren así, y en las colectivas y comanditas rigen otras aprobaciones", cada: sociedad, si: [persona.conocido.naturaleza, "not persona.conocido.naturaleza contains 'imitada'", "not persona.conocido.naturaleza contains 'IMITADA'"], efecto: bloquea, fuente: "Código de Comercio, arts. 301, 338, 362 y 375 (2026-12-23)" }
+  - { id: varios-a-varios, mensaje: "Varios ceden a varios y no se sabe quién cede a quién. Haz una escritura por cada cedente o por cada cesionario", si: ["papeles.cedente.size > 1", "papeles.cesionario.size > 1"], efecto: bloquea, fuente: "Decreto 960 de 1970, art. 30 (2026-12-23)" }
+  - { id: cuotas-gravadas, mensaje: Las cuotas tienen un embargo o un gravamen y esta minuta aún no cubre ese caso, si: negocio.cuotas_libres == false, efecto: bloquea, fuente: "Código de Comercio, art. 361 (2026-12-23)" }
+  - { id: sin-oferta, mensaje: "Hay que ofrecer las cuotas a los demás socios por medio del representante legal: tienen quince días para responder y, sin esa certificación, la cámara de comercio no registra la cesión", si: "negocio.cesion_preferencia == 'Falta ofrecerles las cuotas'", efecto: bloquea, fuente: "Código de Comercio, arts. 363 y 367 (2026-12-23)" }
+  - { id: maximo-de-socios, mensaje: "Verifica que con la cesión la sociedad no quede con más de veinticinco socios, ni con uno solo", si: negocio.conocido.capital_distribucion, efecto: advierte, fuente: "Código de Comercio, arts. 98, 218, num. 3, y 356 (2026-12-23)" }
+papeles:
+  sociedad: { etiqueta: Sociedad cuyas cuotas se ceden, tipo: persona, origen: [negocio.sociedad] }
+  cedente: { etiqueta: Parte cedente, tipo: persona, origen: [negocio.cedentes] }
+  cesionario: { etiqueta: Parte cesionaria, tipo: persona, origen: [negocio.cesionarios] }
+clausulas:
+  - { usar: sociedad-existencia, cada: sociedad }
+  - cesion-objeto
+  - cesion-precio
+  - cesion-libertad
+  - { usar: sociedad-decision, cada: sociedad }
+  - cesion-certificacion
+  - cesion-capital
+  - cesion-aceptacion
+  - { usar: sociedad-registro, cada: sociedad }

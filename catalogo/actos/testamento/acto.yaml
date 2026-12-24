@@ -1,0 +1,24 @@
+nombre: Testamento abierto
+familia: Sucesión y testamento
+sinonimos: [última voluntad, heredar, legado, testador]
+orden: 26
+admite: []
+requisitos:
+  - { id: testamento-individual, mensaje: El testamento es de una sola persona, si: papeles.testador.size > 1, efecto: bloquea, fuente: "Código Civil, art. 1059 (2026-12-23)" }
+  - { id: testamento-apoderado, mensaje: "Nadie puede testar ni ser testigo por medio de apoderado", cada: compareciente, si: persona.apoderado, efecto: bloquea, fuente: "Código Civil, arts. 1060 y 1072 (2026-12-23)" }
+  - { id: testamento-testigos, mensaje: Se necesitan tres testigos, si: "papeles.testigo.size < 3", efecto: bloquea, fuente: "Código Civil, art. 1070 (2026-12-23)" }
+  - { id: testamento-testigo-testador, mensaje: Quien otorga el testamento no puede ser su testigo, cada: testigo, si: "persona.id == papeles.testador[0].id", efecto: bloquea, fuente: "Código Civil, art. 1070 (2026-12-23)" }
+  - { id: testamento-testigo-beneficiado, mensaje: "Las disposiciones nombran a un testigo. Quien recibe un provecho del testamento no puede ser su testigo", cada: testigo, si: "negocio.testamento_disposiciones | upcase | split: persona.nombre | size | mayor_que: 1", efecto: bloquea, fuente: "Código Civil, art. 1068, num. 17 (2026-12-23)" }
+  - { id: testamento-testigos-habiles, mensaje: "Verifica que ningún testigo esté inhabilitado: menores de edad, extranjeros sin domicilio en Colombia, quienes no entienden el idioma del testador, su confesor, parientes cercanos, cónyuge o empleados del testador o del notario, herederos o legatarios, ni parientes entre sí. Dos deben vivir en este municipio y uno debe saber leer y escribir", si: papeles.testigo.size > 0, efecto: advierte, fuente: "Código Civil, art. 1068 (2026-12-23)" }
+  - { id: testamento-legitimas, mensaje: "Si el testador tiene descendientes o ascendientes, verifica que las disposiciones respeten la mitad legitimaria", si: papeles.testador.size > 0, efecto: advierte, fuente: "Código Civil, arts. 1240 y 1242 (Ley 1934 de 2018, arts. 3 y 4) (2026-12-23)" }
+  # La edad es la diferencia de los años, o uno menos si aún no cumple.
+  - { id: testamento-edad, mensaje: La edad no corresponde a la fecha de nacimiento, cada: testador, si: "persona.nacimiento_fecha | slice: 0, 4 | plus: persona.edad | minus: anio | times: 2 | plus: 1 | abs | mayor_que: 1", efecto: bloquea, fuente: "Código Civil, art. 1073 (2026-12-23)" }
+papeles:
+  testador: { etiqueta: Parte testadora, tipo: persona, origen: [negocio.testador] }
+  testigo: { etiqueta: Parte testigo, tipo: persona, origen: [negocio.testigos] }
+clausulas:
+  - testamento-testador
+  - testamento-familia
+  - testamento-disposiciones
+  - testamento-revocacion
+  - testamento-lectura

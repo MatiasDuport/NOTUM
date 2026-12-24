@@ -1,0 +1,5 @@
+---
+titulo: EFECTOS Y REGISTRO
+fuente: "Decreto 902 de 1988, arts. 3, num. 3, y 5; Ley 54 de 1990, art. 6 (Ley 979 de 2005, art. 4) (2026-12-23)"
+---
+{% assign companeros = papeles.adjudicatario | where_exp: "p", "p.interes_sucesion contains 'compañero'" %}{% if actos contains "particion-adicional" %}Esta liquidación completa la que consta en la escritura pública anterior, que en lo demás no cambia.{% else %}Con esta escritura queda solemnizada y perfeccionada la liquidación de la herencia{% if negocio.causante_pareja == "Comparece en esta escritura" %} y de la sociedad {% if companeros.size > 0 %}patrimonial{% else %}conyugal{% endif %} del causante{% endif %}.{% endif %}{% if negocio.inmuebles_masa.size > 0 %} Se solicita al Registrador de Instrumentos Públicos inscribir la adjudicación en {% if negocio.inmuebles_masa.size > 1 %}los folios{% else %}el folio{% endif %} de matrícula {{ negocio.inmuebles_masa | map: "matricula" | lista }}.{% endif %} Los{% if negocio.inmuebles_masa.size > 0 %} demás{% endif %} bienes sujetos a registro se inscriben en la oficina que corresponda.

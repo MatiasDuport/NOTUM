@@ -1,0 +1,78 @@
+simple:
+  actos: [constitucion-sociedad]
+  documentos:
+    - &alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &dario { tipo: identidad, entidades: { persona p1: { numero: cc-79123456, nombre: DARÍO PINZÓN EJEMPLO } } }
+  papeles: &dos { constitucion-sociedad: { socio: ["persona:cc-51234567", "persona:cc-79123456"] } }
+  datos:
+    persona:cc-51234567: &de-alba { estado_civil: soltero, domicilio: CALI, nacionalidad: colombiana }
+    persona:cc-79123456: &de-dario { estado_civil: casado, domicilio: PALMIRA, nacionalidad: colombiana }
+    negocio:
+      sociedad_tipo: sociedad de responsabilidad limitada
+      sociedad_nombre: TALLERES RINCÓN PINZÓN FICTICIA LTDA.
+      sociedad_domicilio: CALI
+      capital: "40000000"
+      transfiere_inmuebles: "false"
+      estatutos: &estatutos |
+        ARTÍCULO 1. NOMBRE, CLASE Y DOMICILIO. La sociedad es de responsabilidad limitada, se denomina TALLERES RINCÓN PINZÓN FICTICIA LTDA. y tiene su domicilio principal en Cali. Podrá abrir sucursales por decisión de la junta de socios.
+        ARTÍCULO 2. OBJETO. La reparación y el mantenimiento de bicicletas y la venta de sus repuestos.
+        ARTÍCULO 3. DURACIÓN. Veinte (20) años contados desde la fecha de la escritura de constitución.
+        ARTÍCULO 4. CAPITAL. Cuarenta millones de pesos ($40.000.000), dividido en cuatro mil (4.000) cuotas de diez mil pesos ($10.000) cada una, pagadas en dinero en su totalidad así: Alba Rincón Muestra, dos mil cuatrocientas (2.400) cuotas, por veinticuatro millones de pesos ($24.000.000); Darío Pinzón Ejemplo, mil seiscientas (1.600) cuotas, por dieciséis millones de pesos ($16.000.000).
+        ARTÍCULO 5. RESPONSABILIDAD. Los socios responden hasta el monto de sus aportes.
+        ARTÍCULO 6. JUNTA DE SOCIOS. Se reúne de manera ordinaria dentro de los tres primeros meses del año y de manera extraordinaria cuando la convoque el gerente o un socio, por comunicación escrita con quince (15) días hábiles de anticipación. Delibera con la mayoría de las cuotas y decide con la mayoría de las presentes; las reformas exigen el setenta por ciento (70 %) de las cuotas.
+        ARTÍCULO 7. ADMINISTRACIÓN. Los socios delegan la administración en un gerente, elegido por la junta para periodos de dos (2) años. La junta se reserva la aprobación de contratos de más de veinte millones de pesos ($20.000.000).
+        ARTÍCULO 8. REPRESENTANTE LEGAL. El gerente representa a la sociedad y celebra los actos comprendidos en su objeto. Se nombra gerente a Alba Rincón Muestra, con domicilio en Cali.
+        ARTÍCULO 9. BALANCES Y UTILIDADES. El inventario y el balance se cierran el treinta y uno (31) de diciembre de cada año. Hechas las reservas de ley, las utilidades se reparten en proporción a las cuotas.
+        ARTÍCULO 10. DISOLUCIÓN. La sociedad se disuelve por las causales de la ley y por decisión de la junta adoptada con la mayoría que exigen las reformas.
+        ARTÍCULO 11. LIQUIDACIÓN. La hace el gerente o la persona que nombre la junta, en la forma que señala la ley.
+        ARTÍCULO 12. DIFERENCIAS. Las que surjan entre los socios o con la sociedad se someten a los jueces de la República.
+        ARTÍCULO 13. REVISOR FISCAL. La sociedad no tendrá revisor fiscal mientras la ley no la obligue a ello.
+con-una-persona-juridica-y-un-apoderado:
+  actos: [constitucion-sociedad]
+  documentos:
+    - *alba
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900123456, nombre: INVERSIONES YEPES FICTICIA S.A.S., naturaleza: sociedad por acciones simplificada, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-1060454781, nombre: EDUARDO TOMÁS YEPES MONTOYA }
+    - tipo: poder
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, apoderado: p2, representante: null, poder: "documento privado autenticado en la Notaría 5 de Cali el 1 de diciembre de 2026" }
+        persona p2: { numero: cc-79123456, nombre: DARÍO PINZÓN EJEMPLO }
+  papeles: { constitucion-sociedad: { socio: ["persona:cc-51234567", "persona:nit-900123456"] } }
+  datos:
+    persona:cc-51234567: *de-alba
+    persona:nit-900123456: { origen_legal: "el documento privado del 3 de febrero de 2015, inscrito en la Cámara de Comercio de Bogotá" }
+    negocio:
+      sociedad_tipo: sociedad en comandita simple
+      sociedad_nombre: ALBA RINCÓN Y COMPAÑÍA S. EN C.
+      sociedad_domicilio: CALI
+      capital: "40000000"
+      transfiere_inmuebles: "false"
+      estatutos: |
+        ARTÍCULO 1. SOCIOS. Es socia gestora Alba Rincón Muestra. Es comanditaria Inversiones Yepes Ficticia S.A.S., de nacionalidad colombiana, con domicilio en Bogotá D.C., que aporta cuarenta millones de pesos ($40.000.000) en dinero.
+        ARTÍCULO 2. DEMÁS ESTIPULACIONES. Siguen aquí las que exige la ley.
+anonima-con-dos-accionistas:
+  actos: [constitucion-sociedad]
+  documentos: [*alba, *dario]
+  papeles: *dos
+  datos:
+    persona:cc-51234567: *de-alba
+    persona:cc-79123456: *de-dario
+    negocio: { sociedad_tipo: sociedad anónima, sociedad_nombre: TALLERES FICTICIOS S.A., sociedad_domicilio: CALI, capital: "40000000", capital_suscrito: "10000000", transfiere_inmuebles: "false", estatutos: "ARTÍCULO 1. Texto de los estatutos." }
+comandita-por-acciones-con-un-gestor:
+  actos: [constitucion-sociedad]
+  documentos: [*alba]
+  papeles: { constitucion-sociedad: { socio: ["persona:cc-51234567"] } }
+  datos:
+    persona:cc-51234567: *de-alba
+    negocio: { sociedad_tipo: sociedad en comandita por acciones, sociedad_nombre: ALBA RINCÓN Y COMPAÑÍA, sociedad_domicilio: CALI, capital: "40000000", capital_suscrito: "20000000", transfiere_inmuebles: "false", estatutos: "ARTÍCULO 1. SOCIOS. Es socia gestora Alba Rincón Muestra. Siguen aquí los nombres de cinco accionistas comanditarios y lo que suscribe cada uno." }
+aportan-un-inmueble:
+  actos: [constitucion-sociedad]
+  documentos: [*alba, *dario]
+  papeles: *dos
+  datos:
+    persona:cc-51234567: *de-alba
+    persona:cc-79123456: *de-dario
+    negocio: { sociedad_tipo: sociedad de responsabilidad limitada, sociedad_nombre: TALLERES FICTICIOS, sociedad_domicilio: CALI, capital: "40000000", transfiere_inmuebles: "true", estatutos: *estatutos }
+faltan-datos: { actos: [constitucion-sociedad], documentos: [*alba] }

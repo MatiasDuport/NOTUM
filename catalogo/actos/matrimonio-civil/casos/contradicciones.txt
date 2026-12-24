@@ -1,0 +1,70 @@
+PENDIENTES
+- bloquea: Falta: nombre (CC-52345678).
+- bloquea: Falta: poder (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: poder (BRUNO SALAS EJEMPLO).
+- bloquea: Falta: solicitud al notario.
+- bloquea: Falta: edicto.
+- bloquea: Figura con un matrimonio vigente (ALBA RINCÓN MUESTRA).
+- bloquea: Figura con un matrimonio vigente (BRUNO SALAS EJEMPLO).
+- bloquea: Sin el edicto completo, con oposición o pasados seis meses de la solicitud no se puede celebrar el matrimonio.
+- advierte: Verifica que los registros civiles de nacimiento se hayan expedido a lo sumo un mes antes de la solicitud, y que alguno de los dos tenga su domicilio en este círculo.
+- advierte: Si alguno de los dos vive en otro círculo notarial, o lleva menos de seis meses en este, verifica que también se haya fijado el edicto en ese otro lugar.
+- bloquea: Al menos una de las dos personas debe estar presente, sin apoderado.
+- advierte: Se casa por medio de apoderado. Verifica que el poder sea especial, se haya otorgado ante notario y nombre a la otra persona (ALBA RINCÓN MUESTRA).
+- advierte: Se casa por medio de apoderado. Verifica que el poder sea especial, se haya otorgado ante notario y nombre a la otra persona (BRUNO SALAS EJEMPLO).
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** MATRIMONIO CIVIL. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE CONTRAYENTE: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número 51.234.567
+
+PARTE CONTRAYENTE: **BRUNO SALAS EJEMPLO**, cédula de ciudadanía número 79.234.568
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **[PENDIENTE: Nombre]**, mayor de edad, de estado civil ________, con domicilio en ________, quien se identifica con cédula de ciudadanía número 52.345.678, y obra como apoderado(a) de **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil casado(a), con domicilio en CALI, quien se identifica con cédula de ciudadanía número 51.234.567, según poder ([PENDIENTE: Datos del poder]) que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE CONTRAYENTE**.
+
+Comparece **[PENDIENTE: Nombre]**, mayor de edad, de estado civil ________, con domicilio en ________, quien se identifica con cédula de ciudadanía número 52.345.678, y obra como apoderado(a) de **BRUNO SALAS EJEMPLO**, mayor de edad, de estado civil casado(a), con domicilio en CALI, quien se identifica con cédula de ciudadanía número 79.234.568, según poder ([PENDIENTE: Datos del poder]) que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE CONTRAYENTE**.
+
+**MATRIMONIO CIVIL**
+
+PRIMERA. **CONTRAYENTES:** **ALBA RINCÓN MUESTRA** es de nacionalidad colombiana. **BRUNO SALAS EJEMPLO** es de nacionalidad colombiana. Quienes contraen matrimonio se hallan en su entero y cabal juicio.
+
+SEGUNDA. **REGISTRO DE NACIMIENTO:** **ALBA RINCÓN MUESTRA** nació el doce (12) de abril de mil novecientos ochenta y cinco (1985) en Palmira, Valle del Cauca; **BRUNO SALAS EJEMPLO** nació el primero (1) de septiembre de mil novecientos ochenta y dos (1982) en Pasto, Nariño. Así consta en las copias de los registros civiles de nacimiento que se protocolizan.
+
+TERCERA. **HIJOS DE OTRA PAREJA:** **ALBA RINCÓN MUESTRA** declara que no tiene, de otra pareja, hijos menores de edad bajo patria potestad ni mayores con discapacidad a su cargo. **BRUNO SALAS EJEMPLO** declara que no tiene, de otra pareja, hijos menores de edad bajo patria potestad ni mayores con discapacidad a su cargo.
+
+CUARTA. **SOLICITUD Y EDICTO:** La solicitud de matrimonio se presentó por escrito ante el notario. El edicto permaneció fijado en la notaría en estas fechas: del 1 al 3 de diciembre de 2026. Se protocolizan la solicitud, el edicto y los documentos anexos.
+
+QUINTA. **CELEBRACIÓN DEL MATRIMONIO:** Interrogados por el notario, **ALBA RINCÓN MUESTRA Y BRUNO SALAS EJEMPLO** manifiestan de viva voz que, mediante este contrato, libre y espontáneamente se unen en matrimonio civil con el fin de vivir juntos, procrear y auxiliarse mutuamente, y que no existe impedimento legal para celebrarlo. **ALBA RINCÓN MUESTRA** lo manifiesta por medio de su apoderado(a). **BRUNO SALAS EJEMPLO** lo manifiesta por medio de su apoderado(a). Con el otorgamiento y la autorización de esta escritura queda perfeccionado el matrimonio.
+
+SEXTA. **LECTURA E INSCRIPCIÓN:** El notario lee personalmente esta escritura, que se firma en un solo acto. Una vez autorizada, el matrimonio se inscribe en el registro civil, y el notario lo comunica a los funcionarios que deben hacer las notas marginales, a costa de los interesados.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** El notario leyó esta escritura a los comparecientes, que la aprobaron y la firman. El notario la firma también y la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad y los demás datos.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**[PENDIENTE: Nombre]**
+
+cédula de ciudadanía número 52.345.678
+
+En representación de ALBA RINCÓN MUESTRA y BRUNO SALAS EJEMPLO
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

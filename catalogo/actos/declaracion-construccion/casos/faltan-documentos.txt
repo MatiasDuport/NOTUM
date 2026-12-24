@@ -1,0 +1,46 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble construido (declaración de construcción).
+- bloquea: Falta: valor de la construcción, sin el terreno.
+- bloquea: Falta: área construida.
+- bloquea: Falta: descripción de la construcción: pisos, dependencias y materiales.
+- bloquea: Falta: documento de identidad.
+- bloquea: Falta: certificado de tradición y libertad.
+- constancia: Falta: licencia urbanística o acto de reconocimiento.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0911 DECLARACIÓN DE CONSTRUCCIÓN. **VALOR:** [PENDIENTE: Valor de la construcción, sin el terreno]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**DECLARACIÓN DE CONSTRUCCIÓN**
+
+PRIMERA. **DECLARACIÓN DE CONSTRUCCIÓN:** LA PARTE PROPIETARIA declara que en el inmueble de su propiedad con matrícula inmobiliaria [PENDIENTE: Inmueble construido] está levantada la construcción que describe esta escritura.
+
+SEGUNDA. **DESCRIPCIÓN DE LA CONSTRUCCIÓN:** La construcción tiene un área de [PENDIENTE: Área construida] y se describe así:
+
+[PENDIENTE: Descripción de la construcción: pisos, dependencias y materiales].
+
+TERCERA. **VALOR DE LA CONSTRUCCIÓN:** LA PARTE PROPIETARIA estima el valor de la construcción, sin incluir el del terreno, en [PENDIENTE: Valor de la construcción, sin el terreno].
+
+CUARTA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos inscribir esta declaración de construcción en el folio de matrícula [PENDIENTE: Inmueble construido].
+
+**LICENCIA DE LA CONSTRUCCIÓN:** No se aportó licencia de construcción ni acto de reconocimiento de la edificación. Esta escritura no los reemplaza.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

@@ -1,0 +1,39 @@
+simple:
+  actos: [fiducia-mercantil]
+  expediente: 36
+  sin: [identidad, promesa-compraventa]
+  documentos: &partes
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-28553605, nombre: BERNARDO IVÁN CIFUENTES QUINTERO }
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900654321, nombre: FIDUCIARIA DE MUESTRA S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+  datos:
+    negocio:
+      otra_parte: "persona:nit-900654321"
+      beneficiarios: "persona:cc-28553605"
+      patrimonio_autonomo: Fideicomiso Muestra
+      finalidad: conservar el inmueble y arrendarlo para pagar los estudios de quien se beneficia
+      instrucciones: |-
+        1. Arrendar el inmueble y recaudar los cánones.
+
+        2. Pagar con ellos los impuestos y gastos del inmueble y entregar el resto a quien se beneficia.
+      duracion_fiducia: hasta el 31 de diciembre de 2036
+      remuneracion: el cinco por ciento de los cánones recaudados
+      valor_acto: "400000000"
+    persona:cc-28553605: { mayor_edad: "true", estado_civil: soltero, domicilio: CALI }
+casado-y-por-menos-del-avaluo:
+  actos: [fiducia-mercantil]
+  expediente: 36
+  sin: [identidad, promesa-compraventa]
+  documentos: *partes
+  datos:
+    negocio: { otra_parte: "persona:nit-900654321", beneficiarios: "persona:cc-28553605", patrimonio_autonomo: Fideicomiso Muestra, finalidad: vender el inmueble, instrucciones: Vender el inmueble y entregar el precio a quien se beneficia., duracion_fiducia: dos años contados desde esta fecha, remuneracion: "$1.000.000 cada mes", valor_acto: "1000000", otras_estipulaciones: Los gastos de esta escritura los paga LA PARTE FIDEICOMITENTE. }
+    persona:cc-28553605: { mayor_edad: "true", estado_civil: casado, domicilio: CALI, sociedad_conyugal: Es un bien propio y no hace parte de ella }
+fiduciaria-persona-natural: { actos: [fiducia-mercantil], expediente: 36, sin: [promesa-compraventa], datos: { negocio: { otra_parte: "persona:cc-42177389", beneficiarios: "persona:cc-28553605", patrimonio_autonomo: Fideicomiso Muestra, finalidad: vender el inmueble, instrucciones: Vender el inmueble y entregar el precio a quien se beneficia., duracion_fiducia: dos años contados desde esta fecha, remuneracion: "$1.000.000 cada mes", valor_acto: "400000000" } } }
+afectado-que-se-levanta-antes: { actos: [fiducia-mercantil], expediente: 21, sin: [promesa-compraventa] }

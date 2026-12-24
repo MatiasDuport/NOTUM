@@ -1,0 +1,73 @@
+PENDIENTES
+- bloquea: Falta: calidad de quien pide la corrección.
+- bloquea: Falta: registro civil que cambia: de nacimiento, matrimonio o defunción, con su indicativo serial y oficina.
+- bloquea: Falta: persona a la que se refiere el registro.
+- bloquea: Falta: lo que dice hoy el registro.
+- bloquea: Falta: lo que debe decir el registro.
+- bloquea: Falta: razones de la corrección.
+- bloquea: Falta: documentos que prueban el error y se protocolizan.
+- bloquea: Falta: qué se corrige.
+- bloquea: Falta: solicitud al notario.
+- bloquea: Falta: registro civil.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** CORRECCIÓN DEL REGISTRO CIVIL. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE QUE PIDE LA CORRECCIÓN: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número 51.234.567
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 51.234.567 y obra en nombre propio. En este instrumento se denomina **LA PARTE QUE PIDE LA CORRECCIÓN**.
+
+**CORRECCIÓN DEL REGISTRO CIVIL**
+
+PRIMERA. **SOLICITUD:** **ALBA RINCÓN MUESTRA** interviene como [PENDIENTE: Calidad de quien pide la corrección] y pide corregir este registro civil, cuya copia se protocoliza: [PENDIENTE: Registro civil que cambia: de nacimiento, matrimonio o defunción, con su indicativo serial y oficina]. El registro se refiere a **[PENDIENTE: Persona a la que se refiere el registro]**.
+
+SEGUNDA. **CORRECCIÓN:** El registro dice:
+
+[PENDIENTE: Lo que dice hoy el registro]
+
+Debe decir:
+
+[PENDIENTE: Lo que debe decir el registro]
+
+LA PARTE QUE PIDE LA CORRECCIÓN la solicita para ajustar la inscripción a la realidad y no para alterar el estado civil.
+
+TERCERA. **RAZONES Y PRUEBAS:** La corrección se funda en estas razones:
+
+[PENDIENTE: Razones de la corrección]
+
+Se protocolizan la solicitud y estos documentos, que prueban el error:
+
+[PENDIENTE: Documentos que prueban el error y se protocolizan].
+
+CUARTA. **INSCRIPCIÓN:** Se solicita al funcionario del registro civil inscribir esta escritura y abrir un nuevo folio con los datos que aquí se indican. El folio original y el que lo sustituye llevarán notas de referencia recíproca. Si el registro está en otra oficina, el notario le envía copia de esta escritura, a costa de quien la otorga.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad y los demás datos.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número 51.234.567
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

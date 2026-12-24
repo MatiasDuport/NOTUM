@@ -1,0 +1,11 @@
+---
+titulo: CAPITAL
+fuente: "Código de Comercio, arts. 122, 145, 147 y 354 (2026-12-23)"
+---
+{% if actos contains 'transformacion-sociedad' %}{% assign clase = negocio.sociedad_tipo %}{% else %}{% assign clase = persona.conocido.naturaleza %}{% endif %}
+{% assign limitada = clase | dice: 'limitada' %}
+{% if negocio.capital_reforma == 'Aumenta' %}
+El capital de **{{ persona.nombre | mayusculas }}** aumenta en {{ negocio.aumento_capital | pesos }}, en la forma que señalan el acta y los estatutos.{% if limitada %} {% if negocio.aumento_pagado == false %}________{% else %}La sociedad declara, por medio de su representante legal, que el aumento está pagado en su totalidad.{% endif %}{% endif %}
+{% else %}
+El capital de **{{ persona.nombre | mayusculas }}** disminuye en la forma que señalan el acta y los estatutos. {% case persona.autorizacion_vigilancia %}{% when 'Se protocoliza la autorización' %}La autorización de la Superintendencia de Sociedades para disminuirlo se protocoliza con este instrumento.{% when 'No requiere autorización previa' %}La sociedad declara, por medio de su representante legal, que esta disminución no requiere autorización previa y particular de la Superintendencia de Sociedades.{% when 'Falta la autorización' %}________{% else %}{{ persona.autorizacion_vigilancia }}{% endcase %}
+{% endif %}

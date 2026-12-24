@@ -1,0 +1,12 @@
+---
+fuente: "Ley 1579 de 2012, art. 16, par. 1 (2026-12-23)"
+---
+{% for inmueble in negocio.conocido.inmuebles_masa %}
+
+**MATRÍCULA INMOBILIARIA:** {{ inmueble.matricula }}
+
+{% if inmueble.codigo_catastral %}**CÓDIGO CATASTRAL:** {{ inmueble.codigo_catastral }}{% endif %}
+
+**UBICACIÓN DEL INMUEBLE:** {{ inmueble.direccion }}, {{ inmueble.municipio }}
+
+{% endfor %}

@@ -1,0 +1,6 @@
+---
+titulo: OBJETO
+fuente: "Código Civil, arts. 2200 y 2202 (2026-12-23)"
+---
+LA PARTE COMODANTE entrega a LA PARTE COMODATARIA, en comodato o préstamo de uso y a título gratuito, {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}el inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}. LA PARTE COMODANTE conserva la propiedad.
+LA PARTE COMODATARIA solo puede darle este uso: {{ negocio.uso_permitido }}.

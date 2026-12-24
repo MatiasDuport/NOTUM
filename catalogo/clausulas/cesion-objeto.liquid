@@ -1,0 +1,6 @@
+---
+titulo: CESIÓN
+fuente: "Código de Comercio, arts. 362 y 366 (2026-12-23)"
+---
+{% for persona in papeles.sociedad %}LA PARTE CEDENTE cede a LA PARTE CESIONARIA, que las adquiere, cuotas sociales de **{{ persona.nombre | mayusculas }}**, {{ persona.numero | documento }}, con todos los derechos y obligaciones que les corresponden. {% endfor %}
+{% if papeles.cedente.size > 1 %}{% for persona in papeles.cedente %}**{{ persona.nombre | mayusculas }}** cede cuotas en número de {{ persona.cuotas_cesion | numero }}{% if forloop.last %}.{% else %}; {% endif %}{% endfor %}{% else %}{% for persona in papeles.cesionario %}**{{ persona.nombre | mayusculas }}** adquiere cuotas en número de {{ persona.cuotas_cesion | numero }}{% if forloop.last %}.{% else %}; {% endif %}{% endfor %}{% endif %}

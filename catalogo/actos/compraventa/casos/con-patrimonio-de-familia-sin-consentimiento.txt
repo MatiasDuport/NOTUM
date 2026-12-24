@@ -6,7 +6,7 @@ PENDIENTES
 - constancia: Falta: consentimiento para vender con patrimonio de familia (50N-2492743).
 - bloquea: El inmueble tiene patrimonio de familia y falta el consentimiento del cónyuge (CÉSAR FORERO ARDILA).
 - bloquea: El inmueble tiene patrimonio de familia y falta el consentimiento del cónyuge (ÓSCAR SERGIO JARAMILLO GAITÁN).
-- bloquea: El inmueble tiene usufructo inscrito: corresponde a la venta de la nuda propiedad, que aún no está disponible, o a cancelarlo antes (50N-2492743).
+- bloquea: El inmueble tiene usufructo inscrito: corresponde a la compraventa de la nuda propiedad, o a cancelarlo antes (50N-2492743).
 
 MINUTA
 

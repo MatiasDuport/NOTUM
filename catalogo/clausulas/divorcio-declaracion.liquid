@@ -1,0 +1,5 @@
+---
+titulo: DECLARACIÓN
+fuente: "Ley 962 de 2005, art. 34; Decreto 1069 de 2015, art. 2.2.6.8.1; Código Civil, art. 160 (Ley 2442 de 2024, arts. 4 y 6) (2026-12-23)"
+---
+{% if negocio.matrimonio_clase == "religioso" %}Por mutuo acuerdo de los cónyuges, cesan los efectos civiles de su matrimonio religioso{% else %}Por mutuo acuerdo, los cónyuges se divorcian y queda disuelto su matrimonio civil{% endif %}. {% if negocio.divorcio_sociedad == "Ya estaba disuelta y liquidada" %}La sociedad conyugal ya estaba disuelta y liquidada.{% elsif negocio.divorcio_sociedad == "Se liquidará después" %}También queda disuelta la sociedad conyugal, que se liquidará después.{% elsif negocio.divorcio_sociedad == "Se liquida en esta misma escritura" %}También queda disuelta la sociedad conyugal, que se liquida en esta misma escritura.{% else %}{{ negocio.divorcio_sociedad }}{% endif %}

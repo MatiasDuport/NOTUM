@@ -1,0 +1,7 @@
+---
+titulo: ESCISIÓN
+fuente: "Texto que aportan los interesados; Ley 222 de 1995, arts. 3, 4, 8 y 9 (2026-12-23)"
+---
+LA SOCIEDAD ESCINDIDA, sin disolverse, transfiere en bloque una parte de su patrimonio a {% if negocio.escision_beneficiaria == 'Una sociedad que ya existe' %}{% for persona in papeles.beneficiaria %}**{{ persona.nombre | mayusculas }}**, {{ persona.numero | documento }}, LA SOCIEDAD BENEFICIARIA, que la recibe{% endfor %}{% elsif negocio.escision_beneficiaria == 'Una sociedad nueva' %}una {{ negocio.sociedad_tipo }} que se constituye por este mismo instrumento, denominada **{{ negocio.sociedad_nombre | mayusculas }}**, con domicilio principal en {{ negocio.sociedad_domicilio }}{% elsif negocio.escision_beneficiaria == 'Varias sociedades' %}________{% else %}{{ negocio.escision_beneficiaria }}{% endif %}. El valor del patrimonio que se transfiere es {{ negocio.patrimonio_valor | pesos }}. Comprende los siguientes bienes, derechos y deudas:
+
+{{ negocio.escision_patrimonio | parrafos }}

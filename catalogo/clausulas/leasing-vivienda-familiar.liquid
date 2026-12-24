@@ -1,0 +1,26 @@
+---
+titulo: AFECTACIÓN A VIVIENDA FAMILIAR
+fuente: "Ley 258 de 1996, arts. 1 y 6 (Ley 854 de 2003); Instrucción SNR 01-46 de 2001 (2026-12-23)"
+---
+{% assign pareja = false %}{% assign natural = false %}
+{% for persona in papeles.adquirente %}{% if persona.tipo == 'natural' %}{% assign natural = true %}{% if persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho' %}{% assign pareja = true %}{% endif %}{% endif %}{% endfor %}{% assign con_poder = false %}{% for persona in papeles.adquirente %}{% if persona.tipo == 'natural' and persona.conocido.apoderado %}{% assign con_poder = true %}{% endif %}{% endfor %}
+
+{% if natural %}
+{% capture estados %}{% for persona in papeles.adquirente %}{% if persona.tipo == 'natural' %}{{ persona.nombre | mayusculas }}, {{ persona.estado_civil | estado_civil }}; {% endif %}{% endfor %}{% endcapture %}
+{% capture consienten %}{% for persona in papeles.conyuge %}{% unless forloop.first %} y {% endunless %}**{{ persona.nombre | mayusculas }}**{% endfor %}{% endcapture %}
+El notario indagó a LA PARTE ADQUIRENTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento{% if con_poder %}, por medio de su apoderado(a) y según lo declarado en el poder,{% endif %} su estado civil: {{ estados }}
+{% if pareja %}
+{% unless negocio.vivienda_familiar == 'Queda afectado' or negocio.vivienda_familiar == 'Ya tienen otro inmueble afectado' %}{% capture otro %}que {% unless negocio.otro_inmueble_afectado == true %}no {% endunless %}tiene otro inmueble afectado a vivienda familiar{% endcapture %}{% endunless %}
+{% case negocio.vivienda_familiar %}
+{% when 'Queda afectado' %}que no tiene otro inmueble afectado a vivienda familiar y que {% if papeles.inmueble.size > 1 %}el inmueble con matrícula {{ negocio.inmueble_afectado.matricula }}{% else %}lo adquirido{% endif %} se destina a la habitación de la familia. En consecuencia, {% if papeles.inmueble.size > 1 %}ese inmueble{% else %}el inmueble{% endif %} queda afectado a vivienda familiar por ministerio de la ley.
+{% when 'Los cónyuges o compañeros acuerdan no afectarlo' %}{{ otro }} y que, de común acuerdo{% if papeles.conyuge.size > 0 %} con {{ consienten }}, su cónyuge o compañero(a) permanente, que comparece y firma este instrumento, decide{% else %} entre cónyuges o compañeros permanentes, deciden{% endif %} no someter el inmueble a la afectación a vivienda familiar.
+{% when 'No se destina a la vivienda de la familia' %}{{ otro }} y que lo adquirido no se destina a la habitación de la familia, por lo que no queda afectado a vivienda familiar.
+{% when 'Ya tienen otro inmueble afectado' %}y que ya tiene otro inmueble afectado a vivienda familiar, por lo que lo adquirido no queda afectado.
+{% when 'No procede: se compra en común con otra persona' %}{{ otro }} y que el inmueble se adquiere en común con quien no es su cónyuge ni compañero(a) permanente, por lo que no queda afectado a vivienda familiar.
+{% when 'No procede: es un lote' %}{{ otro }} y que lo adquirido es un lote, por lo que no queda afectado a vivienda familiar.
+{% else %}{{ negocio.vivienda_familiar }}
+{% endcase %}
+{% else %}y que no tiene sociedad conyugal, matrimonio ni unión marital de hecho vigentes, ni otro inmueble afectado a vivienda familiar, por lo que lo adquirido no queda afectado.
+{% endif %}
+{% else %}Lo que adquiere una persona jurídica no queda afectado a vivienda familiar.
+{% endif %}

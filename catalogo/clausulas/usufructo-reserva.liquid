@@ -1,0 +1,5 @@
+---
+titulo: RESERVA DEL USUFRUCTO
+fuente: "Código Civil, arts. 823, 824 y 832 (2026-12-23)"
+---
+LA PARTE VENDEDORA, que en este acto es también LA PARTE USUFRUCTUARIA, se reserva el derecho de usufructo sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}el inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}, cuya nuda propiedad vende en este mismo instrumento. Puede usar el inmueble y percibir sus frutos, con cargo de conservar su forma y sustancia y de restituirlo cuando el usufructo termine.

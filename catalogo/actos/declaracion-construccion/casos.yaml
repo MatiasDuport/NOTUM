@@ -1,0 +1,35 @@
+simple:
+  actos: [declaracion-construccion]
+  expediente: 51
+  sin: &venta [identidad, promesa-compraventa, predial, paz-y-salvo-municipal, consulta-redam]
+  documentos:
+    - &cedula { tipo: identidad, entidades: { persona p1: { numero: cc-1068880487, nombre: OSCAR BARRERA CÁRDENAS } } }
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de construcción en la modalidad de obra nueva, licencia_numero: 68001-1-15-0101, licencia_fecha: "2015-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: null } } }
+  datos: &datos
+    declaracion-construccion.propietario: { estado_civil: divorciado, domicilio: BUCARAMANGA }
+    declaracion-construccion.inmueble: { linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2; POR EL SUR, EN 6 METROS, CON LA CALLE 97" }
+    negocio:
+      construccion_area: 140 M2
+      construccion_valor: "210000000"
+      construccion_descripcion: |-
+        Casa de dos pisos, en ladrillo y concreto reforzado, con cubierta en teja.
+        Primer piso: sala, comedor, cocina, un baño y patio de ropas.
+        Segundo piso: tres alcobas y dos baños.
+sin-licencia: { actos: [declaracion-construccion], expediente: 51, sin: *venta, documentos: [*cedula], datos: *datos }
+sociedad-con-licencia-reciente:
+  actos: [declaracion-construccion]
+  expediente: 45
+  sin: [identidad, promesa-compraventa, predial, paz-y-salvo-municipal, escritura-anterior]
+  documentos:
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: acto de reconocimiento de una edificación, licencia_numero: 05001-2-25-0303, licencia_fecha: "2025-08-01", licencia_autoridad: CURADURÍA URBANA 2 DE MEDELLÍN, licencia_vence: null } } }
+  datos:
+    negocio: { construccion_area: 1.200 M2, construccion_valor: "3500000000", construccion_descripcion: "Bodega de un piso, en estructura metálica, con dos baños y zona de cargue." }
+faltan-documentos: { actos: [declaracion-construccion], expediente: 51, sin: [identidad, promesa-compraventa, predial, paz-y-salvo-municipal, consulta-redam, certificado-tradicion] }
+dos-inmuebles:
+  actos: [declaracion-construccion]
+  expediente: 51
+  sin: *venta
+  documentos:
+    - *cedula
+    - { tipo: certificado-tradicion, entidades: { inmueble i1: { matricula: 300-777777, direccion: CL 5 6 7 LOTE 3, municipio: BUCARAMANGA } } }
+  datos: *datos

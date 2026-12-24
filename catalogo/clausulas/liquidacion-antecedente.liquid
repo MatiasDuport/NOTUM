@@ -1,0 +1,10 @@
+---
+titulo: DISOLUCIÓN Y LIQUIDACIÓN
+fuente: "Código de Comercio, arts. 117, 222, 228 y 241; Decreto 1069 de 2015, art. 2.2.6.13.2.3.1, lit. f (2026-12-23)"
+---
+{% if persona.en_liquidacion == false %}________.{% else %}**{{ persona.nombre | mayusculas }}** está disuelta y en liquidación y obra por medio de su liquidador(a), inscrito(a) en el registro mercantil, como consta en el certificado de existencia y representación legal que se protocoliza con este instrumento.{% endif %} También se protocoliza el balance de la liquidación, firmado por contador y con el pasivo declarado. LA SOCIEDAD EN LIQUIDACIÓN declara que {% case negocio.pasivo_externo %}
+{% when 'Están pagadas' %}pagó todas sus deudas con terceros
+{% when 'No hay' %}no tiene deudas con terceros
+{% when 'Quedan deudas y solo se adjudica lo que excede del doble de ellas' %}lo que se adjudica es parte de los activos que exceden del doble de las deudas con terceros inventariadas y no pagadas
+{% when 'Quedan deudas sin cubrir' %}________
+{% else %}{{ negocio.pasivo_externo }}{% endcase %}.

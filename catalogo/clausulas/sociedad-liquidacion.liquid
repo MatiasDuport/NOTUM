@@ -1,0 +1,11 @@
+---
+titulo: INVENTARIO Y LIQUIDACIÓN
+fuente: "Código Civil, arts. 1820, num. 5, 1821 y 1830; Decreto 1069 de 2015, art. 2.2.6.15.2.5.8 (2026-12-23)"
+---
+{% if negocio.sociedad_sin_bienes == true %}LA PARTE QUE LIQUIDA LA SOCIEDAD declara que la sociedad no tiene bienes ni deudas. En consecuencia, no hay nada que adjudicar y la sociedad queda liquidada.{% elsif negocio.sociedad_sin_bienes == false %}LA PARTE QUE LIQUIDA LA SOCIEDAD presenta este inventario de los bienes y las deudas de la sociedad:
+
+{{ negocio.sociedad_inventario | parrafos }}
+
+De común acuerdo, liquida la sociedad{% if negocio.sociedad_valor %}, por un valor líquido de {{ negocio.sociedad_valor | pesos }},{% endif %} y adjudica los bienes y las deudas así:
+
+{{ negocio.sociedad_adjudicacion | parrafos }}{% else %}{{ negocio.sociedad_sin_bienes }}{% endif %}

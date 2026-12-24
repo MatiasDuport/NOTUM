@@ -1,0 +1,5 @@
+---
+titulo: SOPORTE Y OTORGANTES
+fuente: "Decreto 960 de 1970, arts. 102 a 104; Decreto 1069 de 2015, art. 2.2.6.1.3.2.2 (2026-12-23)"
+---
+{% assign todos = negocio.aclaracion_error | dice: 'otro error' %}{% assign linderos = negocio.aclaracion_error | dice: 'linderos' %}{% if todos %}Otorgan esta aclaración todas las personas que intervinieron en la escritura que se corrige.{% if negocio.conocido.aclaracion_soporte %} Se protocolizan estos documentos: {{ negocio.aclaracion_soporte }}.{% endif %}{% else %}El error aparece de manifiesto en los comprobantes allegados a la escritura que se corrige{% if linderos %} y en los títulos antecedentes{% else %}, en los títulos antecedentes o en los documentos de identificación anotados en ella{% endif %}. Se protocolizan con este instrumento: {{ negocio.aclaracion_soporte }}. LA PARTE QUE ACLARA otorga esta escritura como titular actual del derecho, calidad que acredita con el certificado de tradición, que también se protocoliza y del que el notario deja constancia.{% endif %}

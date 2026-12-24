@@ -1,0 +1,46 @@
+simple:
+  actos: [reforma-ph]
+  documentos:
+    - &certificado
+      tipo: certificado-tradicion
+      entidades:
+        inmueble i1: { matricula: 300-888888, direccion: KR 10 20 30 EDIFICIO LOS SAUCES MUESTRA, municipio: BUCARAMANGA, codigo_catastral: "680010002", linderos: "POR EL NORTE, CON EL LOTE 3", area: 500.00 M2, total_anotaciones: "2" }
+        persona p1: { numero: nit-900123456, nombre: CONSTRUCTORA FICTICIA S.A.S. }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE BUCARAMANGA }
+        titulo t2: { numero: "1450", fecha: "2014-08-20", despacho: NOTARIA 2 DE BUCARAMANGA }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "900000000", de: p2, a: p1, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0317", nombre: CONSTITUCION REGLAMENTO DE PROPIEDAD HORIZONTAL, titulo: t2, valor: null, de: "", a: p1, cancela: "" }
+    - &existencia
+      tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900654321, nombre: EDIFICIO LOS SAUCES MUESTRA PROPIEDAD HORIZONTAL, naturaleza: persona jurídica de propiedad horizontal, domicilio: BUCARAMANGA, representante: p2 }
+        persona p2: { numero: cc-52345678, nombre: CARLOS PRUEBA MUESTRA }
+    - &acta
+      tipo: acta-asamblea
+      entidades:
+        negocio n: { copropiedad: p1, asamblea_acta: "24", asamblea_fecha: "2026-03-28", asamblea_clase: ordinaria }
+        persona p1: { numero: nit-900654321, nombre: EDIFICIO LOS SAUCES MUESTRA PROPIEDAD HORIZONTAL }
+  datos:
+    negocio:
+      asamblea_mayoria: Al menos el 70 % de los coeficientes de todo el edificio o conjunto
+      reforma_adiciona: "false"
+      reforma_texto: |-
+        El artículo 18 del reglamento queda así: "La asamblea general se reúne en sesión ordinaria una vez al año, dentro de los tres primeros meses".
+        Se deroga el artículo 27.
+faltan-documentos: { actos: [reforma-ph], documentos: [*certificado] }
+mayoria-insuficiente-y-no-presencial:
+  actos: [reforma-ph]
+  documentos:
+    - *certificado
+    - *existencia
+    - tipo: acta-asamblea
+      entidades:
+        negocio n: { copropiedad: p1, asamblea_acta: "25", asamblea_fecha: "2026-05-02", asamblea_clase: extraordinaria no presencial }
+        persona p1: { numero: nit-900654321, nombre: EDIFICIO LOS SAUCES MUESTRA PROPIEDAD HORIZONTAL }
+  datos: { negocio: { asamblea_mayoria: Menos del 70 %, reforma_adiciona: "true", reforma_texto: "Se agrega la etapa 2." } }
+certificado-sin-propiedad-horizontal: { actos: [reforma-ph], expediente: 51, sin: [identidad, promesa-compraventa, predial, paz-y-salvo-municipal, consulta-redam], documentos: [*existencia, *acta] }
+cambio-de-coeficientes:
+  actos: [reforma-ph]
+  documentos: [*certificado, *existencia, *acta]
+  datos: { negocio: { asamblea_mayoria: Al menos el 70 % de los coeficientes de todo el edificio o conjunto, reforma_adiciona: "false", reforma_texto: "El coeficiente del apartamento 101 es 48 % y el del apartamento 201 es 52 %, por un error aritmético en su cálculo." } }

@@ -1,0 +1,7 @@
+---
+titulo: BALANCE
+fuente: "Texto que aportan los interesados; Código de Comercio, art. 170 (2026-12-23)"
+---
+El balance con corte al {{ negocio.balance_fecha | fecha }}, aprobado por los socios y autorizado por contador público, que sirve de base para determinar el capital de la sociedad transformada, que es {{ negocio.capital_resultante | pesos }}, se inserta en este instrumento, del que hace parte, y es el siguiente:
+
+{{ negocio.balance_texto | parrafos }}
