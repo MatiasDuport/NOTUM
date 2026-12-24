@@ -15,7 +15,6 @@ aclaracion: { nombre: Aclaración de escritura, familia: "Aclaración, resciliac
 actualizacion-inmueble: { nombre: "Actualización de área, linderos o nomenclatura", familia: "Aclaración, resciliación y ratificación" }
 resciliacion: { nombre: Resciliación, familia: "Aclaración, resciliación y ratificación", sinonimos: [deshacer, mutuo acuerdo] }
 ratificacion: { nombre: Ratificación, familia: "Aclaración, resciliación y ratificación" }
-revocatoria-poder: { nombre: Revocatoria de poder, familia: Poderes }
 acuerdo-apoyo: { nombre: Acuerdo de apoyo, familia: Poderes, sinonimos: [discapacidad] }
 directiva-anticipada: { nombre: Directiva anticipada, familia: Poderes }
 donacion: { nombre: Donación, familia: "Donación, permuta y dación", sinonimos: [insinuación] }

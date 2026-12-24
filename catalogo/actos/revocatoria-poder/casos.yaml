@@ -1,0 +1,54 @@
+simple:
+  actos: [revocatoria-poder]
+  documentos: &alba
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+  papeles: &papeles { revocatoria-poder: { revocante: ["persona:cc-51234567"], poder: ["titulo:1482-2021-04-09"] } }
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-79111222: { nombre: DARÍO PEÑA EJEMPLO }
+    titulo:1482-2021-04-09: { despacho: NOTARÍA 6 DE CALI }
+    negocio: { apoderados: "persona:cc-79111222", poder_revocado: general }
+varios-poderdantes-y-apoderados:
+  actos: [revocatoria-poder]
+  documentos:
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-16555444, nombre: SERGIO HOYOS FICTICIO } }
+  papeles: { revocatoria-poder: { revocante: ["persona:cc-51234567", "persona:cc-16555444"], poder: ["titulo:1482-2021-04-09"] } }
+  datos:
+    persona:cc-51234567: { estado_civil: casado, domicilio: CALI }
+    persona:cc-16555444: { estado_civil: casado, domicilio: CALI }
+    persona:cc-79111222: { nombre: DARÍO PEÑA EJEMPLO }
+    persona:cc-43999888: { nombre: INÉS YEPES EJEMPLO }
+    titulo:1482-2021-04-09: { despacho: NOTARÍA 6 DE CALI }
+    negocio: { apoderados: "persona:cc-43999888 | persona:cc-79111222", poder_revocado: especial }
+    "persona:cc-43999888 | persona:cc-79111222": { numero: cc-43999888 } # escribir() toma la lista como una sola entidad
+revoca-una-sociedad:
+  actos: [revocatoria-poder]
+  documentos:
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900123456, nombre: PROMOTORA HENAO FICTICIA S.A.S., naturaleza: sociedad por acciones simplificada, domicilio: CALI, representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+  papeles: { revocatoria-poder: { revocante: ["persona:nit-900123456"], poder: ["titulo:1482-2021-04-09"] } }
+  datos:
+    persona:cc-79111222: { nombre: DARÍO PEÑA EJEMPLO }
+    titulo:1482-2021-04-09: { despacho: NOTARÍA 6 DE CALI }
+    negocio: { apoderados: "persona:cc-79111222", poder_revocado: general }
+faltan-datos: { actos: [revocatoria-poder], documentos: *alba, papeles: { revocatoria-poder: { revocante: ["persona:cc-51234567"] } } }
+el-poder-se-cargo-como-poder: # con él, la comparecencia diría que quien revoca actúa por el apoderado
+  actos: [revocatoria-poder]
+  documentos:
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+    - tipo: poder
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, apoderado: p2, representante: null, poder: Escritura pública 1482 del 9 de abril de 2021 de la Notaría 6 de CALI }
+        persona p2: { numero: cc-79111222, nombre: DARÍO PEÑA EJEMPLO }
+  papeles: *papeles
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    titulo:1482-2021-04-09: { despacho: NOTARÍA 6 DE CALI }
+    negocio: { apoderados: "persona:cc-79111222", poder_revocado: general }
