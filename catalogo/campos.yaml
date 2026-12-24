@@ -100,6 +100,29 @@ negocio.defensor_familia: { nombre: Respuesta del Defensor de Familia, tipo: tex
 negocio.hipoteca_ampliacion: { nombre: Suma en que se amplía la hipoteca, tipo: dinero } # lo que se agrega, no el total
 negocio.hipoteca_liberada: { nombre: Valor de la garantía que corresponde a lo que se libera, tipo: dinero } # cancelación parcial; en propiedad horizontal, según el coeficiente: Decreto 1069 de 2015, art. 2.2.6.13.2.6.5
 negocio.clausulas_banco: { nombre: Cláusulas que exige el banco, tipo: literal, si_falta: null } # se insertan tal cual
+# Hipotecas y garantías que no son la abierta sin límite ni la de cuantía determinada, y las que garantizan una deuda ajena
+negocio.deudor: { nombre: Personas que deben la obligación garantizada, tipo: persona, multiple: true } # si no son quienes hipotecan, se nombran y no comparecen (Código Civil, arts. 2439 y 2454)
+negocio.hipoteca_clase: { nombre: Clase de hipoteca, tipo: texto, opciones: [De cuantía determinada, Abierta con límite de cuantía, Abierta sin límite de cuantía] } # Resolución SNR RES-2026-001726-6, art. 9, par. 1
+negocio.hipoteca_valor: { nombre: "Valor de la hipoteca: lo que se debe, el límite o, si no lo tiene, el cupo o crédito aprobado", tipo: dinero } # Decreto 1069 de 2015, arts. 2.2.6.13.2.6.1 y 2.2.6.13.2.6.2
+negocio.hipoteca_presunto: { nombre: Importe que las partes presumen para la obligación principal, tipo: dinero } # Código Civil, art. 2455
+negocio.hipotecantes: { nombre: Quienes hipotecan, tipo: persona, multiple: true } # cuando el certificado no basta para saberlo
+negocio.hipoteca_inicial: { nombre: Escritura de la hipoteca inicial, tipo: titulo }
+negocio.escritura_ampliacion: { nombre: Escritura que amplió la hipoteca, tipo: titulo }
+negocio.escritura_anticresis: { nombre: Título que constituyó la administración anticrética, tipo: titulo }
+persona.garantiza_a: { nombre: Persona que debe la obligación garantizada con su hipoteca, tipo: persona } # Código Civil, art. 2439
+persona.cuota_hipotecada: { nombre: "Cuota que hipoteca, sobre todo el inmueble (en letras y cifras)", tipo: texto } # Código Civil, art. 2442
+negocio.sociedad_disuelta: { nombre: "Sociedad conyugal o patrimonial sin liquidar: con quién fue y cómo y cuándo se disolvió, con los datos del documento que lo prueba", tipo: texto }
+inmueble.mina_titulo: { nombre: "Título que reconoce la mina como propiedad privada y su inscripción en el Registro Minero Nacional", tipo: texto } # Ley 685 de 2001, arts. 237 y 332
+negocio.aeronave_matricula: { nombre: Matrícula colombiana de la aeronave, tipo: texto }
+negocio.aeronave_descripcion: { nombre: "Características de la aeronave y signos distintivos de sus partes: marca, modelo y serie de la célula, los motores, las hélices y los equipos", tipo: literal } # Código de Comercio, art. 1904
+negocio.aeronave_titulo: { nombre: "Título con que se adquirió la aeronave y su inscripción en el registro aeronáutico nacional", tipo: texto }
+negocio.aeronave_libre: { nombre: "La aeronave está libre de gravámenes, embargos y limitaciones", tipo: booleano }
+negocio.aeronave_gravamenes: { nombre: "Gravámenes y limitaciones de la aeronave, uno por uno", tipo: literal }
+negocio.hipoteca_cambio: { nombre: Qué se modifica de la hipoteca, tipo: texto, opciones: [Se reduce la cuantía, Cambian el plazo u otras condiciones de la obligación, Las dos cosas] }
+negocio.hipoteca_reducida: { nombre: Cuantía a la que se reduce la hipoteca, tipo: dinero } # Código Civil, art. 2455
+negocio.hipoteca_condiciones_nuevas: { nombre: "Condiciones que cambian, como quedan", tipo: literal }
+negocio.anticresis_exonera: { nombre: Se exonera a la parte acreedora de prestar caución y suscribir inventario, tipo: booleano } # Código de Comercio, art. 1222
+negocio.anticresis_fin: { nombre: Por qué termina la administración anticrética, tipo: texto, opciones: [La deuda se extinguió en su totalidad, La parte acreedora restituye antes de que se le pague] } # Código Civil, art. 2467
 
 # Poderes y apoyos: también los escribe una persona
 negocio.apoderados: { nombre: Apoderado o apoderados, tipo: persona, multiple: true } # se nombran y no comparecen: la aceptación puede ser tácita (Código Civil, art. 2150)

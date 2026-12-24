@@ -1,0 +1,5 @@
+---
+titulo: DEUDA AJENA
+fuente: "Código Civil, arts. 2439 y 2454 (2026-12-24)"
+---
+Las obligaciones que garantiza la hipoteca son a cargo de {% for persona in negocio.deudor %}{% unless forloop.first %}{% if forloop.last %} y {% else %}, {% endif %}{% endunless %}**{{ persona.nombre | mayusculas }}**, con {{ persona.numero | documento }}{% endfor %}, en adelante LA PARTE DEUDORA. Quien hipoteca sin ser parte deudora grava lo suyo por una deuda ajena: responde solo con lo hipotecado y no se obliga personalmente a pagarla.

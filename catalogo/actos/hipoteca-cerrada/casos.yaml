@@ -46,7 +46,11 @@ deuda-ajena: # quien hipoteca responde por lo que debe otra persona
   documentos:
     - tipo: identidad
       entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
-  datos: { negocio: { credito_banco: "persona:cc-51234567", credito_valor: "60000000", deuda_de_hipotecante: "false" } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }
+  datos:
+    hipoteca-cerrada.hipotecante: { sociedad_conyugal: Hace parte de la sociedad vigente, estado_civil: unión marital de hecho, domicilio: CALI, apoderado: null }
+    "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio: { credito_banco: "persona:cc-51234567", credito_valor: "60000000", deuda_de_hipotecante: "false", deudor: "persona:cc-79234568", credito_condiciones: "La obligación proviene de un préstamo que LA PARTE ACREEDORA entrega hoy a LA PARTE DEUDORA.\nEl plazo es de veinticuatro (24) meses contados desde hoy, sin intereses de plazo." }
 con-afectacion: { actos: [hipoteca-cerrada], expediente: 21, sin: [promesa-compraventa] }
 falta-la-deuda: { actos: [hipoteca-cerrada], expediente: 36, sin: [promesa-compraventa] }
 con-patrimonio-de-familia: { actos: [hipoteca-cerrada], expediente: 49 }

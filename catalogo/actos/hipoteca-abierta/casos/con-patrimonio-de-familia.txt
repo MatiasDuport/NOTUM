@@ -1,9 +1,9 @@
 PENDIENTES
+- bloquea: Falta: todas las personas que hipotecan son deudoras.
 - bloquea: Falta: situación del inmueble frente a la sociedad conyugal o patrimonial (CÉSAR FORERO ARDILA).
 - bloquea: Falta: situación del inmueble frente a la sociedad conyugal o patrimonial (ÓSCAR SERGIO JARAMILLO GAITÁN).
 - bloquea: Falta: existencia y representación legal (BANCO EJEMPLO DEL CENTRO S.A.).
 - advierte: El inmueble tiene usufructo vigente (50N-2492743).
-- advierte: Verifica que quien hipoteca sea también quien debe. Garantizar una deuda ajena es posible, pero esta minuta aún no lo cubre.
 - bloquea: Un inmueble con patrimonio de familia no se puede hipotecar (50N-2492743). Marca cancelación de patrimonio de familia.
 - advierte: LAURA CAMILA VILLAMIZAR MUÑOZ tiene documento de identidad y no interviene en la minuta.
 - advierte: LUCÍA OLGA QUINTERO ECHEVERRI tiene documento de identidad y no interviene en la minuta.
