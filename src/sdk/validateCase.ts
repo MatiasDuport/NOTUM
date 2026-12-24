@@ -34,10 +34,11 @@ export function validateCase(caso: Caso, catalogo: Catalogo, notaria: Entorno): 
   const todos = [
     ...actos,
     ...deDatos(ctx, requisitos, dicho),
+    // Quién es quién sale de los documentos: primero se confirman ellos.
+    ...deConfirmar(ctx, caso),
     ...dePapeles(ctx, requisitos),
     ...deRequisitos(ctx, requisitos),
     ...deSugerencias(ctx),
-    ...deConfirmar(ctx, caso),
     ...advertencias(ctx, dicho),
     ...(caso.hallazgosIA ?? []),
   ];
@@ -321,7 +322,7 @@ function deConfirmar(ctx: Contexto, caso: Caso): Pendiente[] {
   return [...porConfirmar].sort().map((id) => ({
     id: `confirmar/${id}`,
     efecto: "bloquea",
-    mensaje: `Confirma los datos de ${documentos[ctx.tipos.get(id) ?? ""]?.nombre ?? "este documento"}.`,
+    mensaje: `Confirma los datos: ${minuscula(documentos[ctx.tipos.get(id) ?? ""]?.nombre ?? "este documento")}.`,
     documento: id,
   }));
 }

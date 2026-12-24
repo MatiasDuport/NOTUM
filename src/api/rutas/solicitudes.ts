@@ -240,13 +240,17 @@ export function rutasSolicitudes(app: FastifyInstance, servicios: Servicios): vo
     const paginas = abierto.paginas.length;
     await abierto.cerrar();
 
+    const sha256 = huellaArchivo(contenidos);
     const grupo = randomUUID();
     const claves = contenidos.map((_, i) => `${prefijo(notaria, solicitud)}${grupo}-${i + 1}`);
     await Promise.all(claves.map((k, i) => almacen.guardar(k, contenidos[i] as Buffer)));
     const nombre =
       clase === "pdf" || partes.length === 1 ? (partes[0]?.nombre ?? "") : `${partes.length} fotos`;
-    const id = await mia(req, async (tx) => {
+    const subido = await mia(req, async (tx) => {
       const a = await abrir(tx, solicitud, base, "cambiar");
+      // Se cortó la señal antes de la respuesta y se volvió a subir: ya está.
+      const igual = a.archivos.find((x) => x.sha256 === sha256);
+      if (igual) return { id: igual.id, repetido: true };
       const [d] = await tx
         .insert(documentos)
         .values({
@@ -255,16 +259,17 @@ export function rutasSolicitudes(app: FastifyInstance, servicios: Servicios): vo
           nombre,
           clase,
           claves,
-          sha256: huellaArchivo(contenidos),
+          sha256,
           paginas,
         })
         .returning();
       if (!d) throw new Error("No se guardó");
       await guardar(tx, { ...a, archivos: [...a.archivos, d] }, { actualizada: new Date(), aviso: null });
       await trabajos.encolar(tx, "leer", { notaria, solicitud, documento: d.id });
-      return d.id;
+      return { id: d.id, repetido: false };
     });
-    return res.status(201).send({ id });
+    if (subido.repetido) await almacen.borrarUnos(claves);
+    return res.status(201).send({ id: subido.id });
   });
 
   app.delete("/api/solicitudes/:id/archivos/:archivo", trabajador, async (req): Promise<SolicitudVista> => {
@@ -379,6 +384,7 @@ export function vistaCatalogo(catalogo: Catalogo): Omit<CatalogoVista, "frecuent
           nombre: c.nombre,
           tipo: c.tipo,
           multiple: c.multiple,
+          puedeFaltar: c.multiple || c.si_falta === null,
           ...(c.opciones ? { opciones: c.opciones } : {}),
         },
       ]),

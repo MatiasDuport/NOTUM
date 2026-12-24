@@ -1,0 +1,102 @@
+/* Todo lo que cambia con la marca está en este bloque. */
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  /* La letra de la escritura: la misma en pantalla, Word y PDF. */
+  --font-escritura: Arial, "Liberation Sans", Helvetica, sans-serif;
+
+  --color-fondo: #171a21;
+  --color-panel: #1f232c;
+  --color-alto: #2a2f3b;
+  --color-linea: #3b4251;
+  --color-texto: #e9ebf0;
+  --color-suave: #a9b0be;
+  --color-accion: #a9c4ff;
+  --color-sobre-accion: #10182b;
+  --color-pregunta: #f3c06b;
+  --color-listo: #86d6a8;
+  --color-mal: #ff9c92;
+  --color-papel: #ffffff;
+  --color-tinta: #1a1c20;
+  /* Lo que se pone sobre el papel claro. */
+  --color-papel-alto: #e8ecf6;
+  --color-papel-accion: #1d3a8a;
+  --color-papel-aviso: #b26a00;
+  --color-papel-linea: #9197a3;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-fondo font-sans text-texto antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accion;
+  }
+  button:not(:disabled),
+  summary,
+  label:has(input[type="file"], input[type="checkbox"], input[type="radio"]) {
+    cursor: pointer;
+  }
+  dialog::backdrop {
+    background: rgb(8 10 14 / 0.7);
+  }
+}
+
+/* La minuta, como saldrá impresa: Arial 12 a 1,5, 16,6 cm de renglón y guiones hasta el margen. */
+@layer components {
+  .papel {
+    @apply bg-papel text-tinta font-escritura;
+    color-scheme: light;
+    font-size: 12pt;
+    line-height: 1.5;
+    padding: clamp(1rem, 6%, 3cm) clamp(1rem, 6%, 2cm) clamp(1rem, 6%, 2cm) clamp(1rem, 7%, 3cm);
+  }
+  .papel p {
+    overflow: hidden;
+    text-align: justify;
+    overflow-wrap: anywhere;
+  }
+  .papel p:not(.sin-guiones)::after {
+    content: "";
+    display: inline-block;
+    width: 100%;
+    margin-right: -100%;
+    margin-left: 0.4em;
+    vertical-align: middle;
+    border-top: 1px dashed var(--color-papel-linea);
+  }
+  /* En un renglón tan corto, justificar abre huecos entre palabras. */
+  @media (width < 40rem) {
+    .papel p {
+      text-align: left;
+    }
+  }
+  .papel .titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .papel .titulo::before,
+  .papel .titulo::after {
+    content: "";
+    flex: 1;
+    border-top: 1px dashed var(--color-papel-linea);
+  }
+  .papel mark {
+    background: #ffe2a6;
+    color: inherit;
+  }
+  .papel .ProseMirror p::after {
+    content: none;
+  }
+  .papel .ProseMirror {
+    outline: none;
+    white-space: pre-wrap;
+  }
+}

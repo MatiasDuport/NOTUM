@@ -1,5 +1,6 @@
 // Contrato entre la API y la web.
 import { z } from "zod";
+import type { TipoCampo } from "#sdk/valores.ts";
 import type { Hecho, Pendiente } from "./caso.ts";
 import { type Bloque, DatosNotaria, Parrafo } from "./minuta.ts";
 
@@ -95,7 +96,11 @@ export type RequisitoVista = {
   efecto: Pendiente["efecto"] | "apoya";
   aportado: boolean;
 };
-export type PendienteVista = Pendiente & { lugar?: Lugar };
+export type PendienteVista = Pendiente & {
+  lugar?: Lugar;
+  /** Lo que se va a confirmar de un documento. */
+  datos?: { entidad: string; campo: string; valores: string[] }[];
+};
 
 export type SolicitudVista = {
   id: string;
@@ -104,7 +109,8 @@ export type SolicitudVista = {
   estado: EstadoSolicitud;
   /** Por qué la IA no pudo terminar, y a quién acudir. */
   aviso?: string;
-  actos: { id: string; papeles: Record<string, string[]> }[];
+  /** `aMano`: los papeles que decidió una persona. */
+  actos: { id: string; papeles: Record<string, string[]>; aMano: string[] }[];
   archivos: ArchivoVista[];
   requisitos: RequisitoVista[];
   pendientes: PendienteVista[];
@@ -125,7 +131,11 @@ export type CatalogoVista = {
   /** Combinaciones que más usa esta notaría. */
   frecuentes: string[][];
   papeles: Record<string, Record<string, { etiqueta: string; tipo: string }>>;
-  campos: Record<string, { nombre: string; tipo: string; multiple: boolean; opciones?: string[] }>;
+  /** `puedeFaltar`: "no hay" es una respuesta válida. */
+  campos: Record<
+    string,
+    { nombre: string; tipo: TipoCampo; multiple: boolean; puedeFaltar: boolean; opciones?: string[] }
+  >;
   documentos: Record<string, { nombre: string; campos: string[] }>;
 };
 
@@ -175,3 +185,5 @@ export type NotariaVista = z.infer<typeof EditarNotaria> & {
   corregidosMes: number;
 };
 export type ActoAdmin = ActoVista & { retirado: boolean; descargas: number };
+/** Minutas finales que descargó una notaría con una versión: a quién avisar si esa versión tenía un error. */
+export type VersionVista = { version: string; notaria: string; minutas: number; ultima: string };

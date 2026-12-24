@@ -427,15 +427,15 @@ La seguridad por filas de PostgreSQL (RLS) aísla por notaría `solicitudes`, `d
 **Hecho cuando:** cada acto pasa al menos 4 casos dorados (simple, con variantes, con faltantes, con contradicción) y hay 2 combinados con los papeles que asigna el código (cancelación + compraventa + hipoteca, con un banco que cancela y otro que presta; compraventa + hipoteca + patrimonio de familia); en miles de casos al azar ninguna minuta equivocada sale sin aviso; la hipoteca se agrega sin tocar `src/`; pasan los casos de §10 de esta fase; y recibes las minutas de muestra en Word y PDF, con el formato de §7.6.
 
 ### Fase 3 — Flujo del trabajador
-- [ ] Base técnica: servidor con `/api/salud`, web con `tema.css`, PostgreSQL y SeaweedFS en `compose.yaml`; comandos `dev` (con HTTPS local: sin él, el teléfono rechaza la cookie de sesión), `e2e`, `db:generate`, `db:migrate` y `admin`; `e2e` en GitHub Actions.
+- [x] Base técnica: servidor con `/api/salud`, web con `tema.css`, PostgreSQL y SeaweedFS en `compose.yaml`; comandos `dev` (con HTTPS local: sin él, el teléfono rechaza la cookie de sesión), `e2e`, `db:generate`, `db:migrate` y `admin`; `e2e` en GitHub Actions.
 - [x] `src/shared/api.ts`: contrato de rutas en Zod. Con él, API y web avanzan en paralelo.
 - [x] `src/db/`: tablas de §7.5, políticas RLS y `withNotaria`, con una prueba de que RLS impide leer otra notaría aun sin el filtro de la aplicación.
 - [x] Acceso: cookie `__Host-` HttpOnly, Secure y `SameSite=Strict`; `Origin` propio en todo método distinto de GET; argon2id nativo de Node; límite de intentos por cuenta y por IP; enlaces de un solo uso con el token tras `#`, que se gastan al guardar la clave. `pnpm admin` crea el primer Desarrollador, con segundo factor (TOTP), y, mientras no existan las pantallas de la fase 4, una notaría con su API key cifrada (AES-256-GCM) y un trabajador.
 - [x] `trabajos.ts`: lectura y relectura, con hasta 8 llamadas a Claude a la vez por solicitud; la relectura, cuando ya no hay archivos leyéndose y quedan datos sin respaldo, también si se quitó el archivo que los respaldaba; y `reviewCase`, que corre sola una única vez, cuando no quedan preguntas, y se mide en `pnpm eval:revision` con contradicciones sembradas. Prueba de que un trabajo se descarta si su transacción se revierte. Una lectura se reutiliza por `sha256` dentro de la notaría.
 - [x] Límite mensual y suspensión, comprobados en cada petición y antes de cada llamada a Claude.
 - [x] `eliminarSolicitud`: borra filas y archivos. La usan el trabajador, la purga y la eliminación de una notaría.
-- [ ] Inicio: solicitudes recientes, búsqueda y "Nueva solicitud".
-- [ ] Solicitud en una sola vista. Cada cambio se guarda solo; la web consulta cada 2 s durante una lectura y cada 10 s con la solicitud abierta.
+- [x] Inicio: solicitudes recientes, búsqueda y "Nueva solicitud".
+- [x] Solicitud en una sola vista. Cada cambio se guarda solo; la web consulta cada 2 s durante una lectura y cada 10 s con la solicitud abierta.
   - **Seleccionar:** "Tipo de minuta", un menú con buscador, categorías (las familias) y las combinaciones que más usa esa notaría; debajo, "Actos de esta minuta", una casilla por cada acto que admite, con los sugeridos señalados. La lista de documentos cambia al marcar. Cambiar el tipo o los actos no pierde archivos ni datos leídos: el tipo nuevo reemplaza al anterior y los demás actos siguen marcados. Lo que la nueva minuta no admite se desmarca con aviso, y si lo que se quita tenía cláusulas editadas o papeles cambiados a mano se pide confirmar.
   - **Cargar:** "Tomar foto" acumula las fotos y "Leer" las envía como una tanda; "Elegir archivos" para lo demás. Una foto borrosa (nitidez medida con Sharp) se avisa antes de leerla, cuando aún es fácil repetirla. Progreso y reintento por archivo, que se puede quitar con sus datos.
   - **Verificar:** solo las preguntas de `validateCase`, cada una con el recorte de su página, los valores leídos y un campo para escribir otro; Enter responde y pasa a la siguiente. Sin preguntas, la minuta se abre sola. "Todos los datos" muestra personas y papeles, inmuebles, declaraciones y precio, con su página de origen y su respaldo: cualquiera se puede corregir o escribir a mano, aunque ninguna lectura lo haya traído, y un archivo sin leer se llena eligiendo su tipo.
@@ -451,9 +451,9 @@ La seguridad por filas de PostgreSQL (RLS) aísla por notaría `solicitudes`, `d
 - La revisión de accesibilidad (axe) no reporta fallos graves, y un trabajador de la notaría piloto completa el recorrido de §10 sin ayuda.
 
 ### Fase 4 — Desarrollador y Notario
-- [ ] Desarrollador: notarías (crear, editar sus datos y el notario a cargo, suspender, reactivar y eliminar con confirmación escrita), enlace de acceso del Notario, API key (se valida al guardar y no vuelve a mostrarse), límite, cupo de trabajadores, conservación, consumo y correcciones a datos aceptados sin preguntar. Catálogo: estado de cada acto y minutas descargadas por versión y notaría.
-- [ ] Notario: cifras, actividad y estados de trámites; conceder, restablecer y revocar accesos. Sin aprobaciones ni contenido de expedientes.
-- [ ] Prueba de matriz ruta × rol: una ruta que no declare sus roles la hace fallar.
+- [x] Desarrollador: notarías (crear, editar sus datos y el notario a cargo, suspender, reactivar y eliminar con confirmación escrita), enlace de acceso del Notario, API key (se valida al guardar y no vuelve a mostrarse), límite, cupo de trabajadores, conservación, consumo y correcciones a datos aceptados sin preguntar. Catálogo: estado de cada acto y minutas descargadas por versión y notaría.
+- [x] Notario: cifras, actividad y estados de trámites; conceder, restablecer y revocar accesos. Sin aprobaciones ni contenido de expedientes.
+- [x] Prueba de matriz ruta × rol: una ruta que no declare sus roles la hace fallar.
 
 **Hecho cuando:** la matriz, el aislamiento y `pnpm e2e` pasan para los tres roles; suspender una notaría corta de inmediato sus sesiones y su cola, y revocar un acceso cierra las suyas; eliminar una notaría no deja filas ni archivos.
 

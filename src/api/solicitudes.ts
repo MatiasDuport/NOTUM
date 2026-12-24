@@ -13,8 +13,9 @@ import { requisitosDe } from "#sdk/resolveRequirements.ts";
 import { confirmar, responder } from "#sdk/responder.ts";
 import { dichos, IDENTIDAD, unirHechos } from "#sdk/unirHechos.ts";
 import { asignarPapeles, nombrar, validateCase } from "#sdk/validateCase.ts";
+import { normalizar, partir, type TipoCampo } from "#sdk/valores.ts";
 import type { ArchivoVista, Cambio, EntidadVista, Lugar, SolicitudVista } from "#shared/api.ts";
-import type { Caso, Documento, Pendiente } from "#shared/caso.ts";
+import { type Caso, type Documento, ILEGIBLE, type Pendiente } from "#shared/caso.ts";
 import { type Bloque, type Entorno, enParrafos } from "#shared/minuta.ts";
 import { ErrorApi, noExiste } from "./errores.ts";
 
@@ -226,7 +227,11 @@ export function ver(a: Abierta): SolicitudVista {
     titulo: fila.titulo,
     estado,
     ...(fila.aviso ? { aviso: fila.aviso } : {}),
-    actos: asignarPapeles(caso, catalogo, notaria).map(({ id, papeles }) => ({ id, papeles: papeles ?? {} })),
+    actos: asignarPapeles(caso, catalogo, notaria).map(({ id, papeles }) => ({
+      id,
+      papeles: papeles ?? {},
+      aMano: Object.keys(caso.actos.find((x) => x.id === id)?.papeles ?? {}),
+    })),
     archivos: archivos.map(
       (x): ArchivoVista => ({
         id: x.id,
@@ -251,7 +256,19 @@ export function ver(a: Abierta): SolicitudVista {
         efecto: r.efecto,
         aportado: r.aportado.length > 0,
       })),
-    pendientes: pendientes.map((p) => ({ ...p, ...conLugar(p.entidad, p.campo, p.documento) })),
+    pendientes: pendientes.map((p) => ({
+      ...p,
+      ...conLugar(p.entidad, p.campo, p.documento),
+      ...(p.id.startsWith("confirmar/")
+        ? {
+            datos: dicho
+              .filter(
+                (d) => d.documento === p.documento && d.valor !== ILEGIBLE && d.campo in catalogo.campos,
+              )
+              .map(({ entidad, campo, valores }) => ({ entidad, campo, valores })),
+          }
+        : {}),
+    })),
     entidades: [...entidades.values()],
     minuta,
   };
@@ -260,6 +277,39 @@ export function ver(a: Abierta): SolicitudVista {
 // --- Cambios --------------------------------------------------------------------------------------
 
 const invalido = (mensaje: string) => new ErrorApi(422, "cambio", mensaje);
+
+const EJEMPLO: Partial<Record<TipoCampo, string>> = {
+  documento: "CC 1.234.567 o NIT 900.123.456-7",
+  persona: "CC 1.234.567 o NIT 900.123.456-7",
+  matricula: "50C-123456",
+  inmueble: "50C-123456",
+  dinero: "250.000.000",
+  fecha: "2026-05-31",
+  titulo: "1234 del 2015-03-10",
+  entero: "un número, sin letras",
+};
+/** Lo que escribió una persona, en la forma que usa NOTUM. Lo que no se entiende se devuelve con un ejemplo. */
+export function entender(def: Catalogo["campos"][string], escrito: string): string {
+  const id = escrito.replace(/^(persona|inmueble|titulo):/, "");
+  const leer = (tipo: TipoCampo, v: string) => {
+    const n = normalizar(tipo, false, v);
+    if (n === null || n === ILEGIBLE)
+      throw invalido(`No se entiende "${v}". Escríbelo así: ${EJEMPLO[def.tipo] ?? "con letras y números"}.`);
+    return n;
+  };
+  switch (def.tipo) {
+    case "persona":
+      return `persona:${leer("documento", id)}`;
+    case "inmueble":
+      return `inmueble:${leer("matricula", id)}`;
+    case "titulo": {
+      const [, numero = "", fecha = ""] = /^(.+?)[\s-]+(?:del?\s+)?(\d{4}-\d{2}-\d{2})$/.exec(id) ?? [];
+      return `titulo:${leer("numero", numero)}-${leer("fecha", fecha)}`;
+    }
+    default:
+      return leer(def.tipo, escrito);
+  }
+}
 
 /** Quita los papeles puestos a mano que nombran a alguien que ya no existe: se asignan de nuevo. */
 function sinPapelesSueltos(caso: Caso, catalogo: Catalogo): Caso {
@@ -292,7 +342,10 @@ function llenado(
     entidades: [...porClase].map(([clase, suyos]) => ({
       clase,
       ref: `${clase}-1`,
-      datos: suyos.map(([campo, valor]) => ({ campo, valor })),
+      datos: suyos.map(([campo, valor]) => ({
+        campo,
+        valor: entender(catalogo.campos[campo] as Catalogo["campos"][string], valor),
+      })),
     })),
   };
 }
@@ -337,8 +390,20 @@ export async function cambiar(tx: Tx, a: Abierta, cambio: Cambio, usuarioId: str
       if (!def || claseDeEntidad(campo.replace(".", ":")) !== claseDeEntidad(entidad))
         throw invalido("Ese dato no existe.");
       if (!def.multiple && valores.length > 1) throw invalido("Ese dato admite un solo valor.");
-      const h = unirHechos(caso, catalogo).find((x) => x.entidad === entidad && x.campo === campo);
-      const preguntado = calcular(a).pendientes.some((p) => p.entidad === entidad && p.campo === campo);
+      const hechos = unirHechos(caso, catalogo);
+      const existen = new Set(hechos.map((x) => x.entidad));
+      if (entidad !== "negocio" && !existen.has(entidad)) {
+        const clase = claseDeEntidad(entidad) as TipoCampo;
+        if (entender({ ...def, tipo: clase }, entidad) !== entidad) throw invalido("Ese dato no existe.");
+      }
+      const h = hechos.find((x) => x.entidad === entidad && x.campo === campo);
+      const preguntas = calcular(a).pendientes.filter((p) => p.entidad === entidad && p.campo === campo);
+      const preguntado = preguntas.length > 0;
+      // Lo que ofreció NOTUM ya está en su forma, y puede ser alguien cuyo número aún no se sabe.
+      const ofrecidos = new Set([
+        ...existen,
+        ...preguntas.flatMap((p) => (p.opciones ?? []).flatMap(partir)),
+      ]);
       if (h?.respaldo && h.respaldo !== "persona" && !preguntado) {
         const de = [...new Set(h.documentos.map((d) => caso.documentos[d]?.tipo ?? "mano"))];
         const entradas = h.documentos.map((d) => a.archivos.find((x) => d.startsWith(x.id))?.clase);
@@ -351,7 +416,12 @@ export async function cambiar(tx: Tx, a: Abierta, cambio: Cambio, usuarioId: str
           detalle: { campo, respaldo: h.respaldo, documentos: de, entradas: [...new Set(entradas)] },
         });
       }
-      const nuevo = responder(caso, catalogo, { entidad, campo }, valores);
+      const nuevo = responder(
+        caso,
+        catalogo,
+        { entidad, campo },
+        valores.map((v) => (ofrecidos.has(v) ? v : entender(def, v))),
+      );
       return { ...a, caso: IDENTIDAD.has(campo) ? sinPapelesSueltos(nuevo, catalogo) : nuevo };
     }
     case "confirmar":

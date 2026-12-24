@@ -172,7 +172,8 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
 
   describe("recorrido del trabajador", () => {
     test("un expediente sin dudas llega solo a la minuta", async () => {
-      const { correo } = await s.notaria();
+      const notaria = "Notaría de Versiones";
+      const { correo } = await s.notaria(notaria);
       const n = await adentro(correo);
       const id = await crear(n, ["compraventa"]);
       expect((await n.pedir("GET", `/api/solicitudes/${id}/minuta.docx`)).statusCode).toBe(409);
@@ -188,6 +189,15 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
       );
       expect(docx?.rawPayload.subarray(0, 2).toString()).toBe("PK");
       expect(pdf?.rawPayload.subarray(0, 5).toString()).toBe("%PDF-");
+      // Word y PDF de la misma solicitud son una sola minuta.
+      await s.usuario("desarrollador", null, "versiones@notum.test");
+      const versiones = await (await adentro("versiones@notum.test")).pedir("GET", "/api/versiones");
+      expect(versiones.json()).toContainEqual({
+        version: s.config.VERSION,
+        notaria,
+        minutas: 1,
+        ultima: expect.any(String),
+      });
 
       const persona = v.entidades.find((e) => e.id.startsWith("persona:"));
       const { lugar } = persona?.datos.find((d) => d.lugar) ?? {};
@@ -220,6 +230,13 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
       expect(s.control.llamadas).not.toContain("revisar");
       const [p] = v.pendientes;
       expect(p).toMatchObject({ efecto: "bloquea", campo: "persona.sociedad_conyugal" });
+      const mal = await cambiar(n, v, {
+        tipo: "responder",
+        entidad: "negocio",
+        campo: "negocio.precio",
+        valores: ["mucha plata"],
+      });
+      expect([mal.statusCode, mal.json().mensaje]).toEqual([422, expect.stringContaining("250.000.000")]);
       const cambio: Cambio = {
         tipo: "responder",
         entidad: p?.entidad ?? "",
@@ -246,7 +263,7 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
         tipo: "responder",
         entidad: "negocio",
         campo: "negocio.precio",
-        valores: ["999000000"],
+        valores: ["$999.000.000"],
       };
       v = (await cambiar(n, v, otro)).json();
       expect(v.minuta.find((b) => b.id === precio?.id)).toMatchObject({ parrafos, revisar: true });
@@ -335,6 +352,14 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
       s.control.antes = undefined as never;
       soltar();
       expect((await hasta(n, id, (v) => v.estado === "lista")).archivos.length).toBeGreaterThan(5);
+    });
+
+    test("volver a subir lo mismo en la solicitud no lo duplica", async () => {
+      const { correo } = await s.notaria();
+      const n = await adentro(correo);
+      const id = await crear(n, []);
+      for (const _ of [1, 2]) await cargar(n, id, 55, (t) => t === "predial");
+      expect((await hasta(n, id, quieta)).archivos).toHaveLength(1);
     });
 
     test("lo que no es una foto ni un PDF se rechaza al subirlo, con qué hacer", async () => {

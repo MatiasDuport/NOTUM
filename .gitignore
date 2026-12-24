@@ -6,3 +6,5 @@ dist/
 evals/muestras/
 .superpowers/
 evals/resultados/*-simulado-*
+test-results/
+playwright-report/
