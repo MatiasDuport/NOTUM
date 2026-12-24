@@ -1,0 +1,5 @@
+---
+titulo: VIGENCIA
+fuente: "Código Civil, arts. 2189 a 2191 (2026-12-23)"
+---
+Este poder rige desde su otorgamiento {% if negocio.poder_hasta %}y hasta el {{ negocio.poder_hasta | fecha }}{% elsif actos contains 'poder-especial' %}y termina al cumplirse el encargo{% else %}y no tiene fecha de terminación{% endif %}. LA PARTE PODERDANTE puede revocarlo en cualquier momento. Termina también por las demás causas que señala la ley.

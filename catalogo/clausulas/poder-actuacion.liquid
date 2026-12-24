@@ -1,0 +1,5 @@
+---
+titulo: PLURALIDAD DE APODERADOS
+fuente: "Código Civil, arts. 2152, 2153 y 2198 (2026-12-23)"
+---
+{% case negocio.apoderados_actuan %}{% when 'Cada uno por separado' %}Las personas que integran LA PARTE APODERADA pueden actuar cada una por separado.{% when 'Siempre en conjunto' %}Las personas que integran LA PARTE APODERADA deben actuar siempre en conjunto. Si falta una de ellas, el poder termina.{% else %}{{ negocio.apoderados_actuan }}{% endcase %}
