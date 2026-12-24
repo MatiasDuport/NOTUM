@@ -131,6 +131,8 @@ export type TarifaVista = {
   total: number | null;
   faltan: { entidad: string; campo: string }[];
   aparte: { concepto: string; valor: number; norma: string }[];
+  /** Lo que NOTUM no puede saber y cambiaría el cobro. */
+  revisar: string[];
 };
 
 export type SolicitudVista = {

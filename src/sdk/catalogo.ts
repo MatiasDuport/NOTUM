@@ -197,6 +197,7 @@ const Tarifas = z.strictObject({
   iva: z.strictObject({ porcentaje: z.number(), norma: z.string() }),
   adicionales: z.array(Concepto.extend({ si })),
   aparte: z.array(Concepto),
+  revisar: z.array(z.string()),
   reglas: z.record(
     z.string(),
     z

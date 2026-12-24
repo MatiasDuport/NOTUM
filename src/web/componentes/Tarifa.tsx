@@ -9,7 +9,7 @@ const COBRO = { exento: "Exento", incluido: "Sin cobro aparte" };
 /** Lo que cobra la notaría por la escritura, con la norma de cada valor. */
 export function Tarifa(ctx: Contexto) {
   const { vista, catalogo } = ctx;
-  const { lineas, faltan, aparte, iva, recaudo, normas, total, resolucion, enlace, anio, vencida } =
+  const { lineas, faltan, aparte, revisar, iva, recaudo, normas, total, resolucion, enlace, anio, vencida } =
     vista.tarifa;
   const pesos = (n: number) => mostrar("dinero", String(n), vista);
   const valor = (n: number | null) => (n === null ? "Falta un dato" : pesos(n));
@@ -35,6 +35,11 @@ export function Tarifa(ctx: Contexto) {
             </div>
           ))}
         </section>
+      )}
+      {total === null && !faltan.length && (
+        <p className="text-sm text-suave">
+          Para calcular el total falta saber de qué inmueble o hipoteca se trata: complétalo en la minuta.
+        </p>
       )}
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">Lo que se cobra por la escritura</h2>
@@ -73,6 +78,14 @@ export function Tarifa(ctx: Contexto) {
           Estos valores llevan IVA. Tampoco están en el total la retención en la fuente, el impuesto de
           registro ni los derechos de registro.
         </p>
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold">Revisa si aplica</h2>
+        <ul className="list-disc space-y-2 pl-5 text-sm text-suave">
+          {revisar.map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+        </ul>
       </section>
     </div>
   );

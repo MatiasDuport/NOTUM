@@ -28,7 +28,14 @@ iva: { porcentaje: 19, norma: "Estatuto Tributario, art. 468; Decreto 2076 de 19
 
 # Lo que se suma a los actos cuando se cumple su `si`.
 adicionales:
-  - { concepto: Constancia de afectación a vivienda familiar, valor: 10300, norma: art. 8, si: "negocio.conocido.vivienda_familiar == 'Queda afectado' or negocio.conocido.vivienda_primera == 'Queda afectado' or negocio.conocido.vivienda_segunda == 'Queda afectado'" }
+  - concepto: Constancia de afectación a vivienda familiar
+    valor: 10300
+    norma: art. 8
+    si: # en las escrituras exentas tampoco se cobra: art. 37, lits. t y u
+      - "negocio.conocido.vivienda_familiar == 'Queda afectado' or negocio.conocido.vivienda_primera == 'Queda afectado' or negocio.conocido.vivienda_segunda == 'Queda afectado'"
+      - "not actos contains 'subsidio-especie'"
+      - "not actos contains 'transferencia-tierras'"
+  - { concepto: "Constancia de afectación a vivienda familiar, de la otra parte", valor: 10300, norma: art. 8, si: ["negocio.conocido.vivienda_primera == 'Queda afectado'", "negocio.conocido.vivienda_segunda == 'Queda afectado'"] }
   - { concepto: Acta de admisión del trámite de sucesión, valor: 19900, norma: art. 15, si: "actos contains 'sucesion' or actos contains 'particion-adicional'" }
 # Lo que depende de cómo se otorga: se muestra, no se suma.
 aparte:
@@ -39,10 +46,18 @@ aparte:
   - { concepto: Cada nota de referencia en una escritura anterior, valor: 2500, norma: "art. 4, lit. b" }
   - { concepto: "Otorgamiento fuera de la notaría, en la cabecera del círculo", valor: 9900, norma: "art. 30, lit. b" }
   - { concepto: Otorgamiento fuera de la cabecera del círculo, valor: 19900, norma: "art. 30, lit. a" }
+  - { concepto: Cada representante legal con firma registrada que firma fuera de la notaría, valor: 3600, norma: "art. 30, lit. c" }
+# Lo que NOTUM no puede saber y cambiaría el cobro: se muestra para que una persona lo revise.
+revisar:
+  - "Si el autoavalúo o el valor del remate es mayor que la base, se cobra sobre ese (art. 51, lit. a)."
+  - "No causan derechos: los negocios sobre vivienda de interés prioritario para ahorradores (art. 37, lit. t), las escrituras solo entre entidades estatales, salvo sus empresas (lit. n), las sedes diplomáticas (lit. s) y las donaciones de bienes culturales a museos públicos (lit. q) o para resguardos indígenas (lit. y)."
+  - "La vivienda de interés social en un predio con legalización urbanística paga como acto sin cuantía si el beneficiario es persona natural (art. 36, lit. h). Con las condiciones de los Decretos 2158 de 1995 y 371 de 1996, su venta paga $ 13.600 por toda la escritura (art. 31, par. 3). Las copias para el interesado, Catastro y Registro valen la mitad (par. 1)."
+  - "El mejoramiento de vivienda con subsidio paga la mitad (art. 31, par. 2). Una fundación de asistencia o beneficencia reconocida por el Estado paga máximo $ 300.000 (art. 35)."
 
 # Vale la primera opción cuyo `si` se cumpla. `cobro`: un fijo, un tramo, `exento` o `incluido` (no causa cobro aparte).
 # La base es el `valor` del acto; sin valor, el acto es sin cuantía. `avaluo`: si el avalúo catastral es mayor, vale ese
-# (art. 51, lit. a). `al`: porcentaje de la tarifa que se cobra. `pide`: el dato que falta si el acto no trae su valor.
+# (art. 51, lit. a). `al`: porcentaje de la tarifa que se cobra. `pide`: el dato
+# sin el que no se puede cobrar si el acto no trae su valor; si es de `titulo`, uno por cada hipoteca que se cancela.
 reglas:
   sin-cuantia: [{ cobro: sin-cuantia, norma: "art. 2, lit. a" }]
   cuantia: [{ cobro: cuantia, norma: "art. 2, lit. b" }]
@@ -54,8 +69,24 @@ reglas:
   correccion-registro: [{ cobro: correccion-registro, norma: art. 41 }]
   transferencia: [{ cobro: cuantia, avaluo: true, norma: "art. 2, lit. b, y art. 51, lit. a" }]
   permuta: [{ cobro: cuantia, avaluo: true, base: [negocio.valor_primera, negocio.valor_segunda], norma: "art. 2, lit. b, y art. 51, lit. a" }]
+  # En garantía se cobra como la hipoteca, y restituirla, como cancelarla.
+  fiducia:
+    - { si: "negocio.fiducia_clase == 'En garantía de obligaciones'", cobro: cuantia, base: [negocio.fiducia_garantizado], norma: art. 20 }
+    - { cobro: cuantia, avaluo: true, norma: "art. 19", nota: "Si es solo de administración, la base es la remuneración de la fiduciaria (art. 21)" }
+  restitucion-fiducia:
+    - { si: "negocio.fiducia_clase == 'En garantía de obligaciones'", cobro: cuantia, base: [negocio.fiducia_garantizado], norma: art. 20 }
+    - { cobro: cuantia, avaluo: true, norma: "art. 2, lit. b, y art. 51, lit. a" }
+  opcion-leasing:
+    - { si: negocio.leasing_escritura, cobro: cuantia, norma: art. 22, nota: La base es el saldo por pagar }
+    - { cobro: cuantia, avaluo: true, norma: art. 23 }
+  liquidacion-conyugal:
+    - { si: negocio.sociedad_sin_bienes, cobro: sin-cuantia, norma: art. 12 }
+    - { cobro: herencia, pide: negocio.sociedad_valor, norma: art. 12 }
+  reforma-sociedad:
+    - { si: "negocio.capital_reforma == 'Aumenta'", cobro: cuantia, pide: negocio.aumento_capital, norma: "art. 16, lit. a" }
+    - { cobro: sin-cuantia, norma: art. 16 }
   venta:
-    - { si: negocio.interes_social, cobro: cuantia, avaluo: true, al: 50, norma: "art. 31", nota: "Vivienda de interés social: la mitad. La de interés prioritario puede estar exenta (art. 37, lit. t)" }
+    - { si: negocio.interes_social, cobro: cuantia, avaluo: true, al: 50, norma: "art. 31", nota: "Vivienda de interés social: la mitad" }
     - { cobro: cuantia, avaluo: true, norma: "art. 2, lit. b, y art. 51, lit. a" }
   hipoteca:
     - { si: "negocio.hipoteca_destino == 'El saldo del precio, que financia quien vende en esta escritura'", cobro: incluido, norma: art. 38, nota: Garantía accesoria entre las mismas partes }
@@ -67,13 +98,14 @@ reglas:
   patrimonio-familia:
     - { si: "actos contains 'subsidio-especie'", cobro: exento, norma: "art. 37, lit. t", nota: Vivienda de interés prioritario }
     - { cobro: sin-cuantia, norma: "art. 36, lit. d", nota: "Exento si es vivienda de interés prioritario (art. 37, lit. t)" }
-  cancelacion-hipoteca: [{ cobro: cuantia, pide: negocio.hipoteca_liquidada, norma: "arts. 27 y 29", norma_sin_cuantia: "art. 36, lit. d" }]
+  cancelacion-hipoteca: [{ cobro: cuantia, pide: titulo.hipoteca_liquidada, norma: "arts. 27 y 29", norma_sin_cuantia: "art. 36, lit. d" }]
   aporte-sociedad:
     - { si: "actos contains 'reforma-sociedad' and negocio.conocido.aumento_capital", cobro: incluido, norma: "art. 16, lit. a", nota: Se cobra sobre el aumento de capital }
     - { cobro: cuantia, avaluo: true, norma: "art. 2, lit. b, y art. 51, lit. a" }
   protocolizacion:
-    - { si: "negocio.protocoliza_clase == 'Matrimonio religioso' or negocio.protocoliza_clase == 'Matrimonio civil ante juez'", cobro: exento, norma: "art. 37, lit. f" }
+    - { si: "negocio.protocoliza_clase == 'Matrimonio religioso' or negocio.protocoliza_clase == 'Matrimonio civil ante juez'", cobro: exento, norma: "art. 37, lit. f", nota: "El religioso, si es de un culto con convenio con el Estado" }
     - { si: "negocio.protocoliza_clase == 'Matrimonio celebrado en el exterior'", cobro: matrimonio, norma: art. 45 }
     - { si: "negocio.protocoliza_clase == 'Silencio administrativo positivo'", cobro: exento, norma: "art. 37, lit. r", nota: "Exento si es de servicios públicos (Ley 142 de 1994, art. 158, y Decreto 2150 de 1995, art. 123); los demás se cobran sin cuantía" }
-    - { si: "negocio.protocoliza_clase == 'Proceso judicial de sucesión'", cobro: herencia, norma: art. 14 }
-    - { cobro: cuantia, norma: art. 3 }
+    - { si: "negocio.protocoliza_clase == 'Proceso judicial de sucesión'", cobro: herencia, pide: negocio.protocoliza_valor, norma: art. 14 }
+    - { si: "negocio.protocoliza_clase == 'Testamento cerrado ya abierto y publicado'", cobro: sin-cuantia, norma: art. 13 }
+    - { cobro: cuantia, norma: art. 3, norma_sin_cuantia: art. 3 }

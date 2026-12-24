@@ -1,7 +1,7 @@
 nombre: Escritura de comparecencia
 familia: "Aclaración, resciliación y ratificación"
 sinonimos: [constancia de comparecencia, promesa, incumplimiento, no se presentó]
-tarifa: sin-cuantia
+tarifa: { regla: sin-cuantia, nota: "Si se elige dejarla en acta y no en escritura, vale $ 19.900 (art. 6)" }
 orden: 71
 admite: []
 requisitos:

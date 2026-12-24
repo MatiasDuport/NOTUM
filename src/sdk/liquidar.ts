@@ -31,14 +31,24 @@ export function liquidar(caso: Caso, catalogo: Catalogo, notaria: Entorno): Tari
       const suya = { ...comun, norma: norma ?? o.norma, ...(o.nota ? { nota: o.nota } : {}) };
       if (o.cobro === "exento" || o.cobro === "incluido") return { ...suya, valor: 0, cobro: o.cobro };
       if (o.cobro !== "cuantia" && o.cobro !== "herencia") return { ...suya, valor: tarifas.fijos[o.cobro] };
-      const base = cuantia(ctx, id, acto, o);
-      if (!base)
-        return {
-          ...suya,
-          valor: tarifas.fijos["sin-cuantia"],
-          norma: o.norma_sin_cuantia ?? norma ?? "art. 2, lit. a",
-        };
-      return { ...suya, base, valor: Math.round((cobrar(tarifas.tramos[o.cobro], base) * o.al) / 100) };
+      const bases = cuantias(ctx, id, acto, o);
+      if (!bases) return null;
+      const base = bases.reduce((n, b) => n + b, 0);
+      const { cobro, al } = o;
+      const cada = (b: number) =>
+        b ? Math.round((cobrar(tarifas.tramos[cobro], b) * al) / 100) : tarifas.fijos["sin-cuantia"];
+      const dato = !base && !exceptuado(ctx, id, acto) && catalogo.campos[acto.valor ?? ""]?.nombre;
+      const notas = [
+        suya.nota,
+        bases.length > 1 && `Son ${bases.length} y cada una se cobra completa (art. 38)`,
+        dato && `Sin cuantía porque falta este dato: «${dato}». Si lo hay, agrégalo en Todos los datos`,
+      ].filter(Boolean);
+      return {
+        ...suya,
+        ...(notas.length ? { nota: notas.join(". ") } : {}),
+        ...(base ? { base } : { norma: o.norma_sin_cuantia ?? norma ?? "art. 2, lit. a" }),
+        valor: bases.reduce((n, b) => n + cada(b), 0),
+      };
     });
     return linea ?? { ...comun, valor: null, norma: norma ?? opciones.at(-1)?.norma ?? "" };
   });
@@ -66,27 +76,40 @@ export function liquidar(caso: Caso, catalogo: Catalogo, notaria: Entorno): Tari
     total: completa ? derechos + iva + recaudo : null,
     faltan: [...faltan.values()],
     aparte: tarifas.aparte,
+    revisar: tarifas.revisar,
   };
 }
 
-/** La base: el mayor entre lo que vale el acto y, si la regla lo dice, el avalúo catastral. 0 = sin cuantía. */
-function cuantia(
+/** Las bases que se cobran: una, salvo si se cancelan varias hipotecas. 0 = sin cuantía; null = no se sabe de qué es. */
+function cuantias(
   ctx: Contexto,
   id: string,
   acto: Acto,
-  regla: Catalogo["tarifas"]["reglas"][string][number],
-): number {
-  const rutas = regla.base ?? (acto.valor ? [acto.valor] : []);
+  { base, avaluo, pide }: Catalogo["tarifas"]["reglas"][string][number],
+): number[] | null {
+  const [papel = "", campo = ""] = (acto.valor ?? "").split(".");
+  if (pide && claseDeEntidad(pide.replace(".", ":")) === "titulo" && acto.papeles[papel]) {
+    const titulos = ctx.papel(id, papel);
+    const de = (t: string): number => {
+      if (acto.sin_cuantia && ctx.leer(t, acto.sin_cuantia) === true) return 0;
+      return numeros([ctx.leer(t, `titulo.${campo}`)]) || numeros([ctx.exigir(t, pide)]);
+    };
+    return titulos.length ? titulos.map(de) : null;
+  }
+  const rutas = base ?? (acto.valor ? [acto.valor] : []);
   const pactado = numeros(rutas.map((r) => ctx.valorDelActo(id, r, acto.sin_cuantia)));
-  if (!pactado && regla.pide && !exceptuado(ctx, id, acto)) return numeros([ctx.leer("negocio", regla.pide)]);
-  if (!pactado || !regla.avaluo) return pactado;
-  // Lo que da cada parte se compara completo: en una permuta son dos.
-  const avaluos = Object.entries(acto.papeles)
+  if (!pactado && pide?.startsWith("negocio.") && !exceptuado(ctx, id, acto))
+    return [numeros([ctx.exigir("negocio", pide)])];
+  if (!pactado || !avaluo) return [pactado];
+  // Vale el mayor entre lo pactado y el avalúo. Lo que da cada parte se compara completo: en una permuta son dos.
+  const inmuebles = Object.entries(acto.papeles)
     .filter(([, p]) => p.tipo === "inmueble")
-    .map(([papel]) =>
-      ctx.papel(id, papel).reduce((n, i) => n + numeros([ctx.leer(i, "inmueble.predial_avaluo")]), 0),
-    );
-  return Math.max(pactado, ...avaluos);
+    .map(([p]) => ctx.papel(id, p));
+  if (inmuebles.length && !inmuebles.flat().length) return null;
+  const avaluos = inmuebles.map((suyos) =>
+    suyos.reduce((n, i) => n + numeros([ctx.leer(i, "inmueble.predial_avaluo")]), 0),
+  );
+  return [Math.max(pactado, ...avaluos)];
 }
 
 /** El mayor; un dato que falta ya quedó anotado y no cuenta. */

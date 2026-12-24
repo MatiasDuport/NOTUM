@@ -3,7 +3,7 @@ familia: Leasing, comodato y fiducia
 sinonimos: [adicionar bienes a una fiducia, aportar un inmueble a un fideicomiso, incremento de fiducia, patrimonio autónomo]
 codigo: "0189"
 valor: negocio.valor_acto
-tarifa: { regla: transferencia, norma: "art. 19", nota: "Si es solo de administración, la base es la remuneración de la fiduciaria (art. 21)" }
+tarifa: fiducia
 orden: 22
 admite: [cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, traspaso, rural]

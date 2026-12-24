@@ -118,37 +118,129 @@ describe("los demás actos", () => {
     const t = pagar(armarCaso({ actos: ["subsidio-especie", "patrimonio-familia"] }, catalogo));
     expect(t.lineas.map((l) => l.cobro)).toEqual(["exento", "exento"]);
   });
+  test("si el caso no trae el valor lo dice, en vez de cobrar sin cuantía callado", () => {
+    const [l] = pagar(armarCaso({ actos: ["capitulaciones"] }, catalogo)).lineas;
+    expect(l).toMatchObject({ valor: 90_600, nota: expect.stringContaining("Valor total de los bienes") });
+  });
   test("una reforma sin aumento de capital es sin cuantía", () => {
-    expect(solo("reforma-sociedad").lineas[0]).toMatchObject({ valor: 90_600, norma: "art. 16" });
+    const t = pagar(
+      armarCaso(
+        { actos: ["reforma-sociedad"], datos: { negocio: { capital_reforma: "No cambia" } } },
+        catalogo,
+      ),
+    );
+    expect(t.lineas[0]).toMatchObject({ valor: 90_600, norma: "art. 16" });
   });
 });
 
-describe("cancelar una hipoteca", () => {
-  const TITULO = "titulo:812-2012-05-04";
-  const cancelar = (titulo: Record<string, string>, negocio: Record<string, string> = {}) => {
-    const c = armarCaso(
-      {
-        actos: ["cancelacion-hipoteca"],
-        datos: { [TITULO]: titulo, ...(Object.keys(negocio).length ? { negocio } : {}) },
-        papeles: { "cancelacion-hipoteca": { hipoteca: [TITULO] } },
-      },
-      catalogo,
+describe("cancelar hipotecas", () => {
+  const cancelar = (...titulos: Record<string, string>[]) => {
+    const suyos = titulos.map((t, i) => [`titulo:81${i}-2012-05-04`, t] as const);
+    return pagar(
+      armarCaso(
+        {
+          actos: ["cancelacion-hipoteca"],
+          datos: Object.fromEntries(suyos),
+          papeles: { "cancelacion-hipoteca": { hipoteca: suyos.map(([t]) => t) } },
+        },
+        catalogo,
+      ),
     );
-    return pagar(c);
   };
+  const COMERCIAL = { credito_vivienda: "false", cuantia: "1259300" };
+  const VIVIENDA = { credito_vivienda: "true", cuantia: "90000000" };
   test("de vivienda: sin cuantía", () => {
-    const t = cancelar({ credito_vivienda: "true", cuantia: "90000000" });
-    expect(t.lineas[0]).toMatchObject({ valor: 90_600, norma: "art. 36, lit. d" });
+    expect(cancelar(VIVIENDA).lineas[0]).toMatchObject({ valor: 90_600, norma: "art. 36, lit. d" });
   });
   test("de otra clase: sobre la cuantía", () => {
-    expect(cancelar({ credito_vivienda: "false", cuantia: "1259300" }).lineas[0]?.valor).toBe(33_900);
+    expect(cancelar(COMERCIAL).lineas[0]?.valor).toBe(33_900);
   });
-  test("abierta: pide con qué monto se constituyó y cobra sobre él", () => {
-    expect(cancelar({ credito_vivienda: "false" }).faltan).toEqual([
-      { entidad: "negocio", campo: "negocio.hipoteca_liquidada" },
-    ]);
-    const t = cancelar({ credito_vivienda: "false" }, { hipoteca_liquidada: "1259300" });
-    expect(t).toMatchObject({ lineas: [{ valor: 33_900 }], faltan: [] });
+  test("varias: cada una se cobra completa", () => {
+    expect(cancelar(COMERCIAL, COMERCIAL).lineas[0]).toMatchObject({ valor: 67_800, base: 2_518_600 });
+    expect(cancelar(COMERCIAL, VIVIENDA).lineas[0]).toMatchObject({ valor: 124_500, base: 1_259_300 });
+  });
+  test("abierta: pide con qué monto se constituyó esa, aunque otra traiga su cuantía", () => {
+    const abierta = { credito_vivienda: "false" };
+    const falta = { entidad: "titulo:811-2012-05-04", campo: "titulo.hipoteca_liquidada" };
+    expect(cancelar(COMERCIAL, abierta)).toMatchObject({ total: null, faltan: [falta] });
+    const t = cancelar(COMERCIAL, { ...abierta, hipoteca_liquidada: "1259300" });
+    expect(t).toMatchObject({ lineas: [{ valor: 67_800 }], faltan: [] });
+  });
+});
+
+describe("la base y la regla dependen del caso", () => {
+  const con = (acto: string, negocio: Record<string, string>, avaluo?: string) =>
+    pagar(
+      armarCaso(
+        {
+          actos: [acto],
+          datos: { negocio, ...(avaluo ? { "inmueble:300-1": { predial_avaluo: avaluo } } : {}) },
+          ...(avaluo ? { papeles: { [acto]: { inmueble: ["inmueble:300-1"] } } } : {}),
+        },
+        catalogo,
+      ),
+    );
+  test.each([
+    [
+      "sucesión judicial",
+      "protocolizacion",
+      { protocoliza_clase: "Proceso judicial de sucesión" },
+      "protocoliza_valor",
+    ],
+    [
+      "sociedad conyugal con bienes",
+      "liquidacion-conyugal",
+      { sociedad_sin_bienes: "false" },
+      "sociedad_valor",
+    ],
+    ["reforma que aumenta el capital", "reforma-sociedad", { capital_reforma: "Aumenta" }, "aumento_capital"],
+  ])("%s sin su valor: lo pide y no da un total", (_, acto, negocio, campo) => {
+    const falta = { entidad: "negocio", campo: `negocio.${campo}` };
+    expect(con(acto, negocio)).toMatchObject({ total: null, faltan: [falta] });
+  });
+  test("sociedad conyugal sin bienes: sin cuantía", () => {
+    expect(con("liquidacion-conyugal", { sociedad_sin_bienes: "true" }).lineas[0]?.valor).toBe(90_600);
+  });
+  test("el testamento cerrado ya abierto es sin cuantía aunque tenga un valor", () => {
+    const negocio = {
+      protocoliza_clase: "Testamento cerrado ya abierto y publicado",
+      protocoliza_valor: "500000000",
+    };
+    expect(con("protocolizacion", negocio).lineas[0]).toMatchObject({ valor: 90_600, norma: "art. 13" });
+  });
+  test.each(["fiducia-mercantil", "restitucion-fiducia"])(
+    "%s en garantía: sobre lo que garantiza",
+    (acto) => {
+      const negocio = {
+        valor_acto: "400000000",
+        fiducia_clase: "En garantía de obligaciones",
+        fiducia_garantizado: "100000000",
+      };
+      expect(con(acto, negocio, "400000000").lineas[0]).toMatchObject({ valor: 330_122, norma: "art. 20" });
+    },
+  );
+  test("la opción de compra de un leasing en escritura se cobra sobre el saldo; si no, vale el avalúo", () => {
+    const negocio = { precio: "30000000" };
+    const de = (leasing_escritura: string) =>
+      con("transferencia-leasing", { ...negocio, leasing_escritura }, "400000000").lineas[0];
+    expect(de("true")).toMatchObject({ base: 30_000_000, norma: "art. 22" });
+    expect(de("false")).toMatchObject({ base: 400_000_000, norma: "art. 23" });
+  });
+  test("dividir una comunidad: si el avalúo es mayor, vale el avalúo", () => {
+    const [l] = con("division-comunidad", { valor_acto: "100000000" }, "400000000").lineas;
+    expect(l?.base).toBe(400_000_000);
+  });
+  test("sin saber qué inmueble es no da un total", () => {
+    expect(con("compraventa", { precio: "100000000", interes_social: "false" }).total).toBeNull();
+  });
+  test("la constancia de vivienda familiar no se cobra en una escritura exenta", () => {
+    const negocio = { vivienda_familiar: "Queda afectado" };
+    for (const acto of ["subsidio-especie", "transferencia-tierras"])
+      expect(con(acto, negocio).total).toBe(19_300);
+  });
+  test("en una permuta, cada parte que afecta su vivienda causa una constancia", () => {
+    const negocio = { vivienda_primera: "Queda afectado", vivienda_segunda: "Queda afectado" };
+    expect(con("permuta", negocio).lineas.filter((l) => l.valor === 10_300)).toHaveLength(2);
   });
 });
 
