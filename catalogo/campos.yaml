@@ -415,3 +415,6 @@ negocio.testador: { nombre: Persona que otorga el testamento, tipo: persona }
 negocio.testigos: { nombre: Testigos del testamento, tipo: persona, multiple: true }
 persona.capitulaciones_bienes: { nombre: "Bienes que aporta al matrimonio, con su valor, y relación detallada de sus deudas, o que no tiene", tipo: literal } # Código Civil, art. 1780
 negocio.capitulaciones_acuerdos: { nombre: "Acuerdos de los futuros contrayentes sobre sus bienes, donaciones y concesiones", tipo: literal } # Código Civil, art. 1771; los redactan ellos o su abogado
+negocio.sucesion_anterior: { nombre: Escritura con que ya se liquidó la herencia, tipo: titulo }
+negocio.adicional_mismo_notario: { nombre: Esa escritura se otorgó en esta misma notaría, tipo: booleano } # Decreto 902 de 1988, art. 3, num. 8
+negocio.adicional_motivo: { nombre: Por qué hace falta otra partición, tipo: texto, opciones: [Aparecieron nuevos bienes del causante o de la sociedad conyugal, Se dejaron de incluir bienes que ya estaban inventariados] } # Decreto 902 de 1988, art. 3, num. 8

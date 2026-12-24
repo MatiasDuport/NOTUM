@@ -1,0 +1,82 @@
+simple:
+  actos: [particion-adicional]
+  documentos:
+    - &solicitud
+      tipo: solicitud-notarial
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: soltero, domicilio: CALI }
+        persona p2: { numero: cc-79234568, nombre: BRUNO RINCÓN MUESTRA, estado_civil: casado, domicilio: CALI }
+    - &poder
+      tipo: poder
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: { numero: cc-79234568, nombre: BRUNO RINCÓN MUESTRA }
+        persona p3: { numero: cc-52345678, nombre: CLARA PINO SUPUESTO }
+    - &cedula1 { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &cedula2 { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO RINCÓN MUESTRA } } }
+    - &particion
+      tipo: inventario-particion
+      entidades:
+        negocio n1: { causante: p1, herederos: p2 | p3 }
+        persona p1: { numero: cc-2345678, nombre: DARÍO RINCÓN FICTICIO }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p3: { numero: cc-79234568, nombre: BRUNO RINCÓN MUESTRA }
+    - &anterior { tipo: escritura-anterior, entidades: { titulo t1: { numero: "321", fecha: "2020-05-04", despacho: NOTARIA 1 DE MUESTRA } } }
+  datos:
+    particion-adicional.adjudicatario: { interes_sucesion: hijo(a) }
+    persona:cc-52345678: { tarjeta_profesional: "000000" }
+    negocio:
+      abogados: "persona:cc-52345678"
+      sucesion_anterior: "titulo:321-2020-05-04"
+      adicional_mismo_notario: "true"
+      adicional_motivo: Aparecieron nuevos bienes del causante o de la sociedad conyugal
+      inmuebles_masa: null
+      sucesion_valor: "10000000"
+      sucesion_inventario: Certificado de depósito a término del Banco Ejemplo, por $10.000.000. No hay deudas.
+      sucesion_particion: |-
+        Hijuela de Alba Rincón Muestra: la mitad del depósito, por $5.000.000.
+        Hijuela de Bruno Rincón Muestra: la mitad del depósito, por $5.000.000.
+# El apartamento del expediente 61 estaba inventariado y quedó por fuera.
+con-inmueble:
+  actos: [particion-adicional]
+  expediente: 61
+  sin: &sobra [promesa-compraventa, consentimiento-patrimonio, consulta-redam]
+  documentos:
+    - { tipo: solicitud-notarial, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA URIBE MUESTRA, estado_civil: soltero, domicilio: CALI }, persona p2: { numero: cc-1053117132, nombre: CAMILA PATRICIA PINZÓN LONDOÑO, estado_civil: viudo, domicilio: CALI } } }
+    - { tipo: poder, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA URIBE MUESTRA }, persona p2: { numero: cc-1053117132, nombre: CAMILA PATRICIA PINZÓN LONDOÑO }, persona p3: { numero: cc-52345678, nombre: CLARA PINO SUPUESTO } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA URIBE MUESTRA } } }
+    - { tipo: inventario-particion, entidades: { negocio n1: { causante: p1, herederos: p2 | p3 }, persona p1: { numero: cc-1044007070, nombre: EDUARDO DARÍO URIBE NARANJO }, persona p2: { numero: cc-51234567, nombre: ALBA URIBE MUESTRA }, persona p3: { numero: cc-1053117132, nombre: CAMILA PATRICIA PINZÓN LONDOÑO } } }
+    - *anterior
+  datos:
+    persona:cc-51234567: { interes_sucesion: hijo(a) }
+    persona:cc-1053117132: { interes_sucesion: cónyuge sobreviviente }
+    persona:cc-52345678: { tarjeta_profesional: "000000" }
+    negocio:
+      abogados: "persona:cc-52345678"
+      sucesion_anterior: "titulo:321-2020-05-04"
+      adicional_mismo_notario: "true"
+      adicional_motivo: Se dejaron de incluir bienes que ya estaban inventariados
+      inmuebles_masa: inmueble:300-5287387
+      sucesion_valor: "60000000"
+      sucesion_inventario: El inmueble con matrícula 300-5287387, avaluado en $60.000.000. No hay deudas.
+      sucesion_particion: |-
+        A Camila Patricia Pinzón Londoño, por gananciales, la mitad del inmueble con matrícula 300-5287387, por $30.000.000.
+        A Alba Uribe Muestra, por herencia, la otra mitad, por $30.000.000.
+faltantes: { actos: [particion-adicional], documentos: [*solicitud, *cedula1, *particion] }
+contradicciones:
+  actos: [particion-adicional]
+  expediente: 61
+  sin: *sobra
+  documentos: [*solicitud, *poder, *cedula1, *cedula2, *particion, *anterior]
+  datos:
+    particion-adicional.adjudicatario: { interes_sucesion: hijo(a) }
+    persona:cc-52345678: { tarjeta_profesional: "000000" }
+    negocio:
+      abogados: "persona:cc-52345678"
+      sucesion_anterior: "titulo:321-2020-05-04"
+      adicional_mismo_notario: "false"
+      adicional_motivo: Aparecieron nuevos bienes del causante o de la sociedad conyugal
+      inmuebles_masa: inmueble:300-5287387
+      sucesion_valor: "10000000"
+      sucesion_inventario: Un apartamento.
+      sucesion_particion: El apartamento es para ambos por mitades.

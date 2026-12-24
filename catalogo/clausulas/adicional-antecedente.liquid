@@ -1,0 +1,5 @@
+---
+titulo: LIQUIDACIÓN ANTERIOR
+fuente: "Decreto 902 de 1988, art. 3, num. 8 (Decreto 1729 de 1989, art. 4) (2026-12-23)"
+---
+La herencia de **{{ negocio.causante.nombre | mayusculas }}**, quien se identificaba con {{ negocio.causante.numero | documento }}, se liquidó en la escritura pública número {{ negocio.sucesion_anterior.numero | numero }} del {{ negocio.sucesion_anterior.fecha | fecha }}, de {{ negocio.sucesion_anterior.despacho }}. {% if negocio.adicional_motivo contains "Aparecieron" %}Después de otorgada aparecieron nuevos bienes del causante o de la sociedad conyugal{% elsif negocio.adicional_motivo contains "dejaron" %}En ella se dejaron de incluir bienes que ya estaban inventariados{% else %}{{ negocio.adicional_motivo }}{% endif %}, y por eso se solicitó esta liquidación adicional.

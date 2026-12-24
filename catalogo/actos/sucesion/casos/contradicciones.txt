@@ -1,12 +1,12 @@
 PENDIENTES
 - bloquea: Falta: escritura del testamento del causante.
+- advierte: El causante no figura como propietario de alguno de los inmuebles. Verifica si es un bien social o si sobra.
+- bloquea: La partición no nombra la matrícula de alguno de los inmuebles.
 - bloquea: Falta: escritura anterior.
 - bloquea: Interviene como cónyuge o compañero sobreviviente, pero se dijo que el causante no lo tenía (ALBA RINCÓN MUESTRA).
 - advierte: Verifica la escritura con que se le cedieron los derechos herenciales (BRUNO RINCÓN MUESTRA).
 - bloquea: Deben pasar diez días desde la publicación del edicto, sin oposición.
 - bloquea: Los impuestos del causante deben estar pagados o con acuerdo de pago.
-- advierte: El causante no figura como propietario de alguno de los inmuebles. Verifica si es un bien social o si sobra.
-- bloquea: La partición no nombra la matrícula de alguno de los inmuebles.
 - advierte: EDUARDO DARÍO URIBE NARANJO tiene documento de identidad y no interviene en la minuta.
 - advierte: IRENE BARRERA CORREDOR tiene documento de identidad y no interviene en la minuta.
 - advierte: CAMILA PATRICIA PINZÓN LONDOÑO tiene documento de identidad y no interviene en la minuta.

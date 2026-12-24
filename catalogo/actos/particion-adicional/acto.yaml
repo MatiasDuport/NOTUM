@@ -1,0 +1,22 @@
+nombre: Partición adicional de herencia
+familia: Sucesión y testamento
+sinonimos: [sucesión, bienes nuevos, adjudicación adicional]
+codigo: "0115"
+valor: negocio.sucesion_valor
+orden: 28
+admite: []
+incluye: [herencia, adjudicacion]
+requisitos:
+  - { documento: escritura-anterior, efecto: bloquea, fuente: "Decreto 902 de 1988, art. 3, num. 8 (Decreto 1729 de 1989, art. 4) (2026-12-23)" }
+  - { id: adicional-otro-notario, mensaje: "La partición adicional se pide al notario que hizo la liquidación. Si esta fue judicial, usa Liquidación de herencia, con el trámite completo", si: negocio.adicional_mismo_notario == false, efecto: bloquea, fuente: "Decreto 902 de 1988, art. 3, num. 8 (Decreto 1729 de 1989, art. 4) (2026-12-23)" }
+  - { id: adicional-interesados, mensaje: "Verifica que comparezcan todos los que recibieron en la primera liquidación, o quienes los reemplacen", si: papeles.adjudicatario.size > 0, efecto: advierte, fuente: "Código Civil, art. 1406 (2026-12-23)" }
+papeles:
+  adjudicatario: { etiqueta: Parte adjudicataria, tipo: persona, origen: [negocio.herederos] }
+clausulas:
+  - adicional-antecedente
+  - abogado
+  - adicional-interesados
+  - { usar: masa-inmuebles, si: negocio.inmuebles_masa.size > 0 }
+  - sucesion-inventario
+  - sucesion-particion
+  - sucesion-registro

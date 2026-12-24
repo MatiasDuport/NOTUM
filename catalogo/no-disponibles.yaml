@@ -57,4 +57,3 @@ transformacion-sociedad: { nombre: Transformación de sociedad, familia: Socieda
 fusion: { nombre: Fusión, familia: Sociedades }
 escision: { nombre: Escisión, familia: Sociedades }
 liquidacion-sociedad: { nombre: Liquidación de sociedad, familia: Sociedades }
-particion-adicional: { nombre: Partición adicional, familia: Sucesión y testamento }

@@ -5,15 +5,11 @@ codigo: "0109"
 valor: negocio.sucesion_valor
 orden: 25
 admite: []
-incluye: [adjudicacion]
+incluye: [herencia, adjudicacion]
 requisitos:
-  - { documento: solicitud-notarial, efecto: bloquea, fuente: "Decreto 902 de 1988, art. 1 (Decreto 1729 de 1989, art. 1) (2026-12-23)" }
-  - { documento: poder, cada: adjudicatario, efecto: bloquea, fuente: "Decreto 902 de 1988, art. 1 (Decreto 1729 de 1989, art. 1) (2026-12-23)" }
-  - { documento: inventario-particion, efecto: bloquea, fuente: "Decreto 902 de 1988, art. 3, num. 1 (2026-12-23)" }
   - { documento: edicto, efecto: bloquea, fuente: "Decreto 902 de 1988, art. 3, num. 2 (Decreto 1729 de 1989, art. 3) (2026-12-23)" }
   - { documento: registro-civil, cada: adjudicatario, si: ["not persona.interes_sucesion contains 'testamento'", "not persona.interes_sucesion contains 'legatari'", "not persona.interes_sucesion contains 'cesionari'"], efecto: bloquea, fuente: "Decreto 902 de 1988, art. 3, num. 1; Código General del Proceso, art. 489, nums. 3, 4 y 8 (2026-12-23)" }
   - { id: sucesion-defuncion, mensaje: Falta el registro civil de defunción del causante, si: "not negocio.causante.documentos contains 'registro-civil'", efecto: bloquea, fuente: "Código General del Proceso, art. 489, num. 1 (2026-12-23)" }
-  - { id: sucesion-causante-otorga, mensaje: El causante no puede ser quien recibe la herencia, cada: adjudicatario, si: persona.id == negocio.causante.id, efecto: bloquea, fuente: "Código Civil, art. 1013 (2026-12-23)" }
   - { documento: escritura-anterior, si: negocio.hay_testamento, efecto: bloquea, fuente: "Código General del Proceso, art. 489, num. 2 (2026-12-23)" }
   - { id: sucesion-sin-testamento, mensaje: "Interviene por testamento, pero se dijo que el causante no lo dejó", cada: adjudicatario, si: ["persona.interes_sucesion contains 'testamento' or persona.interes_sucesion contains 'legatari'", negocio.hay_testamento == false], efecto: bloquea, fuente: "Código General del Proceso, art. 489, num. 2 (2026-12-23)" }
   - { id: sucesion-falta-pareja, mensaje: "El cónyuge o compañero del causante debe comparecer. Agrégalo o corrige esa respuesta", si: ["negocio.causante_pareja == 'Comparece en esta escritura'", "papeles.adjudicatario | where_exp: 'p', 'p.interes_sucesion contains \"sobreviviente\"' | first | default: 'falta' | dice: 'falta'"], efecto: bloquea, fuente: "Decreto 902 de 1988, art. 2 (Decreto 1729 de 1989, art. 2) (2026-12-23)" }
@@ -22,8 +18,6 @@ requisitos:
   - { id: sucesion-cesion, mensaje: Verifica la escritura con que se le cedieron los derechos herenciales, cada: adjudicatario, si: "persona.interes_sucesion contains 'cesionari'", efecto: advierte, fuente: "Código Civil, art. 1857 (2026-12-23)" }
   - { id: sucesion-oposicion, mensaje: "Deben pasar diez días desde la publicación del edicto, sin oposición", si: negocio.sucesion_sin_oposicion == false, efecto: bloquea, fuente: "Decreto 902 de 1988, art. 3, num. 3 (2026-12-23)" }
   - { id: sucesion-impuestos, mensaje: Los impuestos del causante deben estar pagados o con acuerdo de pago, si: "negocio.sucesion_dian contains 'sin acuerdo'", efecto: bloquea, fuente: "Decreto 902 de 1988, art. 3, num. 3 (2026-12-23)" }
-  - { id: masa-ajena, mensaje: "El causante no figura como propietario de alguno de los inmuebles. Verifica si es un bien social o si sobra", si: "negocio.inmuebles_masa | reject_exp: 'i', 'i.propietarios contains negocio.causante' | size", efecto: advierte, fuente: "Código General del Proceso, art. 489, num. 5 (2026-12-23)" }
-  - { id: masa-sin-adjudicar, mensaje: La partición no nombra la matrícula de alguno de los inmuebles, si: "negocio.inmuebles_masa | reject_exp: 'i', 'negocio.sucesion_particion contains i.matricula' | size", efecto: bloquea, fuente: "Ley 1579 de 2012, art. 16, par. 1 (2026-12-23)" }
 papeles:
   adjudicatario: { etiqueta: Parte adjudicataria, tipo: persona, origen: [negocio.herederos] }
 clausulas:
