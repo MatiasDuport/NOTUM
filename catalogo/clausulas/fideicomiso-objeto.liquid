@@ -1,0 +1,5 @@
+---
+titulo: CONSTITUCIÓN DEL FIDEICOMISO
+fuente: "Código Civil, arts. 793, 794, 796 y 807 (2026-12-23)"
+---
+LA PARTE CONSTITUYENTE Y FIDUCIARIA constituye fideicomiso civil sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}el inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}. Conserva la propiedad como propiedad fiduciaria, con el gravamen de que pase a quien se nombra como fideicomisario(a) si se cumple la condición señalada en este instrumento.

@@ -1,0 +1,26 @@
+simple:
+  actos: [fideicomiso-civil]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    negocio: { beneficiarios: "persona:cc-42177389", conserva_propiedad: "true", condicion: la muerte de quien constituye este fideicomiso }
+    persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
+casado-y-con-sustituto:
+  actos: [fideicomiso-civil]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos:
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+  datos:
+    negocio: { beneficiarios: "persona:cc-42177389", conserva_propiedad: "true", condicion: la muerte de quien constituye este fideicomiso, sustitutos: "persona:cc-51234567" }
+    persona:cc-28553605: { estado_civil: casado, domicilio: CALI, sociedad_conyugal: Es un bien propio y no hace parte de ella }
+fiduciario-tercero:
+  actos: [fideicomiso-civil]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    negocio: { beneficiarios: "persona:cc-42177389", conserva_propiedad: "false", condicion: la muerte de quien constituye este fideicomiso }
+    persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
+faltan-datos: { actos: [fideicomiso-civil], expediente: 36, sin: [promesa-compraventa] }
