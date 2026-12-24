@@ -1,7 +1,7 @@
 PENDIENTES
 - bloquea: Falta: situación del inmueble frente a la sociedad conyugal o patrimonial (CÉSAR FORERO ARDILA).
 - bloquea: Falta: situación del inmueble frente a la sociedad conyugal o patrimonial (ÓSCAR SERGIO JARAMILLO GAITÁN).
-- bloquea: Falta: existencia y representación legal o Poder (BANCO EJEMPLO DEL CENTRO S.A.).
+- bloquea: Falta: existencia y representación legal (BANCO EJEMPLO DEL CENTRO S.A.).
 - advierte: El inmueble tiene usufructo vigente (50N-2492743).
 - bloquea: Un inmueble con patrimonio de familia no se puede hipotecar (50N-2492743). Otorga antes cancelación de patrimonio de familia en otra escritura y carga el certificado nuevo.
 - advierte: LAURA CAMILA VILLAMIZAR MUÑOZ tiene documento de identidad y no interviene en la minuta.
@@ -37,7 +37,7 @@ Comparece **CÉSAR FORERO ARDILA**, mayor de edad, de estado civil unión marita
 
 Comparece **ÓSCAR SERGIO JARAMILLO GAITÁN**, mayor de edad, de estado civil unión marital de hecho, con domicilio en BUCARAMANGA, quien se identifica con cédula de ciudadanía número 42.551.093 y obra en nombre propio. En este instrumento se denomina **LA PARTE HIPOTECANTE**.
 
-Comparece **CÉSAR JULIÁN PATIÑO BARRERA**, mayor de edad, de estado civil ________, con domicilio en ________, quien se identifica con cédula de ciudadanía número 63.669.843, y obra en nombre y representación de **BANCO EJEMPLO DEL CENTRO S.A.**, persona jurídica, NIT 835.272.477-5, con domicilio en [PENDIENTE: Domicilio], según que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE ACREEDORA**.
+Comparece **CÉSAR JULIÁN PATIÑO BARRERA**, mayor de edad, de estado civil ________, con domicilio en ________, quien se identifica con cédula de ciudadanía número 63.669.843, y obra como representante legal de **BANCO EJEMPLO DEL CENTRO S.A.**, persona jurídica, NIT 835.272.477-5, con domicilio en [PENDIENTE: Domicilio], según certificado de existencia y representación legal que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE ACREEDORA**.
 
 **HIPOTECA ABIERTA SIN LÍMITE DE CUANTÍA**
 

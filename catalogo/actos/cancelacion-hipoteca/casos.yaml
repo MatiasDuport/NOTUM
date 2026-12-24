@@ -7,6 +7,7 @@ simple:
       entidades:
         persona p1: { numero: nit-950745037, nombre: BANCO MUESTRA NACIONAL S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
         persona p2: { numero: cc-1060454781, nombre: EDUARDO TOMÁS YEPES MONTOYA }
+  datos: { cancelacion-hipoteca.hipoteca: { credito_vivienda: "true" } }
 sin-hipoteca-vigente: { actos: [cancelacion-hipoteca], expediente: 36, sin: [identidad, promesa-compraventa] }
 sin-representacion: { actos: [cancelacion-hipoteca], expediente: 19, sin: [identidad, promesa-compraventa, cancelacion-banco] }
 cancela-quien-no-es-acreedor:
@@ -30,4 +31,7 @@ cancela-y-compra-con-credito-de-otro-banco:
       entidades:
         persona p1: { numero: nit-870128274, nombre: BANCO FICTICIO DE VIVIENDA S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
         persona p2: { numero: cc-29182732, nombre: PATRICIA SOFÍA TOBÓN YEPES }
-  datos: { hipoteca-abierta.hipotecante: { sociedad_conyugal: Hace parte de la sociedad vigente } }
+  datos:
+    hipoteca-abierta.hipotecante: { sociedad_conyugal: Es un bien propio y no hace parte de ella }
+    compraventa.transferente: { poder_vivienda_familiar: "true" }
+    cancelacion-hipoteca.hipoteca: { credito_vivienda: "false" }

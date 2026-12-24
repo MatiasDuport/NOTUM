@@ -11,6 +11,8 @@ export const DatosNotaria = z.strictObject({
   cargo: z.string().min(3).max(120),
 });
 export type DatosNotaria = z.infer<typeof DatosNotaria>;
+/** Con qué se arma una minuta además del caso. `hoy` (AAAA-MM-DD) se fija en las pruebas. */
+export type Entorno = DatosNotaria & { hoy?: string };
 
 export const Parrafo = z.array(z.strictObject({ texto: z.string(), negrita: z.boolean() }));
 export type Parrafo = z.infer<typeof Parrafo>;

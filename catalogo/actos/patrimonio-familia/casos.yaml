@@ -1,15 +1,19 @@
-con-hipoteca:
+con-hipoteca: # compran dos compañeros permanentes con un crédito de más de la mitad
   actos: [compraventa, hipoteca-abierta, patrimonio-familia]
-  expediente: 1
+  expediente: 40
   documentos:
     - tipo: existencia-representacion
       entidades:
-        persona p1: { numero: nit-888011939, nombre: BANCO MUESTRA NACIONAL S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
-        persona p2: { numero: cc-69007498, nombre: JIMENA PATIÑO LONDOÑO }
+        persona p1: { numero: nit-830192363, nombre: BANCO FICTICIO DE VIVIENDA S.A., naturaleza: establecimiento bancario, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-1076875654, nombre: AURORA PATRICIA VALBUENA LONDOÑO }
   datos:
-    persona:ce-821311: { mayor_edad: "true" }
-    compraventa.inmueble: { linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2" }
-simple: { actos: [compraventa, patrimonio-familia], expediente: 36 }
+    compraventa.transferente: { sociedad_conyugal: Es un bien propio y no hace parte de ella }
+    compraventa.adquirente: { sociedad_conyugal: Hace parte de la sociedad vigente }
+    persona:cc-1010242013: { conyuge: "persona:cc-91737190" }
+    persona:cc-91737190: { conyuge: "persona:cc-1010242013" }
+    negocio: { vivienda_familiar: Queda afectado }
+simple: { actos: [compraventa, patrimonio-familia], expediente: 24, datos: { negocio: { interes_social: "true" } } }
+sin-via-legal: { actos: [compraventa, patrimonio-familia], expediente: 36 }
 solo-no-se-puede: { actos: [patrimonio-familia], expediente: 36 }
 sin-compraventa: { actos: [hipoteca-abierta, patrimonio-familia], expediente: 43 }
 compra-una-sociedad: { actos: [compraventa, patrimonio-familia], expediente: 8 }

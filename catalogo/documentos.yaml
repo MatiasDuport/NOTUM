@@ -23,11 +23,11 @@ promesa-compraventa: # estado civil, sociedad conyugal y domicilio: Decreto 960 
 predial:
   nombre: Impuesto predial
   ancla: "^(?!.*PAZ Y SALVO).*(PREDIAL|TESORER[IÍ]A|HACIENDA)"
-  campos: [inmueble.matricula, inmueble.direccion, inmueble.codigo_catastral, inmueble.predial_numero, inmueble.predial_fecha, inmueble.predial_oficina, inmueble.predial_titular, inmueble.predial_vigencia, inmueble.predial_avaluo]
+  campos: [inmueble.matricula, inmueble.direccion, inmueble.codigo_catastral, inmueble.predial_numero, inmueble.predial_fecha, inmueble.predial_oficina, inmueble.predial_titular, inmueble.predial_identificacion, inmueble.predial_valor, inmueble.predial_vigencia, inmueble.predial_avaluo]
 paz-y-salvo-municipal: # aparte del predial: cada comprobante tiene su número y su fecha
   nombre: Paz y salvo municipal
   ancla: "PAZ Y SALVO.*(MUNICIPAL|DISTRITAL|PREDIAL|TESORER[IÍ]A|HACIENDA)"
-  campos: [inmueble.matricula, inmueble.direccion, inmueble.codigo_catastral, inmueble.municipal_numero, inmueble.municipal_fecha, inmueble.municipal_oficina, inmueble.municipal_titular, inmueble.municipal_vence]
+  campos: [inmueble.matricula, inmueble.direccion, inmueble.codigo_catastral, inmueble.municipal_numero, inmueble.municipal_fecha, inmueble.municipal_oficina, inmueble.municipal_titular, inmueble.municipal_identificacion, inmueble.municipal_vence]
 paz-y-salvo-administracion:
   nombre: Paz y salvo de administración
   ancla: "ADMINISTRACI[OÓ]N|COPROPIEDAD|PROPIEDAD HORIZONTAL"

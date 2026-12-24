@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { area, documento, enLetras, estadoCivil, fecha, numero, pesos } from "./filtros.ts";
+import { area, documento, enLetras, estadoCivil, fecha, formaPago, numero, pesos } from "./filtros.ts";
 
 test.each([
   [1, "UN"],
@@ -48,4 +48,16 @@ test.each([
 test("sin saber el género escribe las dos formas", () => {
   expect(estadoCivil("casado")).toBe("casado(a)");
   expect(estadoCivil("unión marital de hecho")).toBe("unión marital de hecho");
+});
+
+test("la forma de pago de la promesa se dice en la escritura, con cantidades en letras", () => {
+  expect(formaPago("la suma de $31.000.000 como arras, a la firma de esta promesa")).toBe(
+    "la suma de TREINTA Y UN MILLONES DE PESOS ($31.000.000) MONEDA CORRIENTE como arras, a la firma de la promesa de compraventa",
+  );
+  expect(formaPago("DIEZ MIL PESOS ($10.000) según la promesa de compraventa")).toBe(
+    "DIEZ MIL PESOS ($10.000) según la promesa de compraventa",
+  );
+  expect(formaPago("$ 5,000,000.00 en cheque.")).toBe(
+    "CINCO MILLONES DE PESOS ($5.000.000) MONEDA CORRIENTE en cheque.",
+  );
 });

@@ -16,24 +16,33 @@ const EXPEDIENTES = Number(process.env.EXPEDIENTES ?? 300);
 const texto = (c: Caso) => generateMinute(c, catalogo, NOTARIA).map((b) => b.base);
 const bloquean = (c: Caso) => validateCase(c, catalogo, NOTARIA).filter((p) => p.efecto === "bloquea");
 
+const LEGALES = /^(sugiere\/cancelacion-afectacion|requisito\/(usufructo-vigente|patrimonio-con-hipoteca))\//;
 const RESPUESTAS: Record<string, string> = {
-  "persona.sociedad_conyugal": "Hace parte de la sociedad vigente",
+  "persona.sociedad_conyugal": "Es un bien propio y no hace parte de ella",
+  "persona.poder_vivienda_familiar": "true",
+  "persona.hijos_menores": "false",
   "persona.mayor_edad": "true",
-  "negocio.vivienda_familiar": "Queda afectado",
-  "negocio.interes_social": "false",
+  "negocio.vivienda_familiar": "No se destina a la vivienda de la familia",
+  "negocio.otro_inmueble_afectado": "false",
+  "negocio.interes_social": "true",
   "inmueble.linderos": "POR EL NORTE, EN 6 METROS, CON EL LOTE 2",
 };
-/** Una persona contesta lo que ningún documento trae; aclarar quién es alguien puede abrir otra pregunta. */
-function contestar(caso: Caso, tapada = false): { c: Caso; quedan: Pendiente[] } {
+/**
+ * Una persona contesta lo que ningún documento trae; aclarar quién es alguien puede abrir otra pregunta.
+ * Con lecturas equivocadas solo contesta lo que `faltan` en el expediente limpio: lo demás tendría que mirarlo.
+ */
+function contestar(caso: Caso, faltan: Set<string>, tapada = false): { c: Caso; quedan: Pendiente[] } {
   let c = caso;
   for (let ronda = 0; ; ronda++) {
     const quedan = bloquean(c);
     const previo = c;
     for (const { entidad, campo, opciones } of quedan) {
+      if (tapada && entidad && campo) faltan.add(entidad + campo);
       // Un número a medio tapar en la cédula: se confirma el que trae otro documento.
       const valor =
         RESPUESTAS[campo ?? ""] ?? (tapada && campo === "persona.numero" ? opciones?.[0] : undefined);
-      if (entidad && campo && valor !== undefined) c = responder(c, catalogo, { entidad, campo }, [valor]);
+      if (entidad && campo && valor !== undefined && (tapada || faltan.has(entidad + campo)))
+        c = responder(c, catalogo, { entidad, campo }, [valor]);
     }
     if (c === previo || ronda === 3) return { c, quedan };
   }
@@ -55,17 +64,24 @@ function ensuciar(c: Caso, semilla: number, tasa: number): Caso {
 test("ninguna minuta equivocada sale sin aviso", () => {
   const cuenta = { completas: 0, salen: 0, frenadas: 0 };
   for (let s = DESDE; s < DESDE + EXPEDIENTES; s++) {
-    const patrimonio = s % 4 === 0 && modelo(s).compradores[0]?.natural;
+    const { vendedores, compradores } = modelo(s);
+    // Vivienda de interés social que vende una entidad: exige constituirlo. Quien compra en común no puede.
+    if (!vendedores[0]?.natural && compradores.length > 1 && compradores[0]?.natural) continue;
+    const patrimonio = !vendedores[0]?.natural && compradores[0]?.natural;
     const actos = ["compraventa", ...(patrimonio ? ["patrimonio-familia"] : [])];
     const limpio = armarCaso({ actos, expediente: s }, catalogo);
-    const { c: verdad, quedan } = contestar(limpio, true);
-    // Sin errores de lectura, solo frena la afectación, que se cancela en otra escritura.
-    const otras = quedan.filter((p) => !p.id.startsWith("sugiere/cancelacion-afectacion/"));
+    const faltan = new Set<string>();
+    const { c: verdad, quedan } = contestar(limpio, faltan, true);
+    // Sin errores de lectura, solo frena lo que la ley obliga a resolver antes.
+    const otras = quedan.filter((p) => !LEGALES.test(p.id));
     expect({ s, otras }).toEqual({ s, otras: [] });
     if (quedan.length) continue;
     cuenta.completas++;
 
-    const { c: sucio, quedan: dudas } = contestar(ensuciar(limpio, s, [0.0005, 0.002, 0.02][s % 3] ?? 0));
+    const { c: sucio, quedan: dudas } = contestar(
+      ensuciar(limpio, s, [0.0005, 0.002, 0.02][s % 3] ?? 0),
+      faltan,
+    );
     if (dudas.length) {
       cuenta.frenadas++;
       continue;

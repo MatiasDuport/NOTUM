@@ -339,6 +339,8 @@ function promesa(m: Modelo, maliciosa: boolean): Pieza {
 
 function predial(m: Modelo): Pieza {
   const encabezado = "IMPUESTO PREDIAL UNIFICADO";
+  const pagado = Math.round((m.avaluo * 0.0065) / 1000) * 1000;
+  const identificacion = m.vendedores[0] ? doc(m.vendedores[0]) : "";
   const oficina = `Secretaría de Hacienda de ${m.ciudad.municipio}`;
   const titular = m.vendedores[0]?.nombre ?? "";
   return {
@@ -352,9 +354,10 @@ function predial(m: Modelo): Pieza {
         ["Matrícula inmobiliaria", m.matricula],
         ["Dirección del predio", direccionCorta(m)],
         ["Propietario", titular],
+        ["Identificación", identificacion],
         ["Avalúo catastral", pesos(m.avaluo)],
         ["Tarifa", "6,5 por mil"],
-        ["Total pagado", pesos(Math.round((m.avaluo * 0.0065) / 1000) * 1000)],
+        ["Total pagado", pesos(pagado)],
       ]) +
       p("PAGADO"),
     verdad: verdad("predial", encabezado, m.fechas.predial, [
@@ -369,6 +372,8 @@ function predial(m: Modelo): Pieza {
           predial_fecha: m.fechas.predial,
           predial_oficina: oficina,
           predial_titular: titular,
+          predial_identificacion: m.vendedores[0]?.numero ?? null,
+          predial_valor: String(pagado),
           predial_vigencia: "2026",
           predial_avaluo: String(m.avaluo),
         },
@@ -387,7 +392,7 @@ function municipal(m: Modelo): Pieza {
       `<h2>${oficina}</h2>${titulo(encabezado)}` +
       p(`Certificado No. ${m.numeros.municipal}`) +
       p(
-        `Se certifica que el predio con matrícula inmobiliaria ${m.matricula} y código catastral ${m.catastral}, ubicado en la ${direccionLarga(m)}, a nombre de ${titular}, está a paz y salvo por impuesto predial y valorización.`,
+        `Se certifica que el predio con matrícula inmobiliaria ${m.matricula} y código catastral ${m.catastral}, ubicado en la ${direccionLarga(m)}, a nombre de ${titular}, con ${m.vendedores[0] ? doc(m.vendedores[0]) : ""}, está a paz y salvo por impuesto predial y valorización.`,
       ) +
       p(`Expedido el ${larga(m.fechas.otra)}. Válido hasta el ${larga(vence)}, para trámites notariales.`) +
       firma("Tesorero", oficina),
@@ -403,6 +408,7 @@ function municipal(m: Modelo): Pieza {
           municipal_fecha: m.fechas.otra,
           municipal_oficina: oficina,
           municipal_titular: titular,
+          municipal_identificacion: m.vendedores[0]?.numero ?? null,
           municipal_vence: vence,
         },
       ],

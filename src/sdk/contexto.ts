@@ -2,7 +2,7 @@
 // minuta y cuáles faltan, y un dato desconocido nunca se toma por un "no".
 import { Drop, Liquid } from "liquidjs";
 import type { Caso, Hecho } from "#shared/caso.ts";
-import type { DatosNotaria } from "#shared/minuta.ts";
+import type { Entorno } from "#shared/minuta.ts";
 import type { Acto, Catalogo } from "./catalogo.ts";
 import { registrarFiltros } from "./filtros.ts";
 import { unirHechos } from "./unirHechos.ts";
@@ -74,7 +74,7 @@ class PapelesLiquid extends Drop {
     const def = this.#ctx.catalogo.actos[this.#acto]?.papeles[papel];
     if (!def) throw new Error(`${this.#acto} no tiene el papel ${papel}`);
     const quienes = this.#ctx.papel(this.#acto, papel).map((e) => this.#ctx.entidad(e));
-    return quienes.length ? quienes : [new Hueco(def.etiqueta)];
+    return quienes.length || def.si ? quienes : [new Hueco(def.etiqueta)];
   }
 }
 
@@ -94,7 +94,8 @@ export type Alcance = { acto?: string; entidad?: string; aportado?: boolean };
 
 export class Contexto {
   readonly catalogo: Catalogo;
-  readonly notaria: DatosNotaria;
+  readonly notaria: Entorno;
+  readonly hoy: string;
   readonly hechos: Hecho[];
   /** Los actos de la solicitud que existen, en el orden en que van en la escritura. */
   readonly actos: [id: string, acto: Acto][];
@@ -110,10 +111,12 @@ export class Contexto {
   readonly #papeles = new Map<string, string[]>();
   #huecos = 0;
 
-  constructor(caso: Caso, catalogo: Catalogo, notaria: DatosNotaria) {
+  constructor(caso: Caso, catalogo: Catalogo, notaria: Entorno) {
     this.#caso = caso;
     this.catalogo = catalogo;
     this.notaria = notaria;
+    // en-CA escribe la fecha como AAAA-MM-DD.
+    this.hoy = notaria.hoy ?? new Date().toLocaleDateString("en-CA", { timeZone: "America/Bogota" });
     this.hechos = unirHechos(caso, catalogo);
     this.#porLlave = new Map(this.hechos.map((h) => [llave(h.entidad, h.campo), h]));
     this.tipos = new Map(
@@ -133,6 +136,8 @@ export class Contexto {
         return acto ? [[id, acto]] : [];
       })
       .sort((a, b) => a[1].orden - b[1].orden);
+    // Antes que nada: lo que falte para saber quién es quién no debe dejar en duda otra condición.
+    for (const [id, a] of this.actos) for (const p of Object.keys(a.papeles)) this.papel(id, p);
   }
 
   hecho(entidad: string, campo: string): Hecho | undefined {
@@ -216,10 +221,12 @@ export class Contexto {
     const ya = this.#papeles.get(k);
     if (ya) return ya;
     this.#papeles.set(k, []); // corta un origen que se refiera a sí mismo
-    const fijado = this.fijado(acto, papel);
+    const def = this.catalogo.actos[acto]?.papeles[papel];
+    const fijado = def?.si ? undefined : this.fijado(acto, papel);
     let quienes = fijado ?? [];
-    if (!fijado)
-      for (const o of this.catalogo.actos[acto]?.papeles[papel]?.origen ?? []) {
+    if (def?.si) quienes = this.#condicionado(acto, def);
+    else if (!fijado)
+      for (const o of def?.origen ?? []) {
         const r = this.origen(acto, o, true);
         if (!r) continue;
         quienes = r;
@@ -227,6 +234,18 @@ export class Contexto {
       }
     this.#papeles.set(k, quienes);
     return quienes;
+  }
+
+  /** Se pregunta a quién señala cada persona que cumple la condición; quien ya ocupa el papel base no se repite. */
+  #condicionado(acto: string, def: Acto["papeles"][string]): string[] {
+    const [base = "", campo = ""] = (def.origen[0] ?? "").split(".");
+    const suyos = this.papel(acto, base);
+    const señalados = suyos.flatMap((entidad) => {
+      if (!this.cumple(def.si, { acto, entidad })) return [];
+      const e = this.leer(entidad, `${claseDeEntidad(entidad)}.${campo}`);
+      return e instanceof EntidadLiquid && !suyos.includes(e.id) ? [e.id] : [];
+    });
+    return [...new Set(señalados)];
   }
 
   fijado(acto: string, papel: string): string[] | undefined {
@@ -339,7 +358,7 @@ export class Contexto {
       id,
       nombre: a.nombre,
       codigo: a.codigo ?? null,
-      valor: a.valor ? this.#valorDelActo(id, a.valor) : null,
+      valor: a.valor ? this.#valorDelActo(id, a.valor, a.sin_cuantia) : null,
       papeles: Object.entries(a.papeles)
         .filter(([, p]) => p.tipo === "persona")
         .map(([papel, p]) => ({
@@ -352,6 +371,8 @@ export class Contexto {
       documentos: [...new Set(this.tipos.values())],
       negocio: this.entidad("negocio"),
       notaria: this.notaria,
+      hoy: this.hoy,
+      anio: this.hoy.slice(0, 4),
       aportado: aportado ?? false,
       ...(acto
         ? { papeles: new PapelesLiquid(this, acto) }
@@ -360,13 +381,15 @@ export class Contexto {
     };
   }
 
-  #valorDelActo(acto: string, ruta: string): unknown {
+  #valorDelActo(acto: string, ruta: string, sinCuantia: string | undefined): unknown {
     const [primero = "", campo = ""] = ruta.split(".");
     if (primero === "negocio") return this.leer("negocio", ruta);
-    const [entidad, ...otras] = this.papel(acto, primero);
-    // Con varias, cada una tiene su valor y no se suman.
-    if (!entidad || otras.length) return null;
-    return this.leer(entidad, `${claseDeEntidad(entidad)}.${campo}`);
+    const valores = this.papel(acto, primero).flatMap((e) => {
+      const v = this.leer(e, `${claseDeEntidad(e)}.${campo}`);
+      return v === null || (sinCuantia && this.leer(e, sinCuantia) === true) ? [] : [v];
+    });
+    const hueco = valores.find((v) => v instanceof Hueco);
+    return hueco ?? (valores.length ? String(valores.reduce<number>((n, v) => n + Number(v), 0)) : null);
   }
 
   /** null = no se sabe, y lo que falta quedó anotado. */

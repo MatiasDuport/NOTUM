@@ -1,8 +1,12 @@
 PENDIENTES
 - bloquea: Falta: situación del inmueble frente a la sociedad conyugal o patrimonial (CÉSAR FORERO ARDILA).
 - bloquea: Falta: situación del inmueble frente a la sociedad conyugal o patrimonial (ÓSCAR SERGIO JARAMILLO GAITÁN).
-- advierte: El inmueble tiene usufructo vigente (50N-2492743).
+- bloquea: Falta: tiene hijos menores de edad (CÉSAR FORERO ARDILA).
+- bloquea: Falta: tiene hijos menores de edad (ÓSCAR SERGIO JARAMILLO GAITÁN).
 - constancia: Falta: consentimiento para vender con patrimonio de familia (50N-2492743).
+- bloquea: El inmueble tiene patrimonio de familia y falta el consentimiento del cónyuge (CÉSAR FORERO ARDILA).
+- bloquea: El inmueble tiene patrimonio de familia y falta el consentimiento del cónyuge (ÓSCAR SERGIO JARAMILLO GAITÁN).
+- bloquea: El inmueble tiene usufructo inscrito: corresponde a la venta de la nuda propiedad, que aún no está disponible, o a cancelarlo antes (50N-2492743).
 
 MINUTA
 
@@ -52,7 +56,7 @@ CUARTA. **TRADICIÓN:** LA PARTE VENDEDORA adquirió el inmueble con matrícula 
 
 QUINTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE VENDEDORA declara que el inmueble con matrícula 50N-2492743 no tiene más gravámenes ni limitaciones del dominio que los siguientes: el usufructo inscrito; el patrimonio de familia inscrito; fuera de ellos, está libre, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que lo posee materialmente y que no lo ha enajenado antes.
 
-SEXTA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es CIENTO CUARENTA Y TRES MILLONES DE PESOS ($143.000.000) MONEDA CORRIENTE, que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: la suma de $86.000.000 con un crédito hipotecario del BANCO EJEMPLO DEL CENTRO S.A.; la suma de $57.000.000 de contado, a la firma de la escritura pública.
+SEXTA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es CIENTO CUARENTA Y TRES MILLONES DE PESOS ($143.000.000) MONEDA CORRIENTE, que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: la suma de OCHENTA Y SEIS MILLONES DE PESOS ($86.000.000) MONEDA CORRIENTE con un crédito hipotecario del BANCO EJEMPLO DEL CENTRO S.A.; la suma de CINCUENTA Y SIETE MILLONES DE PESOS ($57.000.000) MONEDA CORRIENTE de contado, a la firma de la escritura pública.
 
 SÉPTIMA. **DECLARACIÓN SOBRE EL PRECIO:** Las partes declaran, bajo la gravedad de juramento, que el precio incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale un valor diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
 
@@ -66,11 +70,11 @@ UNDÉCIMA. **SOCIEDAD CONYUGAL O PATRIMONIAL:** **ÓSCAR SERGIO JARAMILLO GAITÁ
 
 DUODÉCIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE VENDEDORA sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de CÉSAR FORERO ARDILA es unión marital de hecho, que el estado civil de ÓSCAR SERGIO JARAMILLO GAITÁN es unión marital de hecho, que el inmueble con matrícula 50N-2492743 no está afectado a vivienda familiar.
 
-El notario hizo la misma indagación a LA PARTE COMPRADORA, que declaró bajo la gravedad de juramento su estado civil: LAURA CAMILA VILLAMIZAR MUÑOZ, divorciado(a); LUCÍA OLGA QUINTERO ECHEVERRI, viudo(a); y que no tiene matrimonio ni unión marital de hecho vigentes, por lo que el inmueble no queda afectado a vivienda familiar.
+El notario hizo la misma indagación a LA PARTE COMPRADORA, que declaró bajo la gravedad de juramento su estado civil: LAURA CAMILA VILLAMIZAR MUÑOZ, divorciado(a); LUCÍA OLGA QUINTERO ECHEVERRI, viudo(a); y que no tiene sociedad conyugal, matrimonio ni unión marital de hecho vigentes, ni otro inmueble afectado a vivienda familiar, por lo que lo adquirido no queda afectado.
 
-DÉCIMA TERCERA. **ACEPTACIÓN:** LA PARTE COMPRADORA acepta esta escritura y la venta que contiene, y declara recibir lo vendido en los términos expresados.
+DÉCIMA TERCERA. **ACEPTACIÓN:** LA PARTE COMPRADORA acepta esta escritura y la venta que contiene, y recibirá lo vendido en la fecha de entrega.
 
-**COMPROBANTES FISCALES:** Sobre el inmueble con matrícula 50N-2492743 se protocolizan estos comprobantes fiscales: impuesto predial, documento número 18336875058, pagado el quince (15) de mayo de dos mil veintiséis (2026) ante Secretaría de Hacienda de BOGOTÁ D.C., a nombre de CÉSAR FORERO ARDILA, vigencia 2026, avalúo catastral CIEN MILLONES CIEN MIL PESOS ($100.100.000) MONEDA CORRIENTE. Paz y salvo municipal número 3791149, expedido el doce (12) de noviembre de dos mil veintiséis (2026) por Tesorería de BOGOTÁ D.C., a nombre de CÉSAR FORERO ARDILA, válido hasta el treinta y uno (31) de diciembre de dos mil veintiséis (2026).
+**COMPROBANTES FISCALES:** Sobre el inmueble con matrícula 50N-2492743 se protocolizan estos comprobantes fiscales: impuesto predial, documento número 18336875058, pagado el quince (15) de mayo de dos mil veintiséis (2026) ante Secretaría de Hacienda de BOGOTÁ D.C., a nombre de CÉSAR FORERO ARDILA, cédula de ciudadanía número 1.051.887.146, por SEISCIENTOS CINCUENTA Y UN MIL PESOS ($651.000) MONEDA CORRIENTE, vigencia 2026, avalúo catastral CIEN MILLONES CIEN MIL PESOS ($100.100.000) MONEDA CORRIENTE. Paz y salvo municipal número 3791149, expedido el doce (12) de noviembre de dos mil veintiséis (2026) por Tesorería de BOGOTÁ D.C., a nombre de CÉSAR FORERO ARDILA, cédula de ciudadanía número 1.051.887.146, válido hasta el treinta y uno (31) de diciembre de dos mil veintiséis (2026).
 
 **REGISTRO DE DEUDORES ALIMENTARIOS MOROSOS:** Se protocoliza la consulta del Registro de Deudores Alimentarios Morosos de **CÉSAR FORERO ARDILA**, hecha el doce (12) de noviembre de dos mil veintiséis (2026).
 
@@ -78,7 +82,7 @@ DÉCIMA TERCERA. **ACEPTACIÓN:** LA PARTE COMPRADORA acepta esta escritura y la
 
 **EXPENSAS COMUNES:** Se protocoliza el paz y salvo de las expensas comunes del inmueble con matrícula 50N-2492743, expedido por la administración, con corte al treinta y uno (31) de diciembre de dos mil veintiséis (2026).
 
-**PATRIMONIO DE FAMILIA:** LA PARTE VENDEDORA declara, respecto del inmueble con matrícula 50N-2492743, que tiene patrimonio de familia inscrito, que no tiene cónyuge ni hijos menores cuyo consentimiento deba aportarse.
+**PATRIMONIO DE FAMILIA:** LA PARTE VENDEDORA declara, respecto del inmueble con matrícula 50N-2492743, que tiene patrimonio de familia inscrito, que no tiene cónyuge, compañero(a) permanente ni hijos menores cuyo consentimiento deba aportarse.
 
 **OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
 

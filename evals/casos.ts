@@ -4,15 +4,16 @@ import { Contexto, claseDeEntidad } from "#sdk/contexto.ts";
 import { caso, documento, entidad } from "#sdk/muestras.ts";
 import { escribir } from "#sdk/responder.ts";
 import type { Caso, Documento, Entidad } from "#shared/caso.ts";
-import type { DatosNotaria } from "#shared/minuta.ts";
+import type { Entorno } from "#shared/minuta.ts";
 import { expediente } from "./expediente.ts";
 
-export const NOTARIA: DatosNotaria = {
+export const NOTARIA: Entorno = {
   nombre: "Notaría Primera del Círculo de Muestra",
   municipio: "Cali",
   departamento: "Valle del Cauca",
   notario: "Ana Ejemplo Ficticia",
   cargo: "Notaria Primera",
+  hoy: "2026-12-23",
 };
 
 /** Como si la automatización ya estuviera demostrada. */

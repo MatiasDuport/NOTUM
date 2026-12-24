@@ -105,6 +105,8 @@ const Papel = z.strictObject({
   tipo: z.enum(["persona", "inmueble", "titulo"]),
   /** De dónde sale quién lo ocupa: vale el primero que aplique. */
   origen: z.array(z.string()).min(1),
+  /** El papel solo existe para quienes lo cumplen en el primer papel de `origen`. */
+  si: si.optional(),
   /** Lo que además debe decir lo mismo; si no, se pregunta. */
   coincide: z.array(z.string()).default([]),
 });
@@ -115,6 +117,8 @@ const Acto = z.strictObject({
   sinonimos: z.array(z.string()).default([]),
   codigo: z.string().optional(),
   valor: z.string().optional(),
+  /** Campo que, si es cierto, deja ese valor sin cuantía. */
+  sin_cuantia: z.string().optional(),
   orden: z.number(),
   admite: z.array(z.string()).default([]),
   solo_con: z.array(z.string()).optional(),
@@ -320,6 +324,8 @@ function revisarActos(catalogo: Catalogo): string[] {
       exige(!s.cada || cadas.has(s.cada), `${donde}: no existe el papel ${s.cada}`);
       for (const c of s.si) nombrados(donde, c);
     }
+    exige(!a.sin_cuantia || a.sin_cuantia in campos, `${donde}: no existe el campo ${a.sin_cuantia}`);
+    for (const p of Object.values(a.papeles)) for (const s of p.si ?? []) nombrados(donde, s);
     for (const [papel, p] of Object.entries(a.papeles))
       for (const o of [...p.origen, ...p.coincide]) {
         const [primero = "", ...resto] = o.split(".");

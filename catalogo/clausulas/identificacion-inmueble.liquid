@@ -2,4 +2,4 @@
 titulo: IDENTIFICACIÓN DEL INMUEBLE
 fuente: "Decreto 960 de 1970, art. 31; Ley 1579 de 2012, art. 16, par. 1 (2026-12-23)"
 ---
-Inmueble ubicado en {{ inmueble.direccion }}, municipio de {{ inmueble.municipio }}, identificado con la matrícula inmobiliaria {{ inmueble.matricula }} y con el código catastral {{ inmueble.codigo_catastral }}, con un área de {{ inmueble.area | area }}. Sus linderos son: {{ inmueble.linderos }}
+Inmueble ubicado en {{ inmueble.direccion }}, municipio de {{ inmueble.municipio }}, identificado con la matrícula inmobiliaria {{ inmueble.matricula }}{% if inmueble.codigo_catastral %} y con el código catastral {{ inmueble.codigo_catastral }}{% endif %}, con un área de {{ inmueble.area | area }}. Sus linderos son: {{ inmueble.linderos }}

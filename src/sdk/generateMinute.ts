@@ -1,5 +1,5 @@
 import type { Caso } from "#shared/caso.ts";
-import { type Bloque, type DatosNotaria, enParrafos } from "#shared/minuta.ts";
+import { type Bloque, type Entorno, enParrafos } from "#shared/minuta.ts";
 import type { Catalogo, UsoClausula } from "./catalogo.ts";
 import { type Alcance, Contexto } from "./contexto.ts";
 import { requisitosDe } from "./resolveRequirements.ts";
@@ -51,7 +51,7 @@ export function armar(ctx: Contexto): Texto[] {
 export function generateMinute(
   caso: Caso,
   catalogo: Catalogo,
-  notaria: DatosNotaria,
+  notaria: Entorno,
   previa: Bloque[] = [],
   catalogoNuevo = false,
 ): Bloque[] {
