@@ -330,3 +330,10 @@ negocio.retroventa_meses: { nombre: "Plazo para recobrar el inmueble, en meses",
 # Venta de posesión: de dónde viene el derecho de quien no tiene título inscrito (Decreto 960 de 1970, art. 32)
 negocio.posesion_origen: { nombre: "De dónde viene la posesión: cómo la obtuvo quien vende, de quién y con qué documento", tipo: texto }
 negocio.posesion_desde: { nombre: Fecha desde la que posee, tipo: fecha }
+
+# Renta vitalicia
+negocio.renta_valor: { nombre: Valor de cada pensión, tipo: dinero } # Código Civil, art. 2290: solo en dinero
+negocio.renta_periodo: { nombre: Cada cuánto se paga la pensión, tipo: texto, opciones: [Cada mes, Cada tres meses, Cada seis meses, Cada año] }
+negocio.renta_momento: { nombre: Cuándo se paga la pensión, tipo: texto, opciones: ["Por anticipado, al comenzar cada período", "Vencida, al terminar cada período"] } # Código Civil, art. 2299
+negocio.renta_reajuste: { nombre: Reajuste anual de la pensión, tipo: texto, opciones: [Sube cada año con el índice de precios al consumidor, No se reajusta] }
+negocio.renta_incumplimiento: { nombre: Si no se paga la pensión, tipo: texto, opciones: [Solo se cobra lo atrasado y se piden garantías, También se puede deshacer el contrato y recobrar el inmueble] } # Código Civil, arts. 2294 y 2295

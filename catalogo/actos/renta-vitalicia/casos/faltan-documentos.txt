@@ -1,0 +1,61 @@
+PENDIENTES
+- bloquea: Falta: valor que las partes le dan a lo que se transfiere.
+- bloquea: Falta: valor de cada pensión.
+- bloquea: Falta: cada cuánto se paga la pensión.
+- bloquea: Falta: cuándo se paga la pensión.
+- bloquea: Falta: reajuste anual de la pensión.
+- bloquea: Falta: si no se paga la pensión.
+- bloquea: Falta decir quién o qué es: inmueble (renta vitalicia).
+- bloquea: Falta decir quién o qué es: parte deudora de la renta (renta vitalicia).
+- bloquea: Falta: certificado de tradición y libertad.
+- bloquea: Falta: impuesto predial o Paz y salvo municipal.
+- advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.
+- advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0151 RENTA VITALICIA. **VALOR:** [PENDIENTE: Valor que las partes le dan a lo que se transfiere]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**RENTA VITALICIA**
+
+PRIMERA. **OBJETO:** Las partes celebran un contrato de renta vitalicia. Como precio del derecho a recibir la renta, LA PARTE RENTISTA transfiere a favor de LA PARTE DEUDORA DE LA RENTA, que lo recibe al mismo título, el derecho de dominio y la posesión que tiene y ejerce sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria [PENDIENTE: Inmueble].
+
+SEGUNDA. **VALOR:** Las partes estiman lo que se transfiere en [PENDIENTE: Valor que las partes le dan a lo que se transfiere].
+
+TERCERA. **DECLARACIÓN SOBRE EL VALOR:** Las partes declaran, bajo la gravedad de juramento, que el valor incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale uno diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
+
+CUARTA. **PENSIÓN:** LA PARTE DEUDORA DE LA RENTA se obliga a pagar a LA PARTE RENTISTA, durante toda la vida de esta, una pensión en dinero de [PENDIENTE: Valor de cada pensión], con esta periodicidad: [PENDIENTE: Cada cuánto se paga la pensión]. Forma de pago: [PENDIENTE: Cuándo se paga la pensión]. Reajuste: [PENDIENTE: Reajuste anual de la pensión].
+
+QUINTA. **DURACIÓN:** La renta termina con la muerte de LA PARTE RENTISTA. Para exigir el pago hay que probar que LA PARTE RENTISTA vive.
+
+El notario advirtió que el contrato es nulo si LA PARTE RENTISTA muere antes de que se perfeccione, o dentro de los treinta (30) días siguientes por una enfermedad que ya padecía al celebrarlo.
+
+SEXTA. **INCUMPLIMIENTO:** Si no se paga la pensión, LA PARTE RENTISTA puede perseguir los bienes de LA PARTE DEUDORA DE LA RENTA por lo atrasado y exigirle garantías para el pago futuro. [PENDIENTE: Si no se paga la pensión].
+
+SÉPTIMA. **ENTREGA:** El inmueble se entrega real y materialmente a quien lo recibe, con sus usos, costumbres y servidumbres, el día ________.
+
+OCTAVA. **SANEAMIENTO:** Quien transfiere el inmueble se obliga al saneamiento por evicción y por vicios redhibitorios en los términos de la ley.
+
+NOVENA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a quien transfiere sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y este declaró bajo la gravedad de juramento que el inmueble con matrícula [PENDIENTE: Inmueble] estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento.
+
+DÉCIMA. **ACEPTACIÓN:** LA PARTE DEUDORA DE LA RENTA acepta esta escritura, la transferencia que contiene y la obligación de pagar la renta.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra
