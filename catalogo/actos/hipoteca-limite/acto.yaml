@@ -1,0 +1,29 @@
+nombre: Hipoteca abierta con límite de cuantía
+familia: Hipotecas y cancelaciones
+sinonimos: [cupo de crédito, hipoteca con tope, garantía real]
+codigo: "0204"
+valor: negocio.hipoteca_valor
+orden: 30
+admite: []
+incluye: [disposicion, deuda-ajena, hipoteca-especial]
+requisitos:
+  - { documento: carta-banco, cada: acreedor, efecto: apoya, fuente: "Decreto 960 de 1970, arts. 28 y 34 (2026-12-23)" }
+  - { id: usufructo-vigente, mensaje: El inmueble tiene usufructo vigente, cada: inmueble, si: inmueble.usufructo, efecto: advierte, fuente: "Decreto 960 de 1970, art. 33 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se hipoteca, tipo: inmueble, origen: [certificado-tradicion] }
+  hipotecante: { etiqueta: Parte hipotecante, tipo: persona, origen: [inmueble.propietarios] }
+  acreedor: { etiqueta: Parte acreedora, tipo: persona, origen: [negocio.credito_banco] }
+clausulas:
+  - hipoteca-especial-constitucion
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: hipoteca-especial-tradicion, cada: inmueble }
+  - { usar: hipoteca-libertad, cada: inmueble }
+  - { usar: hipoteca-deuda-ajena, si: negocio.deuda_de_hipotecante == false }
+  - hipoteca-especial-garantia
+  - hipoteca-extension
+  - { usar: sociedad-conyugal, cada: hipotecante, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - hipoteca-vivienda-familiar
+  - { usar: clausulas-banco, si: negocio.clausulas_banco }
+  - hipoteca-registro
+  - hipoteca-aceptacion

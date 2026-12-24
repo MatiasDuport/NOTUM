@@ -1,0 +1,30 @@
+nombre: Hipoteca del usufructo
+familia: Hipotecas y cancelaciones
+sinonimos: [usufructuario, hipoteca de bienes en usufructo]
+codigo: "0206"
+valor: negocio.hipoteca_valor
+orden: 35
+admite: []
+incluye: [disposicion, deuda-ajena, hipoteca-especial]
+requisitos:
+  - { id: sin-usufructo, mensaje: "El certificado no muestra un usufructo vigente", cada: inmueble, si: inmueble.usufructo == false, efecto: bloquea, fuente: "Código Civil, art. 2443 (2026-12-24)" }
+  - { id: usufructo-cesion, mensaje: "Verifica que el título del usufructo no prohíba cederlo, o que quien es propietario haya levantado la prohibición: hipotecarlo puede terminar en su venta", cada: inmueble, si: inmueble.usufructo, efecto: advierte, fuente: "Código Civil, art. 852 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se hipoteca, tipo: inmueble, origen: [certificado-tradicion] }
+  hipotecante: { etiqueta: Parte hipotecante, tipo: persona, origen: [inmueble.usufructuarios] }
+  acreedor: { etiqueta: Parte acreedora, tipo: persona, origen: [negocio.credito_banco] }
+clausulas:
+  - hipoteca-especial-constitucion
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: hipoteca-especial-tradicion, cada: inmueble }
+  - { usar: hipoteca-libertad, cada: inmueble }
+  - hipoteca-especial-alcance
+  - { usar: hipoteca-deuda-ajena, si: negocio.deuda_de_hipotecante == false }
+  - hipoteca-especial-garantia
+  - { usar: hipoteca-cerrada-condiciones, si: "negocio.hipoteca_clase == 'De cuantía determinada'" }
+  - { usar: sociedad-conyugal, cada: hipotecante, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - hipoteca-vivienda-familiar
+  - { usar: clausulas-banco, si: negocio.clausulas_banco }
+  - hipoteca-registro
+  - hipoteca-aceptacion

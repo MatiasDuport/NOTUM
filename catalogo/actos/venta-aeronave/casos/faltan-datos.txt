@@ -2,9 +2,9 @@ PENDIENTES
 - bloquea: Falta decir quién o qué es: parte vendedora (compraventa de aeronave).
 - bloquea: Falta decir quién o qué es: parte compradora (compraventa de aeronave).
 - bloquea: Falta: precio.
-- bloquea: Falta: matrícula de la aeronave en el Registro Aeronáutico Nacional.
-- bloquea: Falta: descripción de la aeronave: clase, marca, modelo, número de serie, motores y hélices.
-- bloquea: Falta: título por el que la adquirió quien vende, con su artículo: la escritura pública número…, del…, de la Notaría….
+- bloquea: Falta: matrícula colombiana de la aeronave.
+- bloquea: Falta: características de la aeronave y signos distintivos de sus partes: marca, modelo y serie de la célula, los motores, las hélices y los equipos.
+- bloquea: Falta: título por el que se adquirió la aeronave, con su artículo: la escritura pública número…, del…, de la Notaría….
 - bloquea: Falta: lo que se vende está libre de embargos, garantías mobiliarias, hipotecas y otros gravámenes.
 - bloquea: Falta: forma de pago.
 - constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla.
@@ -27,11 +27,11 @@ En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría
 
 **COMPRAVENTA DE AERONAVE**
 
-PRIMERA. **OBJETO:** LA PARTE VENDEDORA transfiere a título de compraventa a favor de LA PARTE COMPRADORA, que adquiere al mismo título, el derecho de dominio y la posesión que tiene sobre la aeronave con matrícula [PENDIENTE: Matrícula de la aeronave en el Registro Aeronáutico Nacional], inscrita en el Registro Aeronáutico Nacional.
+PRIMERA. **OBJETO:** LA PARTE VENDEDORA transfiere a título de compraventa a favor de LA PARTE COMPRADORA, que adquiere al mismo título, el derecho de dominio y la posesión que tiene sobre la aeronave con matrícula [PENDIENTE: Matrícula colombiana de la aeronave], inscrita en el Registro Aeronáutico Nacional.
 
-SEGUNDA. **IDENTIFICACIÓN DE LA AERONAVE:** [PENDIENTE: Descripción de la aeronave: clase, marca, modelo, número de serie, motores y hélices].
+SEGUNDA. **IDENTIFICACIÓN DE LA AERONAVE:** [PENDIENTE: Características de la aeronave y signos distintivos de sus partes: marca, modelo y serie de la célula, los motores, las hélices y los equipos].
 
-TERCERA. **TRADICIÓN:** LA PARTE VENDEDORA adquirió la aeronave por [PENDIENTE: Título por el que la adquirió quien vende, con su artículo: la escritura pública número…, del…, de la Notaría…], título inscrito en el Registro Aeronáutico Nacional.
+TERCERA. **TRADICIÓN:** LA PARTE VENDEDORA adquirió la aeronave por [PENDIENTE: Título por el que se adquirió la aeronave, con su artículo: la escritura pública número…, del…, de la Notaría…], título inscrito en el Registro Aeronáutico Nacional.
 
 CUARTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE VENDEDORA declara que lo vendido está libre de embargos, garantías mobiliarias, hipotecas y otros gravámenes, y que no lo ha enajenado antes.
 

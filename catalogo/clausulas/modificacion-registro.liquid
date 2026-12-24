@@ -1,0 +1,5 @@
+---
+titulo: REGISTRO
+fuente: "Código Civil, arts. 2435 y 2455; Ley 1579 de 2012, art. 4 (2026-12-24)"
+---
+Se solicita al Registrador de Instrumentos Públicos inscribir esta modificación en {% if papeles.inmueble.size > 1 %}los folios{% else %}el folio{% endif %} de matrícula {{ papeles.inmueble | map: "matricula" | lista }}.

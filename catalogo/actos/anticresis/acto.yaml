@@ -1,0 +1,29 @@
+nombre: Constitución de administración anticrética
+familia: Hipotecas y cancelaciones
+sinonimos: [anticresis, pagar la deuda con los arriendos, frutos del inmueble]
+codigo: "0501" # sin cuantía: Resolución SNR RES-2026-001726-6, art. 10, lit. e
+orden: 40
+admite: []
+incluye: [disposicion]
+requisitos:
+  - { id: vivienda-protegida, mensaje: "El inmueble está afectado a vivienda familiar o tiene patrimonio de familia, y esta minuta no cubre entregarlo así en anticresis: cancélalos antes", cada: inmueble, si: inmueble.afectacion_vivienda or inmueble.patrimonio_familia, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 33 (2026-12-23)" }
+  - { id: usufructo-vigente, mensaje: "El inmueble tiene usufructo: quien es propietario no tiene el goce y no puede entregarlo en anticresis. Esta minuta no cubre la anticresis del usufructo", cada: inmueble, si: inmueble.usufructo, efecto: bloquea, fuente: "Código Civil, arts. 824 y 2461; Código de Comercio, art. 1221 (2026-12-24)" }
+  - { id: anticresis-derechos-anteriores, mensaje: "Verifica si hay hipotecas, arrendamientos u otros derechos anteriores: la anticresis no vale en perjuicio de ellos", si: hoy, efecto: advierte, fuente: "Código Civil, art. 2461 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se entrega, tipo: inmueble, origen: [certificado-tradicion] }
+  transferente: { etiqueta: Parte constituyente, tipo: persona, origen: [inmueble.propietarios] }
+  acreedor: { etiqueta: Parte acreedora, tipo: persona, origen: [negocio.credito_banco] }
+clausulas:
+  - anticresis-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: anticresis-tradicion, cada: inmueble }
+  - { usar: dominio-libertad, cada: inmueble }
+  - anticresis-obligacion
+  - hipoteca-cerrada-condiciones
+  - anticresis-entrega
+  - anticresis-frutos
+  - anticresis-restitucion
+  - { usar: sociedad-conyugal, cada: transferente, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - anticresis-registro

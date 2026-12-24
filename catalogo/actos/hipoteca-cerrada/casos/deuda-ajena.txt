@@ -1,10 +1,4 @@
 PENDIENTES
-- bloquea: Falta: estado civil (ÓSCAR NICOLÁS DUQUE VILLAMIZAR).
-- bloquea: Falta: domicilio (ÓSCAR NICOLÁS DUQUE VILLAMIZAR).
-- bloquea: Falta: estado civil (ALBA RINCÓN MUESTRA).
-- bloquea: Falta: domicilio (ALBA RINCÓN MUESTRA).
-- bloquea: Falta: origen, plazo, intereses y forma de pago de la deuda.
-- bloquea: Alguien hipoteca para garantizar una deuda ajena y esta minuta aún no lo cubre.
 - advierte: MARCELA BEATRIZ DUQUE VALBUENA tiene documento de identidad y no interviene en la minuta.
 
 MINUTA
@@ -31,9 +25,9 @@ PARTE ACREEDORA: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUE
 
 En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
 
-Comparece **ÓSCAR NICOLÁS DUQUE VILLAMIZAR**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número SESENTA Y SIETE MILLONES SEISCIENTOS VEINTICUATRO MIL CUATROCIENTOS SETENTA Y UNO (67.624.471) y obra en nombre propio. En este instrumento se denomina **LA PARTE HIPOTECANTE**.
+Comparece **ÓSCAR NICOLÁS DUQUE VILLAMIZAR**, mayor de edad, de estado civil unión marital de hecho, con domicilio en CALI, quien se identifica con cédula de ciudadanía número SESENTA Y SIETE MILLONES SEISCIENTOS VEINTICUATRO MIL CUATROCIENTOS SETENTA Y UNO (67.624.471) y obra en nombre propio. En este instrumento se denomina **LA PARTE HIPOTECANTE**.
 
-Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y obra en nombre propio. En este instrumento se denomina **LA PARTE ACREEDORA**.
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil soltero(a), con domicilio en CALI, quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y obra en nombre propio. En este instrumento se denomina **LA PARTE ACREEDORA**.
 
 **HIPOTECA DE CUANTÍA DETERMINADA**
 
@@ -47,17 +41,23 @@ CUARTA. **TRADICIÓN:** LA PARTE HIPOTECANTE adquirió el inmueble con matrícul
 
 QUINTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE HIPOTECANTE declara que el inmueble con matrícula CINCUENTA C GUION SIETE MILLONES TRESCIENTOS OCHENTA MIL SEISCIENTOS CUARENTA Y SIETE (50C-7380647) está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que lo posee materialmente y que no lo ha enajenado antes.
 
-SEXTA. **OBLIGACIÓN GARANTIZADA:** La hipoteca garantiza solo la obligación principal de SESENTA MILLONES DE PESOS ($60.000.000) MONEDA CORRIENTE a cargo de LA PARTE HIPOTECANTE y a favor de LA PARTE ACREEDORA, con sus intereses, si se pactan, y los gastos de su cobranza, sin que la garantía exceda del doble de esa obligación principal. No garantiza otras obligaciones, presentes ni futuras.
+SEXTA. **DEUDA AJENA:** Las obligaciones que garantiza la hipoteca son a cargo de **BRUNO SALAS EJEMPLO**, con cédula de ciudadanía número SETENTA Y NUEVE MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (79.234.568), en adelante LA PARTE DEUDORA. Quien hipoteca sin ser parte deudora grava lo suyo por una deuda ajena: responde solo con lo hipotecado y no se obliga personalmente a pagarla.
 
-SÉPTIMA. **CONDICIONES DE LA OBLIGACIÓN:** [PENDIENTE: Origen, plazo, intereses y forma de pago de la deuda].
+SÉPTIMA. **OBLIGACIÓN GARANTIZADA:** La hipoteca garantiza solo la obligación principal de SESENTA MILLONES DE PESOS ($60.000.000) MONEDA CORRIENTE a cargo de LA PARTE DEUDORA y a favor de LA PARTE ACREEDORA, con sus intereses, si se pactan, y los gastos de su cobranza, sin que la garantía exceda del doble de esa obligación principal. No garantiza otras obligaciones, presentes ni futuras.
 
-OCTAVA. **EXTENSIÓN:** La hipoteca se extiende a los aumentos y mejoras que reciba el inmueble.
+OCTAVA. **CONDICIONES DE LA OBLIGACIÓN:** La obligación proviene de un préstamo que LA PARTE ACREEDORA entrega hoy a LA PARTE DEUDORA.
 
-NOVENA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE HIPOTECANTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de ÓSCAR NICOLÁS DUQUE VILLAMIZAR es [PENDIENTE: Estado civil], y que el inmueble con matrícula CINCUENTA C GUION SIETE MILLONES TRESCIENTOS OCHENTA MIL SEISCIENTOS CUARENTA Y SIETE (50C-7380647) no está afectado a vivienda familiar.
+El plazo es de veinticuatro (24) meses contados desde hoy, sin intereses de plazo.
 
-DÉCIMA. **REGISTRO:** La hipoteca solo vale si se inscribe en el registro de instrumentos públicos, y solo puede inscribirse dentro de los noventa (90) días hábiles siguientes al otorgamiento de esta escritura. Su fecha se cuenta desde la inscripción.
+NOVENA. **EXTENSIÓN:** La hipoteca se extiende a los aumentos y mejoras que reciba el inmueble.
 
-UNDÉCIMA. **ACEPTACIÓN:** LA PARTE ACREEDORA acepta la hipoteca que se constituye a su favor.
+DÉCIMA. **SOCIEDAD CONYUGAL O PATRIMONIAL:** **ÓSCAR NICOLÁS DUQUE VILLAMIZAR** manifiesta sobre la situación del inmueble frente a la sociedad conyugal o patrimonial: Hace parte de la sociedad vigente.
+
+UNDÉCIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE HIPOTECANTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de ÓSCAR NICOLÁS DUQUE VILLAMIZAR es unión marital de hecho, y que el inmueble con matrícula CINCUENTA C GUION SIETE MILLONES TRESCIENTOS OCHENTA MIL SEISCIENTOS CUARENTA Y SIETE (50C-7380647) no está afectado a vivienda familiar.
+
+DUODÉCIMA. **REGISTRO:** La hipoteca solo vale si se inscribe en el registro de instrumentos públicos, y solo puede inscribirse dentro de los noventa (90) días hábiles siguientes al otorgamiento de esta escritura. Su fecha se cuenta desde la inscripción.
+
+DÉCIMA TERCERA. **ACEPTACIÓN:** LA PARTE ACREEDORA acepta la hipoteca que se constituye a su favor.
 
 **OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
 

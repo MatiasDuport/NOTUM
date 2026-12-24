@@ -1,0 +1,6 @@
+---
+titulo: OBLIGACIÓN QUE SE PAGA CON LOS FRUTOS
+fuente: "Código Civil, arts. 2458 y 2459 (2026-12-24)"
+---
+{% assign ajena = false %}{% for persona in papeles.transferente %}{% unless negocio.deudor contains persona %}{% assign ajena = true %}{% endunless %}{% endfor %}
+Los frutos se destinan a pagar la obligación de {{ negocio.credito_valor | pesos }} a cargo de {% for persona in negocio.deudor %}{% unless forloop.first %}{% if forloop.last %} y {% else %}, {% endif %}{% endunless %}**{{ persona.nombre | mayusculas }}**, con {{ persona.numero | documento }}{% endfor %}, y a favor de LA PARTE ACREEDORA.{% if ajena %} Quien entrega el inmueble sin deber esa obligación consiente en la anticresis y no por ello se obliga a pagarla.{% endif %}

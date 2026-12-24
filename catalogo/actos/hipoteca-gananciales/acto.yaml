@@ -1,0 +1,33 @@
+nombre: Hipoteca de gananciales
+familia: Hipotecas y cancelaciones
+sinonimos: [sociedad conyugal disuelta, cónyuge sobreviviente, excónyuge]
+codigo: "0208"
+valor: negocio.hipoteca_valor
+orden: 36
+admite: []
+incluye: [disposicion, deuda-ajena, hipoteca-especial]
+requisitos:
+  - { id: gananciales-sin-disolver, mensaje: "Solo hay gananciales por hipotecar si la sociedad está disuelta y sin liquidar. Corrige la situación del inmueble o usa otra hipoteca", cada: hipotecante, si: "persona.sociedad_conyugal | no_dice: 'sin liquidar'", efecto: bloquea, fuente: "Código Civil, arts. 1820 y 2441 (2026-12-24)" }
+  - { id: gananciales-prueba, mensaje: "Verifica la prueba de la disolución y que el inmueble es de la sociedad", si: hoy, efecto: advierte, fuente: "Código Civil, arts. 1781 y 1820 (2026-12-24)" }
+  - { id: derecho-discutido, mensaje: "Quien tiene gananciales sin liquidar aún no es dueño exclusivo del inmueble, y la ley solo deja hipotecar lo que se tiene en propiedad o usufructo. La Corte Suprema admitió la hipoteca de un heredero en 1942, pero se discute. Defínelo con el notario", si: hoy, efecto: advierte, fuente: "Código Civil, arts. 757, 2442 y 2443; Corte Suprema de Justicia, Sala de Casación Civil, sentencia del 20 de febrero de 1942 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se hipoteca, tipo: inmueble, origen: [certificado-tradicion] }
+  hipotecante: { etiqueta: Parte hipotecante, tipo: persona, origen: [negocio.hipotecantes] }
+  acreedor: { etiqueta: Parte acreedora, tipo: persona, origen: [negocio.credito_banco] }
+clausulas:
+  - hipoteca-especial-constitucion
+  - hipoteca-especial-origen
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: hipoteca-especial-tradicion, cada: inmueble }
+  - { usar: hipoteca-libertad, cada: inmueble }
+  - hipoteca-especial-alcance
+  - { usar: hipoteca-deuda-ajena, si: negocio.deuda_de_hipotecante == false }
+  - hipoteca-especial-garantia
+  - { usar: hipoteca-cerrada-condiciones, si: "negocio.hipoteca_clase == 'De cuantía determinada'" }
+  - hipoteca-extension
+  - { usar: sociedad-conyugal, cada: hipotecante, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - hipoteca-vivienda-familiar
+  - { usar: clausulas-banco, si: negocio.clausulas_banco }
+  - hipoteca-registro
+  - hipoteca-aceptacion

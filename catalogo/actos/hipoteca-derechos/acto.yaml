@@ -1,0 +1,35 @@
+nombre: Hipoteca de derechos y acciones en una sucesión
+familia: Hipotecas y cancelaciones
+sinonimos: [derechos herenciales, heredero, herencia sin liquidar]
+codigo: "0207"
+valor: negocio.hipoteca_valor
+orden: 36
+admite: []
+incluye: [disposicion, deuda-ajena, hipoteca-especial]
+requisitos:
+  - { id: derechos-defuncion, mensaje: "Falta el registro civil de defunción del causante", si: "not negocio.causante.documentos contains 'registro-civil'", efecto: bloquea, fuente: "Código Civil, art. 1008; Decreto 960 de 1970, art. 27 (2026-12-24)" }
+  - { id: derechos-causante-otorga, mensaje: "El causante no puede ser parte en esta escritura", cada: compareciente, si: persona.id == negocio.causante.id, efecto: bloquea, fuente: "Código Civil, art. 1008 (2026-12-24)" }
+  - { id: derechos-liquidada, mensaje: "Si la sucesión ya se liquidó, se hipoteca el bien adjudicado y no los derechos en ella", si: negocio.sucesion_iliquida == false, efecto: bloquea, fuente: "Código Civil, art. 1401 (2026-12-24)" }
+  - { id: derechos-ajenos, mensaje: "El causante no figura como propietario del inmueble. Verifica si es un bien social o si sobra", cada: inmueble, si: "not inmueble.propietarios contains negocio.causante", efecto: advierte, fuente: "Decreto 960 de 1970, art. 32 (2026-12-24)" }
+  - { id: derechos-calidad, mensaje: "Verifica la prueba de la calidad con que interviene: registro civil, testamento o escritura con que adquirió los derechos", cada: hipotecante, si: persona.nombre, efecto: advierte, fuente: "Código Civil, art. 1008 (2026-12-24)" }
+  - { id: derecho-discutido, mensaje: "Quien hereda aún no es dueño exclusivo del inmueble, y la ley solo deja hipotecar lo que se tiene en propiedad o usufructo. La Corte Suprema admitió la hipoteca de un heredero en 1942, pero se discute. Defínelo con el notario", si: hoy, efecto: advierte, fuente: "Código Civil, arts. 757, 2442 y 2443; Corte Suprema de Justicia, Sala de Casación Civil, sentencia del 20 de febrero de 1942 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se hipoteca, tipo: inmueble, origen: [certificado-tradicion] }
+  hipotecante: { etiqueta: Parte hipotecante, tipo: persona, origen: [negocio.hipotecantes] }
+  acreedor: { etiqueta: Parte acreedora, tipo: persona, origen: [negocio.credito_banco] }
+clausulas:
+  - hipoteca-especial-constitucion
+  - hipoteca-especial-origen
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: hipoteca-especial-tradicion, cada: inmueble }
+  - { usar: hipoteca-libertad, cada: inmueble }
+  - hipoteca-especial-alcance
+  - { usar: hipoteca-deuda-ajena, si: negocio.deuda_de_hipotecante == false }
+  - hipoteca-especial-garantia
+  - { usar: hipoteca-cerrada-condiciones, si: "negocio.hipoteca_clase == 'De cuantía determinada'" }
+  - hipoteca-extension
+  - hipoteca-vivienda-familiar
+  - { usar: clausulas-banco, si: negocio.clausulas_banco }
+  - hipoteca-registro
+  - hipoteca-aceptacion

@@ -1,0 +1,5 @@
+---
+titulo: OBJETO
+fuente: "Código Civil, arts. 2458 y 2459; Código de Comercio, art. 1221 (2026-12-24)"
+---
+LA PARTE CONSTITUYENTE entrega en anticresis a LA PARTE ACREEDORA {% for inmueble in papeles.inmueble %}{% unless forloop.first %}{% if forloop.last %} y {% else %}, {% endif %}{% endunless %}el inmueble ubicado en {{ inmueble.direccion }}, municipio de {{ inmueble.municipio }}, con matrícula inmobiliaria {{ inmueble.matricula }}{% endfor %}, para que se pague con sus frutos.

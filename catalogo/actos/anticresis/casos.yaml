@@ -1,0 +1,21 @@
+simple:
+  actos: [anticresis]
+  expediente: 43
+  sin: [promesa-compraventa, carta-banco]
+  documentos: [&alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }]
+  datos:
+    anticresis.transferente: &pareja { sociedad_conyugal: Hace parte de la sociedad vigente, estado_civil: unión marital de hecho, domicilio: CALI, apoderado: null }
+    "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio: { credito_banco: "persona:cc-51234567", credito_valor: "60000000", credito_condiciones: "La obligación proviene de un préstamo que LA PARTE ACREEDORA hizo el 1 de diciembre de 2026, con intereses del uno por ciento (1 %) mensual.", deudor: "persona:cc-67624471", anticresis_exonera: "true" }
+deuda-ajena-con-caucion:
+  actos: [anticresis]
+  expediente: 43
+  sin: [promesa-compraventa, carta-banco]
+  documentos: [*alba, { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }]
+  datos:
+    anticresis.transferente: *pareja
+    "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio: { credito_banco: "persona:cc-51234567", credito_valor: "60000000", credito_condiciones: "La obligación proviene de un préstamo que LA PARTE ACREEDORA hizo el 1 de diciembre de 2026, con intereses del uno por ciento (1 %) mensual.", deudor: "persona:cc-79234568", anticresis_exonera: "false", otras_estipulaciones: "LA PARTE ACREEDORA rinde cuentas de los frutos cada seis (6) meses." }
+con-usufructo: { actos: [anticresis], expediente: 16, sin: [promesa-compraventa] }
+con-patrimonio-de-familia: { actos: [anticresis], expediente: 49, sin: [promesa-compraventa] }
+faltan-datos: { actos: [anticresis], expediente: 36, sin: [promesa-compraventa] }

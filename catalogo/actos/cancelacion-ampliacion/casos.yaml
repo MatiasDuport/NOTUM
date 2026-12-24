@@ -1,0 +1,36 @@
+simple:
+  actos: [cancelacion-ampliacion]
+  documentos:
+    - &certificado
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 CASA 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 200 M2, total_anotaciones: "3" }
+        persona p1: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        persona p3: { numero: nit-976288315, nombre: BANCO EJEMPLO DEL CENTRO S.A. }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        titulo t2: { numero: "930", fecha: "2015-08-20", despacho: NOTARIA 2 DE CALI }
+        titulo t3: { numero: "1040", fecha: "2019-03-11", despacho: NOTARIA 5 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p2, a: p1, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0203", nombre: HIPOTECA, titulo: t2, valor: "50000000", de: p1, a: p3, cancela: "" }
+        anotacion a3: { numero: "3", codigo: "0201", nombre: AMPLIACION DE HIPOTECA, titulo: t3, valor: "30000000", de: p1, a: p3, cancela: "" }
+    - &banco
+      tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-976288315, nombre: BANCO EJEMPLO DEL CENTRO S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+  datos:
+    titulo:1040-2019-03-11: { credito_vivienda: "false" }
+    negocio: { escritura_ampliacion: "titulo:1040-2019-03-11", hipoteca_inicial: "titulo:930-2015-08-20" }
+credito-de-vivienda: # sin cuantía
+  actos: [cancelacion-ampliacion]
+  documentos: [*certificado, *banco]
+  datos:
+    titulo:1040-2019-03-11: { credito_vivienda: "true" }
+    negocio: { escritura_ampliacion: "titulo:1040-2019-03-11", hipoteca_inicial: "titulo:930-2015-08-20" }
+la-misma-escritura:
+  actos: [cancelacion-ampliacion]
+  documentos: [*certificado, *banco]
+  datos: { negocio: { escritura_ampliacion: "titulo:930-2015-08-20", hipoteca_inicial: "titulo:930-2015-08-20" } }
+faltan-datos: { actos: [cancelacion-ampliacion], documentos: [*certificado] }
