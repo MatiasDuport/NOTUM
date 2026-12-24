@@ -1,0 +1,23 @@
+nombre: División material
+familia: Englobe, desenglobe y loteo
+sinonimos: [subdivisión, partir un lote, partición material]
+codigo: "0918"
+orden: 51
+incluye: [predio, fraccionamiento]
+requisitos:
+  - { id: licencia-de-otra-clase, mensaje: "La licencia no parece de subdivisión, urbanización ni parcelación. Verifica que autorice esta división", si: ["negocio.licencia_clase | downcase | split: 'subdivisi' | size | at_most: 2 | dice: '1'", "negocio.licencia_clase | downcase | split: 'urbanizaci' | size | at_most: 2 | dice: '1'", "negocio.licencia_clase | downcase | split: 'parcelaci' | size | at_most: 2 | dice: '1'"], efecto: advierte, fuente: "Ley 810 de 2003, art. 7; Decreto 1077 de 2015, art. 2.2.6.1.1.6 (2026-12-23)" }
+  - { id: un-solo-lote, mensaje: De una división material resultan al menos dos lotes. Corrige el número, si: negocio.numero_lotes < 2, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.1.2.1.11 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se divide, tipo: inmueble, origen: [certificado-tradicion] }
+  propietario: { etiqueta: Parte propietaria, tipo: persona, origen: [inmueble.propietarios] }
+clausulas:
+  - division-objeto
+  - { usar: identificacion-inmueble, cada: inmueble }
+  - { usar: predio-tradicion, cada: inmueble }
+  - { usar: predio-libertad, cada: inmueble }
+  - licencia-urbanistica
+  - { usar: predio-planos, si: "documentos contains 'planos'" }
+  - lotes
+  - { usar: unidad-agricola, cada: inmueble, si: inmueble.rural }
+  - { usar: lotes-en-comun, si: papeles.propietario.size > 1 }
+  - lotes-registro

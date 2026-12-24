@@ -24,7 +24,6 @@ reforma-ph: { nombre: Reforma o adición del reglamento, familia: Propiedad hori
 extincion-ph: { nombre: Extinción de la propiedad horizontal, familia: Propiedad horizontal }
 englobe: { nombre: Englobe, familia: "Englobe, desenglobe y loteo" }
 desenglobe: { nombre: Desenglobe, familia: "Englobe, desenglobe y loteo" }
-division-material: { nombre: División material, familia: "Englobe, desenglobe y loteo" }
 loteo: { nombre: "Loteo, urbanización o parcelación", familia: "Englobe, desenglobe y loteo" }
 usufructo: { nombre: Constitución de usufructo, familia: "Usufructo, fideicomiso civil y servidumbres" }
 cancelacion-usufructo: { nombre: Cancelación de usufructo, familia: "Usufructo, fideicomiso civil y servidumbres" }

@@ -1,0 +1,5 @@
+---
+titulo: TITULARIDAD
+fuente: "Decreto 1069 de 2015, art. 2.2.6.1.2.1.14 (2026-12-23)"
+---
+{% if negocio.lotes_titularidad == 'De todos los propietarios, en las mismas proporciones' %}Este acto no transfiere derechos entre quienes integran LA PARTE PROPIETARIA: los predios que resultan siguen siendo de todos ellos, en común y en las mismas proporciones que tienen en el inmueble.{% else %}{{ negocio.lotes_titularidad }}{% endif %}

@@ -1,0 +1,11 @@
+---
+titulo: PREDIO RURAL
+fuente: "Ley 160 de 1994, arts. 44 y 45 (2026-12-23)"
+---
+El inmueble con matrícula {{ inmueble.matricula }} es rural. LA PARTE PROPIETARIA declara, respecto de la Unidad Agrícola Familiar del municipio o zona, que
+{% case negocio.unidad_agricola %}
+{% when 'Todos igualan o superan la Unidad Agrícola Familiar' %}todos los predios que resultan la igualan o la superan.
+{% when 'Su fin principal no es la explotación agrícola' %}los predios que resultan de superficie menor se constituyen para un fin principal distinto a la explotación agrícola: {{ negocio.fin_no_agricola }}.
+{% when 'Son Unidades Agrícolas Familiares por sus condiciones especiales, según el proyecto general de fraccionamiento' %}los predios que resultan de superficie menor se consideran, por sus condiciones especiales, Unidades Agrícolas Familiares, según el proyecto general de fraccionamiento en el que se originan.
+{% else %}{{ negocio.unidad_agricola }}
+{% endcase %}

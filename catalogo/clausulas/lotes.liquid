@@ -1,0 +1,7 @@
+---
+titulo: LOTES
+fuente: "Texto que aporta la parte propietaria; Decreto 1069 de 2015, art. 2.2.6.1.2.1.11 (2026-12-23)"
+---
+{% if actos contains 'desenglobe' %}Se segrega{% if negocio.numero_lotes != '1' %}n{% endif %} del inmueble de mayor extensión:{% elsif actos contains 'division-material' %}El inmueble queda dividido así:{% else %}Las áreas privadas son las siguientes:{% endif %}
+
+{{ negocio.lotes | parrafos }}
