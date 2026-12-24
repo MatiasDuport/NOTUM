@@ -2,7 +2,7 @@ import { z } from "zod";
 import { type Caso, type Dato, type Documento, type Entidad, ILEGIBLE } from "#shared/caso.ts";
 import type { Catalogo } from "./catalogo.ts";
 import type { Bloque, ClienteIA } from "./claude.ts";
-import { recuento } from "./comprobar.ts";
+import { claveDe, recuento } from "./comprobar.ts";
 import {
   claseDe,
   comoTexto,
@@ -17,7 +17,7 @@ import {
   texto,
 } from "./lectura.ts";
 import type { Abierto, Pagina, Recuadro } from "./paginas.ts";
-import { documentosListos, LECTURAS_IGUALES, unirHechos } from "./unirHechos.ts";
+import { dichos, documentosListos, LECTURAS_IGUALES, unirHechos } from "./unirHechos.ts";
 import { clave, juntar, normalizar, partir } from "./valores.ts";
 
 /** Primera lectura, cuatro relecturas y, si no bastan, dos más. Después se pregunta: no hay bucles. */
@@ -318,6 +318,9 @@ function firme(d: Dato, catalogo: Catalogo): boolean {
   return (recuento(def, normales)[0]?.veces ?? 0) >= LECTURAS_IGUALES;
 }
 
+/** Se avisa si un documento los trae distintos (validateCase). */
+const SE_COMPARAN = new Set(["persona.nombre", "inmueble.codigo_catastral"]);
+
 /**
  * Qué falta releer, por documento. Va todo lo que no tiene respaldo, lo use o no la solicitud: el tope de
  * lecturas es por documento, y al saberse quién es quién hacen falta datos que antes no se usaban.
@@ -365,6 +368,14 @@ export function porReleer(caso: Caso, catalogo: Catalogo): Record<string, string
         if (numero === null && dato?.valor && !firme(dato, catalogo)) pedir(id, debil);
       }
     }
+  }
+  // Lo que otro documento contradice se relee ahí: puede ser una contradicción o un dígito mal visto.
+  for (const d of dichos(caso, catalogo)) {
+    const def = catalogo.campos[d.campo];
+    const h = hechos.find((x) => x.entidad === d.entidad && x.campo === d.campo);
+    if (!def || !SE_COMPARAN.has(d.campo) || d.firme || !d.valor || d.valor === ILEGIBLE) continue;
+    if (h?.valores.length === 1 && claveDe(def, h.valores[0] ?? "") !== claveDe(def, d.valor))
+      pedir(d.documento, d.campo);
   }
   // De las anotaciones sale quién es el dueño: se releen siempre, todas.
   for (const [id, doc] of Object.entries(caso.documentos)) {

@@ -11,6 +11,7 @@ export const TIPOS = [
   "entero",
   "codigo",
   "numero",
+  "catastral",
   "booleano",
   "literal",
   "persona",
@@ -50,6 +51,15 @@ function documento(v: string): string {
   if (clase === "nit") return nit(m[2]);
   const n = m[2].replace(/[\s.,]/g, "");
   return /^\d{3,11}$/.test(n) ? `${clase}-${BigInt(n)}` : ILEGIBLE;
+}
+
+/** Al NIT de una empresa con un dígito tapado, el de verificación no le deja más que una posibilidad. */
+function completarNit(v: string): string {
+  if (!/^nit\b.*-\s?\d$/i.test(v) || v.split(ILEGIBLE).length !== 2) return v;
+  const caben = [...Array(10).keys()]
+    .map((d) => v.replace(ILEGIBLE, String(d)))
+    .filter((x) => documento(x).startsWith("nit-"));
+  return caben.length === 1 ? (caben[0] ?? v) : v;
 }
 
 function nit(v: string): string {
@@ -92,6 +102,13 @@ function numero(v: string): string {
   return m?.[1] ? String(BigInt(m[1].replace(".", ""))) : v;
 }
 
+/** Los códigos vigentes tienen 30 cifras, o 25 sin departamento ni municipio; los anteriores, 20 o menos. */
+function catastral(v: string): string {
+  const junto = v.replace(/(?<=\d)\s+(?=\d)/g, "");
+  const n = junto.replace(/[\s.-]/g, "");
+  return /^\d{21,}$/.test(n) && n.length !== 25 && n.length !== 30 ? ILEGIBLE : junto;
+}
+
 function uno(tipo: TipoCampo, v: string): string {
   switch (tipo) {
     case "documento":
@@ -104,6 +121,8 @@ function uno(tipo: TipoCampo, v: string): string {
       return matricula(v);
     case "numero":
       return numero(v);
+    case "catastral":
+      return catastral(v);
     case "entero":
       return /^\d+$/.test(v) ? String(BigInt(v)) : ILEGIBLE;
     case "codigo":
@@ -128,7 +147,8 @@ export function normalizar(tipo: TipoCampo, multiple: boolean, valor: string | n
       .map((p) => p.replace(/\s+/g, " ").trim());
     return parrafos.filter(Boolean).join("\n") || ILEGIBLE;
   }
-  const limpio = valor.normalize("NFC").replace(/\s+/g, " ").trim();
+  const junto = valor.normalize("NFC").replace(/\s+/g, " ").trim();
+  const limpio = tipo === "documento" && !multiple ? completarNit(junto) : junto;
   if (limpio.includes(ILEGIBLE)) return ILEGIBLE;
   if (!multiple) return limpio === "" ? ILEGIBLE : uno(tipo, limpio);
   const partes = partir(limpio).map((p) => uno(tipo, p.trim()));
@@ -190,6 +210,8 @@ export function clave(tipo: TipoCampo, valor: string): string {
         .filter((p) => !["NO", "NRO", "NUM", "NUMERO"].includes(p))
         .map((p) => VIAS[p] ?? p)
         .join(" ");
+    case "catastral":
+      return palabras(valor).join("");
     case "texto":
     case "numero":
       return palabras(valor).join(" ");

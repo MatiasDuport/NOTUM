@@ -123,8 +123,8 @@ test("una cláusula editada se conserva y avisa si cambia un dato", async ({ pag
   await expect(estado(page)).toHaveText("Lista para descargar");
 
   await page.getByRole("tab", { name: "Todos los datos" }).click();
-  await page.getByRole("button", { name: "Corregir Precio", exact: true }).click();
-  await page.getByLabel("Precio", { exact: true }).fill("999.000.000");
+  await page.getByRole("button", { name: "Corregir Forma de pago", exact: true }).click();
+  await page.getByLabel("Forma de pago", { exact: true }).fill("de contado, a la firma");
   await page.keyboard.press("Enter");
   await expect(estado(page)).toHaveText("Hay 1 cláusula por revisar");
   await expect(page.getByRole("button", { name: "Descargar Word" })).toHaveCount(0);

@@ -107,6 +107,21 @@ export const formaPago = (valor: string): string =>
       pesos(n.replace(/\D/g, "")),
     );
 
+/** Un porcentaje, un saldo o una cantidad sin cifras: no se sabe cuánto suma. */
+const SIN_CIFRA =
+  /%|\b(usd|d[oó]lares|salarios)\b|\b(saldo|resto|restante|excedente|mill[oó]n|millones)\b(?![^;$]*\$)/i;
+/** ¿Hay cantidades y ninguna combinación de ellas da el total? Con muchas no opina: cada una duplica las combinaciones. */
+export function noSuma(texto: string, total: number): boolean {
+  if (SIN_CIFRA.test(texto)) return false;
+  const cantidades = [...texto.matchAll(/\$\s?(\d{1,3}(?:[.,]\d{3})+|\d+)/g)].map((m) =>
+    Number(m[1]?.replace(/\D/g, "")),
+  );
+  if (cantidades.length > 12) return false;
+  let sumas = new Set([0]);
+  for (const c of cantidades) sumas = new Set([...sumas, ...[...sumas].map((s) => s + c)]);
+  return cantidades.length > 0 && !sumas.has(total);
+}
+
 /** Sin saber el género se escriben las dos formas. */
 export const estadoCivil = (valor: string): string =>
   /^(solter|casad|divorciad|viud)o$/i.test(valor) ? `${valor.toLowerCase()}(a)` : valor.toLowerCase();
@@ -149,6 +164,11 @@ export function registrarFiltros(liquid: Liquid, falta: (v: unknown) => boolean)
   // Un texto que falta no "no dice" algo: se pregunta.
   liquid.registerFilter("no_dice", (v: unknown, x: string) => !falta(v) && Boolean(v) && !dice(v, x));
   liquid.registerFilter("mayor_que", (v: unknown, otro: unknown) => Number(v) > Number(otro));
+  liquid.registerFilter(
+    "no_suma",
+    (v: unknown, total: unknown) =>
+      !falta(v) && !falta(total) && Boolean(v) && noSuma(String(v), Number(total)),
+  );
   liquid.registerFilter("edad", (v: unknown, hoy: string) => (falta(v) || !v ? v : edad(String(v), hoy)));
   // ¿La fecha es posterior a la otra más tantos años y meses? AAAA-MM-DD se compara como texto.
   liquid.registerFilter("despues_de", (v: unknown, otra: unknown, anios = 0, meses = 0) => {

@@ -48,6 +48,19 @@ export function unirHechos(caso: Caso, catalogo: Catalogo): Hecho[] {
     const parcial = empatados.get(h.entidad)?.some((id) => !h.documentos.includes(id));
     if (parcial && h.respaldo === "calculo") h.respaldo = null;
   }
+  // El titular de un comprobante es alguien a quien ya identifican otros documentos.
+  for (const h of hechos) {
+    const def = catalogo.campos[h.campo];
+    if (!def?.cruza || h.respaldo || h.enConflicto || h.valores.length !== 1) continue;
+    const k = clave(def.tipo, h.valores[0] ?? "");
+    if (
+      hechos.some(
+        (p) => p.campo === def.cruza && p.respaldo && p.valores.some((v) => clave(def.tipo, v) === k),
+      )
+    )
+      h.respaldo = "calculo";
+  }
+  aclararCompradores(hechos, grupos);
   hechos.push(...deducidos(hechos));
   for (const d of docs) {
     if (d.id === MANO) continue;
@@ -62,6 +75,39 @@ export function unirHechos(caso: Caso, catalogo: Catalogo): Hecho[] {
       });
   }
   return hechos.sort((a, b) => comparar(a.entidad, b.entidad) || comparar(a.campo, b.campo));
+}
+
+/** Venden los dueños según el certificado; a quien unas lecturas ponen a vender y otras a comprar, compra. */
+function aclararCompradores(hechos: Hecho[], grupos: Grupo[]): void {
+  const compra = hechos.find((h) => h.campo === "negocio.compradores" && !h.respaldo);
+  const certificados = hechos.filter((h) => h.campo === "inmueble.propietarios");
+  const venta = hechos.find((h) => h.campo === "negocio.vendedores");
+  if (!compra || !venta || !certificados.length || certificados.some((h) => !h.respaldo || h.enConflicto))
+    return;
+  const veces = (campo: string) => {
+    const cuenta = new Map<string, number>();
+    for (const { dato } of grupos.filter((g) => g.campo === campo).flatMap((g) => g.aportes))
+      for (const l of dato.lecturas ?? [dato.valor])
+        for (const p of l && l !== ILEGIBLE ? partir(l) : []) cuenta.set(p, (cuenta.get(p) ?? 0) + 1);
+    return cuenta;
+  };
+  const [compran, venden] = [veces("negocio.compradores"), veces("negocio.vendedores")];
+  const duenos = new Set(certificados.flatMap((h) => h.valores));
+  const claro =
+    compran.size > 0 &&
+    [...compran].every(([p, n]) => n > 1 && !duenos.has(p) && !p.startsWith("persona:?")) &&
+    [...duenos].every((d) => venden.has(d)) &&
+    [...venden.keys()].every((p) => duenos.has(p) || compran.has(p));
+  // Si vender se lee firme y no son los dueños, la promesa se contradice de verdad: se pregunta.
+  if (!claro || (venta.respaldo && venta.valores.some((p) => !duenos.has(p)))) return;
+  for (const [h, valores] of [
+    [compra, compran.keys()],
+    [venta, duenos],
+  ] as const) {
+    h.valores = [...valores].sort();
+    h.respaldo ??= "calculo";
+    h.enConflicto = false;
+  }
 }
 
 const valoresDe = (v: string | null, def: Def | undefined): string[] =>
@@ -84,6 +130,8 @@ export type Dicho = {
   pagina?: number;
   /** Valores distintos que dieron las lecturas, sin contar las ilegibles. */
   leidos: string[];
+  /** Si basta por sí solo: lo escribió una persona o lo repiten sus lecturas. */
+  firme: boolean;
 };
 export function dichos(caso: Caso, catalogo: Catalogo): Dicho[] {
   const entidades = identificar(prepararDocumentos(caso, catalogo), catalogo);
@@ -96,6 +144,7 @@ export function dichos(caso: Caso, catalogo: Catalogo): Dicho[] {
       ref: ent.ref,
       valor: dato.valor,
       valores: valoresDe(dato.valor, catalogo.campos[campo]),
+      firme: firme(dato, catalogo.campos[campo] as Def),
       ...(dato.pagina ? { pagina: dato.pagina } : {}),
       leidos: [
         ...new Set((dato.lecturas ?? [dato.valor]).filter((l): l is string => l !== null && l !== ILEGIBLE)),
@@ -303,10 +352,13 @@ function soloMencionada(e: Ent, catalogo: Catalogo): boolean {
     e.clase === "persona" &&
     !e.clave.startsWith("persona:?") &&
     Boolean(catalogo.documentos[doc.tipo]?.campos.includes("negocio.compradores")) &&
-    e.datos.some((d) => d.campo === "persona.numero" && d.valor === null) &&
+    !e.datos.some((d) => d.campo === "persona.numero" && d.valor !== null) &&
     !doc.entidades.some((x) =>
       x.datos.some(
-        (d) => catalogo.campos[d.campo]?.tipo === "persona" && partir(d.valor ?? "").includes(e.ref),
+        (d) =>
+          admite(doc, d.campo, catalogo) &&
+          catalogo.campos[d.campo]?.tipo === "persona" &&
+          partir(d.valor ?? "").includes(e.ref),
       ),
     )
   );
@@ -481,7 +533,11 @@ function resolver(
   // Si el documento que manda quedó ilegible, otro no lo reemplaza sin preguntar.
   const mandaIlegible = def.manda
     .slice(0, tipoQueManda ? def.manda.indexOf(tipoQueManda) : undefined)
-    .some((t) => aportes.some((a) => a.origen.doc.tipo === t && a.dato.valor === ILEGIBLE));
+    .some((t) =>
+      aportes.some(
+        (a) => a.origen.doc.tipo === t && a.dato.valor === ILEGIBLE && !cabe(a, elegido.dato.valor ?? ""),
+      ),
+    );
 
   const propios = (contradicho ? candidatos : iguales).map((a) => respaldoPropio(a, def, catalogo));
   // Lo calculado debe ser firme en todos: uno solo podría ser el certificado anterior.
@@ -498,6 +554,22 @@ function resolver(
     iguales,
     mandaIlegible && respaldo !== "persona" ? null : respaldo,
   );
+}
+
+/** Si más de la mitad de sus lecturas es ese valor, con un trozo sin distinguir. */
+function cabe(a: Aporte, valor: string): boolean {
+  const junto = (v: string) => v.toUpperCase().replace(/[^A-Z0-9?]/g, "");
+  const suya = a.origen.crudo?.entidades.find((x) => x.clase === a.ent.clase && x.ref === a.ent.ref);
+  const lecturas = (suya?.datos.find((d) => d.campo === a.dato.campo)?.lecturas ?? []).map((l) =>
+    junto(l ?? ""),
+  );
+  const caben = lecturas.filter(
+    (l) =>
+      l.length > 1 &&
+      l.split("?").length === 2 &&
+      new RegExp(`^${l.replace("?", "[A-Z0-9]{1,3}")}$`).test(junto(valor)),
+  );
+  return caben.length * 2 > lecturas.length;
 }
 
 type Def = Catalogo["campos"][string];

@@ -84,6 +84,23 @@ test("la forma de pago de la promesa se dice en la escritura, con cantidades en 
   );
 });
 
+test("no_suma solo opina cuando ninguna combinación de las cantidades da el total", async () => {
+  const liquid = new Liquid();
+  registrarFiltros(liquid, () => false);
+  const mal = (v: unknown, total: unknown) => liquid.evalValue("v | no_suma: total", { v, total });
+  expect(await mal("$20.000.000 de arras y $ 80.000.000,00 de contado", "100000000")).toBe(false);
+  // El total escrito además de sus partes.
+  expect(await mal("$100.000.000 así: $20.000.000 y $80.000.000", "100000000")).toBe(false);
+  expect(await mal("$20.000.000 de arras y $70.000.000 de contado", "100000000")).toBe(true);
+  // Sin cantidades, con porcentajes o con un saldo sin cifra no se puede sumar.
+  expect(await mal("de contado", "100000000")).toBe(false);
+  expect(await mal("$20.000.000 y el 80 % restante a la entrega", "100000000")).toBe(false);
+  expect(await mal("$20.000.000 y el saldo a la entrega", "100000000")).toBe(false);
+  expect(await mal(null, "100000000")).toBe(false);
+  // Un documento con muchas cantidades no puede dejar el servidor sumando.
+  const muchas = Array.from({ length: 13 }, (_, i) => `$${2 ** i}`).join(" y ");
+  expect(await mal(muchas, "9000000")).toBe(false);
+});
 test("no_dice encuentra la palabra aunque cierre el texto, y no opina de un texto que falta", () => {
   const liquid = new Liquid();
   registrarFiltros(liquid, () => false);
