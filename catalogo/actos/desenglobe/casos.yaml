@@ -1,0 +1,37 @@
+simple:
+  actos: [desenglobe]
+  expediente: 51
+  sin: &venta [identidad, promesa-compraventa, predial, paz-y-salvo-municipal, consulta-redam]
+  documentos:
+    - &cedula { tipo: identidad, entidades: { persona p1: { numero: cc-1068880487, nombre: OSCAR BARRERA CÁRDENAS } } }
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de subdivisión urbana, licencia_numero: 68001-1-26-0101, licencia_fecha: "2026-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: "2027-03-25" } } }
+    - &planos { tipo: planos, entidades: { inmueble i1: { matricula: 300-5126799 } } }
+  datos: &datos
+    desenglobe.propietario: { estado_civil: divorciado, domicilio: BUCARAMANGA }
+    desenglobe.inmueble: { rural: "false", linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2; POR EL SUR, EN 6 METROS, CON LA CALLE 97" }
+    negocio:
+      numero_lotes: "1"
+      lotes: "LOTE A. Dirección: KR 49 # 97 - 2 LOTE A. Área: 50,00 M2. Linderos: por el norte, en 6 metros, con el lote 2; por el sur, en 6 metros, con la parte restante."
+      restante_area: 64.36 M2
+      restante_linderos: "por el norte, en 6 metros, con el lote A; por el sur, en 6 metros, con la calle 97."
+varios-propietarios-con-hipoteca:
+  actos: [desenglobe]
+  expediente: 60
+  sin: [identidad, promesa-compraventa, predial, paz-y-salvo-municipal, consulta-redam, cancelacion-banco, escritura-anterior]
+  documentos:
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de urbanización, licencia_numero: 11001-1-26-0404, licencia_fecha: "2026-05-04", licencia_autoridad: CURADURÍA URBANA 1 DE BOGOTÁ D.C., licencia_vence: null } } }
+  datos:
+    desenglobe.propietario: { estado_civil: soltero, domicilio: BOGOTÁ D.C. }
+    desenglobe.inmueble: { rural: "true", linderos: "POR EL NORTE, CON EL PREDIO EL ROBLE; POR EL SUR, CON EL CAMINO VEREDAL" }
+    negocio: { numero_lotes: "2", lotes: "LOTE A y LOTE B, de 30 M2 cada uno. Linderos: los que muestran los planos.", restante_area: 41.62 M2, restante_linderos: "por el norte, con los lotes A y B; por el sur, con el camino veredal.", lotes_titularidad: "De todos los propietarios, en las mismas proporciones", unidad_agricola: Todos igualan o superan la Unidad Agrícola Familiar }
+faltan-documentos: { actos: [desenglobe], expediente: 51, sin: *venta }
+licencia-vencida:
+  actos: [desenglobe]
+  expediente: 51
+  sin: *venta
+  documentos:
+    - *cedula
+    - *planos
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de subdivisión urbana, licencia_numero: 68001-1-24-0101, licencia_fecha: "2024-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: "2025-03-25" } } }
+  datos: *datos
+en-propiedad-horizontal: { actos: [desenglobe], expediente: 36, sin: *venta }
