@@ -1,0 +1,20 @@
+simple:
+  actos: [hipoteca-indeterminada]
+  expediente: 43
+  sin: [promesa-compraventa, carta-banco]
+  documentos: [&alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }]
+  datos:
+    hipoteca-indeterminada.hipotecante: { sociedad_conyugal: Hace parte de la sociedad vigente, estado_civil: unión marital de hecho, domicilio: CALI, apoderado: null }
+    "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio: &obra { credito_banco: "persona:cc-51234567", hipoteca_presunto: "80000000", deuda_de_hipotecante: "true", credito_condiciones: "LA PARTE HIPOTECANTE administra los arriendos de los inmuebles de LA PARTE ACREEDORA y debe entregarle lo que recaude, según las cuentas que rinde cada mes." }
+deuda-ajena:
+  actos: [hipoteca-indeterminada]
+  expediente: 43
+  sin: [promesa-compraventa, carta-banco]
+  documentos: [*alba, { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }]
+  datos:
+    hipoteca-indeterminada.hipotecante: { sociedad_conyugal: Hace parte de la sociedad vigente, estado_civil: unión marital de hecho, domicilio: CALI, apoderado: null }
+    "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio: { credito_banco: "persona:cc-51234567", hipoteca_presunto: "80000000", deuda_de_hipotecante: "false", deudor: "persona:cc-79234568", credito_condiciones: "LA PARTE DEUDORA administra los arriendos de los inmuebles de LA PARTE ACREEDORA y debe entregarle lo que recaude, según las cuentas que rinde cada mes." }
+con-patrimonio-de-familia: { actos: [hipoteca-indeterminada], expediente: 49, sin: [promesa-compraventa] }
+faltan-datos: { actos: [hipoteca-indeterminada], expediente: 36, sin: [promesa-compraventa] }

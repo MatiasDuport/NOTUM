@@ -1,0 +1,25 @@
+simple: # certificado del expediente 43; hipoteca un hijo del dueño que murió
+  actos: [hipoteca-derechos]
+  expediente: 43
+  sin: &sobra [promesa-compraventa, carta-banco]
+  documentos: [&alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }, &bruno { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }, &defuncion { tipo: registro-civil, entidades: { persona p1: { numero: cc-67624471, nombre: ÓSCAR NICOLÁS DUQUE VILLAMIZAR } } }]
+  datos:
+    "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    persona:cc-79234568: &hijo { estado_civil: casado, domicilio: PALMIRA, apoderado: null, interes_sucesion: hijo(a) }
+    negocio: { causante: persona:cc-67624471, causante_fecha: "2026-01-15", causante_lugar: Cali, sucesion_iliquida: "true", hipotecantes: "persona:cc-79234568", credito_banco: "persona:cc-51234567", hipoteca_clase: De cuantía determinada, hipoteca_valor: "25000000", deuda_de_hipotecante: "true", credito_condiciones: "La obligación proviene de un préstamo que LA PARTE ACREEDORA entrega hoy.\nEl plazo es de veinticuatro (24) meses contados desde hoy. El capital se paga al vencimiento, y los intereses, del uno por ciento (1 %) mensual, por mes vencido." }
+con-limite:
+  actos: [hipoteca-derechos]
+  expediente: 43
+  sin: *sobra
+  documentos: [*alba, *bruno, *defuncion]
+  datos:
+    "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    persona:cc-79234568: *hijo
+    negocio: { causante: persona:cc-67624471, causante_fecha: "2026-01-15", causante_lugar: Cali, sucesion_iliquida: "true", hipotecantes: "persona:cc-79234568", credito_banco: "persona:cc-51234567", hipoteca_clase: Abierta con límite de cuantía, hipoteca_valor: "25000000", deuda_de_hipotecante: "true" }
+sucesion-liquidada: # además, el inmueble tiene patrimonio de familia
+  actos: [hipoteca-derechos]
+  expediente: 61
+  sin: [promesa-compraventa, consentimiento-patrimonio, consulta-redam]
+  documentos: [*alba, *bruno]
+  datos: { negocio: { causante: persona:cc-1044007070, causante_fecha: "2026-01-15", causante_lugar: Cali, sucesion_iliquida: "false", hipotecantes: "persona:cc-79234568", credito_banco: "persona:cc-51234567" } }
+faltan-datos: { actos: [hipoteca-derechos], expediente: 36, sin: *sobra }

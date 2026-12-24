@@ -1,0 +1,5 @@
+---
+titulo: ORIGEN DE LOS DERECHOS
+fuente: "Código Civil, arts. 1008, 1820 y 2441 (2026-12-24)"
+---
+{% if actos contains 'hipoteca-derechos' %}**{{ negocio.causante.nombre | mayusculas }}**, quien se identificaba con {{ negocio.causante.numero | documento }}, falleció en {{ negocio.causante_lugar }} el {{ negocio.causante_fecha | fecha }}, según el registro civil de defunción que se protocoliza.{% if negocio.sucesion_iliquida == true %} LA PARTE HIPOTECANTE declara que esa sucesión aún no se ha liquidado.{% endif %} {% for persona in papeles.hipotecante %}**{{ persona.nombre | mayusculas }}** hipoteca los derechos que tiene como {{ persona.interes_sucesion }}. {% endfor %}{% else %}Los gananciales provienen de esta sociedad: {{ negocio.sociedad_disuelta }}. LA PARTE HIPOTECANTE declara que aún no se ha liquidado y que el inmueble hace parte de ella.{% endif %}

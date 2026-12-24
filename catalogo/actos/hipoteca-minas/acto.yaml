@@ -1,0 +1,29 @@
+nombre: Hipoteca de mina de propiedad privada
+familia: Hipotecas y cancelaciones
+sinonimos: [mina con antecedente registral, título minero, subsuelo]
+codigo: "0209"
+valor: negocio.hipoteca_valor
+orden: 37
+admite: []
+incluye: [disposicion, deuda-ajena, hipoteca-especial]
+requisitos:
+  - { id: mina-privada, mensaje: "Verifica que la mina esté reconocida como de propiedad privada. Los derechos de un contrato de concesión no se hipotecan: se dan en prenda minera", si: hoy, efecto: advierte, fuente: "Ley 685 de 2001, arts. 237 y 238 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Mina que se hipoteca, tipo: inmueble, origen: [certificado-tradicion] }
+  hipotecante: { etiqueta: Parte hipotecante, tipo: persona, origen: [inmueble.propietarios] }
+  acreedor: { etiqueta: Parte acreedora, tipo: persona, origen: [negocio.credito_banco] }
+clausulas:
+  - hipoteca-especial-constitucion
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: hipoteca-especial-tradicion, cada: inmueble }
+  - { usar: hipoteca-libertad, cada: inmueble }
+  - hipoteca-especial-alcance
+  - { usar: hipoteca-deuda-ajena, si: negocio.deuda_de_hipotecante == false }
+  - hipoteca-especial-garantia
+  - { usar: hipoteca-cerrada-condiciones, si: "negocio.hipoteca_clase == 'De cuantía determinada'" }
+  - hipoteca-extension
+  - { usar: sociedad-conyugal, cada: hipotecante, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - hipoteca-vivienda-familiar
+  - { usar: clausulas-banco, si: negocio.clausulas_banco }
+  - hipoteca-registro
+  - hipoteca-aceptacion

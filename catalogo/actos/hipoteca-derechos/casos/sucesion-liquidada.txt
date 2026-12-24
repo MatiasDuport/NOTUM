@@ -1,0 +1,103 @@
+PENDIENTES
+- bloquea: Falta: valor de la hipoteca: lo que se debe, el límite o, si no lo tiene, el cupo o crédito aprobado.
+- bloquea: Falta: estado civil (BRUNO SALAS EJEMPLO).
+- bloquea: Falta: domicilio (BRUNO SALAS EJEMPLO).
+- bloquea: Falta: estado civil (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: domicilio (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: clase de hipoteca.
+- bloquea: Falta: con qué derecho interviene en la sucesión (BRUNO SALAS EJEMPLO).
+- bloquea: Falta: todas las personas que hipotecan son deudoras.
+- bloquea: El inmueble está afectado a vivienda familiar o tiene patrimonio de familia, y esta minuta no cubre hipotecarlo así: cancélalos antes (300-5287387).
+- bloquea: Falta el registro civil de defunción del causante.
+- bloquea: Si la sucesión ya se liquidó, se hipoteca el bien adjudicado y no los derechos en ella.
+- advierte: Verifica la prueba de la calidad con que interviene: registro civil, testamento o escritura con que adquirió los derechos (BRUNO SALAS EJEMPLO).
+- advierte: Quien hereda aún no es dueño exclusivo del inmueble, y la ley solo deja hipotecar lo que se tiene en propiedad o usufructo. La Corte Suprema admitió la hipoteca de un heredero en 1942, pero se discute. Defínelo con el notario.
+- advierte: IRENE BARRERA CORREDOR tiene documento de identidad y no interviene en la minuta.
+- advierte: CAMILA PATRICIA PINZÓN LONDOÑO tiene documento de identidad y no interviene en la minuta.
+- advierte: NATALIA CAMILA IBÁÑEZ ARDILA tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** TRESCIENTOS GUION CINCO MILLONES DOSCIENTOS OCHENTA Y SIETE MIL TRESCIENTOS OCHENTA Y SIETE (300-5287387)
+
+**CÓDIGO CATASTRAL:** OCHO SEIS SIETE NUEVE OCHO NUEVE UNO CERO UNO NUEVE SEIS TRES DOS NUEVE TRES UNO CINCO OCHO CUATRO CUATRO SEIS UNO CINCO UNO CERO CERO SEIS CERO TRES SIETE (867989101963293158446151006037)
+
+**UBICACIÓN DEL INMUEBLE:** KR NOVENTA Y CUATRO (94) # OCHENTA Y UNO (81) - CINCUENTA (50) TO CUATRO (4) AP OCHOCIENTOS TRES (803), BUCARAMANGA
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO DOS CERO SIETE (0207) HIPOTECA DE DERECHOS Y ACCIONES EN UNA SUCESIÓN. **VALOR:** [PENDIENTE: Valor de la hipoteca: lo que se debe, el límite o, si no lo tiene, el cupo o crédito aprobado]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE HIPOTECANTE: **BRUNO SALAS EJEMPLO**, cédula de ciudadanía número SETENTA Y NUEVE MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (79.234.568)
+
+PARTE ACREEDORA: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+CAUSANTE: **EDUARDO DARÍO URIBE NARANJO**, cédula de ciudadanía número MIL CUARENTA Y CUATRO MILLONES SIETE MIL SETENTA (1.044.007.070)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **BRUNO SALAS EJEMPLO**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número SETENTA Y NUEVE MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (79.234.568) y obra en nombre propio. En este instrumento se denomina **LA PARTE HIPOTECANTE**.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y obra en nombre propio. En este instrumento se denomina **LA PARTE ACREEDORA**.
+
+**HIPOTECA DE DERECHOS Y ACCIONES EN UNA SUCESIÓN**
+
+PRIMERA. **CONSTITUCIÓN DE LA HIPOTECA:** LA PARTE HIPOTECANTE constituye a favor de LA PARTE ACREEDORA hipoteca de primer grado, [PENDIENTE: Clase de hipoteca] sobre los derechos y acciones que tiene en la sucesión sin liquidar de **EDUARDO DARÍO URIBE NARANJO**, en cuanto recaen en el inmueble ubicado en KR NOVENTA Y CUATRO (94) # OCHENTA Y UNO (81) - CINCUENTA (50) TO CUATRO (4) AP OCHOCIENTOS TRES (803), municipio de BUCARAMANGA, con matrícula inmobiliaria TRESCIENTOS GUION CINCO MILLONES DOSCIENTOS OCHENTA Y SIETE MIL TRESCIENTOS OCHENTA Y SIETE (300-5287387).
+
+SEGUNDA. **ORIGEN DE LOS DERECHOS:** **EDUARDO DARÍO URIBE NARANJO**, quien se identificaba con cédula de ciudadanía número MIL CUARENTA Y CUATRO MILLONES SIETE MIL SETENTA (1.044.007.070), falleció en Cali el quince (15) de enero de dos mil veintiséis (2026), según el registro civil de defunción que se protocoliza. **BRUNO SALAS EJEMPLO** hipoteca los derechos que tiene como [PENDIENTE: Con qué derecho interviene en la sucesión].
+
+TERCERA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en KR NOVENTA Y CUATRO (94) # OCHENTA Y UNO (81) - CINCUENTA (50) TO CUATRO (4) AP OCHOCIENTOS TRES (803), municipio de BUCARAMANGA, identificado con la matrícula inmobiliaria TRESCIENTOS GUION CINCO MILLONES DOSCIENTOS OCHENTA Y SIETE MIL TRESCIENTOS OCHENTA Y SIETE (300-5287387) y con el código catastral OCHO SEIS SIETE NUEVE OCHO NUEVE UNO CERO UNO NUEVE SEIS TRES DOS NUEVE TRES UNO CINCO OCHO CUATRO CUATRO SEIS UNO CINCO UNO CERO CERO SEIS CERO TRES SIETE (867989101963293158446151006037), con un área de SETENTA Y UNO PUNTO SESENTA METROS CUADRADOS (71,60 M2). Sus linderos son: Por el norte, en DIEZ PUNTO CINCUENTA Y SIETE (10.57) metros, con zona común; por el sur, en DIECIOCHO PUNTO NOVENTA Y SEIS (18.96) metros, con predio vecino; por el oriente, en DIECISÉIS PUNTO VEINTIOCHO (16.28) metros, con vía pública; por el occidente, en NUEVE PUNTO VEINTIOCHO (9.28) metros, con muro medianero.
+
+CUARTA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula TRESCIENTOS GUION CINCO MILLONES DOSCIENTOS OCHENTA Y SIETE MIL TRESCIENTOS OCHENTA Y SIETE (300-5287387) está sometido al régimen de propiedad horizontal, según la escritura pública número SEIS MIL CUATROCIENTOS SETENTA (6.470) del veintiocho (28) de octubre de dos mil (2000), de NOTARIA DIEZ (10) DE CALI. Comprende, además del bien privado, el derecho sobre los bienes comunes en la proporción que señala el reglamento.
+
+QUINTA. **TRADICIÓN:** **EDUARDO DARÍO URIBE NARANJO** adquirió el inmueble con matrícula TRESCIENTOS GUION CINCO MILLONES DOSCIENTOS OCHENTA Y SIETE MIL TRESCIENTOS OCHENTA Y SIETE (300-5287387) por el título número SEIS MIL OCHOCIENTOS VEINTIOCHO (6.828) del seis (6) de agosto de dos mil uno (2001), de NOTARIA DIECIOCHO (18) DE CALI, inscrito en ese folio de matrícula inmobiliaria.
+
+SEXTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE HIPOTECANTE declara que el inmueble con matrícula TRESCIENTOS GUION CINCO MILLONES DOSCIENTOS OCHENTA Y SIETE MIL TRESCIENTOS OCHENTA Y SIETE (300-5287387) no tiene más gravámenes ni limitaciones del dominio que los siguientes: el patrimonio de familia inscrito; fuera de ellos, está libre, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que no ha cedido ni gravado antes los derechos que hipoteca.
+
+SÉPTIMA. **ALCANCE DE LA HIPOTECA:** LA PARTE ACREEDORA conoce que la sucesión está sin liquidar y que LA PARTE HIPOTECANTE todavía no tiene un derecho exclusivo sobre el inmueble. Hecha la partición, la hipoteca afecta solo lo que de él se le adjudique. Sobre lo que se adjudique a otras personas no subsiste, salvo que ellas consientan por escritura pública.
+
+OCTAVA. **OBLIGACIONES GARANTIZADAS:** [PENDIENTE: Clase de hipoteca].
+
+NOVENA. **EXTENSIÓN:** La hipoteca se extiende a los aumentos y mejoras que reciba el inmueble.
+
+DÉCIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE HIPOTECANTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de BRUNO SALAS EJEMPLO es [PENDIENTE: Estado civil], y que el inmueble con matrícula TRESCIENTOS GUION CINCO MILLONES DOSCIENTOS OCHENTA Y SIETE MIL TRESCIENTOS OCHENTA Y SIETE (300-5287387) no está afectado a vivienda familiar.
+
+UNDÉCIMA. **REGISTRO:** La hipoteca solo vale si se inscribe en el registro de instrumentos públicos, y solo puede inscribirse dentro de los noventa (90) días hábiles siguientes al otorgamiento de esta escritura. Su fecha se cuenta desde la inscripción.
+
+DUODÉCIMA. **ACEPTACIÓN:** LA PARTE ACREEDORA acepta la hipoteca que se constituye a su favor.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**BRUNO SALAS EJEMPLO**
+
+cédula de ciudadanía número SETENTA Y NUEVE MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (79.234.568)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

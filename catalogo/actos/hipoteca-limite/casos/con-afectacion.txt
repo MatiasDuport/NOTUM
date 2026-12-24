@@ -1,0 +1,89 @@
+PENDIENTES
+- bloquea: Falta: valor de la hipoteca: lo que se debe, el límite o, si no lo tiene, el cupo o crédito aprobado.
+- bloquea: Falta: estado civil (CLARA NATALIA RESTREPO VILLAMIZAR).
+- bloquea: Falta: domicilio (CLARA NATALIA RESTREPO VILLAMIZAR).
+- bloquea: Falta: todas las personas que hipotecan son deudoras.
+- bloquea: Falta: existencia y representación legal (BANCO EJEMPLO DEL CENTRO S.A.).
+- bloquea: El inmueble está afectado a vivienda familiar o tiene patrimonio de familia, y esta minuta no cubre hipotecarlo así: cancélalos antes (50C-225537).
+- advierte: El inmueble tiene otra hipoteca vigente, y la nueva queda después de ella (50C-225537).
+- advierte: TOMÁS GERMÁN HENAO ARDILA tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** CINCUENTA C GUION DOSCIENTOS VEINTICINCO MIL QUINIENTOS TREINTA Y SIETE (50C-225537)
+
+**CÓDIGO CATASTRAL:** CINCO UNO NUEVE CERO CERO NUEVE DOS NUEVE UNO CUATRO CUATRO OCHO TRES SEIS UNO DOS DOS CERO SEIS OCHO DOS CUATRO CUATRO DOS OCHO CERO CUATRO UNO SEIS CINCO (519009291448361220682442804165)
+
+**UBICACIÓN DEL INMUEBLE:** CL CIENTO DIECISIETE (117) # NOVENTA Y NUEVE (99) - VEINTIUNO (21) TO CINCO (5) AP CUATROCIENTOS UNO (401), BOGOTÁ D.C.
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO DOS CERO CUATRO (0204) HIPOTECA ABIERTA CON LÍMITE DE CUANTÍA. **VALOR:** [PENDIENTE: Valor de la hipoteca: lo que se debe, el límite o, si no lo tiene, el cupo o crédito aprobado]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE HIPOTECANTE: **CLARA NATALIA RESTREPO VILLAMIZAR**, cédula de ciudadanía número NOVENTA Y NUEVE MILLONES SETECIENTOS MIL CUARENTA Y UNO (99.700.041)
+
+PARTE ACREEDORA: **BANCO EJEMPLO DEL CENTRO S.A.**, NIT OCHOCIENTOS CUARENTA Y TRES MILLONES NOVECIENTOS UN MIL QUINIENTOS NOVENTA Y CUATRO GUION OCHO (843.901.594-8)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **CLARA NATALIA RESTREPO VILLAMIZAR**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número NOVENTA Y NUEVE MILLONES SETECIENTOS MIL CUARENTA Y UNO (99.700.041) y obra en nombre propio. En este instrumento se denomina **LA PARTE HIPOTECANTE**.
+
+Comparece **BERNARDO ALBERTO LONDOÑO GALVIS**, mayor de edad, de estado civil ________, con domicilio en ________, quien se identifica con cédula de ciudadanía número VEINTIOCHO MILLONES ONCE MIL OCHOCIENTOS TREINTA Y TRES (28.011.833), y obra como representante legal de **BANCO EJEMPLO DEL CENTRO S.A.**, persona jurídica, NIT OCHOCIENTOS CUARENTA Y TRES MILLONES NOVECIENTOS UN MIL QUINIENTOS NOVENTA Y CUATRO GUION OCHO (843.901.594-8), con domicilio en [PENDIENTE: Domicilio], según certificado de existencia y representación legal que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE ACREEDORA**.
+
+**HIPOTECA ABIERTA CON LÍMITE DE CUANTÍA**
+
+PRIMERA. **CONSTITUCIÓN DE LA HIPOTECA:** LA PARTE HIPOTECANTE constituye a favor de LA PARTE ACREEDORA hipoteca abierta y con límite de cuantía, hasta por [PENDIENTE: Valor de la hipoteca: lo que se debe, el límite o, si no lo tiene, el cupo o crédito aprobado], sobre el inmueble ubicado en CL CIENTO DIECISIETE (117) # NOVENTA Y NUEVE (99) - VEINTIUNO (21) TO CINCO (5) AP CUATROCIENTOS UNO (401), municipio de BOGOTÁ D.C., con matrícula inmobiliaria CINCUENTA C GUION DOSCIENTOS VEINTICINCO MIL QUINIENTOS TREINTA Y SIETE (50C-225537).
+
+SEGUNDA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en CL CIENTO DIECISIETE (117) # NOVENTA Y NUEVE (99) - VEINTIUNO (21) TO CINCO (5) AP CUATROCIENTOS UNO (401), municipio de BOGOTÁ D.C., identificado con la matrícula inmobiliaria CINCUENTA C GUION DOSCIENTOS VEINTICINCO MIL QUINIENTOS TREINTA Y SIETE (50C-225537) y con el código catastral CINCO UNO NUEVE CERO CERO NUEVE DOS NUEVE UNO CUATRO CUATRO OCHO TRES SEIS UNO DOS DOS CERO SEIS OCHO DOS CUATRO CUATRO DOS OCHO CERO CUATRO UNO SEIS CINCO (519009291448361220682442804165), con un área de OCHENTA Y CUATRO PUNTO VEINTISIETE METROS CUADRADOS (84,27 M2). Sus linderos son: Por el norte, en DIECISIETE PUNTO TREINTA Y CINCO (17.35) metros, con zona común; por el sur, en VEINTE PUNTO NOVENTA Y UNO (20.91) metros, con predio vecino; por el oriente, en QUINCE PUNTO DIECINUEVE (15.19) metros, con vía pública; por el occidente, en CINCO PUNTO SETENTA Y NUEVE (5.79) metros, con muro medianero.
+
+TERCERA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula CINCUENTA C GUION DOSCIENTOS VEINTICINCO MIL QUINIENTOS TREINTA Y SIETE (50C-225537) está sometido al régimen de propiedad horizontal, según la escritura pública número SEIS MIL CIENTO OCHENTA Y CUATRO (6.184) del veinticuatro (24) de septiembre de mil novecientos noventa y siete (1997), de NOTARIA VEINTITRÉS (23) DE BOGOTA D.C. Comprende, además del bien privado, el derecho sobre los bienes comunes en la proporción que señala el reglamento.
+
+CUARTA. **TRADICIÓN:** LA PARTE HIPOTECANTE adquirió el inmueble con matrícula CINCUENTA C GUION DOSCIENTOS VEINTICINCO MIL QUINIENTOS TREINTA Y SIETE (50C-225537) por el título número MIL SESENTA Y NUEVE (1.069) del veintiuno (21) de marzo de dos mil (2000), de NOTARIA OCHO (8) DE MEDELLIN, inscrito en ese folio de matrícula inmobiliaria.
+
+QUINTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE HIPOTECANTE declara que el inmueble con matrícula CINCUENTA C GUION DOSCIENTOS VEINTICINCO MIL QUINIENTOS TREINTA Y SIETE (50C-225537) no tiene más gravámenes ni limitaciones del dominio que los siguientes: la hipoteca constituida por la escritura pública número MIL SESENTA Y NUEVE (1.069) del veintiuno (21) de marzo de dos mil (2000), de NOTARIA OCHO (8) DE MEDELLIN; fuera de ellos, está libre, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que lo posee materialmente y que no lo ha enajenado antes.
+
+SEXTA. **OBLIGACIONES GARANTIZADAS:** La hipoteca garantiza las obligaciones que LA PARTE HIPOTECANTE tenga o llegue a contraer con LA PARTE ACREEDORA, por capital, intereses y gastos de cobranza, en los términos de los documentos en que consten, hasta por [PENDIENTE: Valor de la hipoteca: lo que se debe, el límite o, si no lo tiene, el cupo o crédito aprobado] en total. La garantía no cubre lo que pase de esa suma ni, en ningún caso, del doble del importe conocido o presunto de la obligación principal.
+
+SÉPTIMA. **EXTENSIÓN:** La hipoteca se extiende a los aumentos y mejoras que reciba el inmueble.
+
+OCTAVA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE HIPOTECANTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de CLARA NATALIA RESTREPO VILLAMIZAR es [PENDIENTE: Estado civil], y que el inmueble con matrícula CINCUENTA C GUION DOSCIENTOS VEINTICINCO MIL QUINIENTOS TREINTA Y SIETE (50C-225537) estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento.
+
+NOVENA. **REGISTRO:** La hipoteca solo vale si se inscribe en el registro de instrumentos públicos, y solo puede inscribirse dentro de los noventa (90) días hábiles siguientes al otorgamiento de esta escritura. Su fecha se cuenta desde la inscripción.
+
+DÉCIMA. **ACEPTACIÓN:** LA PARTE ACREEDORA acepta la hipoteca que se constituye a su favor.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**CLARA NATALIA RESTREPO VILLAMIZAR**
+
+cédula de ciudadanía número NOVENTA Y NUEVE MILLONES SETECIENTOS MIL CUARENTA Y UNO (99.700.041)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**BERNARDO ALBERTO LONDOÑO GALVIS**
+
+cédula de ciudadanía número VEINTIOCHO MILLONES ONCE MIL OCHOCIENTOS TREINTA Y TRES (28.011.833)
+
+En representación de BANCO EJEMPLO DEL CENTRO S.A.
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

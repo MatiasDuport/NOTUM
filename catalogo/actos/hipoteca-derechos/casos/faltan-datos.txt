@@ -1,0 +1,69 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: parte hipotecante (hipoteca de derechos y acciones en una sucesión).
+- bloquea: Falta decir quién o qué es: parte acreedora (hipoteca de derechos y acciones en una sucesión).
+- bloquea: Falta: valor de la hipoteca: lo que se debe, el límite o, si no lo tiene, el cupo o crédito aprobado.
+- bloquea: Falta: clase de hipoteca.
+- bloquea: Falta: causante (la persona que falleció).
+- bloquea: Falta: municipio donde falleció el causante.
+- bloquea: Falta: fecha en que falleció el causante.
+- bloquea: Falta: la sucesión aún no se ha liquidado.
+- bloquea: Falta: todas las personas que hipotecan son deudoras.
+- advierte: Quien hereda aún no es dueño exclusivo del inmueble, y la ley solo deja hipotecar lo que se tiene en propiedad o usufructo. La Corte Suprema admitió la hipoteca de un heredero en 1942, pero se discute. Defínelo con el notario.
+- advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.
+- advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** TRESCIENTOS GUION TRES MILLONES CIENTO SETENTA Y CUATRO MIL TRESCIENTOS SETENTA Y NUEVE (300-3174379)
+
+**CÓDIGO CATASTRAL:** SEIS NUEVE OCHO NUEVE DOS CINCO NUEVE TRES CUATRO SIETE OCHO NUEVE CERO DOS SEIS UNO UNO SIETE TRES CINCO CERO UNO SIETE UNO OCHO NUEVE SEIS CUATRO SIETE DOS (698925934789026117350171896472)
+
+**UBICACIÓN DEL INMUEBLE:** DG CIENTO VEINTICINCO (125) # SETENTA Y UNO (71) - CINCUENTA Y TRES (53) TO SEIS (6) AP CUATROCIENTOS CUATRO (404), BUCARAMANGA
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO DOS CERO SIETE (0207) HIPOTECA DE DERECHOS Y ACCIONES EN UNA SUCESIÓN. **VALOR:** [PENDIENTE: Valor de la hipoteca: lo que se debe, el límite o, si no lo tiene, el cupo o crédito aprobado]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**HIPOTECA DE DERECHOS Y ACCIONES EN UNA SUCESIÓN**
+
+PRIMERA. **CONSTITUCIÓN DE LA HIPOTECA:** LA PARTE HIPOTECANTE constituye a favor de LA PARTE ACREEDORA hipoteca de primer grado, [PENDIENTE: Clase de hipoteca] sobre los derechos y acciones que tiene en la sucesión sin liquidar de **[PENDIENTE: Causante (la persona que falleció)]**, en cuanto recaen en el inmueble ubicado en DG CIENTO VEINTICINCO (125) # SETENTA Y UNO (71) - CINCUENTA Y TRES (53) TO SEIS (6) AP CUATROCIENTOS CUATRO (404), municipio de BUCARAMANGA, con matrícula inmobiliaria TRESCIENTOS GUION TRES MILLONES CIENTO SETENTA Y CUATRO MIL TRESCIENTOS SETENTA Y NUEVE (300-3174379).
+
+SEGUNDA. **ORIGEN DE LOS DERECHOS:** **[PENDIENTE: Causante (la persona que falleció)]**, quien se identificaba con [PENDIENTE: Causante (la persona que falleció)], falleció en [PENDIENTE: Municipio donde falleció el causante] el [PENDIENTE: Fecha en que falleció el causante], según el registro civil de defunción que se protocoliza. **[PENDIENTE: Parte hipotecante]** hipoteca los derechos que tiene como [PENDIENTE: Parte hipotecante].
+
+TERCERA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en DG CIENTO VEINTICINCO (125) # SETENTA Y UNO (71) - CINCUENTA Y TRES (53) TO SEIS (6) AP CUATROCIENTOS CUATRO (404), municipio de BUCARAMANGA, identificado con la matrícula inmobiliaria TRESCIENTOS GUION TRES MILLONES CIENTO SETENTA Y CUATRO MIL TRESCIENTOS SETENTA Y NUEVE (300-3174379) y con el código catastral SEIS NUEVE OCHO NUEVE DOS CINCO NUEVE TRES CUATRO SIETE OCHO NUEVE CERO DOS SEIS UNO UNO SIETE TRES CINCO CERO UNO SIETE UNO OCHO NUEVE SEIS CUATRO SIETE DOS (698925934789026117350171896472), con un área de SESENTA Y SEIS PUNTO QUINCE METROS CUADRADOS (66,15 M2). Sus linderos son: Por el norte, en ONCE PUNTO NOVENTA Y SEIS (11.96) metros, con zona común; por el sur, en CINCO PUNTO TREINTA Y SEIS (5.36) metros, con predio vecino; por el oriente, en QUINCE PUNTO CINCUENTA Y SIETE (15.57) metros, con vía pública; por el occidente, en VEINTIUNO PUNTO SESENTA Y CUATRO (21.64) metros, con muro medianero.
+
+CUARTA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula TRESCIENTOS GUION TRES MILLONES CIENTO SETENTA Y CUATRO MIL TRESCIENTOS SETENTA Y NUEVE (300-3174379) está sometido al régimen de propiedad horizontal, según la escritura pública número TRES MIL OCHOCIENTOS OCHENTA Y TRES (3.883) del veinte (20) de marzo de dos mil uno (2001), de NOTARIA CUATRO (4) DE BUCARAMANGA. Comprende, además del bien privado, el derecho sobre los bienes comunes en la proporción que señala el reglamento.
+
+QUINTA. **TRADICIÓN:** **[PENDIENTE: Causante (la persona que falleció)]** adquirió el inmueble con matrícula TRESCIENTOS GUION TRES MILLONES CIENTO SETENTA Y CUATRO MIL TRESCIENTOS SETENTA Y NUEVE (300-3174379) por el título número TRESCIENTOS SESENTA Y SEIS (366) del quince (15) de septiembre de dos mil once (2011), de NOTARIA VEINTISIETE (27) DE BOGOTA D.C., inscrito en ese folio de matrícula inmobiliaria.
+
+SEXTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE HIPOTECANTE declara que el inmueble con matrícula TRESCIENTOS GUION TRES MILLONES CIENTO SETENTA Y CUATRO MIL TRESCIENTOS SETENTA Y NUEVE (300-3174379) está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que no ha cedido ni gravado antes los derechos que hipoteca.
+
+SÉPTIMA. **ALCANCE DE LA HIPOTECA:** LA PARTE ACREEDORA conoce que la sucesión está sin liquidar y que LA PARTE HIPOTECANTE todavía no tiene un derecho exclusivo sobre el inmueble. Hecha la partición, la hipoteca afecta solo lo que de él se le adjudique. Sobre lo que se adjudique a otras personas no subsiste, salvo que ellas consientan por escritura pública.
+
+OCTAVA. **OBLIGACIONES GARANTIZADAS:** [PENDIENTE: Clase de hipoteca].
+
+NOVENA. **EXTENSIÓN:** La hipoteca se extiende a los aumentos y mejoras que reciba el inmueble.
+
+DÉCIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE HIPOTECANTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el inmueble con matrícula TRESCIENTOS GUION TRES MILLONES CIENTO SETENTA Y CUATRO MIL TRESCIENTOS SETENTA Y NUEVE (300-3174379) no está afectado a vivienda familiar.
+
+UNDÉCIMA. **REGISTRO:** La hipoteca solo vale si se inscribe en el registro de instrumentos públicos, y solo puede inscribirse dentro de los noventa (90) días hábiles siguientes al otorgamiento de esta escritura. Su fecha se cuenta desde la inscripción.
+
+DUODÉCIMA. **ACEPTACIÓN:** LA PARTE ACREEDORA acepta la hipoteca que se constituye a su favor.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

@@ -1,0 +1,42 @@
+# Dos dueños: hipoteca uno.
+simple:
+  actos: [hipoteca-cuota]
+  documentos:
+    - &certificado
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 LOTE 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 200 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "90000000", de: p3, a: "p1 | p2", cancela: "" }
+    - &alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &bruno { tipo: identidad, entidades: { persona p1: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA } } }
+  datos:
+    "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    persona:cc-51234568: &casado { cuota_hipotecada: LA MITAD (1/2), estado_civil: casado, domicilio: CALI, apoderado: null, sociedad_conyugal: Hace parte de la sociedad vigente }
+    negocio: { hipotecantes: "persona:cc-51234568", credito_banco: "persona:cc-51234567", hipoteca_clase: De cuantía determinada, hipoteca_valor: "30000000", deuda_de_hipotecante: "true", credito_condiciones: "La obligación proviene de un préstamo que LA PARTE ACREEDORA entrega hoy.\nEl plazo es de veinticuatro (24) meses contados desde hoy. El capital se paga al vencimiento, y los intereses, del uno por ciento (1 %) mensual, por mes vencido." }
+abierta-de-los-dos: # hipotecan los dos, al banco, sin límite
+  actos: [hipoteca-cuota]
+  documentos:
+    - *certificado
+    - *bruno
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO } } }
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-976288315, nombre: BANCO EJEMPLO DEL CENTRO S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+    - tipo: carta-banco
+      entidades: { persona p1: { numero: nit-976288315, nombre: BANCO EJEMPLO DEL CENTRO S.A. } }
+  datos:
+    persona:cc-51234568: *casado
+    persona:cc-51234570: { cuota_hipotecada: LA MITAD (1/2), estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio: { hipotecantes: "persona:cc-51234568 | persona:cc-51234570", credito_banco: "persona:nit-976288315", hipoteca_clase: Abierta sin límite de cuantía, hipoteca_valor: "50000000", deuda_de_hipotecante: "true" }
+quien-no-es-dueno:
+  actos: [hipoteca-cuota]
+  documentos: [*certificado, *alba, *bruno, { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }]
+  datos: { negocio: { hipotecantes: "persona:cc-79234568", credito_banco: "persona:cc-51234567", hipoteca_clase: De cuantía determinada, hipoteca_valor: "30000000", deuda_de_hipotecante: "true" } }
+dueno-unico: { actos: [hipoteca-cuota], expediente: 36, sin: [promesa-compraventa] }
+faltan-datos: { actos: [hipoteca-cuota], documentos: [*certificado] }
