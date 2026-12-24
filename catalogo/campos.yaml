@@ -373,3 +373,11 @@ negocio.sucesion_dian: { nombre: Respuesta de la DIAN sobre los impuestos del ca
 negocio.sucesion_valor: { nombre: "Valor líquido de lo que se adjudica (bienes menos deudas)", tipo: dinero } # Decreto 902 de 1988, art. 12
 negocio.sucesion_inventario: { nombre: Inventario y avalúo de los bienes y relación de las deudas, tipo: literal } # lo redacta el abogado
 negocio.sucesion_particion: { nombre: "Trabajo de partición o adjudicación, con el número de matrícula de cada inmueble", tipo: literal } # lo redacta el abogado
+negocio.matrimonio_clase: { nombre: Clase de matrimonio, tipo: texto, opciones: [civil, religioso] } # Decreto 1069 de 2015, art. 2.2.6.8.1
+negocio.matrimonio_fecha: { nombre: Fecha del matrimonio, tipo: fecha, pide: "fecha en que se celebró el matrimonio" }
+negocio.matrimonio_registro: { nombre: "Registro civil de matrimonio: indicativo serial y oficina", tipo: texto, pide: "indicativo serial del registro civil de matrimonio y notaría u oficina donde está" }
+negocio.hijos_menores: { nombre: La pareja tiene hijos menores de edad, tipo: booleano }
+negocio.hijos_menores_quienes: { nombre: Hijos menores de edad de la pareja, tipo: texto, pide: "nombre y documento de cada hijo menor de edad de la pareja" }
+negocio.divorcio_acuerdo: { nombre: "Acuerdo de los cónyuges sobre los alimentos entre ellos y, con hijos menores, alimentos, custodia y visitas", tipo: literal } # Decreto 1069 de 2015, art. 2.2.6.8.2; lo redacta el abogado
+negocio.divorcio_sociedad: { nombre: Estado de la sociedad conyugal, tipo: texto, opciones: [Se liquida en esta misma escritura, Se liquidará después, Ya estaba disuelta y liquidada] }
+negocio.divorcio_defensor: { nombre: Respuesta del Defensor de Familia sobre el acuerdo, tipo: texto, opciones: [Dio concepto favorable, Hizo observaciones y los cónyuges las incorporaron al acuerdo, No respondió dentro de los quince días, Hizo observaciones y los cónyuges no las aceptaron] } # Decreto 1069 de 2015, art. 2.2.6.8.3

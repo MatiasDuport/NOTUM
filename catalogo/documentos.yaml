@@ -96,3 +96,11 @@ edicto:
   nombre: Edicto y su publicación
   ancla: "EDICTO"
   campos: [negocio.sucesion_edicto]
+acuerdo-conyuges:
+  nombre: Acuerdo de divorcio
+  ancla: "ACUERDO|CONVENIO"
+  campos: [negocio.pareja, negocio.hijos_menores_quienes]
+concepto-defensor:
+  nombre: Concepto del Defensor de Familia
+  ancla: "DEFENSOR|BIENESTAR FAMILIAR"
+  campos: [persona.nombre]

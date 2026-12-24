@@ -1,0 +1,26 @@
+nombre: Divorcio o cesación de efectos civiles
+familia: Familia y estado civil
+sinonimos: [separación, matrimonio católico, mutuo acuerdo]
+orden: 61
+admite: [liquidacion-conyugal]
+requisitos:
+  - { documento: solicitud-notarial, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.8.2 (2026-12-23)" }
+  - { documento: poder, cada: pareja, efecto: bloquea, fuente: "Ley 962 de 2005, art. 34; Decreto 1069 de 2015, art. 2.2.6.8.2 (2026-12-23)" }
+  - { documento: acuerdo-conyuges, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.8.2, lit. b (2026-12-23)" }
+  - { documento: registro-civil, cada: pareja, inicial: true, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.8.2, lit. d (2026-12-23)" }
+  - { documento: concepto-defensor, si: [negocio.hijos_menores, "negocio.divorcio_defensor != 'No respondió dentro de los quince días'"], efecto: bloquea, fuente: "Decreto 1069 de 2015, arts. 2.2.6.8.2 y 2.2.6.8.3 (2026-12-23)" }
+  - { id: divorcio-dos-personas, mensaje: El divorcio lo otorgan los dos cónyuges, si: papeles.pareja.size != 2, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.8.1 (2026-12-23)" }
+  - { id: divorcio-no-casado, mensaje: No figura como casado, cada: pareja, si: persona.estado_civil != 'casado', efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.8.1 (2026-12-23)" }
+  - { id: divorcio-defensor, mensaje: "Sin aceptar las observaciones del Defensor de Familia, el trámite se entiende desistido", si: [negocio.hijos_menores, "negocio.divorcio_defensor contains 'no las aceptaron'"], efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.8.3 (2026-12-23)" }
+  - { id: divorcio-registros-hijos, mensaje: "Verifica que estén el registro civil de cada hijo menor y que el acuerdo fije la cuota, el lugar y la forma de los alimentos, la custodia y las visitas", si: negocio.hijos_menores, efecto: advierte, fuente: "Decreto 1069 de 2015, art. 2.2.6.8.2, lits. c y d (2026-12-23)" }
+  - { id: divorcio-sin-liquidacion, mensaje: "Se dijo que la sociedad conyugal se liquida en esta escritura. Marca su liquidación o cambia esa respuesta", si: ["negocio.divorcio_sociedad == 'Se liquida en esta misma escritura'", "not actos contains 'liquidacion-conyugal'"], efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.8.2, lit. b (2026-12-23)" }
+  - { id: divorcio-sobra-liquidacion, mensaje: "Se marcó la liquidación de la sociedad conyugal, pero se dijo que no se liquida en esta escritura", si: ["actos contains 'liquidacion-conyugal'", "negocio.divorcio_sociedad != 'Se liquida en esta misma escritura'"], efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.8.2, lit. b (2026-12-23)" }
+papeles:
+  pareja: { etiqueta: Parte cónyuge, tipo: persona, origen: [negocio.pareja] }
+clausulas:
+  - divorcio-matrimonio
+  - abogado
+  - divorcio-declaracion
+  - divorcio-hijos
+  - divorcio-acuerdo
+  - divorcio-registro
