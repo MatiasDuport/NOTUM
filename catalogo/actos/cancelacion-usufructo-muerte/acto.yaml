@@ -1,0 +1,23 @@
+nombre: Cancelación de usufructo por muerte
+familia: Usufructo, fideicomiso civil y servidumbres
+sinonimos: [consolidación, murió el usufructuario, muerte del usufructuario, extinción del usufructo]
+# Sin cuantía: Resolución SNR RES-2026-001726-6, art. 11. La consolidación, 0127, sale en otra línea del encabezado.
+codigo: "0857" # lo extingue la ley, no la voluntad de las partes (0843)
+orden: 13
+requisitos:
+  - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62 (2026-12-24)" }
+  - { documento: registro-civil, mensaje: Falta el registro civil de defunción de quien tenía el usufructo, inicial: true, efecto: bloquea, fuente: &defuncion "Código Civil, art. 865; Ley 1579 de 2012, art. 62; Guía SNR de causales de devolución de 2020, causal 1122 (2026-12-24)" }
+  - { id: sin-usufructo, mensaje: El certificado no muestra un usufructo vigente. Carga un certificado reciente o cambia el tipo de minuta, cada: inmueble, si: inmueble.usufructo == false, efecto: bloquea, fuente: "Ley 1579 de 2012, art. 62 (2026-12-24)" }
+  - { id: usufructuario-sin-registro, mensaje: Falta el registro civil de defunción de alguno de los usufructuarios, cada: inmueble, si: [negocio.usufructuario_vivo == false, "documentos contains 'registro-civil'", "inmueble.usufructuarios | reject_exp: 'p', \"p.documentos contains 'registro-civil'\" | size"], efecto: bloquea, fuente: *defuncion }
+  - { id: usufructuario-vivo, mensaje: "Mientras viva uno de los usufructuarios el usufructo no se cancela por muerte. La parte de quien murió acrece a los que quedan y el usufructo dura completo hasta que falte el último, salvo que el título haya dispuesto que esa parte vuelva a la propiedad, caso que esta minuta no cubre", si: negocio.usufructuario_vivo, efecto: bloquea, fuente: "Código Civil, art. 839 (2026-12-23)" }
+  - { id: usufructuario-otorga, mensaje: "Figura como usufructuario y como propietario. Si murió, no puede otorgar: primero va su sucesión. Corrige quién tenía el usufructo", cada: titular, si: "papeles.inmueble | where_exp: 'i', 'i.usufructuarios contains persona' | size", efecto: bloquea, fuente: "Código Civil, arts. 830 y 865 (2026-12-24)" }
+  - { id: defuncion-futura, mensaje: La fecha de la muerte es posterior a hoy. Corrígela, cada: inmueble, si: [negocio.usufructuario_vivo == false, "inmueble.usufructuarios | where_exp: 'p', 'p.defuncion_fecha > hoy' | size"], efecto: bloquea, fuente: "Código Civil, art. 865 (2026-12-24)" }
+  - { id: codigo-por-confirmar, mensaje: "Confirma los códigos con la oficina de registro. La consolidación (0127) consta en la tabla. Falta confirmar si la cancelación va con el 0857, por mandato legal, que es el que usa la minuta, o con el 0843, por voluntad de las partes", si: papeles.inmueble.size > 0, efecto: advierte, fuente: "Resolución SNR 07448 de 2021, art. 6 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se libera, tipo: inmueble, origen: [certificado-tradicion] }
+  titular: { etiqueta: Parte nuda propietaria, tipo: persona, origen: [inmueble.propietarios] }
+clausulas:
+  - { usar: usufructo-muerte-antecedente, cada: inmueble }
+  - { usar: usufructo-muerte-extincion, si: negocio.usufructuario_vivo == false }
+  - { usar: usufructo-muerte-consolidacion, si: negocio.usufructuario_vivo == false }
+  - usufructo-cancelacion-registro

@@ -1,0 +1,5 @@
+---
+titulo: CONSOLIDACIÓN
+fuente: "Código Civil, arts. 830 y 865 (2026-12-24)"
+---
+En consecuencia, el usufructo se consolida con la nuda propiedad: {% for inmueble in papeles.inmueble %}{% unless forloop.first %}; {% endunless %}la propiedad plena del inmueble con matrícula {{ inmueble.matricula }} es de {% for persona in inmueble.propietarios %}{% unless forloop.first %}{% if forloop.last %} y {% else %}, {% endif %}{% endunless %}**{{ persona.nombre | mayusculas }}**{% endfor %}{% endfor %}.

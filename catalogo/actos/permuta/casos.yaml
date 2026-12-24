@@ -1,0 +1,187 @@
+# Cada caso arma un expediente (evals/casos.ts); sus pendientes y su minuta esperados están en casos/<nombre>.txt.
+# La primera parte sale del expediente 36; lo de la segunda está escrito a mano.
+simple:
+  actos: [permuta]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos:
+    - &casa
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 CASA 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 200 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-42177389, nombre: BERNARDO VÍCTOR ACOSTA CIFUENTES }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: p1, cancela: "" }
+    - &casa-predial
+      tipo: predial
+      entidades:
+        inmueble i1: { matricula: 370-555111, predial_numero: "555001", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA DE CALI, predial_titular: BERNARDO VÍCTOR ACOSTA CIFUENTES, predial_vigencia: "2026", predial_avaluo: "245000000" }
+    - &redam2 { tipo: consulta-redam, entidades: { persona p1: { numero: cc-42177389, nombre: BERNARDO VÍCTOR ACOSTA CIFUENTES, redam_consulta: "2026-12-02" } } }
+  datos:
+    persona:cc-28553605: &soltero { estado_civil: soltero, domicilio: CALI }
+    persona:cc-42177389: &divorciado { estado_civil: divorciado, domicilio: BOGOTÁ D.C., sociedad_conyugal: La sociedad está disuelta y liquidada }
+    negocio: { valor_primera: "390000000", valor_segunda: "390000000" }
+  papeles: &uno-a-uno { permuta: { inmueble_primera: ["inmueble:300-3174379"], inmueble_segunda: ["inmueble:370-555111"] } }
+# Una pareja da casa y garaje, uno con hipoteca que se cancela, y paga la diferencia; la otra parte es casada y no afecta.
+con-saldo-hipoteca-y-parejas:
+  actos: [permuta, cancelacion-hipoteca]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos:
+    - &pareja-casa
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 CASA 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 200 M2, total_anotaciones: "2" }
+        persona p1: { numero: cc-42177389, nombre: BERNARDO VÍCTOR ACOSTA CIFUENTES }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        persona p4: { numero: nit-890753180, nombre: BANCO FICTICIO DE PRUEBA S.A. }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: p1 | p2, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0219", nombre: HIPOTECA ABIERTA SIN LIMITE DE CUANTIA, titulo: t1, valor: null, de: p1 | p2, a: p4, cancela: "" }
+    - &garaje
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555112, direccion: CL 8 9 10 GARAJE 4, municipio: CALI, codigo_catastral: "760010003", linderos: "POR EL NORTE, EN 5 METROS, CON EL GARAJE 5", area: 12.50 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-42177389, nombre: BERNARDO VÍCTOR ACOSTA CIFUENTES }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "934", fecha: "2013-08-09", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "5000000", de: p3, a: p1 | p2, cancela: "" }
+    - *casa-predial
+    - tipo: predial
+      entidades:
+        inmueble i1: { matricula: 370-555112, predial_numero: "555002", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA DE CALI, predial_titular: BERNARDO VÍCTOR ACOSTA CIFUENTES, predial_vigencia: "2026", predial_avaluo: "9000000" }
+    - *redam2
+    - { tipo: consulta-redam, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, redam_consulta: "2026-12-02" } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234571, nombre: ELENA SUPUESTA MUESTRA } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO } } }
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-890753180, nombre: BANCO FICTICIO DE PRUEBA S.A., domicilio: CALI, naturaleza: SOCIEDAD ANÓNIMA, representante: p2 }
+        persona p2: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO }
+  datos:
+    persona:cc-28553605: { estado_civil: casado, domicilio: CALI, sociedad_conyugal: Es un bien propio y no hace parte de ella, conyuge: "persona:cc-51234571" }
+    persona:cc-51234571: { estado_civil: casado, domicilio: CALI }
+    persona:cc-42177389: { estado_civil: casado, domicilio: CALI, sociedad_conyugal: Hace parte de la sociedad vigente, conyuge: "persona:cc-51234567" }
+    persona:cc-51234567: { estado_civil: casado, domicilio: CALI, sociedad_conyugal: Hace parte de la sociedad vigente, conyuge: "persona:cc-42177389" }
+    persona:cc-51234570: { estado_civil: casado, domicilio: CALI }
+    cancelacion-hipoteca.hipoteca: { credito_vivienda: "true" }
+    negocio: { valor_primera: "390000000", valor_segunda: "450000000", saldo_pago: "de contado, a la firma de esta escritura", vivienda_primera: Los cónyuges o compañeros acuerdan no afectarlo, otro_afectado_primera: "false", vivienda_segunda: Queda afectado }
+  papeles: { permuta: { inmueble_primera: ["inmueble:300-3174379"], inmueble_segunda: ["inmueble:370-555111", "inmueble:370-555112"] }, cancelacion-hipoteca: { inmueble: ["inmueble:370-555111"] } }
+# Una pareja da su casa, cuya afectación se cancela aquí mismo, y recibe la bodega de una sociedad.
+con-sociedad-y-afectacion-que-se-cancela:
+  actos: [permuta, cancelacion-afectacion]
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 CASA 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5", area: 200 M2, total_anotaciones: "2" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: p1, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0304", nombre: AFECTACION A VIVIENDA FAMILIAR, titulo: t1, valor: null, de: p1, a: "", cancela: "" }
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555113, direccion: CR 1 2 3 BODEGA 7, municipio: CALI, codigo_catastral: "760010004", linderos: "POR EL NORTE, EN 20 METROS, CON LA BODEGA 8", area: 300 M2, total_anotaciones: "1" }
+        persona p1: { numero: nit-890753180, nombre: SOCIEDAD FICTICIA DE PRUEBA S.A.S. }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "934", fecha: "2013-08-09", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "50000000", de: p3, a: p1, cancela: "" }
+    - tipo: predial
+      entidades:
+        inmueble i1: { matricula: 370-555111, predial_numero: "555001", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA DE CALI, predial_titular: ALBA RINCÓN MUESTRA, predial_vigencia: "2026", predial_avaluo: "245000000" }
+    - tipo: predial
+      entidades:
+        inmueble i1: { matricula: 370-555113, predial_numero: "555003", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA DE CALI, predial_titular: SOCIEDAD FICTICIA DE PRUEBA S.A.S., predial_vigencia: "2026", predial_avaluo: "250000000" }
+    - { tipo: consulta-redam, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, redam_consulta: "2026-12-02" } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234571, nombre: BRUNO SUPUESTO MUESTRA } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO } } }
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-890753180, nombre: SOCIEDAD FICTICIA DE PRUEBA S.A.S., domicilio: CALI, naturaleza: SOCIEDAD POR ACCIONES SIMPLIFICADA, representante: p2 }
+        persona p2: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO }
+  datos:
+    persona:cc-51234567: { estado_civil: casado, domicilio: CALI, sociedad_conyugal: Hace parte de la sociedad vigente, conyuge: "persona:cc-51234571" }
+    persona:cc-51234571: { estado_civil: casado, domicilio: CALI }
+    persona:cc-51234570: { estado_civil: soltero, domicilio: CALI }
+    negocio: { valor_primera: "300000000", valor_segunda: "300000000", vivienda_primera: No se destina a la vivienda de la familia, otro_afectado_primera: "false" }
+    inmueble:370-555111: { titulos_afectacion: "titulo:812-2012-05-04" }
+  papeles: { permuta: { inmueble_primera: ["inmueble:370-555111"], inmueble_segunda: ["inmueble:370-555113"] }, cancelacion-afectacion: { inmueble: ["inmueble:370-555111"] } }
+# A cancelar la hipoteca entran todos los inmuebles y solo uno la tiene; las dos respuestas de vivienda familiar están mal.
+sobran-inmuebles-en-la-cancelacion:
+  actos: [permuta, cancelacion-hipoteca]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos: [*pareja-casa, *garaje, *casa-predial]
+  datos:
+    persona:cc-42177389: { estado_civil: casado, domicilio: CALI, sociedad_conyugal: Hace parte de la sociedad vigente, conyuge: "persona:cc-51234571" }
+    persona:cc-28553605: { estado_civil: casado, domicilio: CALI, sociedad_conyugal: Hace parte de la sociedad vigente }
+    negocio: { valor_primera: "390000000", valor_segunda: "390000000", vivienda_primera: Queda afectado, afectado_primera: "inmueble:300-3174379", vivienda_segunda: Queda afectado }
+  papeles: { permuta: { inmueble_primera: ["inmueble:300-3174379"], inmueble_segunda: ["inmueble:370-555111", "inmueble:370-555112"] } }
+falta-uno-de-los-duenos:
+  actos: [permuta]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos: [*pareja-casa, *casa-predial, *redam2]
+  datos:
+    persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-42177389: { estado_civil: soltero, domicilio: CALI }
+    negocio: { valor_primera: "390000000", valor_segunda: "240000000", saldo_pago: "de contado, a la firma de esta escritura" }
+  papeles: { permuta: { inmueble_primera: ["inmueble:300-3174379"], inmueble_segunda: ["inmueble:370-555111"], segunda: ["persona:cc-42177389"] } }
+faltan-datos:
+  actos: [permuta]
+  expediente: 36
+  sin: [promesa-compraventa, consulta-redam, paz-y-salvo-administracion]
+  documentos: [*casa]
+  papeles: *uno-a-uno
+sin-documentos: { actos: [permuta] }
+# El dinero vale tanto como el inmueble de quien lo paga: es una venta.
+mas-dinero-que-inmueble:
+  actos: [permuta]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos: [*casa, *casa-predial, *redam2]
+  datos:
+    persona:cc-28553605: *soltero
+    persona:cc-42177389: *divorciado
+    negocio: { valor_primera: "500000000", valor_segunda: "250000000", saldo_pago: "de contado, a la firma de esta escritura" }
+  papeles: *uno-a-uno
+# La misma persona está en las dos partes, y lo que da una de ellas es de dueños distintos.
+partes-que-no-cuadran:
+  actos: [permuta]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos: [*casa, *casa-predial, *garaje, *redam2]
+  datos:
+    persona:cc-28553605: *soltero
+    persona:cc-42177389: *divorciado
+    negocio: { valor_primera: "390000000", valor_segunda: "390000000", vivienda_primera: Queda afectado }
+  papeles: { permuta: { inmueble_primera: ["inmueble:300-3174379", "inmueble:370-555112"], inmueble_segunda: ["inmueble:370-555111"] } }
+# Lo que da la primera parte tiene usufructo; lo de la segunda está afectado y con embargo.
+con-cargas:
+  actos: [permuta]
+  expediente: 16
+  sin: [promesa-compraventa]
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 CASA 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5", area: 200 M2, total_anotaciones: "3" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        titulo t2: { numero: "77", fecha: "2020-02-03", despacho: JUZGADO 1 CIVIL DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: p1, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0304", nombre: AFECTACION A VIVIENDA FAMILIAR, titulo: t1, valor: null, de: p1, a: "", cancela: "" }
+        anotacion a3: { numero: "3", codigo: "0427", nombre: EMBARGO EJECUTIVO CON ACCION PERSONAL, titulo: t2, valor: null, de: p3, a: p1, cancela: "" }
+  datos: { negocio: { valor_primera: "100000000", valor_segunda: "100000000" } }
+  papeles: { permuta: { inmueble_primera: ["inmueble:300-1924592"], inmueble_segunda: ["inmueble:370-555111"] } }

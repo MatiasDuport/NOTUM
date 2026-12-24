@@ -1,0 +1,180 @@
+PENDIENTES
+- bloquea: Falta: estado civil (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: domicilio (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: documento de identidad (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: existencia y representación legal (BANCO FICTICIO DE PRUEBA S.A.).
+- bloquea: Falta: impuesto predial o Paz y salvo municipal (370-555112).
+- constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla (BERNARDO VÍCTOR ACOSTA CIFUENTES).
+- constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla (ALBA RINCÓN MUESTRA).
+- bloquea: Solo queda afectado a vivienda familiar lo que reciben uno o ambos cónyuges o compañeros. Cambia la respuesta de esa parte.
+- bloquea: El inmueble que se dice que queda afectado a vivienda familiar no es de los que recibe esa parte. Corrígelo.
+- bloquea: No tiene hipoteca vigente. Quítalo de la cancelación de hipoteca (300-3174379).
+- bloquea: No tiene hipoteca vigente. Quítalo de la cancelación de hipoteca (370-555112).
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** 300-3174379
+
+**CÓDIGO CATASTRAL:** 698925934789026117350171896472
+
+**UBICACIÓN DEL INMUEBLE:** DG 125 # 71 - 53 TO 6 AP 404, BUCARAMANGA
+
+**MATRÍCULA INMOBILIARIA:** 370-555111
+
+**CÓDIGO CATASTRAL:** 760010002
+
+**UBICACIÓN DEL INMUEBLE:** CL 8 9 10 CASA 4, CALI
+
+**MATRÍCULA INMOBILIARIA:** 370-555112
+
+**CÓDIGO CATASTRAL:** 760010003
+
+**UBICACIÓN DEL INMUEBLE:** CL 8 9 10 GARAJE 4, CALI
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0843 CANCELACIÓN DE HIPOTECA. **VALOR:** SIN CUANTÍA
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0144 PERMUTA. **VALOR:** TRESCIENTOS NOVENTA MILLONES DE PESOS ($390.000.000) MONEDA CORRIENTE
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE ACREEDORA QUE CANCELA: **BANCO FICTICIO DE PRUEBA S.A.**, NIT 890.753.180-8
+
+PRIMERA PARTE PERMUTANTE: **BERNARDO IVÁN CIFUENTES QUINTERO**, cédula de ciudadanía número 28.553.605
+
+SEGUNDA PARTE PERMUTANTE: **BERNARDO VÍCTOR ACOSTA CIFUENTES**, cédula de ciudadanía número 42.177.389
+
+SEGUNDA PARTE PERMUTANTE: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número 51.234.567
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **[PENDIENTE: Representante]**, mayor de edad, de estado civil [pendiente: representante], con domicilio en [PENDIENTE: Representante], quien se identifica con [PENDIENTE: Representante], y obra como representante legal de **BANCO FICTICIO DE PRUEBA S.A.**, persona jurídica, NIT 890.753.180-8, con domicilio en [PENDIENTE: Domicilio], según certificado de existencia y representación legal que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE ACREEDORA QUE CANCELA**.
+
+Comparece **BERNARDO IVÁN CIFUENTES QUINTERO**, mayor de edad, de estado civil casado(a), con domicilio en CALI, quien se identifica con cédula de ciudadanía número 28.553.605 y obra en nombre propio. En este instrumento se denomina **LA PRIMERA PARTE PERMUTANTE**.
+
+Comparece **BERNARDO VÍCTOR ACOSTA CIFUENTES**, mayor de edad, de estado civil casado(a), con domicilio en CALI, quien se identifica con cédula de ciudadanía número 42.177.389 y obra en nombre propio. En este instrumento se denomina **LA SEGUNDA PARTE PERMUTANTE**.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 51.234.567 y obra en nombre propio. En este instrumento se denomina **LA SEGUNDA PARTE PERMUTANTE**.
+
+**CANCELACIÓN DE HIPOTECA**
+
+PRIMERA. **ANTECEDENTE:** Por la escritura pública número OCHOCIENTOS DOCE (812) del cuatro (4) de mayo de dos mil doce (2012), de NOTARIA 2 DE CALI, **BERNARDO VÍCTOR ACOSTA CIFUENTES** y **ALBA RINCÓN MUESTRA** constituyó hipoteca a favor de **BANCO FICTICIO DE PRUEBA S.A.**.
+
+SEGUNDA. **INMUEBLE GRAVADO:** El inmueble ubicado en DG 125 # 71 - 53 TO 6 AP 404, municipio de BUCARAMANGA, tiene la matrícula inmobiliaria 300-3174379, donde está inscrita la hipoteca. El inmueble ubicado en CL 8 9 10 CASA 4, municipio de CALI, tiene la matrícula inmobiliaria 370-555111, donde está inscrita la hipoteca. El inmueble ubicado en CL 8 9 10 GARAJE 4, municipio de CALI, tiene la matrícula inmobiliaria 370-555112, donde está inscrita la hipoteca.
+
+TERCERA. **CANCELACIÓN:** LA PARTE ACREEDORA QUE CANCELA declara ser la titular actual del crédito garantizado con la hipoteca mencionada y la cancela en su totalidad. En consecuencia, queda libre de ella el inmueble gravado.
+
+CUARTA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos cancelar la inscripción de esa hipoteca en los folios de matrícula 300-3174379, 370-555111 y 370-555112.
+
+**PERMUTA**
+
+PRIMERA. **PERMUTA:** LA PRIMERA PARTE PERMUTANTE transfiere a título de permuta a favor de LA SEGUNDA PARTE PERMUTANTE el derecho de dominio y la posesión que tiene y ejerce sobre el inmueble con matrícula inmobiliaria 300-3174379. A cambio, LA SEGUNDA PARTE PERMUTANTE transfiere al mismo título a favor de LA PRIMERA PARTE PERMUTANTE el derecho de dominio y la posesión que tiene y ejerce sobre los inmuebles con matrículas inmobiliarias 370-555111 y 370-555112. Los inmuebles se identifican en este instrumento y se permutan como cuerpos ciertos, sin perjuicio de la cabida y los linderos expresados.
+
+SEGUNDA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en DG 125 # 71 - 53 TO 6 AP 404, municipio de BUCARAMANGA, identificado con la matrícula inmobiliaria 300-3174379 y con el código catastral 698925934789026117350171896472, con un área de SESENTA Y SEIS PUNTO QUINCE METROS CUADRADOS (66,15 M2). Sus linderos son: Por el norte, en 11.96 metros, con zona común; por el sur, en 5.36 metros, con predio vecino; por el oriente, en 15.57 metros, con vía pública; por el occidente, en 21.64 metros, con muro medianero.
+
+TERCERA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en CL 8 9 10 CASA 4, municipio de CALI, identificado con la matrícula inmobiliaria 370-555111 y con el código catastral 760010002, con un área de DOSCIENTOS METROS CUADRADOS (200 M2). Sus linderos son: POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8.
+
+CUARTA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en CL 8 9 10 GARAJE 4, municipio de CALI, identificado con la matrícula inmobiliaria 370-555112 y con el código catastral 760010003, con un área de DOCE PUNTO CINCUENTA METROS CUADRADOS (12,50 M2). Sus linderos son: POR EL NORTE, EN 5 METROS, CON EL GARAJE 5.
+
+QUINTA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula 300-3174379 está sometido al régimen de propiedad horizontal, según la escritura pública número TRES MIL OCHOCIENTOS OCHENTA Y TRES (3.883) del veinte (20) de marzo de dos mil uno (2001), de NOTARIA 4 DE BUCARAMANGA. Comprende, además del bien privado, el derecho sobre los bienes comunes en la proporción que señala el reglamento.
+
+SEXTA. **TRADICIÓN:** BERNARDO IVÁN CIFUENTES QUINTERO adquirió el inmueble con matrícula 300-3174379 por el título número TRESCIENTOS SESENTA Y SEIS (366) del quince (15) de septiembre de dos mil once (2011), de NOTARIA 27 DE BOGOTA D.C., inscrito en ese folio de matrícula inmobiliaria.
+
+SÉPTIMA. **TRADICIÓN:** BERNARDO VÍCTOR ACOSTA CIFUENTES y ALBA RINCÓN MUESTRA adquirieron el inmueble con matrícula 370-555111 por el título número OCHOCIENTOS DOCE (812) del cuatro (4) de mayo de dos mil doce (2012), de NOTARIA 2 DE CALI, inscrito en ese folio de matrícula inmobiliaria.
+
+OCTAVA. **TRADICIÓN:** BERNARDO VÍCTOR ACOSTA CIFUENTES y ALBA RINCÓN MUESTRA adquirieron el inmueble con matrícula 370-555112 por el título número NOVECIENTOS TREINTA Y CUATRO (934) del nueve (9) de agosto de dos mil trece (2013), de NOTARIA 2 DE CALI, inscrito en ese folio de matrícula inmobiliaria.
+
+NOVENA. **LIBERTAD Y GRAVÁMENES:** Quien transfiere el inmueble con matrícula 300-3174379 declara que está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que lo posee materialmente y que no lo ha enajenado antes.
+
+DÉCIMA. **LIBERTAD Y GRAVÁMENES:** Quien transfiere el inmueble con matrícula 370-555111 declara que no tiene más gravámenes ni limitaciones del dominio que los siguientes: la hipoteca constituida por la escritura pública número OCHOCIENTOS DOCE (812) del cuatro (4) de mayo de dos mil doce (2012), de NOTARIA 2 DE CALI, que se cancela por este mismo instrumento; fuera de ellos, está libre. Declara también que lo posee materialmente y que no lo ha enajenado antes.
+
+UNDÉCIMA. **LIBERTAD Y GRAVÁMENES:** Quien transfiere el inmueble con matrícula 370-555112 declara que está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio. Declara también que lo posee materialmente y que no lo ha enajenado antes.
+
+DUODÉCIMA. **VALOR DE LO QUE SE PERMUTA:** Las partes estiman lo que da LA PRIMERA PARTE PERMUTANTE en TRESCIENTOS NOVENTA MILLONES DE PESOS ($390.000.000) MONEDA CORRIENTE, y lo que da LA SEGUNDA PARTE PERMUTANTE en TRESCIENTOS NOVENTA MILLONES DE PESOS ($390.000.000) MONEDA CORRIENTE. Como los dos valores son iguales, ninguna parte paga a la otra una diferencia en dinero.
+
+DÉCIMA TERCERA. **DECLARACIÓN SOBRE EL VALOR:** Las partes declaran, bajo la gravedad de juramento, que el valor incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale uno diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
+
+DÉCIMA CUARTA. **ENTREGA:** Cada parte entrega a la otra real y materialmente lo que da en permuta, con sus usos, costumbres y servidumbres, el día ________.
+
+DÉCIMA QUINTA. **SANEAMIENTO:** Cada parte se considera vendedora de lo que da y se obliga a su saneamiento por evicción y por vicios redhibitorios en los términos de la ley.
+
+DÉCIMA SEXTA. **SOCIEDAD CONYUGAL O PATRIMONIAL:** **BERNARDO IVÁN CIFUENTES QUINTERO** manifiesta sobre la situación de lo que da en permuta frente a la sociedad conyugal o patrimonial: Hace parte de la sociedad vigente.
+
+DÉCIMA SÉPTIMA. **SOCIEDAD CONYUGAL O PATRIMONIAL:** **BERNARDO VÍCTOR ACOSTA CIFUENTES** manifiesta sobre la situación de lo que da en permuta frente a la sociedad conyugal o patrimonial: Hace parte de la sociedad vigente.
+
+DÉCIMA OCTAVA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a cada parte sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes y sobre la afectación a vivienda familiar de los inmuebles que da y recibe.
+
+LA PRIMERA PARTE PERMUTANTE declaró bajo la gravedad de juramento que el estado civil de BERNARDO IVÁN CIFUENTES QUINTERO es casado(a), y que el inmueble con matrícula 300-3174379, que da en permuta, no está afectado a vivienda familiar. Sobre lo que recibe, declaró que no tiene otro inmueble afectado a vivienda familiar y que el inmueble con matrícula 300-3174379 se destina a la habitación de la familia. En consecuencia, ese inmueble queda afectado a vivienda familiar por ministerio de la ley.
+
+LA SEGUNDA PARTE PERMUTANTE declaró bajo la gravedad de juramento que el estado civil de BERNARDO VÍCTOR ACOSTA CIFUENTES es casado(a), que el estado civil de ALBA RINCÓN MUESTRA es [PENDIENTE: Estado civil], y que el inmueble con matrícula 370-555111, que da en permuta, no está afectado a vivienda familiar y el inmueble con matrícula 370-555112, que da en permuta, no está afectado a vivienda familiar. Sobre lo que recibe, declaró que no tiene otro inmueble afectado a vivienda familiar y que el inmueble se destina a la habitación de la familia. En consecuencia, ese inmueble queda afectado a vivienda familiar por ministerio de la ley.
+
+DÉCIMA NOVENA. **ACEPTACIÓN:** Cada parte acepta esta escritura, la permuta que contiene y la transferencia que se hace a su favor.
+
+**COMPROBANTES FISCALES:** Sobre el inmueble con matrícula 300-3174379 se protocolizan estos comprobantes fiscales: impuesto predial, documento número 95458352635, pagado el once (11) de mayo de dos mil veintiséis (2026) ante Secretaría de Hacienda de BUCARAMANGA, a nombre de BERNARDO IVÁN CIFUENTES QUINTERO, cédula de ciudadanía número 28.553.605, por UN MILLÓN SETECIENTOS SETENTA MIL PESOS ($1.770.000) MONEDA CORRIENTE, vigencia 2026, avalúo catastral DOSCIENTOS SETENTA Y DOS MILLONES TRESCIENTOS MIL PESOS ($272.300.000) MONEDA CORRIENTE. Paz y salvo municipal número 9990077, expedido el veintiuno (21) de noviembre de dos mil veintiséis (2026) por Tesorería de BUCARAMANGA, a nombre de BERNARDO IVÁN CIFUENTES QUINTERO, cédula de ciudadanía número 28.553.605, válido hasta el treinta y uno (31) de diciembre de dos mil veintiséis (2026).
+
+**COMPROBANTES FISCALES:** Sobre el inmueble con matrícula 370-555111 se protocolizan estos comprobantes fiscales: impuesto predial, documento número 555001, pagado el dos (2) de marzo de dos mil veintiséis (2026) ante SECRETARÍA DE HACIENDA DE CALI, a nombre de BERNARDO VÍCTOR ACOSTA CIFUENTES, vigencia 2026, avalúo catastral DOSCIENTOS CUARENTA Y CINCO MILLONES DE PESOS ($245.000.000) MONEDA CORRIENTE.
+
+**COMPROBANTES FISCALES:** Sobre el inmueble con matrícula 370-555112 se protocolizan estos comprobantes fiscales:
+
+**EXPENSAS COMUNES:** Se protocoliza el paz y salvo de las expensas comunes del inmueble con matrícula 300-3174379, expedido por la administración, con corte al treinta y uno (31) de diciembre de dos mil veintiséis (2026).
+
+**REGISTRO DE DEUDORES ALIMENTARIOS MOROSOS:** Se protocoliza la consulta del Registro de Deudores Alimentarios Morosos de **BERNARDO IVÁN CIFUENTES QUINTERO**, hecha el veintiuno (21) de noviembre de dos mil veintiséis (2026).
+
+**REGISTRO DE DEUDORES ALIMENTARIOS MOROSOS:** No fue posible verificar el Registro de Deudores Alimentarios Morosos respecto de **BERNARDO VÍCTOR ACOSTA CIFUENTES**, de lo cual se deja constancia.
+
+**REGISTRO DE DEUDORES ALIMENTARIOS MOROSOS:** No fue posible verificar el Registro de Deudores Alimentarios Morosos respecto de **ALBA RINCÓN MUESTRA**, de lo cual se deja constancia.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**BANCO FICTICIO DE PRUEBA S.A.**
+
+NIT 890.753.180-8
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**BERNARDO IVÁN CIFUENTES QUINTERO**
+
+cédula de ciudadanía número 28.553.605
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**BERNARDO VÍCTOR ACOSTA CIFUENTES**
+
+cédula de ciudadanía número 42.177.389
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número 51.234.567
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

@@ -1,0 +1,29 @@
+---
+titulo: AFECTACIÓN A VIVIENDA FAMILIAR
+fuente: "Ley 258 de 1996, arts. 1, 2, 3 y 6 (Ley 854 de 2003, art. 1) (2026-12-24)"
+---
+El notario indagó a cada parte sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes y sobre la afectación a vivienda familiar de los inmuebles que da y recibe.
+
+{% for lado in (1..2) %}
+{% if lado == 1 %}{% assign nombre = 'LA PRIMERA PARTE PERMUTANTE' %}{% assign parte = papeles.primera %}{% assign da = papeles.inmueble_primera %}{% assign recibe = papeles.inmueble_segunda %}{% assign consiente = papeles.conyuge_primera %}
+{% else %}{% assign nombre = 'LA SEGUNDA PARTE PERMUTANTE' %}{% assign parte = papeles.segunda %}{% assign da = papeles.inmueble_segunda %}{% assign recibe = papeles.inmueble_primera %}{% assign consiente = papeles.conyuge_segunda %}{% endif %}
+{% assign natural = false %}{% assign pareja = false %}{% assign con_poder = false %}
+{% for persona in parte %}{% if persona.tipo == 'natural' %}{% assign natural = true %}{% if persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho' %}{% assign pareja = true %}{% endif %}{% if persona.conocido.apoderado %}{% assign con_poder = true %}{% endif %}{% endif %}{% endfor %}
+{{ nombre }} declaró bajo la gravedad de juramento{% if con_poder %}, por medio de su apoderado(a) y según lo declarado en el poder,{% endif %} {% for persona in parte %}{% if persona.tipo == 'natural' %}que el estado civil de {{ persona.nombre | mayusculas }} es {{ persona.estado_civil | estado_civil }}, {% endif %}{% endfor %}{% if natural %}y {% endif %}que {% for inmueble in da %}{% unless forloop.first %} y {% endunless %}el inmueble con matrícula {{ inmueble.matricula }}, que da en permuta, {% if inmueble.afectacion_vivienda %}estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento{% else %}no está afectado a vivienda familiar{% endif %}{% endfor %}.
+{% if natural %}Sobre lo que recibe, declaró
+{% if pareja %}
+{% if lado == 1 %}{% assign vivienda = negocio.vivienda_primera %}{% else %}{% assign vivienda = negocio.vivienda_segunda %}{% endif %}
+{% unless vivienda == 'Queda afectado' or vivienda == 'Ya tienen otro inmueble afectado' %}{% if lado == 1 %}{% assign tiene_otro = negocio.otro_afectado_primera %}{% else %}{% assign tiene_otro = negocio.otro_afectado_segunda %}{% endif %}{% capture otro %}que {% unless tiene_otro == true %}no {% endunless %}tiene otro inmueble afectado a vivienda familiar{% endcapture %}{% endunless %}
+{% case vivienda %}
+{% when 'Queda afectado' %}que no tiene otro inmueble afectado a vivienda familiar y que {% if recibe.size > 1 %}{% if lado == 1 %}{% assign inmueble = negocio.afectado_primera %}{% else %}{% assign inmueble = negocio.afectado_segunda %}{% endif %}el inmueble con matrícula {{ inmueble.matricula }}{% else %}el inmueble{% endif %} se destina a la habitación de la familia. En consecuencia, ese inmueble queda afectado a vivienda familiar por ministerio de la ley.
+{% when 'Los cónyuges o compañeros acuerdan no afectarlo' %}{{ otro }} y que, de común acuerdo{% if consiente.size > 0 %} con {% for persona in consiente %}{% unless forloop.first %} y {% endunless %}**{{ persona.nombre | mayusculas }}**{% endfor %}, su cónyuge o compañero(a) permanente, que comparece y firma este instrumento, decide{% else %} entre cónyuges o compañeros permanentes, deciden{% endif %} no someterlo a la afectación a vivienda familiar.
+{% when 'No se destina a la vivienda de la familia' %}{{ otro }} y que lo recibido no se destina a la habitación de la familia, por lo que no queda afectado a vivienda familiar.
+{% when 'Ya tienen otro inmueble afectado' %}que ya tiene otro inmueble afectado a vivienda familiar, por lo que lo recibido no queda afectado.
+{% when 'No procede: se compra en común con otra persona' %}{{ otro }} y que lo adquiere en común con quien no es su cónyuge ni compañero(a) permanente, por lo que no queda afectado a vivienda familiar.
+{% when 'No procede: es un lote' %}{{ otro }} y que lo recibido es un lote, por lo que no queda afectado a vivienda familiar.
+{% else %}{{ vivienda }}
+{% endcase %}
+{% else %}que no tiene sociedad conyugal, matrimonio ni unión marital de hecho vigentes, ni otro inmueble afectado a vivienda familiar, por lo que no queda afectado.
+{% endif %}{% endif %}
+
+{% endfor %}
