@@ -1,8 +1,8 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: parte acreedora (hipoteca abierta sin límite de cuantía).
 - bloquea: Falta: valor del crédito.
 - bloquea: Falta: estado civil (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: domicilio (BERNARDO IVÁN CIFUENTES QUINTERO).
-- bloquea: Falta decir quién o qué es: parte acreedora (hipoteca abierta sin límite de cuantía).
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
 MINUTA

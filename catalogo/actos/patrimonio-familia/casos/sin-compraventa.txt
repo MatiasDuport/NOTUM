@@ -1,8 +1,8 @@
 PENDIENTES
 - bloquea: Patrimonio de familia inembargable necesita Compraventa de inmueble urbano.
-- bloquea: Falta: situación del inmueble frente a la sociedad conyugal o patrimonial (ÓSCAR NICOLÁS DUQUE VILLAMIZAR).
 - bloquea: Falta decir quién o qué es: inmueble (patrimonio de familia inembargable).
 - bloquea: Falta decir quién o qué es: parte constituyente (patrimonio de familia inembargable).
+- bloquea: Falta: situación del inmueble frente a la sociedad conyugal o patrimonial (ÓSCAR NICOLÁS DUQUE VILLAMIZAR).
 - bloquea: Falta: existencia y representación legal (BANCO EJEMPLO DEL CENTRO S.A.).
 - advierte: MARCELA BEATRIZ DUQUE VALBUENA tiene documento de identidad y no interviene en la minuta.
 
