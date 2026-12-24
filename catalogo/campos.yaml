@@ -23,7 +23,7 @@ persona.apoderado: { nombre: Apoderado, tipo: persona, si_falta: null, manda: [p
 persona.representante: { nombre: Representante, tipo: persona, manda: [poder, existencia-representacion], pide: "quién firma o representa a esta persona jurídica" } # quien firma por una persona jurídica
 
 inmueble.matricula: { nombre: Matrícula inmobiliaria, tipo: matricula, identifica: true, manda: [certificado-tradicion], pide: "número de matrícula inmobiliaria con su círculo, como 50C-123456" }
-inmueble.direccion: { nombre: Dirección, tipo: direccion, identifica: true, manda: [certificado-tradicion], pide: "dirección del inmueble que se negocia, con torre, apartamento o lote" }
+inmueble.direccion: { nombre: Dirección, tipo: direccion, identifica: true, manda: [certificado-tradicion], pide: "dirección del inmueble que se negocia, con torre, apartamento o lote; sin el municipio ni el departamento" }
 inmueble.codigo_catastral: { nombre: Código catastral, tipo: texto, si_falta: null, manda: [certificado-tradicion, predial], pide: "código o cédula catastral actual, no el anterior" }
 inmueble.municipio: { nombre: Municipio, tipo: texto, manda: [certificado-tradicion], pide: "municipio donde está el inmueble" }
 inmueble.linderos: { nombre: Linderos, tipo: texto, manda: [escritura-anterior, certificado-tradicion], pide: "texto completo de los linderos; si solo remite a una escritura, no consta" }
@@ -66,7 +66,7 @@ negocio.vendedores: { nombre: Vendedores, tipo: persona, multiple: true, pide: "
 negocio.compradores: { nombre: Compradores, tipo: persona, multiple: true, pide: "quienes compran en este negocio, no en uno anterior" }
 negocio.inmuebles: { nombre: Inmuebles que se venden, tipo: inmueble, multiple: true, pide: "los inmuebles que se venden" }
 negocio.precio: { nombre: Precio, tipo: dinero, pide: "precio total de esta venta; no las arras, los abonos, el crédito ni el precio de una venta anterior" }
-negocio.forma_pago: { nombre: Forma de pago, tipo: texto, pide: "el texto que dice cómo y cuándo se paga el precio, sin la cláusula de arras" }
+negocio.forma_pago: { nombre: Forma de pago, tipo: texto, pide: "solo la lista de pagos, tal como está escrita: cada suma con su medio y su momento, incluida la que se entrega como arras; empieza en la primera suma, sin la frase que la presenta, y no copies la cláusula que explica las arras" }
 negocio.credito_banco: { nombre: Entidad que presta, tipo: persona, pide: "la entidad que presta" }
 negocio.credito_valor: { nombre: Valor del crédito, tipo: dinero, pide: "valor del crédito aprobado" }
 negocio.credito_condiciones: { nombre: "Origen, plazo, intereses y forma de pago de la deuda", tipo: literal } # solo en la hipoteca de cuantía determinada: se insertan tal cual

@@ -58,7 +58,7 @@ const BANCOS = [
 /** Una fecha entre dos años, sin pasar del 28 para no caer en meses cortos. */
 const fecha = (r: Azar, desde: number, hasta: number): string =>
   `${desde + r.entero(hasta - desde + 1)}-${String(1 + r.entero(12)).padStart(2, "0")}-${String(1 + r.entero(28)).padStart(2, "0")}`;
-const cifras = (r: Azar, n: number): string =>
+export const cifras = (r: Azar, n: number): string =>
   `${1 + r.entero(9)}${Array.from({ length: n - 1 }, () => r.entero(10)).join("")}`;
 
 function natural(r: Azar, estadoCivil?: string): Parte {

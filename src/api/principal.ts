@@ -5,7 +5,8 @@ import { crearApp } from "./server.ts";
 
 const config = leerConfig();
 const { app, servicios } = await crearApp(config);
-if (process.env.NODE_ENV !== "production") {
+// Sin TLS es el almacén propio, que nace vacío; en Cloudflare R2 el bucket se crea aparte, con su jurisdicción.
+if (config.S3_URL.startsWith("http://")) {
   await servicios.almacen.crearSiFalta();
   await servicios.copias.crearSiFalta();
 }

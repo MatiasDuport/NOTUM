@@ -59,7 +59,7 @@ export function abrirAlmacen(c: Config, Bucket: string) {
         if (r.Errors?.length) throw new Error("No se pudieron borrar los archivos");
       }
     },
-    /** Solo en desarrollo y pruebas: en producción el bucket se crea aparte, con su jurisdicción. */
+    /** Solo para el almacén propio (src/api/principal.ts). */
     async crearSiFalta(): Promise<void> {
       await s3
         .send(new HeadBucketCommand({ Bucket }))

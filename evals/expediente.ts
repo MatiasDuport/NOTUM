@@ -2,10 +2,10 @@
 
 import { cargarCatalogo } from "#sdk/catalogo.ts";
 import { enLetras } from "#sdk/filtros.ts";
-import { entidad } from "#sdk/muestras.ts";
+import { azar, entidad } from "#sdk/muestras.ts";
 import { juntar } from "#sdk/valores.ts";
 import { type Documento, type Entidad, ILEGIBLE } from "#shared/caso.ts";
-import { digito, type Modelo, modelo, type Parte, type Titulo } from "./modelo.ts";
+import { cifras, digito, type Modelo, modelo, type Parte, type Titulo } from "./modelo.ts";
 
 export type Pieza = {
   verdad: Documento;
@@ -82,7 +82,38 @@ const p = (texto: string) => `<p>${texto}</p>`;
 const titulo = (texto: string) => `<h1>${texto}</h1>`;
 const tabla = (filas: [string, string][]) =>
   `<table>${filas.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join("")}</table>`;
-const firma = (nombre: string, cargo: string) => `<div class="firma">${nombre}<br>${cargo}</div>`;
+/** Números que siempre salen iguales para el mismo texto: la misma persona firma igual en todos sus papeles. */
+const alAzarDe = (t: string) => azar([...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 2_147_483_647, 7));
+/** Una firma manuscrita: lazos seguidos y una rúbrica que los cruza. */
+function rubrica(nombre: string): string {
+  const r = alAzarDe(nombre);
+  let [x, trazo] = [14, "M14 42"];
+  for (let i = 0; i < 5 + r.entero(4); i++) {
+    const [ancho, alto] = [12 + r.entero(16), 12 + r.entero(26)];
+    trazo += ` C${x + ancho} ${44 - alto * 1.4},${x - 7} ${44 - alto},${x + ancho / 2} ${40 + r.entero(9)} S${x + ancho} ${26 + r.entero(18)},${x + ancho} ${36 + r.entero(8)}`;
+    x += ancho;
+  }
+  trazo += ` C${x + 40} ${20 + r.entero(20)},${x - 60} 60,${10 + r.entero(20)} ${50 + r.entero(8)} S${x} 46,${x + 36} ${48 + r.entero(8)}`;
+  return `<svg class="rubrica" viewBox="0 0 230 66"><path d="${trazo}" fill="none" stroke="${r.uno(["#1b2f7a", "#16181d", "#233f94"])}" stroke-width="${1.5 + r.entero(10) / 10}" stroke-linecap="round"/></svg>`;
+}
+const firma = (nombre: string, cargo: string) =>
+  `<div class="firma">${rubrica(nombre + cargo)}${nombre}<br>${cargo}</div>`;
+/** Sello de caucho: a veces cae torcido y con poca tinta. */
+const sello = (lineas: string[], color: string, clase = "") => {
+  const r = alAzarDe(lineas.join());
+  return `<div class="sello ${clase}" style="color:${color};transform:rotate(${r.entero(15) - 7}deg);opacity:${(60 + r.entero(30)) / 100}">${lineas.join("<br>")}</div>`;
+};
+/** Barras de adorno: no codifican nada. */
+const barras = (t: string) => {
+  const r = alAzarDe(t);
+  const rayas = Array.from(
+    { length: 62 },
+    () => `<i style="width:${1 + r.entero(3)}px;margin-right:${1 + r.entero(3)}px"></i>`,
+  );
+  return `<div class="barras">${rayas.join("")}</div>`;
+};
+/** Se repite en cada hoja; {n} y {de} son su número y el total. */
+const membrete = (contenido: string) => `<div class="membrete">${contenido}</div>`;
 
 const direccionCorta = ({ via, placa: [a, b, c], unidad }: Modelo) =>
   `${via} ${a} # ${b} - ${c}${unidad ? ` TO ${unidad.torre} AP ${unidad.apto}` : ""}`;
@@ -190,14 +221,19 @@ function certificado(m: Modelo): Pieza {
     : `ÁREA DE ${area}. ${linderos(m)}`;
   return {
     html:
-      `<h2>OFICINA DE REGISTRO DE INSTRUMENTOS PUBLICOS DE ${ciudad.oficina}</h2>${titulo("CERTIFICADO DE TRADICION<br>MATRICULA INMOBILIARIA")}` +
-      p(`<b>Nro Matrícula: ${m.matricula}</b>`) +
-      p(`Impreso el ${larga(fecha)} a las 10:${10 + r.entero(49)}:21 AM`) +
+      membrete(
+        `<h2>OFICINA DE REGISTRO DE INSTRUMENTOS PUBLICOS DE ${ciudad.oficina}</h2>${titulo("CERTIFICADO DE TRADICION<br>MATRICULA INMOBILIARIA")}` +
+          `<div class="parte"><span>Certificado generado con el Pin No: ${2_612_000_000 + r.entero(9_000_000)}</span><b>Nro Matrícula: ${m.matricula}</b></div>` +
+          `<div class="parte"><span>Pagina {n} TURNO: 2026-${100_000 + r.entero(800_000)}</span><span>Impreso el ${larga(fecha)} a las 10:${10 + r.entero(49)}:21 AM</span></div>`,
+      ) +
       p(
         '<b>"ESTE CERTIFICADO REFLEJA LA SITUACION JURIDICA DEL INMUEBLE HASTA LA FECHA Y HORA DE SU EXPEDICION"</b>',
       ) +
       p(
         `CIRCULO REGISTRAL: ${ciudad.circulo} - ${ciudad.oficina} DEPTO: ${sinTildes(ciudad.depto)} MUNICIPIO: ${sinTildes(ciudad.municipio)} VEREDA: ${sinTildes(ciudad.municipio)}`,
+      ) +
+      p(
+        `FECHA APERTURA: ${corta(anotaciones[0]?.titulo.fecha ?? fecha)} RADICACION: ${1_000_000 + r.entero(9_000_000)} CON: CERTIFICADO`,
       ) +
       p(`CODIGO CATASTRAL: ${m.catastral}`) +
       p("ESTADO DEL FOLIO: <b>ACTIVO</b>") +
@@ -206,6 +242,10 @@ function certificado(m: Modelo): Pieza {
       filas.map((f) => f.html).join("") +
       p(`<b>NRO TOTAL DE ANOTACIONES: *${anotaciones.length}*</b>`) +
       p("SALVEDADES: (Información Anterior o Corregida)") +
+      p(
+        `<b>USUARIO: Muestra TURNO: 2026-${100_000 + r.entero(800_000)} FECHA: ${corta(fecha)}</b><br>EXPEDIDO EN: BOGOTA`,
+      ) +
+      firma("El Registrador", "Firma mecánica") +
       p(
         "FIN DE ESTE DOCUMENTO. El interesado debe comunicar cualquier falla o error en el registro de los documentos.",
       ),
@@ -346,20 +386,31 @@ function predial(m: Modelo): Pieza {
   return {
     html:
       `<h2>${oficina}</h2>${titulo(encabezado)}` +
+      `<div class="seccion">A. IDENTIFICACIÓN DEL PREDIO</div>` +
       tabla([
         ["Recibo de pago No.", m.numeros.predial],
-        ["Fecha de pago", corta(m.fechas.predial, "/")],
         ["Año gravable", "2026"],
         ["Código catastral", m.catastral],
         ["Matrícula inmobiliaria", m.matricula],
         ["Dirección del predio", direccionCorta(m)],
+      ]) +
+      `<div class="seccion">B. DATOS DEL CONTRIBUYENTE</div>` +
+      tabla([
         ["Propietario", titular],
         ["Identificación", identificacion],
-        ["Avalúo catastral", pesos(m.avaluo)],
-        ["Tarifa", "6,5 por mil"],
-        ["Total pagado", pesos(pagado)],
+        ["Dirección de notificación", direccionCorta(m)],
       ]) +
-      p("PAGADO"),
+      `<div class="seccion">C. LIQUIDACIÓN</div>` +
+      tabla([
+        ["Avalúo catastral", pesos(m.avaluo)],
+        ["Destino hacendario", "61 RESIDENCIAL URBANO"],
+        ["Tarifa", "6,5 por mil"],
+        ["Impuesto a cargo", pesos(pagado)],
+        ["Descuento por pronto pago", "$0"],
+        ["Total pagado", pesos(pagado)],
+        ["Fecha de pago", corta(m.fechas.predial, "/")],
+      ]) +
+      `<div>${barras(m.numeros.predial)}${sello(["PAGADO", "CAJA 03", "BANCO MUESTRA"], "#7a1f6b", "encima")}</div>`,
     verdad: verdad("predial", encabezado, m.fechas.predial, [
       [
         "inmueble",
@@ -395,7 +446,8 @@ function municipal(m: Modelo): Pieza {
         `Se certifica que el predio con matrícula inmobiliaria ${m.matricula} y código catastral ${m.catastral}, ubicado en la ${direccionLarga(m)}, a nombre de ${titular}, con ${m.vendedores[0] ? doc(m.vendedores[0]) : ""}, está a paz y salvo por impuesto predial y valorización.`,
       ) +
       p(`Expedido el ${larga(m.fechas.otra)}. Válido hasta el ${larga(vence)}, para trámites notariales.`) +
-      firma("Tesorero", oficina),
+      firma("Tesorero", oficina) +
+      sello(["TESORERÍA", "MUNICIPAL"], "#1d3f8f", "redondo"),
     verdad: verdad("paz-y-salvo-municipal", encabezado, m.fechas.otra, [
       [
         "inmueble",
@@ -426,7 +478,8 @@ function administracion(m: Modelo): Pieza {
         `La administración certifica que el inmueble ubicado en la ${direccionLarga(m)} está a paz y salvo por expensas comunes ordinarias y extraordinarias hasta el ${larga(hasta)}.`,
       ) +
       p(`Se expide el ${larga(m.fechas.otra)}.`) +
-      firma("Administración", m.conjunto),
+      firma("Administración", m.conjunto) +
+      sello([m.conjunto, "ADMINISTRACIÓN"], "#23607a"),
     verdad: verdad("paz-y-salvo-administracion", encabezado, m.fechas.otra, [
       ["inmueble", "i1", { direccion: direccionLarga(m), administracion_paz_y_salvo: hasta }],
     ]),
@@ -478,7 +531,8 @@ function poder(m: Modelo): Pieza {
       ) +
       firma(a.de.nombre, "Poderdante") +
       firma(a.es.nombre, "Acepto, apoderado") +
-      p(`DILIGENCIA DE RECONOCIMIENTO. Poder especial autenticado en la ${notaria} el ${larga(a.fecha)}.`),
+      `<div class="diligencia">${p(`<b>DILIGENCIA DE RECONOCIMIENTO DE FIRMA Y CONTENIDO.</b> Poder especial autenticado en la ${notaria} el ${larga(a.fecha)}.`)}<u class="huella"></u>${rubrica(notaria)}</div>` +
+      sello(["NOTARÍA", "DILIGENCIA"], "#8a1c1c", "redondo"),
     verdad: verdad("poder", encabezado, a.fecha, [
       [
         "persona",
@@ -660,9 +714,13 @@ function redam(m: Modelo, q: Parte): Pieza {
   return {
     html:
       titulo(encabezado) +
-      p(`Fecha de la consulta: ${corta(m.fechas.otra, "/")}`) +
-      p(`Persona consultada: ${q.nombre}, ${doc(q)}`) +
-      p("Resultado: no se encuentra inscrito."),
+      p("<b>CERTIFICA QUE</b>, una vez consultada la base de datos de deudores alimentarios morosos REDAM:") +
+      p(`${q.nombre}, con ${doc(q)}, NO se encuentra inscrito como deudor alimentario moroso.`) +
+      p(
+        "Esta certificación es válida siempre que el tipo y el número del documento de identificación coincidan con los aquí registrados.",
+      ) +
+      p(`Se expide en Bogotá el ${corta(m.fechas.otra, "/")} 10:${10 + m.r.entero(49)} AM`) +
+      p(`Código de verificación: ${cifras(m.r, 10)}`),
     verdad: verdad("consulta-redam", encabezado, m.fechas.otra, [
       ["persona", "p1", { ...quien(q), redam_consulta: m.fechas.otra }],
     ]),
