@@ -3,7 +3,7 @@ familia: Englobe, desenglobe y loteo
 sinonimos: [copropietarios, comuneros, proindiviso, partición, repartir un inmueble]
 codigo: "0110" # Resolución SNR 0826 de 2018: 01100000. El registro la liquida sin cuantía (Resolución SNR RES-2026-001726-6, art. 10, lit. n)
 valor: negocio.valor_acto
-tarifa: { regla: cuantia, nota: "Sin cuantía si es vivienda de interés social de una persona natural, en un predio legalizado (art. 36, lit. h)" }
+tarifa: transferencia
 orden: 59 # después de la división material de donde salen los lotes que se reparten
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
 # Repartir declara lo que ya era de cada uno, no enajena (Código Civil, art. 1401): no se pide el REDAM.

@@ -214,6 +214,11 @@ export class Contexto {
     return this.#valor(campo, def.si_falta === null ? [] : [def.si_falta]);
   }
 
+  /** Como `leer`, pero aquí "no consta" tampoco sirve. */
+  exigir(entidad: string, campo: string): unknown {
+    return this.leer(entidad, campo) ?? this.#falta(entidad, campo);
+  }
+
   /** Un certificado que no permitió calcularlo deja la duda: ni vale como "no hay" ni lo suple otra fuente. */
   #calculable(entidad: string, campo: string): boolean {
     return [...this.tiposDe(entidad)].some((t) => this.catalogo.documentos[t]?.calcula.includes(campo));

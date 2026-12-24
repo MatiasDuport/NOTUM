@@ -76,6 +76,7 @@ titulo.acreedor: { nombre: Acreedor, tipo: persona, multiple: true } # lo calcul
 titulo.deudor: { nombre: Deudor, tipo: persona, multiple: true } # quien constituyó la hipoteca; puede no ser el dueño actual
 titulo.credito_vivienda: { nombre: La hipoteca garantizaba un crédito de vivienda, tipo: booleano } # si lo era, cancelarla es un acto sin cuantía (Ley 546 de 1999, art. 23)
 titulo.cuantia: { nombre: Cuantía, tipo: dinero, si_falta: null } # sin límite de cuantía, el certificado no la trae: consta que no hay
+titulo.hipoteca_liquidada: { nombre: Monto sobre el que se cobraron los derechos notariales al constituir la hipoteca, tipo: dinero } # solo para la tarifa, si el título no trae cuantía: Decreto 1069 de 2015, art. 2.2.6.13.2.6.4
 
 negocio.vendedores: { nombre: Vendedores, tipo: persona, multiple: true, pide: "todas las personas que venden en este negocio, no en uno anterior: el ref de cada una, aunque una sola frase las llame «el vendedor»" }
 negocio.compradores: { nombre: Compradores, tipo: persona, multiple: true, pide: "todas las personas que compran en este negocio, no en uno anterior: el ref de cada una, aunque una sola frase las llame «el comprador»" }
@@ -105,7 +106,6 @@ negocio.deudor: { nombre: Personas que deben la obligación garantizada, tipo: p
 negocio.hipoteca_clase: { nombre: Clase de hipoteca, tipo: texto, opciones: [De cuantía determinada, Abierta con límite de cuantía, Abierta sin límite de cuantía] } # Resolución SNR RES-2026-001726-6, art. 9, par. 1
 negocio.hipoteca_valor: { nombre: "Valor de la hipoteca: lo que se debe, el límite o, si no lo tiene, el cupo o crédito aprobado", tipo: dinero } # Decreto 1069 de 2015, arts. 2.2.6.13.2.6.1 y 2.2.6.13.2.6.2
 negocio.hipoteca_destino: { nombre: "Para qué es el crédito que garantiza la hipoteca, según la tarifa notarial", tipo: texto, opciones: ["Comprar vivienda de interés social subsidiable, con una entidad financiera", "Comprar vivienda de interés social no subsidiable, con una entidad financiera", "Comprar vivienda de interés social, con otro acreedor", "Comprar otra vivienda, con una entidad financiera", "El saldo del precio, que financia quien vende en esta escritura", Otro fin] } # solo para la tarifa: Decreto 1069 de 2015, arts. 2.2.6.13.2.7.2 a 2.2.6.13.2.7.4 y 2.2.6.13.2.10.1
-negocio.hipoteca_liquidada: { nombre: Monto sobre el que se cobraron los derechos notariales al constituir la hipoteca, tipo: dinero } # solo para la tarifa, si el título no trae cuantía: Decreto 1069 de 2015, art. 2.2.6.13.2.6.4
 negocio.hipoteca_presunto: { nombre: Importe que las partes presumen para la obligación principal, tipo: dinero } # Código Civil, art. 2455
 negocio.hipotecantes: { nombre: Quienes hipotecan, tipo: persona, multiple: true } # cuando el certificado no basta para saberlo
 negocio.hipoteca_inicial: { nombre: Escritura de la hipoteca inicial, tipo: titulo }
@@ -267,6 +267,7 @@ persona.defuncion_registro: { nombre: "Registro civil de defunción: indicativo 
 negocio.calidad_adquirente: { nombre: En qué calidad adquiere, tipo: texto, opciones: [Como locataria del contrato, "Como cesionaria de la opción, aceptada por la entidad"] } # Decreto 2555 de 2010, art. 2.28.1.2.1
 negocio.contrato_leasing: { nombre: Número y fecha del contrato de leasing, tipo: texto }
 negocio.leasing_familiar: { nombre: El leasing es para la vivienda de la familia, tipo: booleano } # Decreto 2555 de 2010, arts. 2.28.1.1.2 y 2.28.1.1.3
+negocio.leasing_escritura: { nombre: El contrato de leasing consta en escritura pública, tipo: booleano } # solo para la tarifa: Resolución SNR RES-2026-000964-6, arts. 22 y 23
 negocio.contrato_fiducia: { nombre: Número y fecha del contrato de fiducia, tipo: texto }
 negocio.patrimonio_autonomo: { nombre: Nombre del patrimonio autónomo, tipo: texto }
 negocio.beneficiarios: { nombre: Beneficiarios o fideicomisarios, tipo: persona, multiple: true }
@@ -276,6 +277,7 @@ negocio.duracion_fiducia: { nombre: Duración de la fiducia, tipo: texto }
 negocio.remuneracion: { nombre: Remuneración de la fiduciaria, tipo: texto } # Código de Comercio, art. 1237
 negocio.causa_restitucion: { nombre: Motivo de la restitución, tipo: texto } # Código de Comercio, art. 1240
 negocio.fiducia_clase: { nombre: Clase de fiducia, tipo: texto, opciones: [En garantía de obligaciones, De administración o de otra clase] } # Decreto 2555 de 2010, arts. 2.5.5.7.1 a 2.5.5.7.3
+negocio.fiducia_garantizado: { nombre: Monto de la obligación que garantiza la fiducia, tipo: dinero } # solo para la tarifa: Resolución SNR RES-2026-000964-6, art. 20
 negocio.garantia_obligaciones: { nombre: "Obligaciones que garantiza la fiducia: quién debe, a quién, cuánto y según qué documento", tipo: texto }
 negocio.fideicomiso_nit: { nombre: "NIT de los fideicomisos de la fiduciaria, distinto del propio; en una cesión, el de la que recibe", tipo: documento } # Estatuto Tributario, art. 102, num. 5
 negocio.adicion_prevista: { nombre: El contrato de fiducia permite que se le agreguen bienes y se cumplen sus condiciones, tipo: booleano }
