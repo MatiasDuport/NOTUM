@@ -6,7 +6,7 @@ PENDIENTES
 - bloquea: Falta: lugar de nacimiento (ALBA RINCÓN MUESTRA).
 - bloquea: Falta: fecha de nacimiento (ALBA RINCÓN MUESTRA).
 - bloquea: Falta: edad en años cumplidos (ALBA RINCÓN MUESTRA).
-- bloquea: Falta: nacionalidad (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: nacionalidad, en femenino: colombiana, española (ALBA RINCÓN MUESTRA).
 - bloquea: Falta: personas con quienes el testador ha contraído matrimonio, o que no lo ha contraído.
 - bloquea: Falta: hijos del testador, de cada matrimonio y fuera de él, y si viven, o que no tiene.
 - bloquea: Falta: disposiciones del testador: herederos, legados, albacea y demás.
@@ -39,7 +39,7 @@ Comparece **BRUNO SALAS EJEMPLO**, mayor de edad, de estado civil [PENDIENTE: Es
 
 **TESTAMENTO ABIERTO**
 
-PRIMERA. **DATOS PERSONALES:** **ALBA RINCÓN MUESTRA** declara que nació en [PENDIENTE: Lugar de nacimiento] el [PENDIENTE: Fecha de nacimiento], que tiene [PENDIENTE: Edad en años cumplidos] años, que es de nacionalidad [PENDIENTE: Nacionalidad] y que está domiciliado(a) en [PENDIENTE: Domicilio]. LA PARTE TESTADORA se halla en su entero juicio y otorga este testamento abierto.
+PRIMERA. **DATOS PERSONALES:** **ALBA RINCÓN MUESTRA** declara que nació en [PENDIENTE: Lugar de nacimiento] el [PENDIENTE: Fecha de nacimiento], que tiene [PENDIENTE: Edad en años cumplidos] años, que es de nacionalidad [PENDIENTE: Nacionalidad, en femenino: colombiana, española] y que está domiciliado(a) en [PENDIENTE: Domicilio]. LA PARTE TESTADORA se halla en su entero juicio y otorga este testamento abierto.
 
 SEGUNDA. **MATRIMONIOS E HIJOS:** LA PARTE TESTADORA declara lo siguiente sobre sus matrimonios:
 

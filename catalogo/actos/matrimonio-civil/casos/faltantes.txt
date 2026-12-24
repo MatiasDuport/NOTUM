@@ -1,6 +1,6 @@
 PENDIENTES
-- bloquea: Falta: nacionalidad (ALBA RINCÓN MUESTRA).
-- bloquea: Falta: nacionalidad (BRUNO SALAS EJEMPLO).
+- bloquea: Falta: nacionalidad, en femenino: colombiana, española (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: nacionalidad, en femenino: colombiana, española (BRUNO SALAS EJEMPLO).
 - bloquea: Falta: tiene, de otra pareja, hijos menores de edad o mayores con discapacidad a su cargo (ALBA RINCÓN MUESTRA).
 - bloquea: Falta: tiene, de otra pareja, hijos menores de edad o mayores con discapacidad a su cargo (BRUNO SALAS EJEMPLO).
 - bloquea: Falta: fechas en que se fijó y se desfijó el edicto del matrimonio.
@@ -35,7 +35,7 @@ Comparece **BRUNO SALAS EJEMPLO**, mayor de edad, de estado civil soltero(a), co
 
 **MATRIMONIO CIVIL**
 
-PRIMERA. **CONTRAYENTES:** **ALBA RINCÓN MUESTRA** es de nacionalidad [PENDIENTE: Nacionalidad]. **BRUNO SALAS EJEMPLO** es de nacionalidad [PENDIENTE: Nacionalidad]. Quienes contraen matrimonio se hallan en su entero y cabal juicio.
+PRIMERA. **CONTRAYENTES:** **ALBA RINCÓN MUESTRA** es de nacionalidad [PENDIENTE: Nacionalidad, en femenino: colombiana, española]. **BRUNO SALAS EJEMPLO** es de nacionalidad [PENDIENTE: Nacionalidad, en femenino: colombiana, española]. Quienes contraen matrimonio se hallan en su entero y cabal juicio.
 
 SEGUNDA. **REGISTRO DE NACIMIENTO:** **ALBA RINCÓN MUESTRA** nació el [PENDIENTE: Fecha de nacimiento] en [PENDIENTE: Lugar de nacimiento]; **BRUNO SALAS EJEMPLO** nació el [PENDIENTE: Fecha de nacimiento] en [PENDIENTE: Lugar de nacimiento]. Así consta en las copias de los registros civiles de nacimiento que se protocolizan.
 

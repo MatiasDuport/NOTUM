@@ -80,7 +80,17 @@ test("aparecen todos los tipos de documento, los diseños de cédula y lo poco f
   const tipos = new Set(piezas.map((p) => p.verdad.tipo));
   // Sin muestra no se mide su lectura: siguen en modo asistido hasta que el generador los produzca.
   const sinMuestra = Object.keys(catalogo.documentos).filter((t) => !tipos.has(t));
-  expect(sinMuestra.sort()).toEqual(["acta-asamblea", "licencia-urbanistica", "planos"]);
+  expect(sinMuestra.sort()).toEqual([
+    "acta-asamblea",
+    "acuerdo-conyuges",
+    "concepto-defensor",
+    "edicto",
+    "inventario-hijos",
+    "inventario-particion",
+    "licencia-urbanistica",
+    "planos",
+    "solicitud-notarial",
+  ]);
   const automaticos = Object.values(catalogo.fiabilidad).flatMap((f) => f.automatica);
   expect(automaticos.filter((t) => sinMuestra.includes(t))).toEqual([]);
   expect([...tipos].filter((t) => !(t in catalogo.documentos))).toEqual(["otro"]);
