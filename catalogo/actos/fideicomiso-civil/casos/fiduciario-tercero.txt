@@ -2,7 +2,7 @@ PENDIENTES
 - bloquea: Si la propiedad pasa a otra persona como fiduciaria, el acto lleva cuantía y esta minuta aún no lo cubre.
 - advierte: Si la condición es que alguien muera antes de una fecha y esa persona sigue viva al llegar, la condición falla y la propiedad no pasa al fideicomisario. Confirma que quien constituye lo sabe.
 - advierte: La condición que tarde más de treinta años en cumplirse se tiene por fallida, salvo que dependa de la muerte de quien constituye. Verifícala.
-- advierte: Si el fideicomiso es gratuito y el inmueble vale más de 50 salarios mínimos mensuales, el notario debe decidir si exige insinuación.
+- advierte: Si el fideicomiso es gratuito y el inmueble vale más de 50 salarios mínimos mensuales, lo prudente es insinuarlo. La ley lo pide en las donaciones fideicomisarias, y la Corte Suprema no ha definido si aplica cuando quien constituye conserva la propiedad: decide el notario.
 
 MINUTA
 

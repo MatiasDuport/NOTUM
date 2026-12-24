@@ -44,7 +44,8 @@ requisitos:
     - &predial-ano { id: predial-de-otro-ano, mensaje: El predial cargado no es de este año. Verifica que el inmueble esté al día, cada: inmueble, si: ["inmueble.documentos contains 'predial'", "not inmueble.documentos contains 'paz-y-salvo-municipal'", inmueble.predial_vigencia != anio], efecto: advierte, fuente: "Ley 1430 de 2010, art. 60 (2026-12-23)" }
     - &municipal { id: municipal-vencido, mensaje: El paz y salvo municipal está vencido, cada: inmueble, si: ["inmueble.documentos contains 'paz-y-salvo-municipal'", inmueble.municipal_vence < hoy], efecto: advierte, fuente: "Decreto 960 de 1970, art. 44 (2026-12-23)" }
     - { id: precio-menor-que-avaluo, mensaje: El precio es menor que el avalúo catastral, cada: inmueble, si: ["inmueble.documentos contains 'predial'", "inmueble.predial_avaluo | mayor_que: negocio.precio"], efecto: advierte, fuente: "Estatuto Tributario, art. 90 (Ley 2010 de 2019, art. 61) (2026-12-23)" }
-    - { documento: consulta-redam, cada: transferente, si: "persona.tipo == 'natural'", inicial: true, efecto: constancia, clausula: constancia-redam, fuente: "Ley 2097 de 2021, art. 6, num. 3 (2026-12-23)" }
+    - { documento: consulta-redam, mensaje: "Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla", cada: transferente, si: "persona.tipo == 'natural'", inicial: true, efecto: constancia, clausula: constancia-redam, fuente: "Ley 2097 de 2021, art. 6, num. 3 (2026-12-23)" }
+    - { id: redam-vencido, mensaje: "La consulta del REDAM tiene más de tres meses. Pide una nueva", cada: transferente, si: ["persona.documentos contains 'consulta-redam'", "hoy | despues_de: persona.redam_consulta, 0, 3"], efecto: bloquea, fuente: "Ley 2097 de 2021, art. 4 (2026-12-24)" }
     - { documento: paz-y-salvo-administracion, variante: propiedad-horizontal, efecto: constancia, clausula: constancia-administracion, fuente: "Ley 675 de 2001, art. 29 (2026-12-23)" }
   decision-social: # lo que decide una sociedad en su junta o asamblea; el acto lleva el papel `sociedad`
     - { id: no-es-sociedad, mensaje: Es una persona natural y aquí va una sociedad. Cámbiala, cada: sociedad, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: "Código de Comercio, arts. 98 y 158 (2026-12-23)" }
@@ -88,7 +89,8 @@ requisitos:
     - { id: excepcion-unidad-agricola, mensaje: "Verifica que la licencia de subdivisión autorice expresamente la excepción a la Unidad Agrícola Familiar", cada: inmueble, si: [inmueble.rural, "negocio.licencia_clase | dice: 'subdivisi'", "negocio.unidad_agricola != 'Todos igualan o superan la Unidad Agrícola Familiar'", "negocio.unidad_agricola != 'Ninguna de las anteriores'"], efecto: advierte, fuente: "Decreto 1077 de 2015, art. 2.2.6.1.1.6; Ley 160 de 1994, art. 45 (2026-12-23)" }
     - { id: baldio-adjudicado, mensaje: "Si el predio viene de un baldío adjudicado, protocoliza la autorización de la autoridad de tierras para dividirlo: sin ella el registrador puede negar la inscripción", cada: inmueble, si: inmueble.rural, efecto: advierte, fuente: "Ley 160 de 1994, art. 72 (2026-12-23)" }
   cesion-publica: # urbanizar o parcelar cediendo áreas al municipio
-    # La ley no llama enajenación a esta cesión. Se trata como tal, por prudencia, porque el municipio queda como dueño.
+    # La ley no la llama enajenación, pero transfiere el dominio: el folio se abre a nombre del municipio (Decreto 1077
+    # de 2015, art. 2.2.6.1.4.6). Por prudencia se exigen los requisitos de transferir.
     - { documento: autorizacion-embargo, mensaje: "El inmueble está embargado. Esta minuta trata la cesión al municipio como una enajenación y pide la autorización del juez o del acreedor", cada: inmueble, si: inmueble.embargo, efecto: bloquea, fuente: "Código Civil, art. 1521, num. 3; Decreto 1077 de 2015, art. 2.2.6.1.4.6 (2026-12-23)" }
     - { id: cesion-con-vivienda-familiar, mensaje: "El inmueble está afectado a vivienda familiar o tiene patrimonio de familia. Esta minuta trata la cesión al municipio como una enajenación y no cubre los consentimientos: cancélalos antes", cada: inmueble, si: "inmueble.afectacion_vivienda or inmueble.patrimonio_familia", efecto: bloquea, fuente: "Ley 258 de 1996, art. 3; Ley 70 de 1931, art. 23; Decreto 1077 de 2015, art. 2.2.6.1.4.6 (2026-12-23)" }
     - { documento: [predial, paz-y-salvo-municipal], mensaje: "Falta el impuesto predial o el paz y salvo municipal. Esta minuta trata la cesión al municipio como una transferencia y pide que el inmueble esté al día", cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1430 de 2010, art. 60; Decreto 1069 de 2015, art. 2.2.6.1.2.1.14 (2026-12-23)" }
@@ -97,17 +99,19 @@ requisitos:
     - { documento: [predial, paz-y-salvo-municipal], cada: inmueble, inicial: true, efecto: bloquea, clausula: comprobantes-fiscales, fuente: "Ley 1430 de 2010, art. 60 (2026-12-23)" }
     - { id: predial-de-otro-ano, mensaje: El predial cargado no es de este año. Verifica que el inmueble esté al día, cada: inmueble, si: ["inmueble.documentos contains 'predial'", "not inmueble.documentos contains 'paz-y-salvo-municipal'", inmueble.predial_vigencia != anio], efecto: advierte, fuente: "Ley 1430 de 2010, art. 60 (2026-12-23)" }
     - { id: municipal-vencido, mensaje: El paz y salvo municipal está vencido, cada: inmueble, si: ["inmueble.documentos contains 'paz-y-salvo-municipal'", inmueble.municipal_vence < hoy], efecto: advierte, fuente: "Decreto 960 de 1970, art. 44 (2026-12-23)" }
-    - { id: valor-menor-que-avaluo, mensaje: "El valor del acto es menor que el avalúo catastral, y el registro liquida sobre el mayor", cada: inmueble, si: ["inmueble.documentos contains 'predial'", "inmueble.predial_avaluo | mayor_que: negocio.valor_acto"], efecto: advierte, fuente: "Resolución SNR RES-2026-001726-6, art. 6 (2026-12-23)" }
-    - &redam { documento: consulta-redam, cada: transferente, si: "persona.tipo == 'natural'", inicial: true, efecto: constancia, clausula: constancia-redam, fuente: "Ley 2097 de 2021, art. 6, num. 3 (2026-12-23)" }
+    - { id: valor-menor-que-avaluo, mensaje: "El valor del acto es menor que el avalúo catastral, y el registro liquida sobre el mayor", cada: inmueble, si: ["inmueble.documentos contains 'predial'", "inmueble.predial_avaluo | mayor_que: negocio.valor_acto"], efecto: advierte, fuente: "Resolución SNR RES-2026-001726-6, arts. 1 y 6 (2026-12-23)" }
+    - &redam { documento: consulta-redam, mensaje: "Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla", cada: transferente, si: "persona.tipo == 'natural'", inicial: true, efecto: constancia, clausula: constancia-redam, fuente: "Ley 2097 de 2021, art. 6, num. 3 (2026-12-23)" }
+    - &redam-vencido { id: redam-vencido, mensaje: "La consulta del REDAM tiene más de tres meses. Pide una nueva", cada: transferente, si: ["persona.documentos contains 'consulta-redam'", "hoy | despues_de: persona.redam_consulta, 0, 3"], efecto: bloquea, fuente: "Ley 2097 de 2021, art. 4 (2026-12-24)" }
     - &administracion { documento: paz-y-salvo-administracion, variante: propiedad-horizontal, efecto: constancia, clausula: constancia-administracion, fuente: "Ley 675 de 2001, art. 29 (2026-12-23)" }
   enajenacion-sin-avaluo: # se transfiere solo una parte: su precio no se compara con el avalúo de todo el inmueble
-    [*predial, *predial-ano, *municipal, *redam, *administracion]
+    [*predial, *predial-ano, *municipal, *redam, *redam-vencido, *administracion]
   enajenacion-sin-precio: # se transfiere por un valor estimado, no por un precio
     - *predial
     - *predial-ano
     - *municipal
     - { id: valor-menor-que-avaluo, mensaje: El valor es menor que el avalúo catastral, cada: inmueble, si: ["inmueble.documentos contains 'predial'", "inmueble.predial_avaluo | mayor_que: negocio.valor_transferencia"], efecto: advierte, fuente: "Decreto 960 de 1970, art. 34; Resolución SNR RES-2026-001726-6 de 2026, art. 1 (2026-12-23)" }
     - *redam
+    - *redam-vencido
     - *administracion
   dominio: # transferir el dominio pleno; lo que se compra queda o no afectado a vivienda familiar
     - { id: usufructo-vigente, mensaje: "El inmueble tiene usufructo inscrito y esta minuta no cubre transferir solo la nuda propiedad: cancélalo antes", cada: inmueble, si: inmueble.usufructo, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 33 (2026-12-23)" }

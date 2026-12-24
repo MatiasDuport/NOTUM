@@ -4,6 +4,7 @@ PENDIENTES
 - advierte: No votaron a favor todos los socios. Verifica que se alcanzó la mayoría que exigen la ley y los estatutos para reformarlos (TALLERES FICTICIOS S.A.S.).
 - bloquea: Los socios pasan de una S.A.S. a otra clase de sociedad, o al revés, y eso exige el voto de todos (TALLERES FICTICIOS S.A.S.).
 - advierte: Si hay bienes en especie que avaluar o acciones que emitir, verifica las autorizaciones que también deben insertarse.
+- advierte: Si alguna es S.A.S. y otra no, la ley exige el voto de todos los socios de la que cambia de clase. No hay doctrina que diga si también obliga a la que conserva la suya: confírmalo con el notario.
 
 MINUTA
 

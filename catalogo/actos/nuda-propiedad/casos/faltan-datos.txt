@@ -3,7 +3,7 @@ PENDIENTES
 - bloquea: Falta: quienes tienen el usufructo (300-1924592).
 - bloquea: Falta: certificado de tradición y libertad (300-1924592).
 - bloquea: Falta: impuesto predial o Paz y salvo municipal (300-1924592).
-- constancia: Falta: consulta REDAM.
+- constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla.
 - advierte: TOMÁS GALVIS ZÁRATE tiene documento de identidad y no interviene en la minuta.
 
 MINUTA

@@ -30,7 +30,7 @@ const apiKey = process.env.ANTHROPIC_API_KEY ?? "";
 if (!values.simulado && !apiKey)
   throw new Error("Falta ANTHROPIC_API_KEY en el archivo .env (o usa --simulado para probar sin Claude).");
 
-type Resultado = Medida & { semilla: number; casos: string[]; costo: number; ms: number; llamadas: number };
+type Resultado = Medida & { semilla: number; casos: string[]; costo: number; ms: number; usos: Uso[] };
 const catalogo = cargarCatalogo();
 let gastado = 0;
 
@@ -80,7 +80,7 @@ async function medir(semilla: number): Promise<Resultado> {
       casos: e.casos,
       costo: usos.reduce((s, u) => s + u.costo, 0),
       ms: Date.now() - inicio,
-      llamadas: usos.length,
+      usos,
     };
   } finally {
     await Promise.all(entregados.map((x) => x.abierto.cerrar()));
@@ -162,6 +162,41 @@ const resumen = {
       0.9,
     ),
   },
+  llamadas: Object.fromEntries(
+    Object.entries(
+      Object.groupBy(
+        hechos.flatMap((h) => h.usos),
+        (u) => u.operacion,
+      ),
+    ).map(([op, us = []]) => [
+      op,
+      {
+        total: us.length,
+        fallidas: us.filter((u) => u.resultado !== "bien").map((u) => u.resultado),
+        costo: us.reduce((s, u) => s + u.costo, 0),
+        entrada: cuantil(
+          us.map((u) => u.entrada),
+          0.5,
+        ),
+        salida: cuantil(
+          us.map((u) => u.salida),
+          0.5,
+        ),
+        salidaP90: cuantil(
+          us.map((u) => u.salida),
+          0.9,
+        ),
+        segundos: cuantil(
+          us.map((u) => u.ms / 1000),
+          0.5,
+        ),
+        segundosP90: cuantil(
+          us.map((u) => u.ms / 1000),
+          0.9,
+        ),
+      },
+    ]),
+  ),
   porRespaldo: contar(
     hechos.flatMap((h) => h.aceptados.flatMap((a) => a.tipos.map((t) => ({ ...a, t })))),
     (a) => `${a.respaldo} · ${a.t}`,
@@ -181,6 +216,16 @@ const resumen = {
   ),
   // Ningún dato es real: los expedientes son ficticios.
   errores: hechos.flatMap((h) => h.errores.map((e) => ({ semilla: h.semilla, ...e }))),
+  equivocadas: lecturas
+    .filter((l) => l.malas)
+    .map(({ tipo, entrada, campo, lecturas: n, malas, era }) => ({
+      tipo,
+      entrada,
+      campo,
+      de: n,
+      malas,
+      era,
+    })),
   dudas: contar(
     hechos.flatMap((h) => h.dudas),
     (d) => d.campo,

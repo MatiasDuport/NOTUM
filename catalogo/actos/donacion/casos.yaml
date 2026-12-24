@@ -9,7 +9,7 @@ simple:
     negocio:
       valor_transferencia: "400000000"
       donacion_condicionada: "false"
-      salario_minimo: "1750000" # de ejemplo
+      salario_minimo: "1750905" # Decreto 159 de 2026
       donante_en_circulo: "true"
       prueba_valor: "avalúo comercial elaborado por Carla Ejemplo Ficticia, avaluadora, el 1 de diciembre de 2026"
       prueba_subsistencia: "certificación de ingresos y bienes suscrita por contador público el 1 de diciembre de 2026"
@@ -43,7 +43,7 @@ sin-insinuacion:
     persona:cc-51234568: { estado_civil: soltero, domicilio: CALI }
     persona:cc-51234570: { estado_civil: casado, domicilio: CALI, conyuge: "persona:cc-51234571" }
     persona:cc-51234571: { estado_civil: casado, domicilio: CALI, conyuge: "persona:cc-51234570" }
-    negocio: { valor_transferencia: "50000000", donacion_condicionada: "false", salario_minimo: "1750000", vivienda_familiar: Queda afectado }
+    negocio: { valor_transferencia: "50000000", donacion_condicionada: "false", salario_minimo: "1750905", vivienda_familiar: Queda afectado }
   papeles: { donacion: { adquirente: ["persona:cc-51234570", "persona:cc-51234571"] } }
 faltan-documentos: { actos: [donacion], expediente: 36, sin: [promesa-compraventa, certificado-tradicion, predial, paz-y-salvo-municipal] }
 # Requiere insinuación y quien dona tiene su domicilio en otro círculo.
@@ -54,7 +54,7 @@ insinuacion-en-otro-circulo:
   datos:
     persona:cc-28553605: { estado_civil: soltero, domicilio: PASTO }
     persona:cc-42177389: *recibe
-    negocio: { valor_transferencia: "400000000", donacion_condicionada: "false", salario_minimo: "1750000", donante_en_circulo: "false", prueba_valor: "avalúo comercial elaborado por Carla Ejemplo Ficticia, avaluadora, el 1 de diciembre de 2026", prueba_subsistencia: "certificación de ingresos y bienes suscrita por contador público el 1 de diciembre de 2026" }
+    negocio: { valor_transferencia: "400000000", donacion_condicionada: "false", salario_minimo: "1750905", donante_en_circulo: "false", prueba_valor: "avalúo comercial elaborado por Carla Ejemplo Ficticia, avaluadora, el 1 de diciembre de 2026", prueba_subsistencia: "certificación de ingresos y bienes suscrita por contador público el 1 de diciembre de 2026" }
   papeles: { donacion: { adquirente: ["persona:cc-42177389"] } }
 # Además, el valor declarado es menor que el avalúo catastral.
 con-reserva-de-usufructo:
@@ -64,5 +64,5 @@ con-reserva-de-usufructo:
   datos:
     persona:cc-28553605: *dona
     persona:cc-42177389: *recibe
-    negocio: { valor_transferencia: "80000000", donacion_condicionada: "true", salario_minimo: "1750000" }
+    negocio: { valor_transferencia: "80000000", donacion_condicionada: "true", salario_minimo: "1750905" }
   papeles: { donacion: { adquirente: ["persona:cc-42177389"] } }

@@ -90,6 +90,9 @@ test("despues_de compara días con años de por medio, y no opina de una fecha q
     "true",
     "false",
   ]);
+  const mes = (fecha: string) =>
+    liquid.parseAndRenderSync("{{ f | despues_de: '2026-11-15', 0, 3 }}", { f: fecha });
+  expect([mes("2027-02-15"), mes("2027-02-16")]).toEqual(["false", "true"]);
   // Dos años cumplidos: la fecha de hace dos años exactos ya no es posterior.
   expect([pasa("2024-12-23", -2), pasa("2024-12-24", -2)]).toEqual(["false", "true"]);
 });

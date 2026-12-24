@@ -6,6 +6,7 @@ PENDIENTES
 - advierte: No votaron a favor todos los socios. Verifica que se alcanzó la mayoría que exigen la ley y los estatutos para reformarlos (CICLAS DEL VALLE FICTICIA S.A.S.).
 - bloquea: Los socios pasan de una S.A.S. a otra clase de sociedad, o al revés, y eso exige el voto de todos (CICLAS DEL VALLE FICTICIA S.A.S.).
 - advierte: Los socios de la escindida participan en la beneficiaria en la misma proporción, salvo que todos los presentes en la asamblea o junta aprueben otra. Verifica el acta.
+- advierte: Si alguna es S.A.S. y otra no, la ley exige el voto de todos los socios de la que cambia de clase. No hay doctrina que diga si también obliga a la que conserva la suya: confírmalo con el notario.
 
 MINUTA
 

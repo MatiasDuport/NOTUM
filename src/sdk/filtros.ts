@@ -68,7 +68,7 @@ const CLASES: Record<string, string> = {
   pa: "pasaporte número",
   nit: "NIT",
 };
-/** Los números de identificación van solo en cifras. */
+/** Solo en cifras, por costumbre: el art. 19 del Decreto 960 de 1970 no los exceptúa. Por confirmar con el notario. */
 export function documento(valor: string): string {
   const [clase = "", n = ""] = valor.split("-");
   if (clase === "nit") return `NIT ${cifras(n)}-${digitoNit(n)}`;
@@ -144,11 +144,12 @@ export function registrarFiltros(liquid: Liquid, falta: (v: unknown) => boolean)
   // Un texto que falta no "no dice" algo: se pregunta.
   liquid.registerFilter("no_dice", (v: unknown, x: string) => !falta(v) && Boolean(v) && !dice(v, x));
   liquid.registerFilter("mayor_que", (v: unknown, otro: unknown) => Number(v) > Number(otro));
-  // ¿La fecha es posterior a la otra más tantos años? AAAA-MM-DD se compara como texto.
-  liquid.registerFilter("despues_de", (v: unknown, otra: unknown, anios = 0) => {
+  // ¿La fecha es posterior a la otra más tantos años y meses? AAAA-MM-DD se compara como texto.
+  liquid.registerFilter("despues_de", (v: unknown, otra: unknown, anios = 0, meses = 0) => {
     if (falta(v) || falta(otra) || !v || !otra) return false;
-    const [anio = "", ...resto] = String(otra).split("-");
-    return String(v) > [Number(anio) + anios, ...resto].join("-");
+    const [anio, mes, dia] = String(otra).split("-");
+    const total = (Number(anio) + anios) * 12 + Number(mes) - 1 + meses;
+    return String(v) > `${Math.floor(total / 12)}-${String((total % 12) + 1).padStart(2, "0")}-${dia}`;
   });
   liquid.registerFilter(
     "menos_de_la_mitad_de",

@@ -23,3 +23,4 @@ clausulas:
   - hijos-otra-pareja
   - { usar: union-sociedad, si: negocio.sociedad_patrimonial }
   - union-anexos
+  - union-registro

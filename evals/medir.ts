@@ -32,6 +32,9 @@ export type Lectura = {
   ilegibles: number;
   /** Cuántas veces se repitió el mismo valor equivocado. */
   repetido: number;
+  /** Lo que se leyó mal o no se leyó, para saber qué corregir. */
+  malas?: string[];
+  era?: string;
 };
 export type Medida = {
   errores: Error[];
@@ -246,6 +249,9 @@ function porLectura(leido: Caso, entregados: Entregado[], catalogo: Catalogo): L
           mal: malas.length,
           ilegibles: vistas.filter((v) => v === ILEGIBLE).length,
           repetido: Math.max(0, ...malas.map((m) => malas.filter((o) => o === m).length)),
+          ...(malas.length || vistas.includes(ILEGIBLE)
+            ? { malas: vistas.filter((v) => v !== forma(era.valor)), era: forma(era.valor) }
+            : {}),
         });
       }
     }

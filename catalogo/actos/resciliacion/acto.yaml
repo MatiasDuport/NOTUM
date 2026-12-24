@@ -15,6 +15,8 @@ requisitos:
   - { documento: [predial, paz-y-salvo-municipal], cada: inmueble, inicial: true, efecto: bloquea, clausula: comprobantes-fiscales, fuente: "Ley 1430 de 2010, art. 60 (2026-12-23)" }
   - { documento: paz-y-salvo-administracion, variante: propiedad-horizontal, efecto: constancia, clausula: constancia-administracion, fuente: "Ley 675 de 2001, art. 29 (2026-12-23)" }
   - { id: usufructo-vigente, mensaje: "El inmueble tiene usufructo inscrito, y quien lo tiene no pierde su derecho por la resciliación", cada: inmueble, si: inmueble.usufructo, efecto: advierte, fuente: "Código Civil, art. 1602 (2026-12-23)" }
+  - { id: resciliar-retencion, mensaje: "La ley no dice si la resciliación causa retención en la fuente. Si se retuvo en la compraventa, verifica con el notario si procede descontarla", si: papeles.contrato.size > 0, efecto: advierte, fuente: "Decreto 1625 de 2016, art. 1.2.4.8; Estatuto Tributario, art. 398 (2026-12-24)" }
+  - { id: resciliar-redam, mensaje: "La ley pide la consulta del REDAM para enajenar y no aclara si incluye la resciliación. El notario decide si la pide a quien devuelve el inmueble", si: papeles.contrato.size > 0, efecto: advierte, fuente: "Ley 2097 de 2021, art. 6, num. 3 (2026-12-24)" }
 papeles:
   inmueble: { etiqueta: Inmueble que se devuelve, tipo: inmueble, origen: [certificado-tradicion] }
   contrato: { etiqueta: Compraventa que se deja sin efecto, tipo: titulo, origen: [inmueble.titulo_adquisicion] }

@@ -1,6 +1,6 @@
 PENDIENTES
-- constancia: Falta: consulta REDAM (ALBA RINCÓN MUESTRA).
-- constancia: Falta: consulta REDAM (BRUNO RINCÓN MUESTRA).
+- constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla (ALBA RINCÓN MUESTRA).
+- constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla (BRUNO RINCÓN MUESTRA).
 
 MINUTA
 
@@ -62,9 +62,9 @@ NOVENA. **ACEPTACIÓN:** LA PARTE DONATARIA acepta la donación, y LA PARTE DONA
 
 **COMPROBANTES FISCALES:** Sobre el inmueble con matrícula 370-555111 se protocolizan estos comprobantes fiscales: impuesto predial, documento número 555001, pagado el dos (2) de marzo de dos mil veintiséis (2026) ante SECRETARÍA DE HACIENDA, a nombre de ALBA RINCÓN MUESTRA, vigencia 2026, avalúo catastral CUARENTA Y CINCO MILLONES DE PESOS ($45.000.000) MONEDA CORRIENTE.
 
-**REGISTRO DE DEUDORES ALIMENTARIOS MOROSOS:** No se aportó la consulta del Registro de Deudores Alimentarios Morosos de **ALBA RINCÓN MUESTRA**.
+**REGISTRO DE DEUDORES ALIMENTARIOS MOROSOS:** No fue posible verificar el Registro de Deudores Alimentarios Morosos respecto de **ALBA RINCÓN MUESTRA**, de lo cual se deja constancia.
 
-**REGISTRO DE DEUDORES ALIMENTARIOS MOROSOS:** No se aportó la consulta del Registro de Deudores Alimentarios Morosos de **BRUNO RINCÓN MUESTRA**.
+**REGISTRO DE DEUDORES ALIMENTARIOS MOROSOS:** No fue posible verificar el Registro de Deudores Alimentarios Morosos respecto de **BRUNO RINCÓN MUESTRA**, de lo cual se deja constancia.
 
 **OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
 
