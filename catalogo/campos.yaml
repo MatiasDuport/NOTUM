@@ -139,3 +139,14 @@ inmueble.administracion_paz_y_salvo: { nombre: Fecha hasta la que cubre el paz y
 
 inmueble.autorizacion_embargo: { nombre: Autorización para vender con embargo, tipo: texto, pide: "despacho que autoriza la venta y fecha de la autorización" } # autorización para vender con embargo: despacho y fecha
 persona.redam_consulta: { nombre: Fecha de la consulta REDAM, tipo: fecha, pide: "fecha en que se hizo la consulta; nunca su resultado" } # solo la fecha; su resultado no se extrae
+
+# Sociedades: Código de Comercio, Ley 222 de 1995. Los escribe una persona
+negocio.socios: { nombre: Socios que constituyen la sociedad, tipo: persona, multiple: true }
+negocio.sociedad_tipo: { nombre: "Clase de sociedad que resulta (una S.A.S. se hace en documento privado, no aquí)", tipo: texto, opciones: [sociedad de responsabilidad limitada, sociedad anónima, sociedad en comandita simple, sociedad en comandita por acciones, sociedad colectiva] } # Código de Comercio, art. 110; Ley 1258 de 2008, arts. 5 y 31
+negocio.sociedad_nombre: { nombre: "Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)", tipo: texto } # Código de Comercio, arts. 303, 324, 357 y 373
+negocio.sociedad_domicilio: { nombre: Domicilio principal de la sociedad que resulta, tipo: texto }
+negocio.capital: { nombre: "Capital social; en una sociedad por acciones, el suscrito", tipo: dinero }
+negocio.estatutos: { nombre: Estatutos completos, tipo: literal } # se insertan tal cual
+negocio.transfiere_inmuebles: { nombre: Con este acto se transfieren inmuebles o derechos sobre ellos, tipo: booleano } # Código de Comercio, arts. 111 y 178; Ley 222 de 1995, art. 9
+persona.nacionalidad: { nombre: "Nacionalidad, en femenino: colombiana, española", tipo: texto } # de un socio persona natural (Código de Comercio, art. 110, num. 1)
+persona.origen_legal: { nombre: "Ley, decreto, escritura o documento que le dio existencia", tipo: texto } # de un socio persona jurídica (Código de Comercio, art. 110, num. 1)

@@ -1,0 +1,5 @@
+---
+titulo: SOCIOS
+fuente: "Código de Comercio, art. 110, num. 1 (2026-12-23)"
+---
+Constituyen la sociedad: {% for persona in papeles.socio %}{% unless forloop.first %}; {% endunless %}**{{ persona.nombre | mayusculas }}**, {% if persona.tipo == 'juridica' %}persona jurídica creada por {{ persona.origen_legal }}{% else %}de nacionalidad {{ persona.nacionalidad }}{% endif %}, {{ persona.numero | documento }}, con domicilio en {{ persona.domicilio }}{% endfor %}.
