@@ -165,3 +165,6 @@ persona.cuotas_cesion: { nombre: Número de cuotas que cede o recibe en esta ces
 negocio.cuotas_libres: { nombre: "Las cuotas que se ceden están libres de embargos, prendas y demás gravámenes", tipo: booleano } # Código de Comercio, art. 361
 negocio.cesion_preferencia: { nombre: Derecho de los demás socios a comprar primero, tipo: texto, opciones: [Se les ofrecieron las cuotas y ninguno las quiso, Quienes reciben las cuotas son los socios que aceptaron la oferta, Los estatutos no dan ese derecho, Falta ofrecerles las cuotas] } # Código de Comercio, arts. 363 y 367
 negocio.capital_distribucion: { nombre: Capital después de este acto y cómo queda repartido, tipo: literal } # se inserta tal cual
+negocio.balance_listo: { nombre: "Está el balance o los estados financieros que sirven de base, certificados y aprobados", tipo: booleano } # Código de Comercio, arts. 170 y 177; Ley 222 de 1995, art. 4
+negocio.balance_fecha: { nombre: Fecha de corte del balance o de los estados financieros, tipo: fecha }
+negocio.transformacion_votos: { nombre: Cómo se aprobó la transformación, tipo: texto, opciones: [por unanimidad, por mayoría] } # Código de Comercio, art. 168; Ley 1258 de 2008, art. 31

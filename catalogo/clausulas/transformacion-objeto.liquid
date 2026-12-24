@@ -1,0 +1,5 @@
+---
+titulo: TRANSFORMACIÓN
+fuente: "Código de Comercio, arts. 167, 169 y 171 (2026-12-23)"
+---
+{% for persona in papeles.sociedad %}**{{ persona.nombre | mayusculas }}**, {{ persona.naturaleza }}, se transforma en {{ negocio.sociedad_tipo }}{% endfor %} y se denominará **{{ negocio.sociedad_nombre | mayusculas }}**, con domicilio principal en {{ negocio.sociedad_domicilio }}. La transformación no disuelve la sociedad ni interrumpe su existencia: conserva sus actividades y su patrimonio. Tampoco cambia la responsabilidad de los socios por las obligaciones que la sociedad contrajo antes de la inscripción de esta escritura.

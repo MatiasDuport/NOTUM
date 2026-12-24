@@ -1,0 +1,23 @@
+nombre: Transformación de sociedad
+familia: Sociedades
+sinonimos: [cambio de tipo de sociedad, pasar a limitada, pasar a anónima]
+valor: negocio.aumento_capital
+orden: 53
+incluye: [decision-social, cambio-capital]
+requisitos:
+  - { id: misma-clase, mensaje: La sociedad ya es de la clase que escogiste. Corrige la clase o usa una reforma, cada: sociedad, si: "persona.conocido.naturaleza | dice: negocio.sociedad_tipo", efecto: bloquea, fuente: "Código de Comercio, art. 167 (2026-12-23)" }
+  - { id: sin-balance, mensaje: "Falta el balance que sirve de base para el capital, aprobado por los socios y autorizado por contador público", si: negocio.balance_listo == false, efecto: bloquea, fuente: "Código de Comercio, art. 170 (2026-12-23)" }
+  - { id: sas-sin-unanimidad, mensaje: Una S.A.S. solo se transforma por decisión unánime de todos sus accionistas, cada: sociedad, si: ["persona.conocido.naturaleza | dice: 'simplificada'", "negocio.transformacion_votos == 'por mayoría'"], efecto: bloquea, fuente: "Ley 1258 de 2008, art. 31 (2026-12-23)" }
+  - { id: mayor-responsabilidad, mensaje: "La transformación en sociedad colectiva hace responsables a los socios por todas las deudas sociales. Si antes no lo eran, necesita la aprobación de todos", si: ["negocio.sociedad_tipo == 'sociedad colectiva'", "negocio.transformacion_votos == 'por mayoría'"], efecto: bloquea, fuente: "Código de Comercio, arts. 168 y 294 (2026-12-23)" }
+  - { id: retiro, mensaje: "Hubo socios que no votaron a favor. Si la transformación les impone más responsabilidad o desmejora sus derechos, los ausentes y disidentes pueden retirarse", si: "negocio.transformacion_votos == 'por mayoría'", efecto: advierte, fuente: "Ley 222 de 1995, arts. 12 y 13 (2026-12-23)" }
+  - { id: requisitos-clase-nueva, mensaje: "Verifica que se cumple el número de socios de la nueva clase: entre dos y veinticinco en la limitada; cinco o más accionistas en la anónima y en la comandita por acciones", si: negocio.conocido.sociedad_tipo, efecto: advierte, fuente: "Código de Comercio, arts. 98, 171, 343, 356 y 374 (2026-12-23)" }
+papeles:
+  sociedad: { etiqueta: Sociedad que se transforma, tipo: persona, origen: [negocio.sociedad] }
+clausulas:
+  - { usar: sociedad-existencia, cada: sociedad }
+  - { usar: sociedad-decision, cada: sociedad }
+  - transformacion-objeto
+  - transformacion-balance
+  - { usar: reforma-capital, cada: sociedad, si: "negocio.capital_reforma != 'No cambia'" }
+  - sociedad-estatutos
+  - { usar: sociedad-registro, cada: sociedad }
