@@ -1,7 +1,6 @@
 # Tipos de minuta que se muestran como "aún no disponible". Al crear actos/<acto>/acto.yaml se quita de aquí.
 
 venta-vis: { nombre: Compraventa de vivienda de interés social o prioritario, familia: Compraventas, sinonimos: [VIS, VIP] }
-venta-retroventa: { nombre: Compraventa con pacto de retroventa, familia: Compraventas }
 venta-posesion: { nombre: Venta de posesión o de mejoras, familia: Compraventas }
 venta-parcial: { nombre: Venta parcial de un inmueble, familia: Compraventas, sinonimos: [segregación] }
 sustitucion-patrimonio: { nombre: Sustitución de patrimonio de familia, familia: Vivienda familiar y patrimonio de familia, motivo: "Lleva dos inmuebles con papeles distintos, el que se libera y el que queda protegido, y NOTUM todavía no puede separarlos ni poner un código registral a cada uno (Decreto 19 de 2012, arts. 84 a 88)" }

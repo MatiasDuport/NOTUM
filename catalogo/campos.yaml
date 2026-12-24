@@ -322,3 +322,7 @@ negocio.subdivision_acto: { nombre: "Ese acto: número, fecha y autoridad", tipo
 negocio.suelo: { nombre: Clase de suelo, tipo: texto, opciones: [Urbano, De expansión urbana, Rural] }
 negocio.unidad_agricola: { nombre: La división frente a la unidad agrícola familiar, tipo: texto, opciones: [Ninguna de las partes queda por debajo de ella, La parte que se vende se destina a un fin principal distinto a la explotación agrícola, Otro caso] } # Ley 160 de 1994, arts. 44 y 45
 negocio.parte_destino: { nombre: Destino que tendrá la parte que se vende, tipo: texto } # Ley 160 de 1994, art. 45, lit. b
+
+# Pacto de retroventa
+negocio.retroventa_valor: { nombre: Lo que se debe devolver para recobrar el inmueble, tipo: dinero } # Código Civil, art. 1939
+negocio.retroventa_meses: { nombre: "Plazo para recobrar el inmueble, en meses", tipo: entero } # Código Civil, art. 1943: no más de cuatro años

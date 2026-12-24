@@ -1,0 +1,6 @@
+# Cada caso arma un expediente (evals/casos.ts); sus pendientes y su minuta esperados están en casos/<nombre>.txt.
+simple: { actos: [venta-retroventa], expediente: 36, datos: { negocio: { retroventa_valor: "389000000", retroventa_meses: "24" } } }
+con-apoderado: { actos: [venta-retroventa], expediente: 47, datos: { venta-retroventa.transferente: { poder_vivienda_familiar: "true", sociedad_conyugal: La sociedad está disuelta y liquidada }, negocio: { retroventa_valor: "330000000", retroventa_meses: "6" } } }
+faltan-documentos: { actos: [venta-retroventa], expediente: 36, sin: [certificado-tradicion, predial, paz-y-salvo-municipal] }
+plazo-de-mas-de-cuatro-anos: { actos: [venta-retroventa], expediente: 36, datos: { negocio: { retroventa_valor: "389000000", retroventa_meses: "60" } } }
+con-patrimonio-de-familia: { actos: [venta-retroventa], expediente: 49, datos: { negocio: { retroventa_valor: "300000000", retroventa_meses: "24" } } }
