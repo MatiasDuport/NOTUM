@@ -3,7 +3,7 @@ PENDIENTES
 - bloquea: Falta: huella que imprime (ALBA RINCÓN MUESTRA).
 - bloquea: Se necesitan cinco testigos.
 - bloquea: Quien otorga el testamento no puede ser su testigo (ALBA RINCÓN MUESTRA).
-- advierte: Verifica que ningún testigo esté inhabilitado: menores de edad, extranjeros sin domicilio en Colombia, quienes no entienden el idioma del testador, su confesor, parientes cercanos, cónyuge o empleados del testador o del notario, herederos o legatarios, ni parientes entre sí. Dos deben vivir en este municipio y uno debe saber leer y escribir.
+- advierte: Verifica que ningún testigo esté inhabilitado: menores de edad, extranjeros sin domicilio en Colombia, quienes no entienden el idioma del testador, su confesor, parientes cercanos, cónyuge o empleados del testador o del notario, herederos o legatarios, ni parientes entre sí. Dos deben vivir en este municipio y dos deben saber leer y escribir.
 - bloquea: La edad no corresponde a la fecha de nacimiento (ALBA RINCÓN MUESTRA).
 - bloquea: El testamento cerrado de quien no puede leer o firmar, o con un testigo así, tiene reglas propias y esta minuta no las cubre (ALBA RINCÓN MUESTRA).
 - advierte: Esta minuta supone que el testador declara de viva voz. Si no puede entender o ser entendido así, debe escribir de su letra sobre la cubierta y la minuta no lo cubre.

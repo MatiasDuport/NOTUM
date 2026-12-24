@@ -9,6 +9,7 @@ requisitos:
   - { id: apellido-no-casada, mensaje: "La ley da esta opción a la persona casada, y no figura así. Para otro cambio usa «Cambio de nombre»", cada: inscrito, si: persona.estado_civil != 'casado', efecto: bloquea, fuente: *decreto }
   - { id: apellido-igual, mensaje: El nombre nuevo es igual al que ya tiene, cada: inscrito, si: persona.nombre == negocio.nombre_nuevo, efecto: bloquea, fuente: *decreto }
   - { id: apellido-ya-adoptado, mensaje: "La ley lo permite a la mujer casada que ya había adoptado el apellido del marido o a quien la ley se lo había puesto. Verifica que sea el caso; si no, usa «Cambio de nombre»", si: papeles.inscrito.size > 0, efecto: advierte, fuente: *decreto }
+  - { id: apellido-notaria, mensaje: "Si el registro de nacimiento está en una notaría del lugar donde reside, la escritura debe otorgarse en esa misma notaría. Verifícalo", si: papeles.inscrito.size > 0, efecto: advierte, fuente: "Decreto 999 de 1988, art. 7 (Decreto 1555 de 1989, art. 1) (2026-12-24)" }
 papeles:
   inscrito: { etiqueta: Parte que cambia su nombre, tipo: persona, origen: [negocio.inscrito] }
 clausulas:
