@@ -7,7 +7,6 @@ PENDIENTES
 - bloquea: Falta: quien constituye tiene acreedores que pueden verse afectados.
 - bloquea: Falta: periódico en que se publicó el edicto.
 - bloquea: Falta: cónyuge o compañero(a) permanente (CÉSAR FORERO ARDILA).
-- bloquea: El avalúo catastral pasa de 250 salarios mínimos mensuales y no se puede constituir.
 - bloquea: El inmueble ya tiene patrimonio de familia (50N-2492743).
 - bloquea: Quien constituye ya tiene vigente otro patrimonio de familia.
 - bloquea: Un acreedor se opuso y no dio su consentimiento. El notario lo deja en un acta y termina el trámite.

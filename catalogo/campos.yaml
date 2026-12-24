@@ -163,7 +163,6 @@ negocio.extincion_causa: { nombre: Causa de la extinción, tipo: texto, opciones
 negocio.extincion_acreedores: { nombre: Acreedores con garantía real, tipo: texto, opciones: [No hay, Todos aceptaron por escrito la extinción, Falta la aceptación de alguno] } # Ley 675 de 2001, art. 9, num. 2
 # Patrimonio de familia voluntario: Decreto 1069 de 2015, arts. 2.2.6.9.1 a 2.2.6.9.6
 negocio.patrimonio_beneficiarios: { nombre: "Beneficiarios: nombre, documento, domicilio, estado civil y parentesco con quien constituye", tipo: literal }
-negocio.patrimonio_dentro_tope: { nombre: El avalúo catastral no pasa de 250 salarios mínimos mensuales, tipo: booleano }
 negocio.patrimonio_otro: { nombre: Quien constituye tiene vigente otro patrimonio de familia, tipo: booleano }
 negocio.patrimonio_acreedores: { nombre: Quien constituye tiene acreedores que pueden verse afectados, tipo: booleano }
 negocio.edicto_fijado: { nombre: Fecha en que se fijó el edicto, tipo: fecha }
@@ -311,7 +310,7 @@ negocio.completa_dominio: { nombre: "Con esta compra, quien compra queda dueño 
 # Transferencias que no son venta
 negocio.valor_transferencia: { nombre: Valor que las partes le dan a lo que se transfiere, tipo: dinero } # Decreto 960 de 1970, art. 34; en la donación, el comercial
 negocio.donacion_condicionada: { nombre: "La donación tiene plazo, condición, carga o reserva de usufructo, o abarca todos los bienes de quien dona o una cuota de ellos", tipo: booleano } # Código Civil, arts. 1460 a 1465
-negocio.salario_minimo: { nombre: Salario mínimo mensual vigente, tipo: dinero } # cambia cada año; Código Civil, art. 1458: la donación de más de 50 requiere insinuación
+negocio.salario_minimo: { nombre: Salario mínimo mensual vigente, tipo: dinero } # cambia cada año; Código Civil, art. 1458: la donación de más de 50 requiere insinuación; Ley 70 de 1931, art. 4: el patrimonio de familia no pasa de 250
 negocio.donante_en_circulo: { nombre: "El domicilio de quien dona, o el asiento principal de sus negocios si tiene varios, está en el círculo de esta notaría", tipo: booleano } # Decreto 1712 de 1989, art. 2
 negocio.prueba_valor: { nombre: "Prueba del valor comercial: documento, quién lo hizo y fecha", tipo: texto } # Decreto 1712 de 1989, art. 3
 negocio.prueba_subsistencia: { nombre: Prueba de que quien dona conserva lo necesario para vivir, tipo: texto } # Decreto 1712 de 1989, art. 3

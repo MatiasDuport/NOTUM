@@ -8,7 +8,7 @@ PENDIENTES
 - bloquea: Falta: periódico en que se publicó el edicto.
 - bloquea: Falta: fecha de la publicación del edicto.
 - bloquea: Falta: resultado del edicto.
-- bloquea: Falta: el avalúo catastral no pasa de 250 salarios mínimos mensuales.
+- bloquea: Falta: salario mínimo mensual vigente.
 - bloquea: Falta: quien constituye tiene vigente otro patrimonio de familia.
 - bloquea: Falta: impuesto predial (300-3174379).
 - advierte: Verifica los beneficiarios. Se admite a la pareja, con o sin hijos menores; a un menor de edad, o a dos o más que sean parientes de quien constituye hasta el segundo grado de consanguinidad.
