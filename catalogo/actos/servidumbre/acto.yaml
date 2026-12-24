@@ -1,6 +1,6 @@
 nombre: Constitución de servidumbre
 familia: Usufructo, fideicomiso civil y servidumbres
-sinonimos: [servidumbre de tránsito, servidumbre de acueducto, servidumbre de luz, servidumbre de aire, servidumbre de energía eléctrica, gasoducto, oleoducto, paso, predio sirviente, predio dominante]
+sinonimos: [servidumbre de tránsito, servidumbre de acueducto, servidumbre de luz, servidumbre de aire, servidumbre de energía eléctrica, paso, predio sirviente, predio dominante]
 # Sin código en el encabezado: cada folio lleva el suyo, activa o pasiva, según la clase. Los dice la cláusula de registro.
 valor: negocio.valor_acto # Resolución SNR RES-2026-001726-6, art. 1, par. 7
 orden: 44

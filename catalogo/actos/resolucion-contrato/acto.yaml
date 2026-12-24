@@ -1,7 +1,7 @@
 nombre: Resolución de compraventa
 familia: "Aclaración, resciliación y ratificación"
-sinonimos: [resolución de contrato, condición resolutoria cumplida, pacto comisorio, no pagó el precio]
-codigo: "0154" # Resolución SNR 0826 de 2018: 01530000
+sinonimos: [resolución de contrato, condición resolutoria cumplida, no pagó el precio]
+codigo: "0154"
 valor: negocio.resciliacion_precio # Resolución SNR RES-2026-001726-6, art. 11, par.
 orden: 51
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
@@ -13,6 +13,7 @@ requisitos:
   - { id: resolucion-prueba, mensaje: "Compara la condición que transcribe la minuta con la escritura de la compraventa y verifica que lo ocurrido sea justo lo que ella prevé", si: papeles.contrato.size > 0, efecto: advierte, fuente: "Código Civil, arts. 1536, 1541 y 1544 (2026-12-24)" }
   - { id: usufructo-vigente, mensaje: "El inmueble tiene usufructo inscrito. Verifica si quien lo tiene debe comparecer: la resolución solo lo afecta si la condición constaba en el título inscrito", cada: inmueble, si: inmueble.usufructo, efecto: advierte, fuente: "Código Civil, art. 1548 (2026-12-24)" }
   - { id: resolver-redam, mensaje: "La ley pide la consulta del REDAM para enajenar y no aclara si incluye la resolución. El notario decide si la pide a quien devuelve el inmueble", si: papeles.contrato.size > 0, efecto: advierte, fuente: "Ley 2097 de 2021, art. 6, num. 3 (2026-12-24)" }
+  - { id: resolver-retencion, mensaje: "Si en la compraventa se practicó retención en la fuente, el agente retenedor puede descontarla de lo que declara en el periodo de la resolución. Verifica con el notario si se cumplen las condiciones", si: papeles.contrato.size > 0, efecto: advierte, fuente: "Decreto 1625 de 2016, art. 1.2.4.8; Estatuto Tributario, art. 398 (2026-12-24)" }
 papeles:
   inmueble: { etiqueta: Inmueble que se devuelve, tipo: inmueble, origen: [certificado-tradicion] }
   contrato: { etiqueta: Compraventa que se resuelve, tipo: titulo, origen: [inmueble.titulo_adquisicion] }

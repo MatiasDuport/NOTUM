@@ -11,6 +11,7 @@ PENDIENTES
 - advierte: Verifica en el certificado que ese título sea una compraventa. Si es donación, permuta, adjudicación u otro, esta minuta no sirve.
 - advierte: Compara la condición que transcribe la minuta con la escritura de la compraventa y verifica que lo ocurrido sea justo lo que ella prevé.
 - advierte: La ley pide la consulta del REDAM para enajenar y no aclara si incluye la resolución. El notario decide si la pide a quien devuelve el inmueble.
+- advierte: Si en la compraventa se practicó retención en la fuente, el agente retenedor puede descontarla de lo que declara en el periodo de la resolución. Verifica con el notario si se cumplen las condiciones.
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
 MINUTA

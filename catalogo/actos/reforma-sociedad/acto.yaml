@@ -1,6 +1,6 @@
 nombre: Reforma de sociedad
 familia: Sociedades
-sinonimos: [estatutos, aumento de capital, cambio de nombre, cambio de objeto, prórroga, economía mixta]
+sinonimos: [estatutos, aumento de capital, cambio de razón social, cambio de objeto, prórroga, economía mixta]
 valor: negocio.aumento_capital
 orden: 51
 admite: [aporte-sociedad]

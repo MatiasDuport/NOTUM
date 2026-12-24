@@ -1,6 +1,6 @@
 nombre: División o liquidación de la comunidad
 familia: Englobe, desenglobe y loteo
-sinonimos: [copropietarios, comuneros, proindiviso, partición, repartir un inmueble, adjudicación]
+sinonimos: [copropietarios, comuneros, proindiviso, partición, repartir un inmueble]
 codigo: "0110" # Resolución SNR 0826 de 2018: 01100000. El registro la liquida sin cuantía (Resolución SNR RES-2026-001726-6, art. 10, lit. n)
 valor: negocio.valor_acto
 orden: 59 # después de la división material de donde salen los lotes que se reparten

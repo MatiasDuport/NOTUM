@@ -1,6 +1,6 @@
 nombre: Adición o supresión del apellido del cónyuge
 familia: Familia y estado civil
-sinonimos: [partícula de, apellido del marido, apellido de casada, cambio de nombre]
+sinonimos: [partícula de, apellido del marido, apellido de casada]
 orden: 64
 admite: []
 requisitos:
