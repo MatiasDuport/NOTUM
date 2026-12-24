@@ -1,0 +1,228 @@
+// Procesa expedientes con respuesta conocida como si todo se aceptara sin preguntar, y cuenta los errores.
+
+import type { Catalogo } from "#sdk/catalogo.ts";
+import type { ClienteIA } from "#sdk/claude.ts";
+import { claveDe } from "#sdk/comprobar.ts";
+import { extractDocuments, LecturaImposible } from "#sdk/extractDocuments.ts";
+import { caso } from "#sdk/muestras.ts";
+import type { Abierto } from "#sdk/paginas.ts";
+import { porReleer, releer } from "#sdk/releer.ts";
+import { unirHechos } from "#sdk/unirHechos.ts";
+import { normalizar } from "#sdk/valores.ts";
+import type { Caso, Documento, Hecho } from "#shared/caso.ts";
+import { ILEGIBLE } from "#shared/caso.ts";
+import type { Entrada } from "./imprimir.ts";
+
+export type Entregado = { entrada: Entrada; abierto: Abierto; documentos: Documento[]; nitidez?: number };
+export type Error = {
+  campo: string;
+  respaldo: Hecho["respaldo"];
+  dice: string;
+  era: string;
+  entradas: string[];
+};
+/** Cómo salió cada dato leído, documento por documento. */
+export type Lectura = {
+  tipo: string;
+  entrada: Entrada;
+  nitidez?: number;
+  campo: string;
+  lecturas: number;
+  mal: number;
+  ilegibles: number;
+  /** Cuántas veces se repitió el mismo valor equivocado. */
+  repetido: number;
+};
+export type Medida = {
+  errores: Error[];
+  /** Datos que se preguntarían por no quedar claros. */
+  dudas: { entidad: string; campo: string }[];
+  /** Respaldo con que se aceptó cada dato, y en qué tipos de documento. */
+  aceptados: { respaldo: string; tipos: string[]; bien: boolean }[];
+  lecturas: Lectura[];
+  imposibles: number;
+};
+
+/** Lee y relee como lo hará la aplicación. */
+export async function procesar(
+  entregados: Entregado[],
+  catalogo: Catalogo,
+  ia: (e: Entregado) => ClienteIA,
+): Promise<{ caso: Caso; imposibles: number }> {
+  let imposibles = 0;
+  const leidos = await Promise.all(
+    entregados.map(async (e, i) => {
+      try {
+        const docs = await extractDocuments(e.abierto, catalogo, ia(e));
+        return docs.map((d, j) => [`a${i + 1}/${j + 1}`, d] as const);
+      } catch (error) {
+        if (!(error instanceof LecturaImposible)) throw error;
+        imposibles++;
+        return [];
+      }
+    }),
+  );
+  const resultado = caso(Object.fromEntries(leidos.flat()));
+  // Una relectura puede cambiar qué documentos se contradicen: se repasa una vez más, y cada uno tiene tope.
+  for (let vuelta = 0; vuelta < 2; vuelta++) {
+    const faltan = Object.entries(porReleer(resultado, catalogo));
+    if (!faltan.length) break;
+    await Promise.all(
+      faltan.map(async ([id, campos]) => {
+        const e = entregados[Number(id.slice(1, id.indexOf("/"))) - 1] as Entregado;
+        const doc = resultado.documentos[id] as Documento;
+        resultado.documentos[id] = await releer(e.abierto, doc, campos, catalogo, ia(e));
+      }),
+    );
+  }
+  return { caso: resultado, imposibles };
+}
+
+const IDENTIDAD = ["persona.numero", "inmueble.matricula", "titulo.numero", "titulo.fecha"];
+
+export function comparar(leido: Caso, entregados: Entregado[], catalogo: Catalogo): Medida {
+  const verdaderos = caso(
+    Object.fromEntries(
+      entregados.flatMap((e, i) =>
+        e.documentos.map((d, j) => [
+          `a${i + 1}/${j + 1}`,
+          {
+            ...d,
+            lecturas: { tipo: [d.tipo], fecha: Array(5).fill(d.fecha ?? null) },
+            entidades: d.entidades.map((x) => ({
+              ...x,
+              datos: x.datos.map((y) => ({ ...y, lecturas: Array(5).fill(y.valor) })),
+            })),
+          },
+        ]),
+      ),
+    ),
+  );
+  const hechos = unirHechos(leido, catalogo).filter((h) => !h.campo.startsWith("documento."));
+  const verdad = unirHechos(verdaderos, catalogo).filter((h) => !h.campo.startsWith("documento."));
+  const llave = (h: Hecho) => `${h.entidad} ${h.campo}`;
+  const segun = new Map(verdad.map((h) => [llave(h), h]));
+  const valor = (h: Hecho | undefined) => {
+    const def = h && catalogo.campos[h.campo];
+    return h && def
+      ? h.valores
+          .map((v) => claveDe({ ...def, multiple: false }, v))
+          .sort()
+          .join(" | ")
+      : "";
+  };
+  const sinIdentidad = new Set(
+    hechos
+      .filter((h) => IDENTIDAD.includes(h.campo) && (!h.respaldo || !h.valores.length))
+      .map((h) => h.entidad),
+  );
+  const seUsa = (h: Hecho) =>
+    h.respaldo !== null &&
+    !h.enConflicto &&
+    !sinIdentidad.has(h.entidad) &&
+    !h.valores.some((v) => sinIdentidad.has(v));
+
+  const entradaDe = (id: string) => entregados[Number(id.slice(1, id.indexOf("/"))) - 1]?.entrada ?? "";
+  const medida: Medida = { errores: [], dudas: [], aceptados: [], lecturas: [], imposibles: 0 };
+  const deduce = new Set(["persona.tipo", "persona.mayor_edad"]);
+  for (const h of hechos) {
+    if (deduce.has(h.campo)) continue;
+    if (!seUsa(h)) {
+      medida.dudas.push({ entidad: h.entidad, campo: h.campo });
+      continue;
+    }
+    const era = segun.get(llave(h));
+    const bien = era ? valor(h) === valor(era) : !h.valores.length;
+    medida.aceptados.push({
+      respaldo: String(h.respaldo),
+      tipos: [...new Set(h.documentos.map((id) => leido.documentos[id]?.tipo ?? ""))],
+      bien,
+    });
+    if (!bien)
+      medida.errores.push({
+        campo: h.campo,
+        respaldo: h.respaldo,
+        dice: `${h.entidad} ${valor(h)}`,
+        era: valor(era) || "no consta",
+        entradas: h.documentos.map(entradaDe),
+      });
+  }
+  // Lo que un documento dice y NOTUM ni lo tiene ni lo pregunta.
+  const tenidos = new Set(hechos.map(llave));
+  const preguntados = new Set(medida.dudas.map((d) => `${d.entidad.split(":")[0]} ${d.campo}`));
+  const calculados = new Set(Object.values(catalogo.documentos).flatMap((d) => d.calcula));
+  for (const h of verdad) {
+    if (deduce.has(h.campo) || !h.valores.length || tenidos.has(llave(h))) continue;
+    // Lo que el código no pudo calcular queda sin dato, y un dato que falta se pregunta.
+    if (calculados.has(h.campo) && catalogo.campos[h.campo]?.si_falta === undefined) {
+      medida.dudas.push({ entidad: h.entidad, campo: h.campo });
+      continue;
+    }
+    const clase = h.entidad.split(":")[0] as string;
+    const enDuda = [h.campo, ...IDENTIDAD].some((c) => preguntados.has(`${clase} ${c}`));
+    if (!enDuda)
+      medida.errores.push({
+        campo: h.campo,
+        respaldo: null,
+        dice: "omitido",
+        era: `${h.entidad} ${valor(h)}`,
+        entradas: h.documentos.map(entradaDe),
+      });
+  }
+  medida.lecturas = porLectura(leido, entregados, catalogo);
+  return medida;
+}
+
+/** Compara cada lectura con lo que dice de verdad ese documento. */
+function porLectura(leido: Caso, entregados: Entregado[], catalogo: Catalogo): Lectura[] {
+  const salida: Lectura[] = [];
+  for (const [id, doc] of Object.entries(leido.documentos)) {
+    const e = entregados[Number(id.slice(1, id.indexOf("/"))) - 1];
+    if (!e) continue;
+    const paginas = doc.paginas.map((p) => p.n).join();
+    const reales = e.documentos.filter(
+      (d) => d.tipo === doc.tipo && d.paginas.map((p) => p.n).join() === paginas,
+    );
+    const ident = (x: Documento["entidades"][number]) =>
+      ["numero", "matricula", "nombre"].map((c) => {
+        const campo = `${x.clase}.${c}`;
+        const def = catalogo.campos[campo];
+        const v = x.datos.find((d) => d.campo === campo)?.valor ?? null;
+        const n = def && v !== null ? normalizar(def.tipo, false, v) : null;
+        return def && n && n !== ILEGIBLE ? `${c} ${claveDe({ ...def, multiple: false }, n)}` : null;
+      });
+    const [real] = reales.length > 1 ? reales.filter((d) => d.entidades.some((x) => doc.entidades.some((y) => ident(x).some((i) => i && ident(y).includes(i))))) : reales; // biome-ignore format: una condición
+    if (!real) continue;
+    for (const x of doc.entidades) {
+      const suyos = ident(x);
+      const y =
+        [0, 1, 2]
+          .filter((i) => i < 2 || x.clase === "persona")
+          .map((i) => real.entidades.find((z) => z.clase === x.clase && suyos[i] && ident(z)[i] === suyos[i]))
+          .find(Boolean) ?? real.entidades.find((z) => z.clase === "negocio" && x.clase === "negocio");
+      if (!y) continue;
+      for (const d of x.datos) {
+        const def = catalogo.campos[d.campo];
+        const era = y.datos.find((z) => z.campo === d.campo);
+        if (!def || !d.lecturas || !era || ["persona", "inmueble", "titulo"].includes(def.tipo)) continue;
+        const forma = (v: string | null) => {
+          const n = normalizar(def.tipo, def.multiple, v);
+          return n === null || n === "" ? "" : n === ILEGIBLE ? n : claveDe(def, n);
+        };
+        const vistas = d.lecturas.map(forma);
+        const malas = vistas.filter((v) => v !== ILEGIBLE && v !== forma(era.valor));
+        salida.push({
+          tipo: doc.tipo,
+          entrada: e.entrada,
+          ...(e.nitidez === undefined ? {} : { nitidez: e.nitidez }),
+          campo: d.campo,
+          lecturas: vistas.length,
+          mal: malas.length,
+          ilegibles: vistas.filter((v) => v === ILEGIBLE).length,
+          repetido: Math.max(0, ...malas.map((m) => malas.filter((o) => o === m).length)),
+        });
+      }
+    }
+  }
+  return salida;
+}

@@ -11,6 +11,7 @@ const Campo = z.strictObject({
   identifica: z.boolean().default(false),
   manda: z.array(z.string()).default([]),
   si_falta: z.string().nullable().optional(),
+  pide: z.string().optional(),
 });
 
 const ancla = z.string().transform((fuente, ctx) => {
@@ -81,13 +82,16 @@ export function cargarCatalogo(carpeta = CARPETA): Catalogo {
   );
 
   if (campos && documentos && codigos && fiabilidad) {
-    const exige = (existe: boolean, texto: string) => existe || problemas.push(texto);
+    const exige = (existe: unknown, texto: string) => existe || problemas.push(texto);
     for (const [id, c] of Object.entries(campos))
       for (const d of c.manda)
         exige(d in documentos, `campos.yaml: ${id} nombra un documento que no existe: ${d}`);
     for (const [id, d] of Object.entries(documentos))
       for (const c of [...d.campos, ...d.calcula])
         exige(c in campos, `documentos.yaml: ${id} nombra un campo que no existe: ${c}`);
+    const leidos = new Set(Object.values(documentos).flatMap((d) => d.campos));
+    for (const [id, c] of Object.entries(campos))
+      if (leidos.has(id) || c.identifica) exige(c.pide, `campos.yaml: ${id} se lee y no dice qué se pide`);
     for (const [id, f] of Object.entries(fiabilidad)) {
       for (const d of f.automatica)
         exige(d in documentos, `fiabilidad.yaml: ${id} nombra un documento que no existe: ${d}`);

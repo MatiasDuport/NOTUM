@@ -1,0 +1,220 @@
+// pnpm eval [--desde 1000] [--cuantos 300] [--tope 20] [--simulado]: mide la lectura sobre expedientes
+// ficticios y guarda el resumen en evals/resultados/. Las semillas 0 a 49 son para ajustar.
+// --simulado recorre todo sin llamar a Claude: comprueba el programa, no la precisión.
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { parseArgs } from "node:util";
+import { cargarCatalogo } from "#sdk/catalogo.ts";
+import { type ClienteIA, crearClienteIA, MODELO, type Uso } from "#sdk/claude.ts";
+import { abrirArchivo, nitidez } from "#sdk/paginas.ts";
+import { expediente } from "./expediente.ts";
+import { abrirImprenta } from "./imprimir.ts";
+import { comparar, type Entregado, type Medida, procesar } from "./medir.ts";
+import { iaSimulada } from "./simulado.ts";
+
+const { values } = parseArgs({
+  options: {
+    desde: { type: "string", default: "1000" },
+    cuantos: { type: "string", default: "300" },
+    tope: { type: "string", default: "20" },
+    esfuerzo: { type: "string", default: "medium" },
+    simulado: { type: "boolean", default: false },
+  },
+});
+const [desde, cuantos, tope] = [Number(values.desde), Number(values.cuantos), Number(values.tope)];
+if (!Number.isInteger(desde) || desde < 0 || !Number.isInteger(cuantos) || cuantos < 1 || !(tope > 0))
+  throw new Error("--desde, --cuantos y --tope deben ser números positivos");
+if (values.esfuerzo !== "medium" && values.esfuerzo !== "high") throw new Error("--esfuerzo: medium o high");
+const esfuerzo = values.esfuerzo;
+const apiKey = process.env.ANTHROPIC_API_KEY ?? "";
+if (!values.simulado && !apiKey)
+  throw new Error("Falta ANTHROPIC_API_KEY en el archivo .env (o usa --simulado para probar sin Claude).");
+
+type Resultado = Medida & { semilla: number; casos: string[]; costo: number; ms: number; llamadas: number };
+const catalogo = cargarCatalogo();
+let gastado = 0;
+
+/** Reintenta lo pasajero; en la aplicación lo hace la cola. */
+function conReintentos(ia: ClienteIA): ClienteIA {
+  return {
+    async pedir(p) {
+      for (let intento = 0; ; intento++) {
+        try {
+          return await ia.pedir(p);
+        } catch (e) {
+          const { status, name } = e as { status?: number; name?: string };
+          const pasajero = status === 429 || (status ?? 0) >= 500 || /Connection/.test(name ?? "");
+          if (!pasajero || intento === 5) throw e;
+          await new Promise((r) => setTimeout(r, 2000 * 2 ** intento));
+        }
+      }
+    },
+  };
+}
+
+async function medir(semilla: number): Promise<Resultado> {
+  const e = expediente(semilla);
+  const entregados: Entregado[] = [];
+  const usos: Uso[] = [];
+  try {
+    for (const a of await imprenta.imprimir(e)) {
+      const archivo =
+        a.entrada === "foto"
+          ? ({ clase: "fotos", contenidos: a.contenidos } as const)
+          : ({ clase: "pdf", contenido: a.contenidos[0] as Buffer } as const);
+      try {
+        const abierto = await abrirArchivo(archivo);
+        const nitida =
+          a.entrada === "foto"
+            ? { nitidez: Math.min(...(await Promise.all(a.contenidos.map(nitidez)))) }
+            : {};
+        entregados.push({ entrada: a.entrada, abierto, documentos: a.documentos, ...nitida });
+        if (a.rechazo) throw new Error(`Semilla ${semilla}: se abrió un archivo con clave`);
+      } catch (error) {
+        if ((error as { motivo?: string }).motivo !== a.rechazo || !a.rechazo) throw error;
+      }
+    }
+    const real = conReintentos(
+      crearClienteIA({
+        apiKey,
+        esfuerzo,
+        autorizar: async () => {
+          if (gastado >= tope) throw new Error(`Se llegó al tope de US$${tope}`);
+        },
+        registrar: async (u) => {
+          usos.push(u);
+          gastado += u.costo;
+        },
+      }),
+    );
+    const inicio = Date.now();
+    const { caso, imposibles } = await procesar(entregados, catalogo, (x) =>
+      values.simulado ? iaSimulada(x.documentos) : real,
+    );
+    return {
+      ...comparar(caso, entregados, catalogo),
+      imposibles,
+      semilla,
+      casos: e.casos,
+      costo: usos.reduce((s, u) => s + u.costo, 0),
+      ms: Date.now() - inicio,
+      llamadas: usos.length,
+    };
+  } finally {
+    await Promise.all(entregados.map((x) => x.abierto.cerrar()));
+  }
+}
+
+const imprenta = await abrirImprenta();
+const pendientes = Array.from({ length: cuantos }, (_, i) => desde + i);
+const hechos: Resultado[] = [];
+const fallas: string[] = [];
+try {
+  await Promise.all(
+    Array.from({ length: imprenta.aLaVez }, async () => {
+      for (let s = pendientes.shift(); s !== undefined; s = pendientes.shift()) {
+        try {
+          hechos.push(await medir(s));
+        } catch (e) {
+          fallas.push(`${s}: ${(e as Error).message}`);
+          if (gastado >= tope) pendientes.length = 0;
+        }
+      }
+    }),
+  );
+} finally {
+  await imprenta.cerrar();
+}
+
+const cuantil = (xs: number[], q: number) =>
+  xs.toSorted((a, b) => a - b)[Math.floor(q * (xs.length - 1))] ?? 0;
+function contar<T>(xs: T[], llave: (x: T) => string, sumar: (x: T) => Record<string, number>) {
+  const salida: Record<string, Record<string, number>> = {};
+  for (const x of xs) {
+    const k = llave(x);
+    salida[k] ??= { total: 0 };
+    const cuenta = salida[k];
+    cuenta.total = (cuenta.total ?? 0) + 1;
+    for (const [c, n] of Object.entries(sumar(x))) cuenta[c] = (cuenta[c] ?? 0) + n;
+  }
+  return Object.fromEntries(Object.entries(salida).sort());
+}
+const lecturas = hechos.flatMap((h) => h.lecturas);
+const porLectura = (llave: (l: (typeof lecturas)[number]) => string) =>
+  contar(lecturas, llave, (l) => ({
+    lecturas: l.lecturas,
+    mal: l.mal,
+    ilegibles: l.ilegibles,
+    // Datos en que dos o más lecturas dieron el mismo valor equivocado.
+    errorRepetido: Number(l.repetido > 1),
+  }));
+const legibles = hechos.filter((h) => !h.casos.includes("campo-tapado"));
+const resumen = {
+  fecha: new Date().toISOString().slice(0, 10),
+  modelo: values.simulado ? "simulado" : MODELO,
+  esfuerzo,
+  semillas: [desde, desde + cuantos - 1],
+  expedientes: hechos.length,
+  fallas,
+  conErrorSinAviso: hechos.filter((h) => h.errores.length).length,
+  sinPreguntas: { de: legibles.length, son: legibles.filter((h) => !h.dudas.length).length },
+  archivosImposibles: hechos.reduce((s, h) => s + h.imposibles, 0),
+  costo: {
+    total: gastado,
+    mediana: cuantil(
+      hechos.map((h) => h.costo),
+      0.5,
+    ),
+    p90: cuantil(
+      hechos.map((h) => h.costo),
+      0.9,
+    ),
+  },
+  segundos: {
+    mediana: cuantil(
+      hechos.map((h) => h.ms / 1000),
+      0.5,
+    ),
+    p90: cuantil(
+      hechos.map((h) => h.ms / 1000),
+      0.9,
+    ),
+  },
+  porRespaldo: contar(
+    hechos.flatMap((h) => h.aceptados.flatMap((a) => a.tipos.map((t) => ({ ...a, t })))),
+    (a) => `${a.respaldo} · ${a.t}`,
+    (a) => ({ mal: Number(!a.bien) }),
+  ),
+  porEntrada: porLectura((l) => l.entrada),
+  porDocumento: porLectura((l) => `${l.tipo} · ${l.entrada}`),
+  porCampo: porLectura((l) => l.campo),
+  porNitidez: Object.fromEntries(
+    Object.entries(
+      contar(
+        lecturas.filter((l) => l.nitidez !== undefined),
+        (l) => (Math.floor((l.nitidez ?? 0) * 2) / 2).toFixed(1).padStart(5, "0"),
+        (l) => ({ lecturas: l.lecturas, mal: l.mal, ilegibles: l.ilegibles }),
+      ),
+    ),
+  ),
+  // Ningún dato es real: los expedientes son ficticios.
+  errores: hechos.flatMap((h) => h.errores.map((e) => ({ semilla: h.semilla, ...e }))),
+  dudas: contar(
+    hechos.flatMap((h) => h.dudas),
+    (d) => d.campo,
+    () => ({}),
+  ),
+};
+const carpeta = join(import.meta.dirname, "resultados");
+await mkdir(carpeta, { recursive: true });
+const nombre = `${resumen.fecha}-${values.simulado ? "simulado" : esfuerzo}-${desde}-${cuantos}.json`;
+await writeFile(join(carpeta, nombre), `${JSON.stringify(resumen, null, 1)}\n`);
+const { conErrorSinAviso, sinPreguntas, costo, segundos } = resumen;
+console.log(
+  `${hechos.length} expedientes: ${conErrorSinAviso} con algún error sin aviso, ${sinPreguntas.son} de ${sinPreguntas.de} sin preguntas.
+Costo US$${costo.total.toFixed(2)} (mediana ${costo.mediana.toFixed(3)}), ${segundos.mediana.toFixed(0)} s por expediente. Detalle: evals/resultados/${nombre}`,
+);
+if (fallas.length) {
+  console.error(`${fallas.length} sin terminar:\n${fallas.slice(0, 5).join("\n")}`);
+  process.exitCode = 1;
+}

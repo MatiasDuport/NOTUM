@@ -5,3 +5,4 @@ dist/
 *.log
 evals/muestras/
 .superpowers/
+evals/resultados/*-simulado-*

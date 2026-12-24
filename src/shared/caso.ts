@@ -44,6 +44,7 @@ export const Documento = z.strictObject({
     z.strictObject({
       n: z.int().positive(),
       texto: z.boolean(),
+      /** Qué ampliar: x1, y1, x2, y2, de 0 a 1 sobre la página. */
       recuadro: z.array(z.number()).length(4).optional(),
     }),
   ),
