@@ -202,6 +202,15 @@ negocio.nomenclatura_soporte: { nombre: "Certificado que trae la dirección nuev
 negocio.resciliacion_vendedores: { nombre: Quienes vendieron en la escritura que se deja sin efecto, tipo: persona, multiple: true }
 negocio.resciliacion_precio: { nombre: Precio de la compraventa que se deja sin efecto, tipo: dinero }
 negocio.resciliacion_restituciones: { nombre: Cómo se devuelven el precio y el inmueble, tipo: literal }
+negocio.condicion_estado: { nombre: "Condición resolutoria escrita en la compraventa: si se cumplió", tipo: texto, opciones: [Las dos partes reconocen que se cumplió, Una de las partes lo discute, La escritura no trae esa condición] } # Código Civil, arts. 1544 y 1546
+negocio.condicion_texto: { nombre: "Cláusula de la compraventa con la condición resolutoria, copiada tal cual", tipo: literal } # Código Civil, art. 1548
+negocio.condicion_hecho: { nombre: "Qué ocurrió para que se cumpliera la condición, con sus fechas, en una frase con punto final", tipo: texto }
+negocio.escritura_cancelada: { nombre: Escritura que se cancela, tipo: titulo }
+negocio.cancelacion_otorgantes: { nombre: Quienes otorgaron la escritura que se cancela, tipo: persona, multiple: true }
+negocio.cancelacion_clase: { nombre: Qué contiene la escritura que se cancela, tipo: texto, opciones: [Un contrato o una declaración que no transfirió inmuebles, Una transferencia de un inmueble, "Una hipoteca, un usufructo, un poder u otro acto con cancelación propia", Un acto que la ley no permite revocar] } # Decreto 960 de 1970, art. 46
+negocio.cancelacion_acuerdo: { nombre: Quiénes piden la cancelación, tipo: texto, opciones: [Todas las personas que otorgaron la escritura, Falta alguna de ellas, La ordenó un juez] } # Decreto 960 de 1970, arts. 45 a 47
+negocio.cancelacion_contenido: { nombre: "Contrato o declaración que contiene esa escritura y sobre qué, como «el contrato de comodato del local 2 de la calle 5»", tipo: texto }
+negocio.cancelacion_efectos: { nombre: "Qué acuerdan sobre lo que ya se cumplió o pagó; si no hay nada pendiente, dilo", tipo: literal }
 
 # Ratificación: Código Civil, arts. 1742, 1752 a 1756, 1874 y 2186
 negocio.ratificacion_escritura: { nombre: Escritura que contiene el contrato que se ratifica, tipo: titulo }
@@ -403,7 +412,7 @@ negocio.union_desde: { nombre: Fecha en que comenzó la unión marital, tipo: fe
 negocio.sociedad_patrimonial: { nombre: Declaran también la sociedad patrimonial (la unión lleva dos años o más), tipo: booleano } # Ley 54 de 1990, art. 2
 negocio.sociedad_patrimonial_bienes: { nombre: "Bienes con su avalúo y deudas de la sociedad patrimonial, o que no hay", tipo: literal } # Decreto 1069 de 2015, art. 2.2.6.15.2.5.7
 negocio.abogados: { nombre: Abogado que presenta la solicitud, tipo: persona, multiple: true, pide: "el abogado o los abogados que presentan la solicitud" }
-negocio.inmuebles_masa: { nombre: Inmuebles de la herencia o de la sociedad, tipo: inmueble, multiple: true } # sin ninguno, la escritura no va a la Oficina de Registro
+negocio.inmuebles_masa: { nombre: "Inmuebles de la herencia o de la sociedad, o en cuyo folio está inscrita la escritura que se cancela", tipo: inmueble, multiple: true } # sin ninguno, la escritura no va a la Oficina de Registro
 negocio.herederos: { nombre: "Herederos, legatarios, cesionarios y cónyuge o compañero sobreviviente", tipo: persona, multiple: true, pide: "todas las personas que piden la herencia o a quienes se adjudica, con el cónyuge o compañero sobreviviente" }
 persona.interes_sucesion: { nombre: Con qué derecho interviene en la sucesión, tipo: texto, opciones: [hijo(a), cónyuge sobreviviente, compañero(a) permanente sobreviviente, padre o madre, hermano(a), "heredero(a) en representación de su padre o madre", heredero(a) por testamento, legatario(a), cesionario(a) de derechos herenciales] } # Decreto 902 de 1988, arts. 1 y 2
 persona.aceptacion_herencia: { nombre: Cómo acepta la herencia, tipo: texto, opciones: [con beneficio de inventario, pura y simplemente] } # Decreto 902 de 1988, art. 2

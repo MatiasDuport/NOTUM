@@ -10,7 +10,7 @@ PENDIENTES
 - bloquea: Falta: número y fecha del acta que aceptó la solicitud.
 - bloquea: Falta: pasaron diez días hábiles desde la publicación del edicto sin oposición.
 - bloquea: Falta: respuesta de la DIAN sobre los impuestos del causante.
-- bloquea: Falta: inmuebles de la herencia o de la sociedad.
+- bloquea: Falta: inmuebles de la herencia o de la sociedad, o en cuyo folio está inscrita la escritura que se cancela.
 - bloquea: Falta: inventario y avalúo de los bienes y relación de las deudas.
 - bloquea: Falta: trabajo de partición o adjudicación, con el número de matrícula de cada inmueble.
 - bloquea: Falta: documento de identidad (BRUNO RINCÓN MUESTRA).
@@ -66,7 +66,7 @@ SEXTA. **PARTICIÓN Y ADJUDICACIÓN:** LA PARTE ADJUDICATARIA aprueba de común 
 
 [PENDIENTE: Trabajo de partición o adjudicación, con el número de matrícula de cada inmueble].
 
-SÉPTIMA. **EFECTOS Y REGISTRO:** Con esta escritura queda solemnizada y perfeccionada la liquidación de la herencia y de la sociedad conyugal del causante. Se solicita al Registrador de Instrumentos Públicos inscribir la adjudicación en el folio de matrícula [PENDIENTE: Inmuebles de la herencia o de la sociedad]. Los demás bienes sujetos a registro se inscriben en la oficina que corresponda.
+SÉPTIMA. **EFECTOS Y REGISTRO:** Con esta escritura queda solemnizada y perfeccionada la liquidación de la herencia y de la sociedad conyugal del causante. Se solicita al Registrador de Instrumentos Públicos inscribir la adjudicación en el folio de matrícula [PENDIENTE: Inmuebles de la herencia o de la sociedad, o en cuyo folio está inscrita la escritura que se cancela]. Los demás bienes sujetos a registro se inscriben en la oficina que corresponda.
 
 **OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
 

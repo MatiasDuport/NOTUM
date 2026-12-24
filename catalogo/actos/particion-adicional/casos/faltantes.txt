@@ -5,7 +5,7 @@ PENDIENTES
 - bloquea: Falta: abogado que presenta la solicitud.
 - bloquea: Falta: con qué derecho interviene en la sucesión (ALBA RINCÓN MUESTRA).
 - bloquea: Falta: con qué derecho interviene en la sucesión (BRUNO RINCÓN MUESTRA).
-- bloquea: Falta: inmuebles de la herencia o de la sociedad.
+- bloquea: Falta: inmuebles de la herencia o de la sociedad, o en cuyo folio está inscrita la escritura que se cancela.
 - bloquea: Falta: inventario y avalúo de los bienes y relación de las deudas.
 - bloquea: Falta: trabajo de partición o adjudicación, con el número de matrícula de cada inmueble.
 - bloquea: Falta: esa escritura se otorgó en esta misma notaría.
@@ -55,7 +55,7 @@ QUINTA. **PARTICIÓN Y ADJUDICACIÓN:** LA PARTE ADJUDICATARIA aprueba de común
 
 [PENDIENTE: Trabajo de partición o adjudicación, con el número de matrícula de cada inmueble].
 
-SEXTA. **EFECTOS Y REGISTRO:** Esta liquidación completa la que consta en la escritura pública anterior, que en lo demás no cambia. Se solicita al Registrador de Instrumentos Públicos inscribir la adjudicación en el folio de matrícula [PENDIENTE: Inmuebles de la herencia o de la sociedad]. Los demás bienes sujetos a registro se inscriben en la oficina que corresponda.
+SEXTA. **EFECTOS Y REGISTRO:** Esta liquidación completa la que consta en la escritura pública anterior, que en lo demás no cambia. Se solicita al Registrador de Instrumentos Públicos inscribir la adjudicación en el folio de matrícula [PENDIENTE: Inmuebles de la herencia o de la sociedad, o en cuyo folio está inscrita la escritura que se cancela]. Los demás bienes sujetos a registro se inscriben en la oficina que corresponda.
 
 **OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
 

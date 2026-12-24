@@ -10,7 +10,7 @@ PENDIENTES
 - bloquea: Falta: la sucesión aún no se ha liquidado.
 - bloquea: Falta: con qué derecho interviene en la sucesión (ALBA RINCÓN MUESTRA).
 - bloquea: Falta: qué derechos se ceden.
-- bloquea: Falta: inmuebles de la herencia o de la sociedad.
+- bloquea: Falta: inmuebles de la herencia o de la sociedad, o en cuyo folio está inscrita la escritura que se cancela.
 - bloquea: Falta: forma de pago.
 - advierte: Verifica la prueba de su calidad: registro civil, testamento o escritura con que adquirió los derechos (ALBA RINCÓN MUESTRA).
 
@@ -44,7 +44,7 @@ SEGUNDA. **OBJETO:** [PENDIENTE: Qué derechos se ceden].
 
 TERCERA. **PRECIO Y FORMA DE PAGO:** El precio de los derechos cedidos es [PENDIENTE: Precio], que LA PARTE CESIONARIA paga a LA PARTE CEDENTE así: [PENDIENTE: Forma de pago].
 
-CUARTA. **ACEPTACIÓN Y EFECTOS:** LA PARTE CESIONARIA acepta la cesión. Tiene el mismo derecho que LA PARTE CEDENTE para pedir la partición e intervenir en ella. Los frutos, los créditos y los gastos de la herencia anteriores a esta escritura se reembolsan entre las partes como dispone la ley. Se solicita al Registrador de Instrumentos Públicos inscribir la cesión en el folio de matrícula [PENDIENTE: Inmuebles de la herencia o de la sociedad]. Con ella se transfieren derechos en la sucesión, no el dominio de un bien determinado.
+CUARTA. **ACEPTACIÓN Y EFECTOS:** LA PARTE CESIONARIA acepta la cesión. Tiene el mismo derecho que LA PARTE CEDENTE para pedir la partición e intervenir en ella. Los frutos, los créditos y los gastos de la herencia anteriores a esta escritura se reembolsan entre las partes como dispone la ley. Se solicita al Registrador de Instrumentos Públicos inscribir la cesión en el folio de matrícula [PENDIENTE: Inmuebles de la herencia o de la sociedad, o en cuyo folio está inscrita la escritura que se cancela]. Con ella se transfieren derechos en la sucesión, no el dominio de un bien determinado.
 
 **OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
 

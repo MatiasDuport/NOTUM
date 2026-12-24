@@ -1,0 +1,58 @@
+# Quien compró no pagó el saldo y las dos partes lo reconocen.
+simple:
+  actos: [resolucion-contrato]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos:
+    - &alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &escritura { tipo: escritura-anterior, entidades: { inmueble i1: { matricula: 300-3174379 } } }
+  datos:
+    "persona:cc-28553605": &compro { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    "persona:cc-51234567": &vendio { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio:
+      resciliacion_vendedores: "persona:cc-51234567"
+      resciliacion_precio: "210000000"
+      resciliacion_restituciones: "LA PARTE QUE VENDIÓ devuelve hoy los $140.000.000 que recibió, sin intereses. LA PARTE QUE COMPRÓ entrega hoy el inmueble desocupado."
+      condicion_estado: Las dos partes reconocen que se cumplió
+      condicion_texto: "CLÁUSULA QUINTA. Si quien compra no paga el saldo del precio el 30 de junio de 2026, esta compraventa queda resuelta y las cosas vuelven a su estado anterior."
+      condicion_hecho: "llegó el 30 de junio de 2026 y no se pagó el saldo del precio, de $70.000.000."
+con-hipoteca-que-se-cancela:
+  actos: [resolucion-contrato, cancelacion-hipoteca]
+  expediente: 19
+  sin: [promesa-compraventa, cancelacion-banco]
+  documentos:
+    - { tipo: escritura-anterior, entidades: { inmueble i1: { matricula: 370-5867171 } } }
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-950745037, nombre: BANCO MUESTRA NACIONAL S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-1060454781, nombre: EDUARDO TOMÁS YEPES MONTOYA }
+  datos:
+    resolucion-contrato.comprador: { estado_civil: casado, domicilio: CALI, apoderado: null, sociedad_conyugal: Hace parte de la sociedad vigente }
+    "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    cancelacion-hipoteca.hipoteca: { credito_vivienda: "true" }
+    negocio:
+      resciliacion_vendedores: "persona:cc-51234567"
+      resciliacion_precio: "90000000"
+      resciliacion_restituciones: LA PARTE QUE VENDIÓ devuelve hoy el precio y LA PARTE QUE COMPRÓ entrega hoy el inmueble.
+      condicion_estado: Las dos partes reconocen que se cumplió
+      condicion_texto: "CLÁUSULA QUINTA. Si quien compra no paga el saldo del precio el 30 de junio de 2026, esta compraventa queda resuelta y las cosas vuelven a su estado anterior."
+      condicion_hecho: "llegó el 30 de junio de 2026 y no se pagó el saldo del precio, de $70.000.000."
+faltan-datos: { actos: [resolucion-contrato], expediente: 36, sin: [promesa-compraventa] }
+# Quien compró niega el incumplimiento.
+una-parte-lo-discute:
+  actos: [resolucion-contrato]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos: [*alba, *escritura]
+  datos:
+    "persona:cc-28553605": *compro
+    "persona:cc-51234567": *vendio
+    negocio:
+      resciliacion_vendedores: "persona:cc-51234567"
+      resciliacion_precio: "210000000"
+      resciliacion_restituciones: Sin acuerdo.
+      condicion_estado: Una de las partes lo discute
+      condicion_texto: "CLÁUSULA QUINTA. Si quien compra no paga el saldo del precio el 30 de junio de 2026, esta compraventa queda resuelta y las cosas vuelven a su estado anterior."
+      condicion_hecho: "llegó el 30 de junio de 2026 y no se pagó el saldo del precio, de $70.000.000."

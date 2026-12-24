@@ -5,15 +5,8 @@ codigo: "0152"
 valor: negocio.resciliacion_precio
 orden: 51
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
-incluye: [disposicion]
+incluye: [disposicion, deshacer-compraventa]
 requisitos:
-  - { documento: escritura-anterior, cada: inmueble, inicial: true, efecto: advierte, fuente: "Decreto 960 de 1970, art. 46 (2026-12-23)" }
-  - { id: resciliar-varios-titulos, mensaje: Los inmuebles vienen de compraventas distintas. Deja una sola en compraventa que se deja sin efecto, si: papeles.contrato.size > 1, efecto: bloquea, fuente: "Decreto 960 de 1970, arts. 30 y 46 (2026-12-23)" }
-  - { id: resciliar-consigo, mensaje: Quien vendió y quien compró son la misma persona. Corrige a una de las partes, si: ["papeles.vendedor[0].numero == papeles.comprador[0].numero"], efecto: bloquea, fuente: "Código Civil, art. 1602 (2026-12-23)" }
-  - { id: resciliar-firman-todos, mensaje: Deben firmar todas las personas que vendieron y todas las que compraron en esa escritura. Verifica que estén, si: papeles.contrato.size > 0, efecto: advierte, fuente: "Código Civil, arts. 1602 y 1625; Decreto 960 de 1970, art. 46 (2026-12-23)" }
-  - { id: resciliar-no-compraventa, mensaje: "Verifica en el certificado que ese título sea una compraventa. Si es donación, permuta, adjudicación u otro, esta minuta no sirve", si: papeles.contrato.size > 0, efecto: advierte, fuente: "Decreto 960 de 1970, art. 46 (2026-12-23)" }
-  - { documento: [predial, paz-y-salvo-municipal], cada: inmueble, inicial: true, efecto: bloquea, clausula: comprobantes-fiscales, fuente: "Ley 1430 de 2010, art. 60 (2026-12-23)" }
-  - { documento: paz-y-salvo-administracion, variante: propiedad-horizontal, efecto: constancia, clausula: constancia-administracion, fuente: "Ley 675 de 2001, art. 29 (2026-12-23)" }
   - { id: usufructo-vigente, mensaje: "El inmueble tiene usufructo inscrito, y quien lo tiene no pierde su derecho por la resciliación", cada: inmueble, si: inmueble.usufructo, efecto: advierte, fuente: "Código Civil, art. 1602 (2026-12-23)" }
   - { id: resciliar-retencion, mensaje: "Si en la compraventa se practicó retención en la fuente y procede devolverla, la devuelve el agente retenedor, que la descuenta de lo que declara en el periodo. Verifica con el notario si se cumplen las condiciones. La ley no dice si la resciliación causa una retención nueva", si: papeles.contrato.size > 0, efecto: advierte, fuente: "Concepto DIAN 82936 de 2001; Decreto 1625 de 2016, art. 1.2.4.8; Estatuto Tributario, art. 398 (2026-12-24)" }
   - { id: resciliar-redam, mensaje: "La ley pide la consulta del REDAM para enajenar y no aclara si incluye la resciliación. El notario decide si la pide a quien devuelve el inmueble", si: papeles.contrato.size > 0, efecto: advierte, fuente: "Ley 2097 de 2021, art. 6, num. 3 (2026-12-24)" }

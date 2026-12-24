@@ -4,7 +4,7 @@ PENDIENTES
 - bloquea: Falta: cómo se disuelve la sociedad.
 - bloquea: Falta: sociedad que se liquida.
 - bloquea: Falta: escritura, acta de conciliación o sentencia que declaró la unión y la sociedad patrimonial.
-- bloquea: Falta: inmuebles de la herencia o de la sociedad.
+- bloquea: Falta: inmuebles de la herencia o de la sociedad, o en cuyo folio está inscrita la escritura que se cancela.
 - bloquea: Falta: la sociedad no tiene bienes ni deudas.
 - bloquea: Falta: documento de identidad (BRUNO SALAS EJEMPLO).
 
