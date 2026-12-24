@@ -8,7 +8,7 @@ import { generateMinute } from "./generateMinute.ts";
 import { identifyVariants, resolveRequirements } from "./resolveRequirements.ts";
 import { confirmar, escribir, responder } from "./responder.ts";
 import { searchActs } from "./searchActs.ts";
-import { asignarPapeles, camposUsados, validateCase } from "./validateCase.ts";
+import { asignarPapeles, validateCase } from "./validateCase.ts";
 
 const catalogo = automatico();
 const armar = (d: Partial<Definicion> = {}) =>
@@ -81,10 +81,18 @@ test("reconoce variantes y papeles", () => {
   });
 });
 
-test("solo cuentan los campos que usa la solicitud", () => {
-  const usados = camposUsados(armar(), catalogo, NOTARIA);
-  expect(usados).toContain("negocio.precio");
-  expect(usados).not.toContain("negocio.credito_valor");
+test("solo se pregunta lo que usa la solicitud", () => {
+  const dudoso = (campo: string) => {
+    const c = armar({ expediente: 1 });
+    const suyos = Object.values(c.documentos)
+      .flatMap((d) => d.entidades.flatMap((e) => e.datos))
+      .filter((d) => d.campo === campo);
+    expect(suyos.length).toBeGreaterThan(0);
+    for (const d of suyos) d.lecturas = ["1", "2"];
+    return pendientes(c).flatMap((p) => p.campo ?? []);
+  };
+  expect(dudoso("negocio.precio")).toContain("negocio.precio");
+  expect(dudoso("negocio.credito_valor")).not.toContain("negocio.credito_valor");
 });
 
 describe("responder", () => {

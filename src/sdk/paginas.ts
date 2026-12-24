@@ -108,11 +108,12 @@ function pagina(n: number, texto: string | null, original: () => Promise<Buffer>
   };
 }
 
-export async function abrirArchivo(archivo: Archivo): Promise<Abierto> {
+/** `solo`: las páginas de un PDF que hacen falta, para no recorrerlo entero. */
+export async function abrirArchivo(archivo: Archivo, solo?: number[]): Promise<Abierto> {
   const contenidos = archivo.clase === "pdf" ? [archivo.contenido] : archivo.contenidos;
   if (contenidos.reduce((s, c) => s + c.length, 0) > LIMITES.mb * 1024 * 1024)
     throw new ArchivoRechazado("tamano");
-  return archivo.clase === "pdf" ? abrirPdf(archivo.contenido) : abrirFotos(archivo.contenidos);
+  return archivo.clase === "pdf" ? abrirPdf(archivo.contenido, solo) : abrirFotos(archivo.contenidos);
 }
 
 async function abrirFotos(contenidos: Buffer[]): Promise<Abierto> {
@@ -135,7 +136,7 @@ const RECURSOS = join(dirname(fileURLToPath(import.meta.resolve("pdfjs-dist/pack
 /** Lado mayor con que se dibuja una página: más que lo que ve Claude, para que una mitad gane detalle. */
 const LADO_ORIGINAL = 3300;
 
-async function abrirPdf(contenido: Buffer): Promise<Abierto> {
+async function abrirPdf(contenido: Buffer, solo?: number[]): Promise<Abierto> {
   const carga = getDocument({
     data: new Uint8Array(contenido),
     verbosity: 0,
@@ -155,6 +156,7 @@ async function abrirPdf(contenido: Buffer): Promise<Abierto> {
     if (doc.numPages > LIMITES.paginas) throw new ArchivoRechazado("paginas");
     const paginas: Pagina[] = [];
     for (let n = 1; n <= doc.numPages; n++) {
+      if (solo && !solo.includes(n)) continue;
       const p = await doc.getPage(n);
       paginas.push(pagina(n, await textoVisible(p), () => dibujar(doc, p)));
     }

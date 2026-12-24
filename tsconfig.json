@@ -15,5 +15,5 @@
     "allowImportingTsExtensions": true,
     "skipLibCheck": true
   },
-  "include": ["src", "evals"]
+  "include": ["src", "evals", "*.config.ts"]
 }

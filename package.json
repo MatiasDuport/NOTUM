@@ -12,19 +12,33 @@
   },
   "imports": {
     "#shared/*": "./src/shared/*",
-    "#sdk/*": "./src/sdk/*"
+    "#sdk/*": "./src/sdk/*",
+    "#db/*": "./src/db/*",
+    "#api/*": "./src/api/*"
   },
   "scripts": {
     "check": "biome ci . && tsc --noEmit && vitest run",
     "fix": "biome check --write .",
     "eval": "node --env-file-if-exists=.env evals/eval.ts",
-    "muestras": "node evals/generar.ts"
+    "eval:revision": "node --env-file-if-exists=.env evals/revisar.ts",
+    "muestras": "node evals/generar.ts",
+    "admin": "node --env-file=.env.example --env-file-if-exists=.env src/api/admin.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file=.env.example --env-file-if-exists=.env src/db/migrar.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.25.0",
+    "@aws-sdk/client-s3": "3.1194.0",
+    "@fastify/helmet": "13.2.1",
+    "@fastify/multipart": "10.1.10",
+    "@fastify/static": "11.0.0",
     "docxtemplater": "3.71.3",
+    "drizzle-orm": "0.45.4",
+    "fastify": "5.12.10",
     "liquidjs": "10.31.1",
     "pdfjs-dist": "6.5.438",
+    "pg": "8.23.1",
+    "pg-boss": "12.43.0",
     "pizzip": "3.3.0",
     "sharp": "0.35.6",
     "yaml": "2.9.1",
@@ -33,6 +47,8 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
     "@types/node": "26.6.12",
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "0.31.11",
     "playwright-core": "1.66.1",
     "typescript": "7.1.2",
     "vitest": "5.1.2"

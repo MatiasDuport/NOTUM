@@ -23,13 +23,6 @@ export function asignarPapeles(caso: Caso, catalogo: Catalogo, notaria: Entorno)
   }));
 }
 
-/** Los campos que usa esta solicitud: lo demás no se relee ni se pregunta. */
-export function camposUsados(caso: Caso, catalogo: Catalogo, notaria: Entorno): Set<string> {
-  const ctx = new Contexto(caso, catalogo, notaria);
-  revisar(ctx);
-  return new Set([...ctx.leidos.values()].map((d) => d.campo));
-}
-
 /** Todo lo que debe resolver una persona. Vacío = la minuta está lista. */
 export function validateCase(caso: Caso, catalogo: Catalogo, notaria: Entorno): Pendiente[] {
   const actos = deActos(caso, catalogo);

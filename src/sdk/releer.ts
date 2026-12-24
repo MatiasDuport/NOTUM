@@ -298,8 +298,11 @@ function firme(d: Dato, catalogo: Catalogo): boolean {
   return (recuento(def, normales)[0]?.veces ?? 0) >= LECTURAS_IGUALES;
 }
 
-/** Qué falta releer, por documento. `usados`: solo importan los campos que usa la solicitud. */
-export function porReleer(caso: Caso, catalogo: Catalogo, usados?: Set<string>): Record<string, string[]> {
+/**
+ * Qué falta releer, por documento. Va todo lo que no tiene respaldo, lo use o no la solicitud: el tope de
+ * lecturas es por documento, y al saberse quién es quién hacen falta datos que antes no se usaban.
+ */
+export function porReleer(caso: Caso, catalogo: Catalogo): Record<string, string[]> {
   const pedidos = new Map<string, Set<string>>();
   const pedir = (id: string, campo?: string) => {
     const doc = caso.documentos[id];
@@ -311,7 +314,6 @@ export function porReleer(caso: Caso, catalogo: Catalogo, usados?: Set<string>):
   const tiene = (doc: Documento, campo: string) =>
     doc.entidades.some((e) => e.datos.some((d) => d.campo === campo));
   const calculados = new Set(Object.values(catalogo.documentos).flatMap((d) => d.calcula));
-  const identidad = new Set(identificadores(catalogo));
 
   for (const h of unirHechos(caso, catalogo)) {
     if (h.respaldo !== null || calculados.has(h.campo)) continue;
@@ -319,7 +321,6 @@ export function porReleer(caso: Caso, catalogo: Catalogo, usados?: Set<string>):
       for (const id of h.documentos) pedir(id);
       continue;
     }
-    if (usados && !usados.has(h.campo) && !identidad.has(h.campo)) continue;
     if (!catalogo.campos[h.campo]?.pide) continue;
     for (const [id, doc] of Object.entries(caso.documentos)) {
       const suyo =
