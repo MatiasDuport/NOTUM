@@ -1,4 +1,4 @@
-// pnpm eval:revision [--cuantos 20] [--tope 1]: cuántas contradicciones sembradas halla la revisión con IA y cuántas
+// pnpm eval:revision [--cuantos 20] [--desde 1] [--tope 1]: cuántas contradicciones sembradas halla la revisión con IA y cuántas
 // inventa en casos limpios. La meta es hallar al menos el 90 % y no inventar ninguna.
 import { parseArgs } from "node:util";
 import { crearClienteIA } from "#sdk/claude.ts";
@@ -7,7 +7,11 @@ import { automatico, NOTARIA } from "./casos.ts";
 import { type Prueba, pruebas } from "./contradicciones.ts";
 
 const { values } = parseArgs({
-  options: { cuantos: { type: "string", default: "20" }, tope: { type: "string", default: "1" } },
+  options: {
+    cuantos: { type: "string", default: "20" },
+    desde: { type: "string", default: "1" },
+    tope: { type: "string", default: "1" },
+  },
 });
 const apiKey = process.env.ANTHROPIC_API_KEY;
 if (!apiKey) throw new Error("Falta ANTHROPIC_API_KEY en el archivo .env.");
@@ -24,7 +28,7 @@ const ia = crearClienteIA({
   },
 });
 
-const cola = pruebas(Number(values.cuantos));
+const cola = pruebas(Number(values.cuantos), Number(values.desde));
 const total = cola.length;
 const mal: string[] = [];
 const cuenta = { sembradas: 0, halladas: 0, limpios: 0, inventadas: 0 };
