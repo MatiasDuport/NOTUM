@@ -172,3 +172,8 @@ negocio.adjudicatarios: { nombre: Quienes reciben los inmuebles de la sociedad l
 negocio.valor_adjudicado: { nombre: Valor por el que se adjudican los inmuebles, tipo: dinero }
 negocio.adjudicacion_texto: { nombre: "Parte del acta que adjudica los inmuebles: a quién, en qué proporción y por qué valor", tipo: literal } # se inserta tal cual (Código de Comercio, art. 247)
 negocio.pasivo_externo: { nombre: Deudas de la sociedad con terceros, tipo: texto, opciones: [Están pagadas, No hay, Quedan deudas y solo se adjudica lo que excede del doble de ellas, Quedan deudas sin cubrir] } # Código de Comercio, art. 241
+negocio.absorbidas: { nombre: Sociedades absorbidas, tipo: persona, multiple: true }
+negocio.patrimonio_valor: { nombre: Valor del patrimonio que pasa a la otra sociedad, tipo: dinero }
+negocio.aviso: { nombre: "Aviso del acuerdo: diario y fecha en que se publicó", tipo: texto } # Código de Comercio, art. 174; Ley 222 de 1995, art. 5
+negocio.acreedores: { nombre: "Acreedores: qué pasó en los treinta días siguientes al aviso", tipo: texto, opciones: [Vencieron y nadie pidió garantías, Se dieron las garantías que pidieron, "En una escisión, los activos son al menos el doble de las deudas externas", No han vencido o hay garantías pendientes] } # Código de Comercio, art. 175; Ley 222 de 1995, art. 6
+negocio.permiso_competencia: { nombre: Permiso de la autoridad de competencia, tipo: texto, opciones: [No se requiere, Se protocoliza el permiso, Falta el permiso] } # Código de Comercio, art. 177, num. 1

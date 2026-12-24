@@ -1,0 +1,5 @@
+---
+titulo: ANEXOS
+fuente: "Código de Comercio, art. 177 (2026-12-23)"
+---
+Se protocolizan con este instrumento los balances generales de las sociedades que se fusionan y el consolidado de LA SOCIEDAD ABSORBENTE, con corte al {{ negocio.balance_fecha | fecha }}. {% case negocio.permiso_competencia %}{% when 'No se requiere' %}Los comparecientes declaran que la fusión no requiere permiso de la autoridad de competencia.{% when 'Se protocoliza el permiso' %}También se protocoliza el permiso de la autoridad de competencia.{% else %}{% endcase %}

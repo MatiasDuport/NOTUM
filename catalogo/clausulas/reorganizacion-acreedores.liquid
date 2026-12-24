@@ -1,0 +1,10 @@
+---
+titulo: AVISO Y ACREEDORES
+fuente: "Código de Comercio, arts. 174 y 175; Ley 222 de 1995, arts. 5 y 6 (2026-12-23)"
+---
+El acuerdo se dio a conocer al público por aviso en {{ negocio.aviso }}. Los comparecientes, en la representación en que obran, declaran que {% case negocio.acreedores %}
+{% when 'Vencieron y nadie pidió garantías' %}vencieron los treinta días siguientes al aviso y ningún acreedor pidió garantías para el pago de sus créditos
+{% when 'Se dieron las garantías que pidieron' %}se otorgaron las garantías que pidieron los acreedores dentro de los treinta días siguientes al aviso
+{% when 'En una escisión, los activos son al menos el doble de las deudas externas' %}no procede pedir garantías, porque los activos de la sociedad que se escinde y los de la beneficiaria son, por lo menos, el doble de su pasivo externo
+{% when 'No han vencido o hay garantías pendientes' %}________
+{% else %}{{ negocio.acreedores }}{% endcase %}.

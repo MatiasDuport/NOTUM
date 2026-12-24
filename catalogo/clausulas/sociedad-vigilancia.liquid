@@ -1,0 +1,9 @@
+---
+titulo: AUTORIZACIÓN DE LA ENTIDAD QUE VIGILA
+fuente: "Ley 222 de 1995, art. 84, num. 7; Decreto 1074 de 2015, arts. 2.2.2.1.1.1 a 2.2.2.1.1.6 (2026-12-23)"
+---
+{% case persona.autorizacion_vigilancia %}
+{% when 'Se protocoliza la autorización' %}La autorización que la entidad que vigila a **{{ persona.nombre | mayusculas }}** dio para la {% if actos contains 'fusion' %}fusión{% else %}escisión{% endif %} se protocoliza con este instrumento.
+{% when 'No requiere autorización previa' %}El representante legal de **{{ persona.nombre | mayusculas }}** declara que la {% if actos contains 'fusion' %}fusión{% else %}escisión{% endif %} no requiere autorización previa y particular de la entidad que vigila a la sociedad.
+{% when 'Falta la autorización' %}________
+{% else %}{{ persona.autorizacion_vigilancia }}{% endcase %}

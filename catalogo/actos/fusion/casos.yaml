@@ -1,0 +1,50 @@
+simple:
+  actos: [fusion]
+  documentos:
+    - &absorbente
+      tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900123456, nombre: CICLAS DEL VALLE FICTICIA S.A., naturaleza: sociedad anónima, domicilio: CALI, representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+    - &absorbida
+      tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-901234567, nombre: TALLERES FICTICIOS LTDA., naturaleza: sociedad de responsabilidad limitada, domicilio: PALMIRA, representante: p2 }
+        persona p2: { numero: cc-79123456, nombre: DARÍO PINZÓN EJEMPLO }
+  datos:
+    persona:nit-900123456: &una { acta_organo: asamblea de accionistas, acta_numero: "31", acta_fecha: "2026-09-10", acta_copia: "true", autorizacion_vigilancia: Se protocoliza la autorización }
+    persona:nit-901234567: &otra { acta_organo: junta de socios, acta_numero: "18", acta_fecha: "2026-09-11", acta_copia: "true", autorizacion_vigilancia: No requiere autorización previa }
+    negocio:
+      sociedad: persona:nit-900123456
+      absorbidas: persona:nit-901234567
+      patrimonio_valor: "85000000"
+      aviso: "el diario El Ejemplo del 25 de septiembre de 2026"
+      acreedores: Vencieron y nadie pidió garantías
+      permiso_competencia: No se requiere
+      balance_listo: "true"
+      balance_fecha: "2026-08-31"
+      transfiere_inmuebles: "false"
+      capital_distribucion: |
+        Capital autorizado: mil millones de pesos ($1.000.000.000), dividido en cien mil (100.000) acciones de diez mil pesos ($10.000) cada una. Capital suscrito y pagado: quinientos ochenta y cinco millones de pesos ($585.000.000).
+        Los socios de Talleres Ficticios Ltda. reciben ocho mil quinientas (8.500) acciones: Alba Rincón Muestra, cinco mil cien (5.100); Darío Pinzón Ejemplo, tres mil cuatrocientas (3.400).
+con-inmuebles-y-permisos:
+  actos: [fusion]
+  documentos: [*absorbente, *absorbida]
+  datos:
+    persona:nit-900123456: *una
+    persona:nit-901234567: *otra
+    negocio: { sociedad: persona:nit-900123456, absorbidas: persona:nit-901234567, patrimonio_valor: "85000000", aviso: "el diario El Ejemplo del 25 de septiembre de 2026", balance_listo: "true", balance_fecha: "2026-08-31", capital_distribucion: "Capital suscrito y pagado: quinientos ochenta y cinco millones de pesos ($585.000.000).", transfiere_inmuebles: "true", permiso_competencia: Se protocoliza el permiso, acreedores: Se dieron las garantías que pidieron }
+antes-de-los-treinta-dias:
+  actos: [fusion]
+  documentos: [*absorbente, *absorbida]
+  datos:
+    persona:nit-900123456: { acta_organo: asamblea de accionistas, acta_numero: "31", acta_fecha: "2026-09-10", autorizacion_vigilancia: Se protocoliza la autorización, acta_copia: "false" }
+    persona:nit-901234567: { acta_organo: junta de socios, acta_numero: "18", acta_fecha: "2026-09-11", acta_copia: "true", autorizacion_vigilancia: Falta la autorización }
+    negocio: { sociedad: persona:nit-900123456, absorbidas: persona:nit-901234567, patrimonio_valor: "85000000", aviso: "el diario El Ejemplo del 25 de septiembre de 2026", balance_fecha: "2026-08-31", transfiere_inmuebles: "false", capital_distribucion: "Capital suscrito y pagado: quinientos ochenta y cinco millones de pesos ($585.000.000).", acreedores: No han vencido o hay garantías pendientes, permiso_competencia: Falta el permiso, balance_listo: "false" }
+se-absorbe-a-si-misma:
+  actos: [fusion]
+  documentos: [*absorbente]
+  datos:
+    persona:nit-900123456: *una
+    negocio: { sociedad: persona:nit-900123456, patrimonio_valor: "85000000", aviso: "el diario El Ejemplo del 25 de septiembre de 2026", permiso_competencia: No se requiere, balance_listo: "true", balance_fecha: "2026-08-31", transfiere_inmuebles: "false", capital_distribucion: "Capital suscrito y pagado: quinientos ochenta y cinco millones de pesos ($585.000.000).", absorbidas: persona:nit-900123456, acreedores: "En una escisión, los activos son al menos el doble de las deudas externas" }
+faltan-datos: { actos: [fusion], documentos: [*absorbente], datos: { negocio: { sociedad: persona:nit-900123456 } } }

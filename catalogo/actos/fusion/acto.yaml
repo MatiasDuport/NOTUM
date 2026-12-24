@@ -1,0 +1,34 @@
+nombre: Fusión por absorción
+familia: Sociedades
+sinonimos: [fusión de sociedades, absorción, unir empresas]
+valor: negocio.patrimonio_valor
+orden: 54
+incluye: [reorganizacion]
+requisitos:
+  - { id: absorbente-persona, mensaje: &persona Es una persona natural y aquí va una sociedad. Cámbiala, cada: absorbente, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: &fpersona "Código de Comercio, arts. 98 y 172 (2026-12-23)" }
+  - { id: absorbida-persona, mensaje: *persona, cada: absorbida, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: *fpersona }
+  - { id: absorbente-sin-acta, mensaje: &acta "Falta la copia del acta en que se aprobó el compromiso de fusión, autorizada por el secretario o por un representante de la sociedad", cada: absorbente, si: persona.acta_copia == false, efecto: bloquea, fuente: &facta "Código de Comercio, arts. 173, 177 y 189 (2026-12-23)" }
+  - { id: absorbida-sin-acta, mensaje: *acta, cada: absorbida, si: persona.acta_copia == false, efecto: bloquea, fuente: *facta }
+  - { id: absorbente-sin-autorizacion, mensaje: &autorizacion Falta la autorización de la entidad que la vigila, cada: absorbente, si: "persona.autorizacion_vigilancia == 'Falta la autorización'", efecto: bloquea, fuente: &fautorizacion "Ley 222 de 1995, art. 84, num. 7; Decreto 1074 de 2015, arts. 2.2.2.1.1.1 a 2.2.2.1.1.6 (2026-12-23)" }
+  - { id: absorbida-sin-autorizacion, mensaje: *autorizacion, cada: absorbida, si: "persona.autorizacion_vigilancia == 'Falta la autorización'", efecto: bloquea, fuente: *fautorizacion }
+  - { id: se-absorbe-a-si-misma, mensaje: La misma sociedad aparece como absorbente y como absorbida. Corrige una de las dos, cada: absorbida, si: "persona.numero == papeles.absorbente[0].numero", efecto: bloquea, fuente: "Código de Comercio, art. 172 (2026-12-23)" }
+  - { id: garantias-de-escision, mensaje: "La respuesta sobre los acreedores solo sirve para una escisión. Cámbiala", si: "negocio.acreedores == 'En una escisión, los activos son al menos el doble de las deudas externas'", efecto: bloquea, fuente: "Código de Comercio, art. 175 (2026-12-23)" }
+  - { id: fusion-sas, mensaje: "Si la fusión no transfiere bienes que exijan escritura, la de una S.A.S. puede constar en documento privado inscrito en el registro mercantil", cada: absorbente, si: "persona.conocido.naturaleza | dice: 'simplificada'", efecto: advierte, fuente: "Ley 1258 de 2008, arts. 29 y 30 (2026-12-23)" }
+  - { id: avaluo-y-acciones, mensaje: "Si hay bienes en especie que avaluar o acciones que emitir, verifica las autorizaciones que también deben insertarse", si: negocio.conocido.balance_fecha, efecto: advierte, fuente: "Código de Comercio, art. 177, nums. 2 y 4 (2026-12-23)" }
+papeles:
+  absorbente: { etiqueta: Sociedad absorbente, tipo: persona, origen: [negocio.sociedad] }
+  absorbida: { etiqueta: Parte absorbida, tipo: persona, origen: [negocio.absorbidas] }
+clausulas:
+  - { usar: sociedad-existencia, cada: absorbente }
+  - { usar: sociedad-existencia, cada: absorbida }
+  - { usar: sociedad-decision, cada: absorbente }
+  - { usar: sociedad-decision, cada: absorbida }
+  - fusion-objeto
+  - { usar: fusion-inmuebles, si: negocio.transfiere_inmuebles }
+  - fusion-capital
+  - reorganizacion-acreedores
+  - fusion-anexos
+  - { usar: sociedad-vigilancia, cada: absorbente }
+  - { usar: sociedad-vigilancia, cada: absorbida }
+  - { usar: sociedad-registro, cada: absorbente }
+  - { usar: sociedad-registro, cada: absorbida }
