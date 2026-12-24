@@ -1,4 +1,5 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: parte arrendataria (arrendamiento).
 - bloquea: Falta: valor que las partes dan al acto.
 - bloquea: Falta: estado civil (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: domicilio (BERNARDO IVÁN CIFUENTES QUINTERO).
@@ -8,7 +9,6 @@ PENDIENTES
 - bloquea: Falta: meses que dura el arrendamiento.
 - bloquea: Falta: fecha en que empieza.
 - bloquea: Falta: quién paga los servicios públicos y qué usos conexos o adicionales se incluyen.
-- bloquea: Falta decir quién o qué es: parte arrendataria (arrendamiento).
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
 MINUTA

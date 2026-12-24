@@ -1,10 +1,10 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: parte titular del derecho (constitución de uso o habitación).
 - bloquea: Falta: estado civil (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: domicilio (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: derecho que se constituye.
 - bloquea: Falta: hasta cuándo dura el derecho.
 - bloquea: Falta: qué se paga por el derecho.
-- bloquea: Falta decir quién o qué es: parte titular del derecho (constitución de uso o habitación).
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
 MINUTA

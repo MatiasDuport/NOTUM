@@ -1,7 +1,7 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: parte adquirente (transferencia por leasing habitacional).
 - bloquea: Falta: número y fecha del contrato de leasing.
 - bloquea: Falta: en qué calidad adquiere.
-- bloquea: Falta decir quién o qué es: parte adquirente (transferencia por leasing habitacional).
 - bloquea: Solo una entidad autorizada puede transferir por leasing habitacional y quien transfiere es una persona natural (BERNARDO IVÁN CIFUENTES QUINTERO).
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 

@@ -1,12 +1,12 @@
 PENDIENTES
-- bloquea: Falta: valor que las partes dan al acto.
-- bloquea: Falta: clase de servidumbre.
-- bloquea: Falta: recorrido, ancho y largo de la servidumbre.
-- bloquea: Falta: qué se paga por el derecho.
 - bloquea: Falta decir quién o qué es: predio sirviente (constitución de servidumbre).
 - bloquea: Falta decir quién o qué es: predio dominante (constitución de servidumbre).
 - bloquea: Falta decir quién o qué es: parte que constituye la servidumbre (constitución de servidumbre).
 - bloquea: Falta decir quién o qué es: parte beneficiaria (constitución de servidumbre).
+- bloquea: Falta: valor que las partes dan al acto.
+- bloquea: Falta: clase de servidumbre.
+- bloquea: Falta: recorrido, ancho y largo de la servidumbre.
+- bloquea: Falta: qué se paga por el derecho.
 - advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 

@@ -1,4 +1,5 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: parte fiduciaria (fiducia mercantil).
 - bloquea: Falta: valor que las partes dan al acto.
 - bloquea: Falta: estado civil (CLARA NATALIA RESTREPO VILLAMIZAR).
 - bloquea: Falta: domicilio (CLARA NATALIA RESTREPO VILLAMIZAR).
@@ -8,7 +9,6 @@ PENDIENTES
 - bloquea: Falta: beneficiarios o fideicomisarios.
 - bloquea: Falta: remuneración de la fiduciaria.
 - bloquea: Falta: duración de la fiducia.
-- bloquea: Falta decir quién o qué es: parte fiduciaria (fiducia mercantil).
 - bloquea: El inmueble está afectado a vivienda familiar, y enajenarlo exige la firma de los dos cónyuges o compañeros (50C-225537). Marca cancelación de afectación a vivienda familiar.
 - advierte: TOMÁS GERMÁN HENAO ARDILA tiene documento de identidad y no interviene en la minuta.
 

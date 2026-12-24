@@ -1,9 +1,9 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: parte adquirente (transferencia por leasing habitacional).
 - bloquea: Falta: precio.
 - bloquea: Falta: número y fecha del contrato de leasing.
 - bloquea: Falta: en qué calidad adquiere.
 - bloquea: Falta: forma de pago.
-- bloquea: Falta decir quién o qué es: parte adquirente (transferencia por leasing habitacional).
 - bloquea: El leasing de vivienda no familiar lleva otro código de registro y esta minuta aún no lo cubre.
 - advierte: INÉS LAURA ARDILA SALDARRIAGA tiene documento de identidad y no interviene en la minuta.
 

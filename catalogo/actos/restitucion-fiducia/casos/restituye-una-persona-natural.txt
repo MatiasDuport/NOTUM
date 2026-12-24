@@ -1,11 +1,11 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: parte que recibe (restitución de fiducia mercantil).
 - bloquea: Falta: valor que las partes dan al acto.
 - bloquea: Falta: estado civil (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: domicilio (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: nombre del patrimonio autónomo.
 - bloquea: Falta: número y fecha del contrato de fiducia.
 - bloquea: Falta: motivo de la restitución.
-- bloquea: Falta decir quién o qué es: parte que recibe (restitución de fiducia mercantil).
 - bloquea: Restituye una fiduciaria, y quien aparece como dueño es una persona natural (BERNARDO IVÁN CIFUENTES QUINTERO).
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 

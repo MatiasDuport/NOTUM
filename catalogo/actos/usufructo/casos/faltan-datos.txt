@@ -1,9 +1,9 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble (constitución de usufructo).
+- bloquea: Falta decir quién o qué es: parte usufructuaria (constitución de usufructo).
 - bloquea: Falta: hasta cuándo dura el derecho.
 - bloquea: Falta: se exonera de prestar caución a quien recibe el usufructo.
 - bloquea: Falta: qué se paga por el derecho.
-- bloquea: Falta decir quién o qué es: inmueble (constitución de usufructo).
-- bloquea: Falta decir quién o qué es: parte usufructuaria (constitución de usufructo).
 - bloquea: Falta: certificado de tradición y libertad.
 - advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.

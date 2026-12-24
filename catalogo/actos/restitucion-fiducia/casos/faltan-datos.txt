@@ -1,10 +1,10 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble que se restituye (restitución de fiducia mercantil).
+- bloquea: Falta decir quién o qué es: parte que recibe (restitución de fiducia mercantil).
 - bloquea: Falta: valor que las partes dan al acto.
 - bloquea: Falta: nombre del patrimonio autónomo.
 - bloquea: Falta: número y fecha del contrato de fiducia.
 - bloquea: Falta: motivo de la restitución.
-- bloquea: Falta decir quién o qué es: inmueble que se restituye (restitución de fiducia mercantil).
-- bloquea: Falta decir quién o qué es: parte que recibe (restitución de fiducia mercantil).
 - bloquea: Falta: certificado de tradición y libertad.
 - constancia: Falta: consulta REDAM.
 - advierte: INÉS LAURA ARDILA SALDARRIAGA tiene documento de identidad y no interviene en la minuta.
