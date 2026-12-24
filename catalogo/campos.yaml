@@ -294,3 +294,7 @@ negocio.permiso_competencia: { nombre: Permiso de la autoridad de competencia, t
 negocio.escision_beneficiaria: { nombre: Quién recibe el patrimonio que se escinde, tipo: texto, opciones: [Una sociedad nueva, Una sociedad que ya existe, Varias sociedades] } # Ley 222 de 1995, art. 3
 persona.beneficiaria: { nombre: Sociedad que recibe el patrimonio que se escinde, tipo: persona }
 negocio.escision_patrimonio: { nombre: "Bienes, derechos y deudas que pasan a la sociedad beneficiaria, con sus valores", tipo: literal } # se inserta tal cual (Ley 222 de 1995, art. 4)
+# Venta de cuota
+persona.cuota_vendida: { nombre: "Cuota que vende, sobre todo el inmueble (en letras y cifras)", tipo: texto } # Código Civil, art. 1868; la cuantía de registro se liquida sobre ella
+persona.cuota_adquirida: { nombre: "Cuota que adquiere, sobre todo el inmueble (en letras y cifras)", tipo: texto } # solo si compran varios
+negocio.completa_dominio: { nombre: "Con esta compra, quien compra queda dueño de todo el inmueble", tipo: booleano } # Ley 258 de 1996, art. 1: solo se afecta lo adquirido en su totalidad

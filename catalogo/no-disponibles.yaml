@@ -1,6 +1,5 @@
 # Tipos de minuta que se muestran como "aún no disponible". Al crear actos/<acto>/acto.yaml se quita de aquí.
 
-venta-cuota: { nombre: Compraventa de cuota o derecho, familia: Compraventas }
 venta-vis: { nombre: Compraventa de vivienda de interés social o prioritario, familia: Compraventas, sinonimos: [VIS, VIP] }
 venta-retroventa: { nombre: Compraventa con pacto de retroventa, familia: Compraventas }
 venta-posesion: { nombre: Venta de posesión o de mejoras, familia: Compraventas }

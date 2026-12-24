@@ -1,0 +1,8 @@
+---
+titulo: AFECTACIÓN A VIVIENDA FAMILIAR
+fuente: "Ley 258 de 1996, arts. 1 y 6 (Ley 854 de 2003, art. 1) (2026-12-23)"
+---
+{% assign con_poder = false %}{% for persona in papeles.transferente %}{% if persona.tipo == 'natural' and persona.conocido.apoderado %}{% assign con_poder = true %}{% endif %}{% endfor %}
+El notario indagó a LA PARTE VENDEDORA sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento{% if con_poder %}, por medio de su apoderado(a) y según lo declarado en el poder,{% endif %} {% for persona in papeles.transferente %}{% if persona.tipo == 'natural' %}que el estado civil de {{ persona.nombre | mayusculas }} es {{ persona.estado_civil | estado_civil }}, {% endif %}{% endfor %}y que {% for inmueble in papeles.inmueble %}{% unless forloop.first %} y {% endunless %}el inmueble con matrícula {{ inmueble.matricula }} {% if inmueble.afectacion_vivienda %}estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento{% else %}no está afectado a vivienda familiar{% endif %}{% endfor %}.
+
+Lo que adquiere LA PARTE COMPRADORA es una cuota y no la totalidad del inmueble, por lo que no queda afectado a vivienda familiar.
