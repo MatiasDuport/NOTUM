@@ -1,0 +1,25 @@
+nombre: Liquidación de sociedad conyugal o patrimonial
+familia: Familia y estado civil
+sinonimos: [disolución, gananciales, separación de bienes, unión marital]
+codigo: "0112"
+valor: negocio.sociedad_valor
+orden: 62
+admite: []
+incluye: [adjudicacion]
+requisitos:
+  - { documento: registro-civil, si: ["not actos contains 'divorcio'", "negocio.sociedad_clase == 'conyugal'"], efecto: bloquea, fuente: "Código Civil, art. 1820; Decreto 1260 de 1970, art. 105 (2026-12-23)" }
+  - { id: liquidacion-dos-personas, mensaje: La liquidación la otorgan las dos personas de la pareja, si: papeles.pareja.size != 2, efecto: bloquea, fuente: "Código Civil, art. 1820, num. 5 (2026-12-23)" }
+  - { id: liquidacion-no-casados, mensaje: "Para disolver la sociedad conyugal de mutuo acuerdo debe figurar como casado", cada: pareja, si: ["not actos contains 'divorcio'", "negocio.sociedad_clase == 'conyugal'", "negocio.sociedad_disolucion == 'Por mutuo acuerdo en esta escritura'", persona.estado_civil != 'casado'], efecto: bloquea, fuente: "Código Civil, art. 1820, num. 5 (2026-12-23)" }
+  - { id: liquidacion-patrimonial-con-divorcio, mensaje: "Con el divorcio se liquida la sociedad conyugal, no la patrimonial", si: ["actos contains 'divorcio'", "negocio.conocido.sociedad_clase contains 'patrimonial'"], efecto: bloquea, fuente: "Código Civil, art. 160 (2026-12-23)" }
+  - { id: liquidacion-prueba, mensaje: "Verifica que se protocolicen las copias de los documentos que declararon la unión o disolvieron la sociedad", si: ["not actos contains 'divorcio'", "negocio.sociedad_clase != 'conyugal' or negocio.sociedad_disolucion == 'Ya se disolvió antes'"], efecto: advierte, fuente: "Ley 54 de 1990, arts. 4 y 5 (Ley 979 de 2005, arts. 2 y 3) (2026-12-23)" }
+  - { id: liquidacion-sin-valor, mensaje: "Falta el valor líquido de la sociedad que se liquida. Escríbelo en los datos del negocio", si: [negocio.sociedad_sin_bienes == false, "not negocio.sociedad_valor"], efecto: bloquea, fuente: "Código Civil, art. 1820, num. 5 (2026-12-23)" }
+  - { id: liquidacion-sin-bienes, mensaje: "Se dijo que la sociedad no tiene bienes ni deudas, pero hay inmuebles o un valor. Corrige uno de los dos datos", si: [negocio.sociedad_sin_bienes, "negocio.sociedad_valor or negocio.inmuebles_masa.size > 0"], efecto: bloquea, fuente: "Código Civil, art. 1820, num. 5 (2026-12-23)" }
+  - { id: liquidacion-ajena, mensaje: "Ninguno de los dos figura como propietario de alguno de los inmuebles", si: [papeles.pareja.size == 2, "negocio.inmuebles_masa | reject_exp: 'i', 'i.propietarios contains papeles.pareja[0] or i.propietarios contains papeles.pareja[1]' | size"], efecto: bloquea, fuente: "Código Civil, art. 1821 (2026-12-23)" }
+  - { id: liquidacion-sin-adjudicar, mensaje: La adjudicación no nombra la matrícula de alguno de los inmuebles, si: [negocio.inmuebles_masa.size > 0, "negocio.inmuebles_masa | reject_exp: 'i', 'negocio.sociedad_adjudicacion contains i.matricula' | size"], efecto: bloquea, fuente: "Ley 1579 de 2012, art. 16, par. 1 (2026-12-23)" }
+papeles:
+  pareja: { etiqueta: Parte que liquida la sociedad, tipo: persona, origen: [divorcio.pareja, negocio.pareja] }
+clausulas:
+  - sociedad-disolucion
+  - { usar: masa-inmuebles, si: negocio.inmuebles_masa.size > 0 }
+  - sociedad-liquidacion
+  - sociedad-efectos

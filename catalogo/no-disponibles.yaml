@@ -8,7 +8,6 @@ adicion-ph: { nombre: Adición al régimen de propiedad horizontal, familia: Pro
 cancelacion-usufructo-muerte: { nombre: Cancelación de usufructo por muerte, familia: "Usufructo, fideicomiso civil y servidumbres", sinonimos: [consolidación] } # falta confirmar en la SNR quién la pide, con qué prueba y con qué código
 matrimonio-civil: { nombre: Matrimonio civil, familia: Familia y estado civil }
 capitulaciones: { nombre: Capitulaciones matrimoniales, familia: Familia y estado civil }
-liquidacion-conyugal: { nombre: Liquidación de sociedad conyugal o patrimonial, familia: Familia y estado civil }
 cambio-nombre: { nombre: Cambio de nombre, familia: Familia y estado civil }
 correccion-registro: { nombre: Corrección del registro civil, familia: Familia y estado civil }
 particion-adicional: { nombre: Partición adicional, familia: Sucesión y testamento }

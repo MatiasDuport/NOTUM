@@ -381,3 +381,11 @@ negocio.hijos_menores_quienes: { nombre: Hijos menores de edad de la pareja, tip
 negocio.divorcio_acuerdo: { nombre: "Acuerdo de los cónyuges sobre los alimentos entre ellos y, con hijos menores, alimentos, custodia y visitas", tipo: literal } # Decreto 1069 de 2015, art. 2.2.6.8.2; lo redacta el abogado
 negocio.divorcio_sociedad: { nombre: Estado de la sociedad conyugal, tipo: texto, opciones: [Se liquida en esta misma escritura, Se liquidará después, Ya estaba disuelta y liquidada] }
 negocio.divorcio_defensor: { nombre: Respuesta del Defensor de Familia sobre el acuerdo, tipo: texto, opciones: [Dio concepto favorable, Hizo observaciones y los cónyuges las incorporaron al acuerdo, No respondió dentro de los quince días, Hizo observaciones y los cónyuges no las aceptaron] } # Decreto 1069 de 2015, art. 2.2.6.8.3
+negocio.sociedad_clase: { nombre: Sociedad que se liquida, tipo: texto, opciones: [conyugal, patrimonial entre compañeros permanentes] }
+negocio.sociedad_disolucion: { nombre: Cómo se disuelve la sociedad, tipo: texto, opciones: [Por mutuo acuerdo en esta escritura, Ya se disolvió antes] } # Código Civil, art. 1820; Ley 54 de 1990, art. 5
+negocio.sociedad_disolucion_titulo: { nombre: "Escritura, acta o sentencia con que se disolvió la sociedad", tipo: texto }
+negocio.union_prueba: { nombre: "Escritura, acta de conciliación o sentencia que declaró la unión y la sociedad patrimonial", tipo: texto } # Ley 54 de 1990, art. 4
+negocio.sociedad_sin_bienes: { nombre: La sociedad no tiene bienes ni deudas, tipo: booleano }
+negocio.sociedad_valor: { nombre: "Valor líquido de la sociedad que se liquida (bienes menos deudas)", tipo: dinero, si_falta: null } # sin bienes, el acto no tiene cuantía
+negocio.sociedad_inventario: { nombre: Inventario de los bienes y deudas de la sociedad, tipo: literal } # lo redactan las partes
+negocio.sociedad_adjudicacion: { nombre: "Liquidación y adjudicación a cada uno, con el número de matrícula de cada inmueble", tipo: literal } # la redactan las partes

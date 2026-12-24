@@ -1,0 +1,5 @@
+---
+titulo: EFECTOS Y REGISTRO
+fuente: "Código Civil, art. 1820, num. 5; Ley 1579 de 2012, art. 4 (2026-12-23)"
+---
+La liquidación no perjudica a los acreedores con título anterior al registro de esta escritura, ante quienes las dos personas responden solidariamente. Para que sea oponible a terceros, la escritura debe registrarse conforme a la ley.{% if negocio.sociedad_sin_bienes == false and negocio.inmuebles_masa.size > 0 %} Se solicita al Registrador de Instrumentos Públicos inscribir la adjudicación en {% if negocio.inmuebles_masa.size > 1 %}los folios{% else %}el folio{% endif %} de matrícula {{ negocio.inmuebles_masa | map: "matricula" | lista }}.{% endif %}
