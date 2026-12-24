@@ -390,7 +390,14 @@ export class Contexto {
 
   #valorDelActo(acto: string, ruta: string, sinCuantia: string | undefined): unknown {
     const [primero = "", campo = ""] = ruta.split(".");
-    if (primero === "negocio") return this.leer("negocio", ruta);
+    if (primero === "negocio") {
+      // El valor es uno solo: deja de contar si a todas las entidades del acto se les aplica la excepción.
+      const suyas = Object.keys(this.catalogo.actos[acto]?.papeles ?? {})
+        .flatMap((p) => this.papel(acto, p))
+        .filter((e) => sinCuantia?.startsWith(`${claseDeEntidad(e)}.`));
+      const exentas = suyas.filter((e) => sinCuantia && this.leer(e, sinCuantia) === true);
+      return suyas.length && exentas.length === suyas.length ? null : this.leer("negocio", ruta);
+    }
     const valores = this.papel(acto, primero).flatMap((e) => {
       const v = this.leer(e, `${claseDeEntidad(e)}.${campo}`);
       return v === null || (sinCuantia && this.leer(e, sinCuantia) === true) ? [] : [v];

@@ -58,10 +58,7 @@ export function TipoDeMinuta({
           sideOffset={4}
           className="z-10 w-(--radix-popover-trigger-width) min-w-72 overflow-hidden rounded-lg border border-linea bg-alto"
         >
-          <Command
-            label="Tipo de minuta"
-            filter={puntaje}
-          >
+          <Command label="Tipo de minuta" filter={puntaje}>
             <Command.Input
               placeholder="Busca: venta, hipoteca, poder…"
               className="w-full border-b border-linea bg-transparent px-3 py-3 text-base outline-none placeholder:text-suave sm:text-sm"

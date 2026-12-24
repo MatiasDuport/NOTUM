@@ -7,7 +7,7 @@ simple:
       entidades:
         persona p1: { numero: nit-950745037, nombre: BANCO MUESTRA NACIONAL S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
         persona p2: { numero: cc-1060454781, nombre: EDUARDO TOMÁS YEPES MONTOYA }
-  datos: { negocio: { hipoteca_liberada: "12500000" } }
+  datos: { negocio: { hipoteca_liberada: "12500000" }, cancelacion-parcial-hipoteca.hipoteca: { credito_vivienda: "true" } }
 sin-hipoteca-vigente: { actos: [cancelacion-parcial-hipoteca], expediente: 36, sin: [identidad, promesa-compraventa] }
 sin-representacion: { actos: [cancelacion-parcial-hipoteca], expediente: 19, sin: [identidad, promesa-compraventa, cancelacion-banco] }
 libera-quien-no-es-acreedor-y-de-mas:
@@ -19,4 +19,4 @@ libera-quien-no-es-acreedor-y-de-mas:
       entidades:
         persona p1: { numero: nit-900123456, nombre: BANCO DISTINTO S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
         persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
-  datos: { negocio: { hipoteca_liberada: "60000000" } }
+  datos: { negocio: { hipoteca_liberada: "60000000" }, cancelacion-parcial-hipoteca.hipoteca: { credito_vivienda: "false" } }
