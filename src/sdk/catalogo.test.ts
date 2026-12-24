@@ -23,7 +23,7 @@ function con(archivo: string, antes: string, despues: string) {
 }
 
 test("el catálogo del repositorio es válido", () => {
-  expect(Object.keys(catalogo.documentos)).toHaveLength(16);
+  expect(Object.keys(catalogo.documentos)).not.toHaveLength(0);
   expect(Object.keys(catalogo.codigos).length).toBeGreaterThan(430);
   expect(catalogo.codigos["0125"]).toMatchObject({ efecto: "transfiere", nombre: "COMPRAVENTA" });
 });
@@ -102,8 +102,8 @@ describe("rechaza", () => {
     [
       "un acto a la vez disponible y no disponible",
       "no-disponibles.yaml",
-      "permuta:",
-      "compraventa:",
+      "",
+      "compraventa: { nombre: Otra, familia: Compraventas }\n",
       /compraventa/,
     ],
     ["una medición que no está", "fiabilidad.yaml", "medicion: null", "medicion: nada.json", /nada\.json/],

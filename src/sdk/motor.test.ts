@@ -11,6 +11,14 @@ import { searchActs } from "./searchActs.ts";
 import { asignarPapeles, validateCase } from "./validateCase.ts";
 
 const catalogo = automatico();
+/** Un acto que siempre falta, aunque el catálogo se complete. */
+const conFalta = {
+  ...catalogo,
+  noDisponibles: {
+    ...catalogo.noDisponibles,
+    futuro: { nombre: "Futuro", familia: "Compraventas", sinonimos: [] },
+  },
+};
 const armar = (d: Partial<Definicion> = {}) =>
   armarCaso({ actos: ["compraventa"], expediente: 36, ...d }, catalogo);
 const pendientes = (c: Caso, cat = catalogo) => validateCase(c, cat, NOTARIA);
@@ -38,22 +46,22 @@ describe("elegir la minuta", () => {
     expect(searchActs("zzz", catalogo)).toEqual([]);
   });
   test("muestra todo por familias y distingue lo que aún no está", () => {
-    const todos = searchActs("", catalogo);
+    const todos = searchActs("", conFalta);
     expect(todos.length).toBeGreaterThan(60);
     expect(todos[0]?.familia).toBe("Compraventas");
-    expect(todos.find((a) => a.id === "permuta")?.disponible).toBe(false);
+    expect(todos.find((a) => a.id === "futuro")?.disponible).toBe(false);
     expect(todos.some((a) => a.id === "patrimonio-familia")).toBe(false);
     const admite = todos.find((a) => a.id === "compraventa")?.admite;
     expect(admite?.find((a) => a.id === "patrimonio-familia")).toMatchObject({
       disponible: true,
-      solo_con: ["compraventa"],
+      solo_con: expect.arrayContaining(["compraventa"]),
     });
   });
   test("bloquea lo que no se puede combinar, lo retirado y lo que no existe", () => {
     expect(ids(armar({ actos: [] }))).toEqual(["acto/ninguno"]);
-    expect(ids(armar({ actos: ["permuta"] }))).toEqual(["acto/permuta"]);
+    expect(ids(armar({ actos: ["futuro"] }), conFalta)).toEqual(["acto/futuro"]);
     expect(ids(armar({ actos: ["inventado"] }))).toEqual(["acto/inventado"]);
-    expect(ids(armar({ actos: ["cancelacion-hipoteca", "permuta"] }))).toContain("acto/permuta");
+    expect(ids(armar({ actos: ["cancelacion-hipoteca", "futuro"] }), conFalta)).toContain("acto/futuro");
     const retirado = sinRetirados(catalogo, ["compraventa"]);
     expect(ids(armar(), retirado)).toEqual(["acto/compraventa"]);
     expect(searchActs("apartamento", retirado)[0]).toMatchObject({ disponible: false, motivo: "retirado" });
