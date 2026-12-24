@@ -1,4 +1,5 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: parte adjudicataria (adjudicación por liquidación de sociedad).
 - bloquea: Falta: valor por el que se adjudican los inmuebles.
 - bloquea: Falta: estado civil (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: domicilio (BERNARDO IVÁN CIFUENTES QUINTERO).
@@ -8,7 +9,6 @@ PENDIENTES
 - bloquea: Falta: número del acta de la decisión (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: parte del acta que adjudica los inmuebles: a quién, en qué proporción y por qué valor.
 - bloquea: Falta: está la copia del acta, autorizada por el secretario o por un representante de la sociedad (BERNARDO IVÁN CIFUENTES QUINTERO).
-- bloquea: Falta decir quién o qué es: parte adjudicataria (adjudicación por liquidación de sociedad).
 - bloquea: Es una persona natural y aquí va una sociedad. Cámbiala (BERNARDO IVÁN CIFUENTES QUINTERO).
 - advierte: El nombre de la sociedad no dice «en liquidación». Verifica en el certificado que la disolución esté inscrita y que firme quien está inscrito para liquidarla (BERNARDO IVÁN CIFUENTES QUINTERO).
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.

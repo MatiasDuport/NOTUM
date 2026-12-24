@@ -1,12 +1,12 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: sociedad cuyas cuotas se ceden (cesión de cuotas sociales).
+- bloquea: Falta decir quién o qué es: parte cedente (cesión de cuotas sociales).
+- bloquea: Falta decir quién o qué es: parte cesionaria (cesión de cuotas sociales).
 - bloquea: Falta: precio.
 - bloquea: Falta: forma de pago.
 - bloquea: Falta: derecho de los demás socios a comprar primero.
 - bloquea: Falta: capital después de este acto y cómo queda repartido.
 - bloquea: Falta: las cuotas que se ceden están libres de embargos, prendas y demás gravámenes.
-- bloquea: Falta decir quién o qué es: sociedad cuyas cuotas se ceden (cesión de cuotas sociales).
-- bloquea: Falta decir quién o qué es: parte cedente (cesión de cuotas sociales).
-- bloquea: Falta decir quién o qué es: parte cesionaria (cesión de cuotas sociales).
 - advierte: DARÍO PINZÓN EJEMPLO tiene documento de identidad y no interviene en la minuta.
 
 MINUTA

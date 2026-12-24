@@ -1,4 +1,5 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: parte absorbida (fusión por absorción).
 - bloquea: Falta: valor del patrimonio que pasa a la otra sociedad.
 - bloquea: Falta: órgano que tomó la decisión (CICLAS DEL VALLE FICTICIA S.A.).
 - bloquea: Falta: fecha de la reunión (CICLAS DEL VALLE FICTICIA S.A.).
@@ -12,7 +13,6 @@ PENDIENTES
 - bloquea: Falta: autorización de la entidad que vigila a la sociedad (CICLAS DEL VALLE FICTICIA S.A.).
 - bloquea: Falta: están el balance o los estados financieros que sirven de base, certificados, aprobados y, en una escisión, con su dictamen.
 - bloquea: Falta: está la copia del acta, autorizada por el secretario o por un representante de la sociedad (CICLAS DEL VALLE FICTICIA S.A.).
-- bloquea: Falta decir quién o qué es: parte absorbida (fusión por absorción).
 
 MINUTA
 

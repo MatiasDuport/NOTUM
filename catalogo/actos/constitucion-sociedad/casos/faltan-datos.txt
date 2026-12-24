@@ -1,11 +1,11 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: parte constituyente (constitución de sociedad).
 - bloquea: Falta: capital social; en una sociedad por acciones, el suscrito.
 - bloquea: Falta: clase de sociedad que resulta (una S.A.S. se hace en documento privado, no aquí).
 - bloquea: Falta: nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.).
 - bloquea: Falta: domicilio principal de la sociedad que resulta.
 - bloquea: Falta: estatutos completos.
 - bloquea: Falta: con este acto se transfieren inmuebles o derechos sobre ellos.
-- bloquea: Falta decir quién o qué es: parte constituyente (constitución de sociedad).
 - advierte: ALBA RINCÓN MUESTRA tiene documento de identidad y no interviene en la minuta.
 
 MINUTA
