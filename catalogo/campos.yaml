@@ -1,0 +1,77 @@
+# Diccionario de datos. Un campo nuevo se agrega aquí; el código no cambia.
+#   tipo: texto, nombre, direccion, documento, matricula, dinero, fecha, entero, codigo, booleano; o persona, inmueble, titulo (apuntan a otra entidad)
+#   multiple: varios valores · identifica: sirve para reconocer a la entidad y se admite en cualquier documento
+#   manda: qué documento vale si dos se contradicen; sin él, se pregunta · si_falta: null = si nadie lo trae, no existe; sin él, se pregunta
+
+persona.numero: { tipo: documento, identifica: true } # clase y número: cc-123, ce-123, ti-123, pa-AB123, nit-900123456
+persona.nombre: { tipo: nombre, identifica: true, manda: [identidad, registro-civil, existencia-representacion] }
+persona.tipo: { tipo: texto } # natural o jurídica: lo deduce el código por la clase de número
+persona.mayor_edad: { tipo: booleano } # lo deduce el código de una cédula de ciudadanía; con otro documento, se pregunta
+persona.estado_civil: { tipo: texto } # Decreto 960 de 1970, art. 25; nadie manda: un registro civil puede ser anterior
+persona.sociedad_conyugal: { tipo: texto } # cómo queda el inmueble frente a ella; solo si quien vende o hipoteca es o fue casado (Decreto 960, art. 27)
+persona.domicilio: { tipo: texto, manda: [existencia-representacion] }
+persona.naturaleza: { tipo: texto } # de una persona jurídica (Decreto 960, art. 25)
+persona.poder: { tipo: texto } # número, fecha y notaría, o quién lo autenticó; texto, porque uno privado no tiene número
+persona.apoderado: { tipo: persona, si_falta: null, manda: [poder] } # de una persona natural: si no aparece, no hay
+persona.representante: { tipo: persona, manda: [poder, existencia-representacion] } # quien firma por una persona jurídica
+
+inmueble.matricula: { tipo: matricula, identifica: true, manda: [certificado-tradicion] }
+inmueble.direccion: { tipo: direccion, identifica: true, manda: [certificado-tradicion] }
+inmueble.codigo_catastral: { tipo: texto, manda: [certificado-tradicion, predial] }
+inmueble.municipio: { tipo: texto, manda: [certificado-tradicion] }
+inmueble.linderos: { tipo: texto, manda: [escritura-anterior, certificado-tradicion] }
+inmueble.area: { tipo: texto, manda: [escritura-anterior, certificado-tradicion] }
+inmueble.total_anotaciones: { tipo: entero }
+
+# Los calcula el código con las anotaciones del certificado (src/sdk/comprobar.ts)
+inmueble.propietarios: { tipo: persona, multiple: true, manda: [certificado-tradicion] }
+inmueble.titulo_adquisicion: { tipo: titulo, manda: [certificado-tradicion] }
+inmueble.hipotecas: { tipo: titulo, multiple: true, manda: [certificado-tradicion] }
+inmueble.embargo: { tipo: booleano, manda: [certificado-tradicion] }
+inmueble.afectacion_vivienda: { tipo: booleano, manda: [certificado-tradicion] }
+inmueble.patrimonio_familia: { tipo: booleano, manda: [certificado-tradicion] }
+inmueble.usufructo: { tipo: booleano, manda: [certificado-tradicion] }
+inmueble.propiedad_horizontal: { tipo: booleano, manda: [certificado-tradicion] }
+inmueble.reglamento: { tipo: titulo, multiple: true, manda: [certificado-tradicion] } # el de propiedad horizontal y sus reformas
+inmueble.otras_cargas: { tipo: texto, multiple: true, manda: [certificado-tradicion] } # demandas, servidumbres, prohibiciones…
+
+anotacion.numero: { tipo: entero, identifica: true }
+anotacion.codigo: { tipo: codigo }
+anotacion.nombre: { tipo: texto } # especificación impresa junto al código
+anotacion.titulo: { tipo: titulo }
+anotacion.valor: { tipo: dinero }
+anotacion.de: { tipo: persona, multiple: true }
+anotacion.a: { tipo: persona, multiple: true }
+anotacion.cancela: { tipo: entero, multiple: true } # números de las anotaciones que cancela
+
+titulo.numero: { tipo: numero, identifica: true }
+titulo.fecha: { tipo: fecha, identifica: true }
+titulo.despacho: { tipo: texto, identifica: true, manda: [certificado-tradicion] }
+titulo.acreedor: { tipo: persona, multiple: true } # lo calcula el código en las hipotecas
+titulo.deudor: { tipo: persona, multiple: true } # quien constituyó la hipoteca; puede no ser el dueño actual
+titulo.cuantia: { tipo: dinero }
+
+negocio.vendedores: { tipo: persona, multiple: true }
+negocio.compradores: { tipo: persona, multiple: true }
+negocio.inmuebles: { tipo: inmueble, multiple: true }
+negocio.precio: { tipo: dinero }
+negocio.forma_pago: { tipo: texto }
+negocio.credito_banco: { tipo: persona }
+negocio.credito_valor: { tipo: dinero }
+
+# Comprobantes fiscales: Decreto 960 de 1970, art. 44
+inmueble.predial_numero: { tipo: texto }
+inmueble.predial_fecha: { tipo: fecha }
+inmueble.predial_oficina: { tipo: texto }
+inmueble.predial_titular: { tipo: nombre }
+inmueble.predial_vigencia: { tipo: entero }
+inmueble.predial_avaluo: { tipo: dinero }
+inmueble.municipal_numero: { tipo: texto } # paz y salvo municipal
+inmueble.municipal_fecha: { tipo: fecha }
+inmueble.municipal_oficina: { tipo: texto }
+inmueble.municipal_titular: { tipo: nombre }
+inmueble.municipal_vence: { tipo: fecha }
+inmueble.administracion_paz_y_salvo: { tipo: fecha } # hasta cuándo cubre
+
+inmueble.autorizacion_embargo: { tipo: texto } # autorización para vender con embargo: despacho y fecha
+persona.redam_consulta: { tipo: fecha } # solo la fecha; su resultado no se extrae

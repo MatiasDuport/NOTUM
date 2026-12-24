@@ -1,0 +1,444 @@
+# Códigos de especificación registral: nombre y efecto en el inmueble.
+# Fuente (consulta 2026-12-23): Res. SNR 07448 de 2021 (art. 6, tabla completa), 12087 de 2021 y 10454 de 2022.
+#   https://servicios.supernotariado.gov.co/files/portal/portal-codigosnaturalezajuridica07448v4.pdf · …12087v4.pdf · …10454v4.pdf
+# Faltan los cambios posteriores (Res. 13440 de 2024 y siguientes) y los códigos antiguos de tres cifras: un código ausente se pregunta.
+# Códigos y nombres salen de dos transcripciones independientes que coincidieron; se corrigieron erratas evidentes del original.
+# Se quitaron 0179 y 0180 (acuerdos de la Ley 1116 de 2006): pueden cambiar a la vez el dominio y todas las cargas, así que todo se pregunta.
+# El efecto lo asignó NOTUM: ante la duda, pregunta.
+#   transfiere: dominio pleno y completo · pregunta: cambia el dominio de un modo que el código no debe seguir solo
+#   pregunta-limita: además, es una carga
+#   hipoteca, embargo, afectacion-vivienda, patrimonio-familia, usufructo, propiedad-horizontal · limita: otra carga
+#   cancela: anula las anotaciones que señala · cancela-parcial: las deja en duda · otro: sin efecto en dominio ni cargas
+"01001": { efecto: pregunta, nombre: "CONSTITUCIÓN RESGUARDO INDIGENA" }
+"01002": { efecto: pregunta, nombre: "AMPLIACIÓN RESGUARDO INDIGENA" }
+"01003": { efecto: transfiere, nombre: "ADICIÓN ADJUDICACIÓN LIQUIDACIÓN SOCIEDAD COMERCIAL" }
+"01004": { efecto: transfiere, nombre: "PARTICIÓN DEL PATRIMONIO EN VIDA" }
+"01005": { efecto: transfiere, nombre: "TRANSFERENCIA A TITULO DE RESTITUCIÓN DE APORTE" }
+"01006": { efecto: pregunta, nombre: "RESTITUCIÓN ADMINISTRATIVA" }
+"01007": { efecto: transfiere, nombre: "TRANSFERENCIA DE DOMINIO POR DISTRIBUCIÓN ANTICIPADA DE ACTIVOS SOCIALES" }
+"01008": { efecto: transfiere, nombre: "LIQUIDACIÓN PERSONA NATURAL NO COMERCIANTE" }
+"01009": { efecto: pregunta, nombre: "TRANSFERENCIA A TÍTULO DE REVERSIÓN GRATUITA" }
+"0101": { efecto: pregunta, nombre: "ACCESIÓN DEL SUELO" }
+"01010": { efecto: transfiere, nombre: "TRANSFERENCIA A TÍTULO DE ASIGNACIÓN POR REASENTAMIENTO POR DESASTRE" }
+"01012": { efecto: pregunta, nombre: "DECLARACIÓN DE TITULACIÓN DE LA POSESIÓN Y SANEAMIENTO DE LA FALSA TRADICIÓN – DECRETO 902 DE 2017" }
+"01013": { efecto: transfiere, nombre: "TRANSFERENCIA DE DOMINIO A TÍTULO DE CESIÓN" }
+"01014": { efecto: transfiere, nombre: "TRANSFERENCIA DE DOMINIO PARA ENAJENACIÓN TEMPRANA" }
+"01015": { efecto: transfiere, nombre: "CESIÓN DE ACTIVOS Y PASIVOS" }
+"01016": { efecto: pregunta, nombre: "ASIGNACIÓN POR SANEAMIENTO DE TÍTULOS DE BIENES INMUEBLES DE LA NACIÓN Y ENTIDADES EXTINTAS O INEXISTENTES DEL ORDEN NACIONAL" }
+"01017": { efecto: transfiere, nombre: "VENTA MASIVA" }
+"01018": { efecto: transfiere, nombre: "TRANSFERENCIA DE DOMINIO PARA INTEGRACIÓN DE LA MASA DE INTERVENCIÓN" }
+"01019": { efecto: transfiere, nombre: "TRANSFERENCIA DE DOMINIO A FAVOR DE LA NACIÓN – DECRETO LEY 903 DE 2017" }
+"0102": { efecto: pregunta, nombre: "ACTA ENTREGA DE INMUEBLES A ENTIDAD" }
+"01020": { efecto: pregunta, nombre: "TRANSMISIÓN DE LA PROPIEDAD" }
+"0103": { efecto: pregunta, nombre: "ADJUDICACIÓN BALDIOS" }
+"0104": { efecto: pregunta, nombre: "ADJUDICACIÓN BALDIOS EN PROPIEDAD COLECTIVA A COMUNIDADES NEGRAS" }
+"0105": { efecto: pregunta, nombre: "ADJUDICACIÓN BALDIOS RESGUARDOS INDIGENAS" }
+"0106": { efecto: pregunta, nombre: "ADJUDICACIÓN DE BIENES VACANTES" }
+"0107": { efecto: transfiere, nombre: "ADJUDICACIÓN DE LA COSA HIPOTECADA" }
+"0108": { efecto: transfiere, nombre: "ADJUDICACIÓN EN REMATE" }
+"0109": { efecto: transfiere, nombre: "ADJUDICACIÓN EN SUCESION" }
+"0110": { efecto: transfiere, nombre: "ADJUDICACIÓN LIQUIDACIÓN DE LA COMUNIDAD" }
+"0111": { efecto: transfiere, nombre: "ADJUDICACIÓN LIQUIDACIÓN SOCIEDAD COMERCIAL" }
+"0112": { efecto: transfiere, nombre: "ADJUDICACIÓN LIQUIDACIÓN SOCIEDAD CONYUGAL" }
+"0113": { efecto: transfiere, nombre: "ADJUDICACIÓN LIQUIDACIÓN SOCIEDAD PATRIMONIAL DE HECHO" }
+"0114": { efecto: pregunta, nombre: "ADJUDICACIÓN POR EXPROPIACION" }
+"0115": { efecto: transfiere, nombre: "ADJUDICACIÓN SUCESIÓN PARTICIÓN ADICIONAL" }
+"0116": { efecto: pregunta, nombre: "ADJUDICACIÓN UNIDAD AGRICOLA FAMILIAR-PARCELA" }
+"0117": { efecto: transfiere, nombre: "ADQUISICIÓN POR ABSORCIÓN DE ACCIONES Y PATRIMONIO DE ENTIDADES FINANCIERAS" }
+"0118": { efecto: transfiere, nombre: "APORTE A SOCIEDAD" }
+"0119": { efecto: transfiere, nombre: "TRANSFERENCIA A TÍTULO DE APORTE DE SUBSIDIO EN ESPECIE" }
+"0120": { efecto: pregunta, nombre: "DECLARATORIA DE CADUCIDAD ADMINISTRATIVA DE CONTRATOS" }
+"0121": { efecto: transfiere, nombre: "CESIÓN A TÍTULO GRATUITO DE BIENES FISCALES" }
+"0122": { efecto: pregunta, nombre: "CESIÓN DE BIENES OBLIGATORIA" }
+"0124": { efecto: pregunta, nombre: "CESIÓN OBLIGATORIA DE ZONAS CON DESTINO A USO PÚBLICO" }
+"0125": { efecto: transfiere, nombre: "COMPRAVENTA" }
+"0126": { efecto: pregunta, nombre: "COMPRAVENTA PARCIAL" }
+"0127": { efecto: pregunta, nombre: "CONSOLIDACIÓN DE DOMINIO PLENO" }
+"0128": { efecto: pregunta, nombre: "CONSTITUCIÓN DE FIDUCIA MERCANTIL" }
+"0129": { efecto: transfiere, nombre: "DACIÓN EN PAGO" }
+"0130": { efecto: transfiere, nombre: "DACIÓN EN PAGO OBLIGATORIA" }
+"0131": { efecto: pregunta, nombre: "DECLARACIÓN JUDICIAL DE PERTENENCIA" }
+"0132": { efecto: pregunta, nombre: "DECLARATORIA DE NULIDAD DE ESCRITURA PÚBLICA" }
+"0133": { efecto: pregunta, nombre: "DECLARATORIA DE PROPIEDAD PÚBLICA SOBRE ZONAS DE CESIÓN OBLIGATORIA GRATUITA" }
+"0135": { efecto: pregunta, nombre: "DECLARATORIA SIMULACIÓN DE CONTRATO" }
+"0136": { efecto: pregunta, nombre: "DECRETO DE POSESIÓN EFECTIVA" }
+"0137": { efecto: pregunta, nombre: "DESTINACIÓN DEFINITIVA" }
+"0138": { efecto: transfiere, nombre: "DONACIÓN" }
+"0139": { efecto: transfiere, nombre: "ESCISIÓN" }
+"0140": { efecto: pregunta, nombre: "EXPROPIACIÓN POR VÍA ADMINISTRATIVA" }
+"0141": { efecto: pregunta, nombre: "EXPROPIACIÓN POR VÍA JUDICIAL" }
+"0142": { efecto: pregunta, nombre: "EXTINCIÓN DEL DERECHO DE DOMINIO PRIVADO" }
+"0143": { efecto: transfiere, nombre: "FUSIÓN" }
+"0144": { efecto: transfiere, nombre: "PERMUTA" }
+"0145": { efecto: pregunta, nombre: "PRESCRIPCIÓN AGRARIA" }
+"0146": { efecto: pregunta, nombre: "RATIFICACIÓN CONTRATO" }
+"0147": { efecto: pregunta, nombre: "RECUPERACIÓN PARCIAL TITULARIDAD BIEN EXPROPIADO" }
+"0148": { efecto: pregunta, nombre: "RECUPERACIÓN TOTAL TITULARIDAD BIEN EXPROPIADO" }
+"0151": { efecto: transfiere, nombre: "RENTA VITALICIA" }
+"0152": { efecto: pregunta, nombre: "RESCILIACIÓN" }
+"0153": { efecto: pregunta, nombre: "RESCISIÓN CONTRATO" }
+"0154": { efecto: pregunta, nombre: "RESOLUCIÓN CONTRATO" }
+"0155": { efecto: pregunta, nombre: "RESTITUCIÓN EN FIDUCIA MERCANTIL" }
+"0156": { efecto: pregunta, nombre: "REVERSIÓN DEL BALDIO" }
+"0157": { efecto: pregunta, nombre: "REVOCACIÓN ADJUDICACIÓN BALDÍOS EN PROPIEDAD COLECTIVA A COMUNIDADES NEGRAS" }
+"0158": { efecto: pregunta, nombre: "REVOCATORIA ADMINISTRATIVA" }
+"0159": { efecto: pregunta, nombre: "REVOCATORIA CONCURSAL" }
+"0160": { efecto: pregunta, nombre: "REVOCATORIA JUDICIAL" }
+"0161": { efecto: pregunta, nombre: "REVOCATORIA VOLUNTARIA" }
+"0162": { efecto: pregunta, nombre: "TÍTULO DE MINAS CON ANTECEDENTE REGISTRAL" }
+"0163": { efecto: pregunta, nombre: "TRANSACCIÓN" }
+"0164": { efecto: pregunta, nombre: "TRANSFERENCIA DE DOMINIO A TÍTULO DE BENEFICIO EN FIDUCIA MERCANTIL" }
+"0165": { efecto: transfiere, nombre: "TRANSFERENCIA DE DOMINIO POR SOLUCIÓN O PAGO EFECTIVO" }
+"0166": { efecto: transfiere, nombre: "ADJUDICACIÓN TERRENO EJIDO" }
+"0167": { efecto: transfiere, nombre: "ADJUDICACIÓN LIQUIDACIÓN SOCIEDAD DE HECHO" }
+"0168": { efecto: transfiere, nombre: "TRANSFERENCIA DE DOMINIO A TÍTULO DE LEASING HABITACIONAL DE VIVIENDA FAMILIAR" }
+"0169": { efecto: transfiere, nombre: "TRANSFERENCIA DE DOMINIO A TÍTULO DE LEASING HABITACIONAL DE VIVIENDA NO FAMILIAR" }
+"0171": { efecto: pregunta, nombre: "ENTREGA ANTICIPADA DE CESIONES" }
+"0172": { efecto: transfiere, nombre: "TRANSFERENCIA DE DOMINIO DE BIENES FISCALES" }
+"0173": { efecto: pregunta, nombre: "SANEAMIENTO TITULACIÓN LEY NO. 1561 DE 2012" }
+"0175": { efecto: pregunta, nombre: "CESIÓN DE BALDÍO URBANO DE LA NACIÓN AL MUNICIPIO. INSTRUCCIÓN ADMINISTRATIVA NO. 18 DE 2009 (ART. 123 DE LA LEY 388 DE 1997)" }
+"0177": { efecto: pregunta, nombre: "SENTENCIA DE EXTINCIÓN DE DOMINIO EN PROCESO DE JUSTICIA Y PAZ- LEY 975 DE 2005" }
+"0178": { efecto: pregunta, nombre: "RESCILIACIÓN DE NEGOCIO JURÍDICO EN PROCESO DE JUSTICIA Y PAZ- LEY 975 DE 2005" }
+"0181": { efecto: transfiere, nombre: "ADJUDICACIÓN EN PROCESO DE LIQUIDACIÓN JUDICIAL ART. 58 LEY 1116 DE 2006" }
+"0182": { efecto: pregunta, nombre: "RESTITUCIÓN DERECHO DE DOMINIO ART. 91 LEY 1448 DE 2011" }
+"0183": { efecto: transfiere, nombre: "TRANSFERENCIA DE DOMINIO POR COMPENSACIÓN EN ESPECIE LITERAL J) ART.97 LEY 1448 DE 2011" }
+"0184": { efecto: pregunta, nombre: "OTORGAMIENTO DE DOMINIO EN COMÚN Y PROINDIVISO EN PROCESO DE RESTITUCIÓN. AD 118 DE LA LEY 1448 DE 2011" }
+"0185": { efecto: pregunta, nombre: "DECLARATORIA DE SANEAMIENTO AUTOMÁTICO POR MINISTERIO DE LA LEY (LEY 1682 DE 2013, DECRETO 737 DE 2014)" }
+"0186": { efecto: transfiere, nombre: "TRANSFERENCIA A TÍTULO DE SUBSIDIO EN ESPECIE. (LEY 1537 DE 2012)" }
+"0187": { efecto: pregunta, nombre: "MODIFICACIÓN FIDUCIA MERCANTIL (TITULO XI DEL C. DE CO.)" }
+"0188": { efecto: pregunta, nombre: "RECONSTITUCIÓN DE SOCIEDAD (ARS. 250 Y 251 DEL C. DE CO.)" }
+"0189": { efecto: pregunta, nombre: "TRANSFERENCIA DE DOMINIO POR ADICIÓN A FIDUCIA MERCANTIL" }
+"0190": { efecto: pregunta, nombre: "COMISO DEFINITIVO (ART. 100 DE LA LEY 599 DE 2000, ARTS. 83 ,84, 85 Y 86 DE LA LEY 906 DE 2004 Y EL PARÁGRAFO 2 DEL ARTÍCULO 67 DE LA LEY 600 DE 2004.)" }
+"0191": { efecto: transfiere, nombre: "ADJUDICACIÓN LIQUIDACIÓN ORGANIZACIÓN DE ACCIÓN COMUNAL, ARTÍCULOS 58 A 61 DE LA LEY 743 DE 2002." }
+"0192": { efecto: pregunta, nombre: "CESIÓN A TÍTULO GRATUITO O DECLARATORIA DE SILENCIO ADMINISTRATIVO POSITIVO A FAVOR DE ENTIDAD DE ORDEN MUNICIPAL O DISTRITAL DE BIENES O TERRENOS DESTINADOS O QUE TENGAN VOCACIÓN DE USO PÚBLICO O ZONAS DE CESIÓN (ART. 48 LEY 1551 DE 2012)" }
+"0193": { efecto: pregunta, nombre: "RESTITUCIÓN PARTE RESTANTE DE BIEN FIDEICOMITIDO (LEY 1537 DE 2012)." }
+"0194": { efecto: transfiere, nombre: "TRANSFERENCIA A TÍTULO DE LEASING INMOBILIARIO (DECRETO 193 DE 1993, DECRETO 2555 DE 2010)" }
+"0195": { efecto: transfiere, nombre: "TRANSFERENCIA DE DOMINIO POR COMPENSACIÓN (ART. 1625 C.C.)" }
+"0197": { efecto: transfiere, nombre: "ADJUDICACIÓN EN SUCESIÓN Y LIQUIDACIÓN DE LA SOCIEDAD CONYUGAL Y/O SOCIEDAD PATRIMONIAL DE HECHO" }
+"0198": { efecto: transfiere, nombre: "DISMINUCIÓN DE CAPITAL BAJO LA MODALIDAD DE REEMBOLSO DE APORTES" }
+"0199": { efecto: pregunta, nombre: "ADJUDICACIÓN EXPROPIACIÓN PARCIAL" }
+"0201": { efecto: hipoteca, nombre: "AMPLIACIÓN DE HIPOTECA" }
+"0202": { efecto: limita, nombre: "CONSTITUCIÓN DE MOBILIZACIÓN" }
+"0203": { efecto: hipoteca, nombre: "HIPOTECA" }
+"0204": { efecto: hipoteca, nombre: "HIPOTECA ABIERTA" }
+"0205": { efecto: hipoteca, nombre: "HIPOTECA CON CUANTIA INDETERMINADA" }
+"0206": { efecto: hipoteca, nombre: "HIPOTECA DE BIENES EN USUFRUCTO" }
+"0207": { efecto: hipoteca, nombre: "HIPOTECA DE DERECHOS Y ACCIONES" }
+"0208": { efecto: hipoteca, nombre: "HIPOTECA DE GANANCIALES" }
+"0209": { efecto: hipoteca, nombre: "HIPOTECA DE MINAS CON ANTECEDENTE REGISTRAL" }
+"0210": { efecto: hipoteca, nombre: "HIPOTECA DE UNIDAD AGRICOLA FAMILIAR" }
+"0211": { efecto: hipoteca, nombre: "HIPOTECA DERECHOS DE CUOTA" }
+"0212": { efecto: limita, nombre: "VALORIZACIÓN" }
+"0213": { efecto: hipoteca, nombre: "HIPOTECA NUDA PROPIEDAD" }
+"0214": { efecto: limita, nombre: "LIQUIDACIÓN DEL EFECTO DE PLUSVALIA" }
+"0215": { efecto: limita, nombre: "CONSERVACIÓN DE LA CALIDAD DE ACREEDOR HIPOTECARIO (ART. 3 LEY 1555 DE 2012, ART. 2.2.6.14.6 DECRETO 1310 DE 2015)." }
+"0216": { efecto: limita, nombre: "BENEFICIO DE SEPARACIÓN" }
+"0217": { efecto: hipoteca, nombre: "RATIFICACIÓN AMPLIACIÓN HIPOTECA" }
+"0218": { efecto: hipoteca, nombre: "RATIFICACIÓN HIPOTECA" }
+"0219": { efecto: hipoteca, nombre: "HIPOTECA ABIERTA SIN LIMITE DE CUANTIA" }
+"0301": { efecto: pregunta, nombre: "ADJUDICACIÓN SUCESIÓN DERECHO DE CUOTA" }
+"0302": { efecto: pregunta, nombre: "ADJUDICACIÓN SUCESIÓN NUDA PROPIEDAD" }
+"0303": { efecto: pregunta, nombre: "ADJUDICACIÓN SUCESIÓN SUBSUELO CON ANTECEDENTE REGISTRAL" }
+"0304": { efecto: afectacion-vivienda, nombre: "AFECTACIÓN A VIVIENDA FAMILIAR" }
+"0305": { efecto: limita, nombre: "AFECTACIÓN POR CAUSA DE UNA OBRA PÚBLICA" }
+"0306": { efecto: propiedad-horizontal, nombre: "CAMBIO RÉGIMEN DE COPROPIEDAD" }
+"0307": { efecto: pregunta, nombre: "COMPRAVENTA DERECHOS DE CUOTA" }
+"0308": { efecto: pregunta, nombre: "COMPRAVENTA NUDA PROPIEDAD" }
+"0309": { efecto: pregunta, nombre: "COMPRAVENTA SUBSUELO CON ANTECEDENTE REGISTRAL" }
+"0310": { efecto: usufructo, nombre: "COMPRAVENTA USUFRUCTO" }
+"0311": { efecto: limita, nombre: "CONDICIÓN RESOLUTORIA EXPRESA" }
+"0312": { efecto: pregunta-limita, nombre: "CONDICIÓN SUSPENSIVA" }
+"0313": { efecto: pregunta-limita, nombre: "CONSTITUCIÓN DE FIDEICOMISO CIVIL" }
+"0314": { efecto: usufructo, nombre: "CONSTITUCIÓN DE USUFRUCTO" }
+"0315": { efecto: patrimonio-familia, nombre: "CONSTITUCIÓN PATRIMONIO DE FAMILIA" }
+"0316": { efecto: propiedad-horizontal, nombre: "CONSTITUCIÓN RÉGIMEN DE CONDOMINIO" }
+"0317": { efecto: propiedad-horizontal, nombre: "CONSTITUCIÓN REGLAMENTO DE PROPIEDAD HORIZONTAL" }
+"0318": { efecto: limita, nombre: "DECLARATORIA DE INDIVISIÓN" }
+"0319": { efecto: limita, nombre: "DERECHO DE HABITACIÓN" }
+"0320": { efecto: limita, nombre: "DERECHO DE USO" }
+"0321": { efecto: otro, nombre: "DESLINDE Y AMOJONAMIENTO" }
+"0322": { efecto: pregunta, nombre: "DONACIÓN NUDA PROPIEDAD" }
+"0323": { efecto: usufructo, nombre: "DONACIÓN USUFRUCTO" }
+"0325": { efecto: limita, nombre: "MEDIANERIA" }
+"0326": { efecto: limita, nombre: "PACTO COMISORIO" }
+"0327": { efecto: limita, nombre: "PACTO DE INDIVISIÓN" }
+"0328": { efecto: pregunta-limita, nombre: "PACTO DE RESERVA DE DOMINIO" }
+"0329": { efecto: limita, nombre: "PACTO DE RETROVENTA" }
+"0330": { efecto: propiedad-horizontal, nombre: "REFORMA RÉGIMEN DE CONDOMINIO" }
+"0331": { efecto: propiedad-horizontal, nombre: "REFORMA REGLAMENTO DE PROPIEDAD HORIZONTAL" }
+"0332": { efecto: pregunta, nombre: "REMATE DERECHO DE CUOTA" }
+"0333": { efecto: usufructo, nombre: "RESERVA DERECHO DE USUFRUCTO" }
+"0334": { efecto: limita, nombre: "SERVIDUMBRE DE ACUEDUCTO ACTIVA" }
+"0335": { efecto: limita, nombre: "SERVIDUMBRE DE ACUEDUCTO PASIVA" }
+"0336": { efecto: limita, nombre: "SERVIDUMBRE DE AGUAS NEGRAS ACTIVA" }
+"0337": { efecto: limita, nombre: "SERVIDUMBRE DE AGUAS NEGRAS PASIVA" }
+"0338": { efecto: limita, nombre: "SERVIDUMBRE DE AIRE" }
+"0339": { efecto: limita, nombre: "SERVIDUMBRE DE ENERGIA ELÉCTRICA" }
+"0340": { efecto: limita, nombre: "SERVIDUMBRE DE GASODUCTO" }
+"0341": { efecto: limita, nombre: "SERVIDUMBRE DE LUZ" }
+"0342": { efecto: limita, nombre: "SERVIDUMBRE DE OLEODUCTO" }
+"0343": { efecto: limita, nombre: "SERVIDUMBRE DE TRANSITO ACTIVA" }
+"0344": { efecto: limita, nombre: "SERVIDUMBRE DE TRANSITO PASIVA" }
+"0346": { efecto: propiedad-horizontal, nombre: "ADICIÓN RÉGIMEN DE CONDOMINIO" }
+"0347": { efecto: propiedad-horizontal, nombre: "ADICIÓN RÉGIMEN DE PROPIEDAD HORIZONTAL" }
+"0348": { efecto: pregunta, nombre: "ADJUDICACIÓN LIQUIDACIÓN DE LA SOCIEDAD CONYUGAL DERECHO DE CUOTA" }
+"0349": { efecto: pregunta, nombre: "ADJUDICACIÓN LIQUIDACIÓN DE LA SOCIEDAD CONYUGAL NUDA PROPIEDAD" }
+"0350": { efecto: limita, nombre: "SERVIDUMBRE DE AGUA ACTIVA" }
+"0351": { efecto: limita, nombre: "SERVIDUMBRE DE AGUA PASIVA" }
+"0354": { efecto: limita, nombre: "SERVIDUMBRE MINERA" }
+"0355": { efecto: limita, nombre: "CONSTITUCIÓN TIEMPO COMPARTIDO" }
+"0356": { efecto: limita, nombre: "DECLARATORIA DE ZONA FRANCA" }
+"0357": { efecto: limita, nombre: "DECLARACIÓN DE RESERVA, ALINDERACION Y CREACION DE AREA DEL SISTEMA DE PARQUES NACIONALES Y NATURALES" }
+"0358": { efecto: limita, nombre: "SERVIDUMBRE LEGAL DE HIDROCARBUROS" }
+"0361": { efecto: limita, nombre: "NO NEGOCIABLE POR ACTO ENTRE VIVOS DENTRO DE LOS DOS AÑOS SIGUIENTE A LA EJECUTORIA DE LA RESTITUCION O ENTREGA DEL INMUEBLE, ART. 101 LEY 1448 DE 2011" }
+"0362": { efecto: limita, nombre: 'PROHIBICIÓN DE TRANSFERENCIA "ART. 21 LEY 1537 DE 2012 QUE MODIFICO EL ART. 8 DE LA LEY 3 DE 1991"' }
+"0364": { efecto: limita, nombre: "DECLARACIÓN DE RESERVA, ALINDERACION Y CREACION DE PARQUES NATURALES REGIONALES" }
+"0369": { efecto: limita, nombre: 'DERECHO DE PREFERENCIA "ART. 21 LEY 1537 DE 2012 QUE MODIFICO EL ART. 8 DE LA LEY 3 DE 1991"' }
+"0371": { efecto: limita, nombre: "DERECHO DE OPCIÓN ADQUISICIÓN INCODER CONFORME ART. 73 LEY 160/94" }
+"0372": { efecto: limita, nombre: 'DURANTE LOS CINCO (5) AÑOS SIGUIENTES A LA ADJUDICACIÓN, SÓLO PODRÁ HIPOTECARSE PARA CRÉDITOS AGROPECUARIOS CON ENTIDADES FINANCIERAS (ART. 73 LEY 160/1994)".' }
+"0373": { efecto: limita, nombre: "SERVIDUMBRE DE CATENARIA (DECRETO 738 DE 2014, LEY 1682 DE 2013)" }
+"0374": { efecto: pregunta, nombre: "APORTE A SOCIEDAD DE DERECHOS DE CUOTA" }
+"0375": { efecto: pregunta, nombre: "DACIÓN EN PAGO DERECHOS DE CUOTA" }
+"0376": { efecto: pregunta, nombre: "DONACIÓN DERECHO DE CUOTA" }
+"0377": { efecto: pregunta, nombre: "PERMUTA DERECHOS DE CUOTA" }
+"0378": { efecto: usufructo, nombre: "ADJUDICACIÓN SUCESIÓN USUFRUCTO" }
+"0379": { efecto: pregunta, nombre: "REMATE NUDA PROPIEDAD" }
+"0380": { efecto: usufructo, nombre: "REMATE USUFRUCTO" }
+"0381": { efecto: limita, nombre: "SERVIDUMBRE DE ALCANTARILLADO" }
+"0382": { efecto: usufructo, nombre: "ADJUDICACIÓN LIQUIDACIÓN SOCIEDAD CONYUGAL DERECHO DE USUFRUCTO" }
+"0383": { efecto: usufructo, nombre: "ACRECIMIENTO DEL USUFRUCTO" }
+"0384": { efecto: limita, nombre: "PROHIBICIÓN DE TRANSFERENCIA" }
+"0385": { efecto: limita, nombre: "PROHIBICIÓN DE TRANSFERENCIA" }
+"04001": { efecto: limita, nombre: "DEMANDA EN PROCESO DECLARATIVO" }
+"04002": { efecto: limita, nombre: "LIQUIDACIÓN DE REVISION (ART. 719-1 Y 719-2 DEL ESTATUTO TRIBUTARIO)" }
+"04003": { efecto: limita, nombre: "PROTECCIÓN DEL DOMICILIO (ART. 82 CÓDIGO NACIONAL DE POLICIA Y CONVIVENCIA)" }
+"04004": { efecto: limita, nombre: "INICIO DEL PROCESO DE REORGANIZACIÓN" }
+"04005": { efecto: limita, nombre: "SUSPENSIÓN DEL PODER DISPOSITIVO" }
+"04006": { efecto: limita, nombre: "PROTECCIÓN JURÍDICA DEL PREDIO" }
+"04007": { efecto: limita, nombre: "ABSTENERSE DE INSCRIBIR NUEVOS EMBARGOS" }
+"04008": { efecto: limita, nombre: "MEDIDA CAUTELAR SOBRE NEGOCIOS Y OPERACIONES OBJETO DE INTERVENCIÓN" }
+"04009": { efecto: limita, nombre: "RENOVACIÓN DE LA INSCRIPCIÓN DE LA MEDIDA CAUTELAR Y/O CONTRIBUCIÓN ESPECIAL (ARTICULO 64 LEY 1579 DE 2012)" }
+"0401": { efecto: limita, nombre: "COMISO ESPECIAL" }
+"04010": { efecto: limita, nombre: "PRORROGA DE LA RENOVACIÓN DE LA INSCRIPCIÓN DE LA MEDIDA CAUTELAR Y/O CONTRIBUCIÓN ESPECIAL (ARTICULO 64 LEY 1579 DE 2012)" }
+"0402": { efecto: limita, nombre: "DECLARACIÓN NO PODRA REMATARSE, ADJUDICARSE, NI ENAJENARSE A NINGUN TITULO BIENES DEL GARANTE" }
+"0403": { efecto: limita, nombre: "DECLARATORIA DE INTERÉS SOCIAL" }
+"0404": { efecto: limita, nombre: "DECLARATORIA DE UTILIDAD PÚBLICA" }
+"0405": { efecto: limita, nombre: "DECOMISO DE BIENES" }
+"0406": { efecto: limita, nombre: "DEMANDA EN ACCIÓN DE SIMULACION" }
+"0407": { efecto: limita, nombre: "DEMANDA EN ACCIÓN REVOCATORIA" }
+"0408": { efecto: limita, nombre: "DEMANDA EN ACUERDO DE REESTRUCTURACIÓN" }
+"0409": { efecto: limita, nombre: "DEMANDA EN PROCESO DE DECLARATORIA DE UNIÓN MARITAL DE HECHO" }
+"0410": { efecto: limita, nombre: "DEMANDA EN PROCESO DE DESLINDE Y AMOJONAMIENTO" }
+"0411": { efecto: limita, nombre: "DEMANDA EN PROCESO DE DIVORCIO" }
+"0412": { efecto: limita, nombre: "DEMANDA EN PROCESO DE PERTENENCIA" }
+"0413": { efecto: limita, nombre: "DEMANDA EN PROCESO DE SEPARACION DE CUERPOS" }
+"0414": { efecto: limita, nombre: "DEMANDA EN PROCESO DE SERVIDUMBRES" }
+"0415": { efecto: limita, nombre: "DEMANDA EN PROCESO DIVISORIO" }
+"0416": { efecto: limita, nombre: "DEMANDA EN PROCESO SEPARACION DE BIENES" }
+"0417": { efecto: limita, nombre: "DEMANDA ORDINARIA DE ENRIQUECIMIENTO SIN JUSTA CAUSA" }
+"0418": { efecto: limita, nombre: "DEMANDA ORDINARIA POR LESIÓN ENORME" }
+"0419": { efecto: limita, nombre: "DEMANDA POR EXPROPIACIÓN" }
+"0420": { efecto: limita, nombre: "DEMANDA POR INEFICACIA DEL ACUERDO DE REESTRUCTURACIÓN" }
+"0421": { efecto: limita, nombre: "DERECHO DE PREFERENCIA" }
+"0423": { efecto: embargo, nombre: "EMBARGO DE ALIMENTOS" }
+"0424": { efecto: embargo, nombre: "EMBARGO DE BIENES Y HABERES DE PROPIEDAD DEL INTERVENIDO" }
+"0425": { efecto: embargo, nombre: "EMBARGO DE LA SUCESIÓN" }
+"0426": { efecto: embargo, nombre: "EMBARGO DERECHOS Y ACCIONES POR GARANTÍA HIPOTECARIA" }
+"0427": { efecto: embargo, nombre: "EMBARGO EJECUTIVO CON ACCIÓN PERSONAL" }
+"0428": { efecto: embargo, nombre: "EMBARGO EJECUTIVO CON ACCIÓN MIXTA" }
+"0429": { efecto: embargo, nombre: "EMBARGO EJECUTIVO CON ACCIÓN REAL" }
+"0430": { efecto: embargo, nombre: "EMBARGO EJECUTIVO DERECHOS DE CUOTA" }
+"0431": { efecto: embargo, nombre: "EMBARGO EN ACCIÓN DE SIMULACION" }
+"0432": { efecto: embargo, nombre: "EMBARGO EN ACCIÓN REVOCATORIA" }
+"0433": { efecto: embargo, nombre: "EMBARGO EN ACUERDO DE REESTRUCTURACIÓN" }
+"0434": { efecto: embargo, nombre: "EMBARGO EN LIQUIDACIÓN OBLIGATORIA" }
+"0435": { efecto: embargo, nombre: "EMBARGO EN PROCESO DE DIVORCIO" }
+"0436": { efecto: embargo, nombre: "EMBARGO EN PROCESO DE FISCALÍA" }
+"0437": { efecto: embargo, nombre: "EMBARGO EN PROCESO DE SEPARACIÓN DE BIENES" }
+"0438": { efecto: embargo, nombre: "EMBARGO ESPECIAL ART. 66 CÓDIGO DE PROCEDIMIENTO PENAL (LEY 600/2000)" }
+"0439": { efecto: embargo, nombre: "EMBARGO LABORAL" }
+"0440": { efecto: embargo, nombre: "EMBARGO PENAL" }
+"0443": { efecto: embargo, nombre: "EMBARGO POR INEFICACIA DEL ACUERDO DE REESTRUCTURACIÓN" }
+"0444": { efecto: embargo, nombre: "EMBARGO POR JURISDICCIÓN COACTIVA" }
+"0445": { efecto: embargo, nombre: "EMBARGO POR VALORIZACIÓN" }
+"0446": { efecto: limita, nombre: "INICIACIÓN DEL PROCESO DE ENAJENACIÓN FORZOSA" }
+"0447": { efecto: limita, nombre: "INICIACIÓN DILIGENCIAS ADMINISTRATIVAS DE CLARIFICACIÓN DE LA PROPIEDAD" }
+"0448": { efecto: limita, nombre: "INICIACIÓN DILIGENCIAS ADMINISTRATIVAS DESLINDE DE TIERRAS DE PROPIEDAD DE LA NACIÓN" }
+"0449": { efecto: limita, nombre: "INICIACIÓN DILIGENCIAS ADMINISTRATIVAS POR INDEBIDA OCUPACIÓN DE BALDÍOS" }
+"0450": { efecto: limita, nombre: "INICIACIÓN PROCEDIMIENTO DE EXPROPIACIÓN POR VÍA ADMINISTRATIVA" }
+"0451": { efecto: limita, nombre: "INICIACIÓN PROCEDIMIENTO DE EXTINCIÓN DEL DERECHO DE DOMINIO" }
+"0452": { efecto: limita, nombre: "INICIACIÓN PROCESO ADMINISTRATIVO DE ADQUISICIÓN" }
+"0453": { efecto: limita, nombre: "INSCRIPCIÓN DE LA DEMANDA EN PROCESO ARBITRAL (ARTÍCULO 32 DE LA LEY 1563 DE 2012, ARTÍCULO 590 DEL CÓDIGO GENERAL DEL PROCESO)" }
+"0454": { efecto: limita, nombre: "OFERTA DE COMPRA EN BIEN RURAL" }
+"0455": { efecto: limita, nombre: "OFERTA DE COMPRA EN BIEN URBANO" }
+"0456": { efecto: limita, nombre: "PREVENCIÓN NO PROCEDE LA REALIZACIÓN DE NUEVOS EMBARGOS SOBRE BIENES DE LA INTERVENIDA" }
+"0458": { efecto: limita, nombre: "PROHIBICIÓN ADMINISTRATIVA" }
+"0459": { efecto: limita, nombre: "PROHIBICIÓN CANCELACIÓN GRAVÁMENES CONSTITUIDOS A FAVOR DE INTERVENIDA SIN AUTORIZACIÓN LIQUIDADOR" }
+"0460": { efecto: limita, nombre: "PROHIBICIÓN ENAJENAR SIN AUTORIZACIÓN" }
+"0461": { efecto: limita, nombre: "PROHIBICION GRAVAR, CEDER, LIMITAR O ARRENDAR SIN AUTORIZACION" }
+"0462": { efecto: limita, nombre: "PROHIBICIÓN INSCRIPCIÓN ACTOS AFECTEN DOMINIO DE BIENES INTERVENIDA SALVO LO REALIZADO POR AGENTE ESPECIAL" }
+"0463": { efecto: limita, nombre: "PROHIBICIÓN JUDICIAL" }
+"0464": { efecto: limita, nombre: "PROHIBICIÓN REGISTRO ACTOS AFECTEN DOMINIO BIENES PROPIEDAD DE INTERVENIDA SALVO AUTORIZACIÓN LIQUIDADOR" }
+"0465": { efecto: limita, nombre: "SUSPENSIÓN EXIGIBILIDAD DE GRAVÁMENES Y GARANTÍAS REALES Y FIDUCIARIAS" }
+"0466": { efecto: limita, nombre: "TOMA DE POSESIÓN INMEDIATA DE BIENES, HABERES Y NEGOCIOS DE ENTIDAD VIGILADA" }
+"0467": { efecto: limita, nombre: "DEMANDA DE ACCIÓN DE PETICIÓN DE HERENCIA" }
+"0468": { efecto: limita, nombre: "DEMANDA EN PROCESO ORDINARIO" }
+"0469": { efecto: limita, nombre: "DEMANDA EN PROCESO REIVINDICATORIO" }
+"0470": { efecto: limita, nombre: "ABSTENERSE INSCRIBIR ENAJENACIONES POR DECLARATORIA INMINENCIA DE RIESGO O DESPLAZAMIENTO FORZADO" }
+"0471": { efecto: embargo, nombre: "EMBARGO EN PROCESO DE JURISDICCION VOLUNTARIA" }
+"0472": { efecto: embargo, nombre: "EMBARGO EN PROCESO ORDINARIO" }
+"0473": { efecto: limita, nombre: "DEMANDA EN PROCESO LIQUIDATORIO" }
+"0474": { efecto: limita, nombre: "PROHIBICIÓN DE ENAJENAR DERECHOS INSCRITOS EN PREDIO DECLARADO ABANDONADO POR EL TITULAR" }
+"0475": { efecto: embargo, nombre: "EMBARGO PROCESO ABREVIADO" }
+"0476": { efecto: embargo, nombre: "EMBARGO PROCESO DE REORGANIZACIÓN LEY 1116 DE 2006" }
+"0477": { efecto: limita, nombre: "DEMANDA PROCESO ESPECIAL DE SANEAMIENTO DE LA TITULACIÓN DE LA PROPIEDAD INMUEBLE ART. 14 DE LA LEY 1561 DE 2012" }
+"0478": { efecto: embargo, nombre: "EMBARGO PROCESO ART. 95 DE LA LEY 1306 DE 2009" }
+"0479": { efecto: limita, nombre: "SUSPENSIÓN PROVISIONAL A LA LIBRE DISPOSICIÓN DE DOMINIO EN PROCESO DE JUSTICIA Y PAZ - LEY 975 DE 2005" }
+"0480": { efecto: limita, nombre: "INSCRIPCIÓN DE DENUNCIA DE DESPLAZAMIENTO Y USURPACIÓN DE BIENES" }
+"0481": { efecto: limita, nombre: "INICIO DE PROCESO DE LIQUIDACIÓN JUDICIAL ART. 47 LEY 1116 DE 2006" }
+"0483": { efecto: limita, nombre: "ADMISION SOLICITUD DE RESTITUCIÓN DE PREDIO - LITERAL A) ART. 86 LEY 1448 DE 2011" }
+"0484": { efecto: limita, nombre: "SUSTRACCIÓN PROVISIONAL DEL COMERCIO EN PROCESO DE RESTITUCIÓN LITERAL B) ART. 86 LEY 1448 DE 2011" }
+"0485": { efecto: embargo, nombre: "EMBARGO EN PROCESO DE JUSTICIA Y PAZ — LEY 1592 DE 2012" }
+"0486": { efecto: limita, nombre: "LIQUIDACIÓN FORZOSA ADMINISTRATIVA" }
+"0487": { efecto: embargo, nombre: "EMBARGO EN PROCESO DE RESPONSABILIDAD FISCAL" }
+"0488": { efecto: limita, nombre: "PROHIBICIÓN FRACCIONAMIENTO PREDIO EN ÁREA INFERIOR A UAF DE ZONA O MUNICIPIO, SALVO AUTORIZACION INCODER O EXCEPCIONES ART. 45 LEY 160/94 (ART. 72 LEY 160/94)" }
+"0489": { efecto: embargo, nombre: "EMBARGO EN PROCESO DE LIQUIDACIÓN JUDICIAL (ARTÍCULO 50, EN CONCORDANCIA CON EL ARTÍCULO 54 DE LA LEY 1116 DE 2006)" }
+"0490": { efecto: limita, nombre: "DEMANDA EN PROCESO VERBAL DE RESPONSABILIDAD CIVIL EXTRACONTRACTUAL (CÓDIGO GENERAL DEL PROCESO ART.590)" }
+"0491": { efecto: embargo, nombre: "EMBARGO DERECHOS DE CUOTA" }
+"0492": { efecto: limita, nombre: "DEMANDA EN PROCESO VERBAL" }
+"0493": { efecto: embargo, nombre: "EMBARGO PROCESO DIVISORIO" }
+"0494": { efecto: limita, nombre: "PROHIBICIÓN DE ENAJENAR ART. 97 LEY 906 DE 2004" }
+"0495": { efecto: embargo, nombre: "EMBARGO EN PROCESO VERBAL" }
+"0496": { efecto: embargo, nombre: "EMBARGO EN PROCESO DECLARATIVO" }
+"0497": { efecto: embargo, nombre: "EMBARGO EN PROCESO LIQUIDATORIO" }
+"0498": { efecto: embargo, nombre: "EMBARGO EN PROCESO MONITORIO" }
+"0499": { efecto: limita, nombre: "DEMANDA EN PROCESO MONITORIO" }
+"0501": { efecto: limita, nombre: "ADMINISTRACIÓN ANTICRETICA" }
+"0502": { efecto: limita, nombre: "ARRENDAMIENTO" }
+"0503": { efecto: limita, nombre: "COMODATO" }
+"0504": { efecto: limita, nombre: "COMODATO A TÍTULO PRECARIO" }
+"0505": { efecto: limita, nombre: "CONSTITUCIÓN DE LEASING INMOBILIARIO" }
+"0506": { efecto: limita, nombre: "DESTINACIÓN PROVISIONAL" }
+"0507": { efecto: limita, nombre: "BIENES RECIBIDOS POR EL FONDO PARA REPARACIÓN DE VICTIMAS" }
+"0508": { efecto: pregunta, nombre: "PERMUTA DE DERECHOS Y ACCIONES" }
+"0509": { efecto: limita, nombre: "DEPOSITO PROVISIONAL" }
+"0510": { efecto: limita, nombre: "ADMINISTRACIÓN" }
+"0601": { efecto: pregunta, nombre: "ADJUDICACIÓN SUCESIÓN DERECHOS Y ACCIONES" }
+"0602": { efecto: pregunta, nombre: "ADJUDICACIÓN SUCESIÓN GANANCIALES" }
+"0603": { efecto: afectacion-vivienda, nombre: "AFECTACIÓN A VIVIENDA FAMILIAR SOBRE MEJORAS EN PREDIO AJENO PAR. ART. 5 LEY 258/96" }
+"0604": { efecto: pregunta, nombre: "COMPRAVENTA DE COSA AJENA" }
+"0605": { efecto: pregunta, nombre: "TRANSFERENCIA DE CUERPO CIERTO TENIENDO SOLO DERECHOS DE CUOTA CON ANTECEDENTES REGISTRALES" }
+"0606": { efecto: pregunta, nombre: "COMPRAVENTA DERECHOS GANANCIALES" }
+"0607": { efecto: pregunta, nombre: "COMPRAVENTA DERECHOS Y ACCIONES" }
+"0608": { efecto: pregunta, nombre: "COMPRAVENTA POSESIÓN CON ANTECEDENTE REGISTRAL" }
+"0609": { efecto: pregunta, nombre: "DECLARACIÓN MEJORAS EN PREDIO AJENO PAR. ART. 5 LEY 258/96" }
+"0610": { efecto: pregunta, nombre: "DONACIÓN DERECHOS Y ACCIONES" }
+"0611": { efecto: pregunta, nombre: "DONACIÓN GANANCIALES" }
+"0612": { efecto: patrimonio-familia, nombre: "PATRIMONIO DE FAMILIA SOBRE MEJORAS EN PREDIO AJENO PAR. ART. 5 LEY 258/96" }
+"0613": { efecto: pregunta, nombre: "REMATE DERECHOS Y ACCIONES" }
+"0614": { efecto: pregunta, nombre: "REMATE GANANCIALES" }
+"0615": { efecto: pregunta, nombre: "ADJUDICACIÓN LIQUIDACIÓN SOCIEDAD CONYUGAL DERECHOS Y ACCIONES" }
+"0616": { efecto: pregunta, nombre: "COMPRAVENTA MEJORAS EN SUELO AJENO CON ANTECEDENTE REGISTRAL" }
+"0617": { efecto: pregunta, nombre: "DACIÓN EN PAGO DE DERECHOS Y ACCIONES" }
+"0618": { efecto: pregunta, nombre: "TRANSFERENCIA DE POSESIÓN CON ANTECEDENTE REGISTRAL" }
+"0619": { efecto: pregunta, nombre: "DECLARATORIA DE POSESIÓN REGULAR ART.1 LEY 1183 DE 2008" }
+"0620": { efecto: pregunta, nombre: "RESTITUCIÓN MATERIAL AL POSEEDOR LITERAL H) ART. 91 LEY 1448 DE 2011" }
+"0621": { efecto: pregunta, nombre: "COMPENSACIÓN INMUEBLE EN PROCESO DE RESTITUCIÓN LITERAL J) ART. 91 Y ART. 97 LEY 1448 DE 2011" }
+"0622": { efecto: pregunta, nombre: "ADJUDICACIÓN LIQUIDACIÓN SOCIEDAD PATRIMONIAL DE HECHO DERECHOS Y ACCIONES" }
+"0841": { efecto: cancela, nombre: "CANCELACIÓN PROVIDENCIA JUDICIAL" }
+"0842": { efecto: cancela, nombre: "CANCELACIÓN PROVIDENCIA ADMINISTRATIVA" }
+"0843": { efecto: cancela, nombre: "CANCELACIÓN POR VOLUNTAD DE LAS PARTES" }
+"0844": { efecto: cancela, nombre: "LEVANTAMIENTO DE DECLARATORIA DE INMINENCIA DE RIESGO O DESPLAZAMIENTO FORZADO" }
+"0845": { efecto: cancela, nombre: "CANCELACIÓN DE PROHIBICION DE ENAJENAR PREDIO DECLARADO EN ABANDONO" }
+"0846": { efecto: cancela, nombre: "CANCELACIÓN PROTECCIÓN JURÍDICA DEL PREDIO ART. 17 DECRETO 4829 DE 2011" }
+"0847": { efecto: cancela, nombre: "CANCELACIÓN SOLICITUD DE RESTITUCIÓN" }
+"0848": { efecto: cancela, nombre: "CANCELACIÓN SUSTRACCIÓN PROVISIONAL DEL COMERCIO EN PROCESO DE RESTITUCIÓN" }
+"0849": { efecto: cancela, nombre: "CANCELACIÓN INSCRIPCIONES EN PROCESO DE RESTITUCIÓN LITERAL N) ART. 91 LEY 1448 DE 2011" }
+"0850": { efecto: cancela-parcial, nombre: "SUSTRACCIÓN DE ÁREA DE RESERVA FORESTAL PROTECTORA" }
+"0851": { efecto: cancela-parcial, nombre: "SUSTRACCIÓN DE ÁREA DE DISTRITOS DE MANEJO INTEGRADO" }
+"0852": { efecto: cancela-parcial, nombre: "SUSTRACCIÓN DE ÁREA DE DISTRITOS DE CONSERVACION DE SUELOS" }
+"0853": { efecto: cancela-parcial, nombre: "SUSTRACCIÓN DE ÁREA DE AREAS DE RECREACION." }
+"0854": { efecto: cancela-parcial, nombre: "SUSTRACCIÓN DE ÁREA DE RESERVAS NATURALES DE LA SOCIEDAD CIVIL." }
+"0855": { efecto: cancela-parcial, nombre: "CANCELACIÓN PARCIAL" }
+"0856": { efecto: cancela, nombre: "CANCELACIÓN POR ORDEN JUDICIAL" }
+"0857": { efecto: cancela, nombre: "CANCELACIÓN POR MANDATO LEGAL" }
+"0858": { efecto: cancela, nombre: "CANCELACIÓN POR CADUCIDAD DE INSCRIPCIÓN DE MEDIDA CAUTELAR Y/O CONTRIBUCIÓN ESPECIAL (ARTICULO 64 LEY 1579 DE 2012)" }
+"0901": { efecto: pregunta, nombre: "ACLARACIÓN" }
+"0902": { efecto: otro, nombre: "CORRECCIÓN DEL TÍTULO RESPECTO A LOS LINDEROS Y ÁREA (ART. 49 DEL DECRETO 2148 DE 1983)" }
+"0903": { efecto: otro, nombre: "ACTUALIZACIÓN DE LINDEROS" }
+"0904": { efecto: otro, nombre: "ACTUALIZACIÓN DE NOMENCLATURA" }
+"0905": { efecto: otro, nombre: "AUTORIZACIÓN REGISTRO" }
+"0906": { efecto: otro, nombre: "CAMBIO DE NOMBRE" }
+"0907": { efecto: otro, nombre: "CAMBIO DE RAZÓN SOCIAL" }
+"0908": { efecto: otro, nombre: "CONFIRMACIÓN SENTENCIA" }
+"0909": { efecto: pregunta, nombre: "CONSTITUCIÓN DE URBANIZACION" }
+"0910": { efecto: otro, nombre: "DECLARACIÓN DE CONSTRUCCIÓN CON SUBSIDIO FAMILIAR DE VIVIENDA" }
+"0911": { efecto: otro, nombre: "DECLARACIÓN DE CONSTRUCCIÓN EN SUELO PROPIO" }
+"0912": { efecto: otro, nombre: "DECLARACIÓN DE MEJORA EN SUELO PROPIO" }
+"0913": { efecto: pregunta, nombre: "DECLARACIÓN PARTE RESTANTE" }
+"0914": { efecto: limita, nombre: "DELIMITACIÓN UNIDAD DE ACTUACIÓN URBANÍSTICA" }
+"0915": { efecto: pregunta, nombre: "DESENGLOBE" }
+"0916": { efecto: pregunta, nombre: "DESLINDE DE TERRENO DE PROPIEDAD DE LA NACIÓN" }
+"0917": { efecto: otro, nombre: "DETERMINACIÓN ÁREA Y LINDEROS PREDIO DEL MUNICIPIO" }
+"0918": { efecto: pregunta, nombre: "DIVISIÓN MATERIAL" }
+"0919": { efecto: pregunta, nombre: "ENGLOBE" }
+"0920": { efecto: pregunta, nombre: "LOTEO" }
+"0921": { efecto: otro, nombre: "PERMISO CONSTITUIR GRAVÁMEN" }
+"0922": { efecto: otro, nombre: "PERMISO VENTA" }
+"0923": { efecto: limita, nombre: "REGLAMENTACIÓN URBANÍSTICA ESPECIAL" }
+"0924": { efecto: pregunta, nombre: "RELOTEO" }
+"0925": { efecto: cancela-parcial, nombre: "DECLARACIÓN EXTINCIÓN OBLIGACIÓN HIPOTECARIA" }
+"0926": { efecto: otro, nombre: "AUTORIZACIÓN CAMBIO DE DESTINACIÓN Y SUSTRACCIÓN DEL RÉGIMEN DE UNIDAD AGRICOLA FAMILIAR" }
+"0927": { efecto: limita, nombre: "PREDIO DECLARADO EN ABANDONO POR POSEEDOR-OCUPANTE, TENEDOR O ANTERIOR PROPIETARIO" }
+"0928": { efecto: otro, nombre: "AUTORIZACIÓN DE ENAJENAR DADA POR EL COMITÉ DE ATENCIÓN DE LA POBLACIÓN DESPLAZADA" }
+"0929": { efecto: limita, nombre: "DECLARATORIA DE INMINENCIA DE RIESGO O DESPLAZAMIENTO FORZADO EN TERRITORIO ÉTNICO" }
+"0930": { efecto: limita, nombre: "INFORME DEL COMITÉ DE ATENCIÓN DE LA POBLACIÓN DESPLAZADA DE POSEEDOR - OCUPANTE O TENEDOR DE PREDIO" }
+"0931": { efecto: limita, nombre: "BIENES DENUNCIADOS ANTE LA FISCALÍA COMO DESPOJADOS" }
+"0932": { efecto: limita, nombre: "BIENES ENTREGADOS POR POSTULADOS PARA REPARACIÓN DE VICTIMAS" }
+"0933": { efecto: limita, nombre: "PREDIO INGRESADO AL REGISTRO DE TIERRAS DESPOJADAS ART. 17 DECRETO 4829 DE 2011" }
+"0934": { efecto: limita, nombre: "IDENTIDAD DE INMUEBLE EN PROCESO DE RESTITUCIÓN DE TIERRAS Nº2 ART 13 DECRETO 4829 DE 2011" }
+"0935": { efecto: pregunta, nombre: "RESTITUCIÓN MATERIAL AL PROPIETARIO DEL INMUEBLE LITERAL P) ART. 91 LEY 1448 DE 2011" }
+"0936": { efecto: limita, nombre: "INICIACIÓN PROCESO DE CLARIFICACIÓN DE LA PROPIEDAD ART. 4 DECRETO 2663 DE 1991" }
+"0937": { efecto: pregunta, nombre: "PROCESO DE CLARIFICACIÓN - VIGENCIA DEL TÍTULO DE ORIGEN COLONIAL O REPUBLICANO" }
+"0938": { efecto: pregunta, nombre: "PROCESO DE CLARIFICACIÓN - EL PREDIO NO HA SALIDO DEL DOMINIO DEL ESTADO" }
+"0939": { efecto: pregunta, nombre: "IDENTIDAD REGISTRAL A PREDIO CON PRESUNCIÓN DE BALDÍO" }
+"0940": { efecto: limita, nombre: "MEDIDA DE PROTECCIÓN A SOLICITUD DE LA COMUNIDAD INDIGENA" }
+"0941": { efecto: limita, nombre: "MEDIDA DE PROTECCIÓN A SOLICITUD DE COMUNIDADES NEGRAS." }
+"0942": { efecto: limita, nombre: "PROHIBICIÓN DE APORTAR BALDÍO A SOCIEDAD O COMUNIDAD, SI CON ELLAS DICHAS SOCIEDADES O COMUNIDADES CONSOLIDAN PROPIEDAD SOBRE ÁREA QUE EXCEDA A UAF (ARTO. 72 LEY 160 DE 1994)" }
+"0943": { efecto: limita, nombre: "PROHIBICIÓN ADQUISICIÓN DE PREDIOS ADJUDICADOS INICIALMENTE COMO BALDÍOS SI LAS EXTENSIONES EXCEDEN LOS LÍMITES MÁXIMOS PARA LA TITULACIÓN SEÑALADOS POR LA JUNTA DIRECTIVA PARA LAS UAF DEL RESPECTIVO MUNICIPIO O REGIÓN (ARTO. 72 LEY 160 DE 1994)." }
+"0944": { efecto: limita, nombre: "INTENCIÓN DE ADELANTAR SANEAMIENTO AUTOMÁTICO (ARTÍCULO 4 DECRETO 737 DE 2014)" }
+"0945": { efecto: limita, nombre: "DECLARACIÓN, ALINDERACIÓN Y CREACIÓN DE DISTRITOS DE CONSERVACIÓN DE SUELOS" }
+"0946": { efecto: limita, nombre: "DECLARACIÓN, ALINDERACIÓN Y CREACIÓN DE AREAS DE RECREACIÓN" }
+"0947": { efecto: limita, nombre: "DECLARACIÓN, ALINDERACIÓN Y CREACIÓN DE RESERVAS NATURALES DE LA SOCIEDAD CIVIL" }
+"0948": { efecto: limita, nombre: "DECLARACIÓN, ALINDERACIÓN Y CREACIÓN DE DISTRITOS DE MANEJO INTEGRADO" }
+"0949": { efecto: limita, nombre: "PROTECCIÓN PROVISIONAL DE LA POSESIÓN DE TERRITORIOS ANCESTRALES Y/O TRADICIONALES POR PUEBLOS INDIGENAS" }
+"0950": { efecto: limita, nombre: "DECLARACIÓN DE DESARROLLO O CONSTRUCCIÓN PRIORITARIA (ARTS. 52 Y SIGUIENTES DE LA LEY 388 DE 1997, ADICIONADOS POR EL ARTÍCULO 64 DE LA LEY 1537 DE 2012, DECRETOS DISTRITALES 161 DE 1999 Y 502 DE 2003)." }
+"0951": { efecto: cancela, nombre: "LEVANTAMIENTO DE DECLARACIÓN DE DESARROLLO O CONSTRUCCIÓN PRIORITARIA (ARTS. 52 Y SIGUIENTES DE LA LEY 388 DE 1997, ADICIONADOS POR EL ARTÍCULO 64 DE LA LEY 1537 DE 2012. DECRETOS DISTRITALES 161 DE 1999 Y 502 DE 2003)." }
+"0952": { efecto: limita, nombre: "INICIO DE PROCEDIMIENTO DE REVOCATORIA DIRECTA A LA ADJUDICACIÓN DEL BALDÍO POR AFECTACIÓN DEL DERECHO DE DOMINIO (DECRETO 1465 DE 2013)." }
+"0953": { efecto: limita, nombre: "RESERVAS FORESTALES PRODUCTORAS (LEY 1076 DE 2015)" }
+"0954": { efecto: limita, nombre: "RESERVAS FORESTALES PROTECTORAS-PRODUCTORAS. (LEY 1076 DE 2015)" }
+"0955": { efecto: limita, nombre: "DECLARATORIAS DE RONDAS HÍDRICAS (LEY 1076 DE 2015)" }
+"0956": { efecto: limita, nombre: "RESERVAS HÍDRICAS (LEY 1076 DE 2015)" }
+"0957": { efecto: pregunta, nombre: "CESIÓN DE POSICIÓN CONTRACTUAL DE FIDUCIARIO" }
+"0958": { efecto: otro, nombre: "ACTUALIZACIÓN CEDULA CATASTRAL" }
+"0959": { efecto: limita, nombre: "INVENTARIO DE BIENES POR DECLARACIÓN JUDICIAL DE INTERDICCIÓN" }
+"0960": { efecto: otro, nombre: "CERTIFICACIÓN TÉCNICA DE OCUPACIÓN" }
+"0961": { efecto: limita, nombre: "DECLARACIÓN, ALINDERACIÓN Y CREACIÓN DE RESERVA FORESTAL PROTECTORA" }
+"0962": { efecto: pregunta, nombre: "IDENTIFICACIÓN TERRENO BALDÍO DE LA NACION-AGENCIA NACIONAL DE TIERRAS. SOLO PROCEDERÁ INSCRIPCION DE ACTOS CON LA EXPRESA AUTORIZACIÓN DE LA A.N.T. O LA CITA DE LA LEY QUE ASI LO AUTORICE" }
+"0963": { efecto: pregunta, nombre: "IDENTIFICACIÓN TERRENO BALDÍO DE LA NACIÓN-PARQUES NACIONALES NATURALES DE COLOMBIA" }
+"0964": { efecto: otro, nombre: "RECTIFICACIÓN ADMINISTRATIVA DE ÁREA Y LINDEROS" }
+"0965": { efecto: limita, nombre: "APERTURA DEL PROCEDIMIENTO ÚNICO DE ORDENAMIENTO SOCIAL DE LA PROPIEDAD RURAL" }
+"0966": { efecto: otro, nombre: "CESIÓN DE POSICIÓN CONTRACTUAL EN SERVIDUMBRE" }
+"0967": { efecto: pregunta, nombre: "DECLARATORIA – ESTE PREDIO SALIO DEL DOMINIO DE LA NACIÓN Y EN CONSECUENCIA CONSERVA SU CALIDAD DE BIEN PRIVADO" }
+"0968": { efecto: limita, nombre: "IDENTIFICACIÓN Y DELIMITACIÓN DE UNA ZONA DE INTERÉS DE DESARROLLO RURAL, ECONÓMICO Y SOCIAL, ZIDRES" }
+"0969": { efecto: limita, nombre: "INICIO DE PROCESO DE INTERVENCIÓN" }
+"0970": { efecto: pregunta, nombre: "SE DETERMINA LA EXISTENCIA DE DERECHO REAL ANTES DEL 5 DE AGOSTO DE 1974" }
+"0971": { efecto: otro, nombre: "CAMBIO CLASIFICACIÓN DEL SUELO" }
+"0972": { efecto: otro, nombre: "AUTORIZACIÓN DE ENAJENACIÓN TEMPRANA" }
+"0973": { efecto: limita, nombre: "DECLARATORIA DE BIEN INMUEBLE DE INTERÉS CULTURAL" }
+"0974": { efecto: limita, nombre: "DECLARATORIA DE EXISTENCIA DEL PLAN ESPECIAL DE MANEJO Y PROTECCIÓN – PEMP." }
+"0975": { efecto: limita, nombre: "SUELO DESTINADO PARA EL DESARROLLO DE PROYECTO DE VIS O VIP" }
+"0976": { efecto: pregunta, nombre: "CONSTITUCIÓN DE PARCELACIÓN" }
+"0977": { efecto: limita, nombre: "DECLARATORIA DE ÁREA ARQUEOLÓGICA PROTEGIDA" }
+"0978": { efecto: pregunta, nombre: "TRANSFORMACIÓN DE BIEN BALDÍO URBANO" }
+"0979": { efecto: otro, nombre: "RECONOCIMIENTO DE CONSTRUCCIÓN" }

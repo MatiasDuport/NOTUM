@@ -1,0 +1,5 @@
+# Tipos de documento en los que cada respaldo acepta un dato sin preguntar. Los demás siguen en modo asistido.
+# Para activar uno, `medicion` nombra el archivo de evals/resultados/ que lo demuestra (docs/adr/0003).
+calculo: { automatica: [], medicion: null }
+cruce: { automatica: [], medicion: null }
+relectura: { automatica: [], medicion: null }
