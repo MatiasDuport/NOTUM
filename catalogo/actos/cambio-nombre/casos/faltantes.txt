@@ -4,6 +4,7 @@ PENDIENTES
 - bloquea: Falta: nombre completo que llevará, con apellidos.
 - bloquea: Falta: ya cambió antes su nombre por escritura pública.
 - bloquea: Falta: registro civil (ALBA RINCÓN MUESTRA).
+- advierte: Si el registro está en una notaría del lugar donde reside, la escritura debe otorgarse en esa misma notaría. Verifícalo.
 
 MINUTA
 
