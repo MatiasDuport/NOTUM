@@ -23,7 +23,6 @@ revocatoria-poder: { nombre: Revocatoria de poder, familia: Poderes }
 acuerdo-apoyo: { nombre: Acuerdo de apoyo, familia: Poderes, sinonimos: [discapacidad] }
 directiva-anticipada: { nombre: Directiva anticipada, familia: Poderes }
 permuta: { nombre: Permuta, familia: "Donación, permuta y dación" }
-dacion-pago: { nombre: Dación en pago, familia: "Donación, permuta y dación" }
 renta-vitalicia: { nombre: Renta vitalicia, familia: "Donación, permuta y dación" }
 transaccion: { nombre: Transacción, familia: "Donación, permuta y dación" }
 adicion-ph: { nombre: Adición al régimen de propiedad horizontal, familia: Propiedad horizontal, sinonimos: [etapas, integrar una etapa], motivo: "La otorga el propietario inicial por etapas, con licencia, planos y coeficientes provisionales" }

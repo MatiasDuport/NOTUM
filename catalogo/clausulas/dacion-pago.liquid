@@ -1,0 +1,8 @@
+---
+titulo: VALOR Y EFECTO
+fuente: "Decreto 960 de 1970, art. 34; Código Civil, arts. 1626 y 1627 (2026-12-23)"
+---
+Las partes estiman lo que se transfiere en {{ negocio.valor_transferencia | pesos }}.
+{% if negocio.dacion_alcance == 'Toda la obligación' %}LA PARTE ACREEDORA declara que con ello queda pagada y extinguida toda la obligación, y que LA PARTE DEUDORA queda a paz y salvo por ella.
+{% elsif negocio.dacion_alcance == 'Solo hasta el valor de lo que se transfiere' %}LA PARTE ACREEDORA declara que con ello queda pagada la obligación hasta ese valor. El saldo sigue vigente en los términos en que se pactó.
+{% else %}{{ negocio.dacion_alcance }}{% endif %}

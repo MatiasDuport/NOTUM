@@ -305,3 +305,8 @@ negocio.donacion_condicionada: { nombre: "La donación tiene plazo, condición, 
 negocio.requiere_insinuacion: { nombre: El valor de lo donado supera 50 salarios mínimos mensuales, tipo: booleano } # Código Civil, art. 1458
 negocio.prueba_valor: { nombre: "Prueba del valor comercial: documento, quién lo hizo y fecha", tipo: texto } # Decreto 1712 de 1989, art. 3
 negocio.prueba_subsistencia: { nombre: Prueba de que quien dona conserva lo necesario para vivir, tipo: texto } # Decreto 1712 de 1989, art. 3
+
+# Dación en pago
+negocio.deuda: { nombre: "Obligación que se paga: qué documento la contiene, su fecha y su concepto", tipo: texto }
+negocio.deuda_valor: { nombre: "Valor de la obligación hoy, con sus intereses", tipo: dinero }
+negocio.dacion_alcance: { nombre: Qué parte de la obligación queda pagada, tipo: texto, opciones: [Toda la obligación, Solo hasta el valor de lo que se transfiere] }

@@ -1,0 +1,5 @@
+---
+titulo: DACIÓN EN PAGO
+fuente: "Código Civil, arts. 756 y 1627 (2026-12-23)"
+---
+Para pagar esa obligación, LA PARTE DEUDORA transfiere a título de dación en pago a favor de LA PARTE ACREEDORA, que lo recibe al mismo título en lugar de lo que se le debe, el derecho de dominio y la posesión que tiene y ejerce sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican{% else %}el inmueble que se identifica{% endif %} en este instrumento con {% if papeles.inmueble.size > 1 %}las matrículas inmobiliarias{% else %}la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}.
