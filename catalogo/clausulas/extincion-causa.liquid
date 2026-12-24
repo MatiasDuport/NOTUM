@@ -1,0 +1,11 @@
+---
+titulo: EXTINCIÓN
+fuente: "Ley 675 de 2001, arts. 9 y 10 (2026-12-23)"
+---
+LA PARTE QUE EXTINGUE EL RÉGIMEN eleva a escritura pública esa decisión y declara extinguida en su totalidad la propiedad horizontal
+{% case negocio.extincion_causa %}
+{% when 'Decisión unánime de los propietarios' %}por la decisión unánime de los titulares de los bienes de dominio particular.
+{% if negocio.extincion_acreedores == 'No hay' %}Declara que no hay acreedores con garantía real sobre esos bienes ni sobre el edificio o conjunto.{% else %}Declara que los acreedores con garantía real sobre esos bienes o sobre el edificio o conjunto aceptaron por escrito la extinción.{% endif %}
+{% when 'Destrucción o deterioro de al menos el 75 % de la edificación, sin decisión de reconstruirla' %}por la destrucción o el deterioro total de la edificación en una proporción de al menos el setenta y cinco por ciento (75 %), sin que se haya decidido su reconstrucción.
+{% else %}por esta causa: {{ negocio.extincion_causa }}.
+{% endcase %}

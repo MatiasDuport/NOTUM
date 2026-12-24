@@ -1,0 +1,23 @@
+nombre: Extinción de la propiedad horizontal
+familia: Propiedad horizontal
+sinonimos: [terminar la propiedad horizontal, disolver la copropiedad]
+orden: 57 # sin código: ninguno de la tabla nombra este acto
+requisitos:
+  - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 8 y 52 (2026-12-23)" }
+  - { documento: acta-asamblea, inicial: true, efecto: bloquea, fuente: "Ley 675 de 2001, arts. 10 y 47 (2026-12-23)" }
+  - { id: sin-propiedad-horizontal, mensaje: El certificado no muestra un reglamento de propiedad horizontal vigente. Carga el del folio general del edificio o conjunto, cada: inmueble, si: inmueble.propiedad_horizontal == false, efecto: bloquea, fuente: "Ley 675 de 2001, art. 4; Ley 1579 de 2012, art. 52 (2026-12-23)" }
+  - { id: extincion-parcial, mensaje: "Extinguir solo una parte exige rehacer el reglamento de lo que queda, y esta minuta no lo cubre", si: negocio.extincion_total == false, efecto: bloquea, fuente: "Ley 675 de 2001, art. 10 (2026-12-23)" }
+  - { id: extincion-por-orden, mensaje: "Esta minuta parte de una decisión de la asamblea. La extinción por orden judicial o administrativa aún no está cubierta", si: "negocio.extincion_causa == 'Orden judicial o administrativa'", efecto: bloquea, fuente: "Ley 675 de 2001, arts. 9, num. 3, y 10 (2026-12-23)" }
+  - { id: acreedores-sin-aceptar, mensaje: La decisión unánime solo extingue la propiedad horizontal si los acreedores con garantía real la aceptan por escrito, si: ["negocio.extincion_causa == 'Decisión unánime de los propietarios'", "negocio.extincion_acreedores == 'Falta la aceptación de alguno'"], efecto: bloquea, fuente: "Ley 675 de 2001, art. 9, num. 2 (2026-12-23)" }
+  - { id: certificados-de-unidades, mensaje: "Verifica en el certificado de cada unidad privada quiénes son los propietarios y si hay hipotecas", si: "negocio.extincion_causa == 'Decisión unánime de los propietarios'", efecto: advierte, fuente: "Ley 675 de 2001, art. 9, num. 2 (2026-12-23)" }
+  - { id: mayoria-insuficiente, mensaje: "Disolver la copropiedad exige el 70 % de los coeficientes de todo el edificio o conjunto, no solo de quienes asistieron", si: ["negocio.extincion_causa == 'Destrucción o deterioro de al menos el 75 % de la edificación, sin decisión de reconstruirla'", "negocio.asamblea_mayoria == 'Menos del 70 %'"], efecto: bloquea, fuente: "Ley 675 de 2001, art. 46, num. 10 (2026-12-23)" }
+  - { id: reunion-no-presencial, mensaje: Esta decisión no se puede tomar en una reunión no presencial, si: "negocio.asamblea_clase | downcase | dice: 'no presencial'", efecto: bloquea, fuente: "Ley 675 de 2001, art. 46, num. 10 y par. (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble del edificio o conjunto, tipo: inmueble, origen: [certificado-tradicion] }
+  copropiedad: { etiqueta: Parte que extingue el régimen, tipo: persona, origen: [negocio.copropiedad] }
+clausulas:
+  - { usar: copropiedad-antecedente, cada: inmueble }
+  - asamblea-decision
+  - extincion-causa
+  - extincion-efectos
+  - extincion-registro

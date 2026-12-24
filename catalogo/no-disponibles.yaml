@@ -21,7 +21,6 @@ dacion-pago: { nombre: Dación en pago, familia: "Donación, permuta y dación" 
 renta-vitalicia: { nombre: Renta vitalicia, familia: "Donación, permuta y dación" }
 transaccion: { nombre: Transacción, familia: "Donación, permuta y dación" }
 adicion-ph: { nombre: Adición al régimen de propiedad horizontal, familia: Propiedad horizontal, sinonimos: [etapas, integrar una etapa], motivo: "La otorga el propietario inicial por etapas, con licencia, planos y coeficientes provisionales" }
-extincion-ph: { nombre: Extinción de la propiedad horizontal, familia: Propiedad horizontal }
 usufructo: { nombre: Constitución de usufructo, familia: "Usufructo, fideicomiso civil y servidumbres" }
 cancelacion-usufructo: { nombre: Cancelación de usufructo, familia: "Usufructo, fideicomiso civil y servidumbres" }
 nuda-propiedad: { nombre: Venta de la nuda propiedad, familia: "Usufructo, fideicomiso civil y servidumbres" }

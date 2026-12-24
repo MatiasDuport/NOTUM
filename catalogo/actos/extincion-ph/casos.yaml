@@ -1,0 +1,37 @@
+simple:
+  actos: [extincion-ph]
+  documentos:
+    - &certificado
+      tipo: certificado-tradicion
+      entidades:
+        inmueble i1: { matricula: 300-888888, direccion: KR 10 20 30 EDIFICIO LOS SAUCES MUESTRA, municipio: BUCARAMANGA, codigo_catastral: "680010002", linderos: "POR EL NORTE, CON EL LOTE 3", area: 500.00 M2, total_anotaciones: "2" }
+        persona p1: { numero: nit-900123456, nombre: CONSTRUCTORA FICTICIA S.A.S. }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE BUCARAMANGA }
+        titulo t2: { numero: "1450", fecha: "2014-08-20", despacho: NOTARIA 2 DE BUCARAMANGA }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "900000000", de: p2, a: p1, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0317", nombre: CONSTITUCION REGLAMENTO DE PROPIEDAD HORIZONTAL, titulo: t2, valor: null, de: "", a: p1, cancela: "" }
+    - &existencia
+      tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900654321, nombre: EDIFICIO LOS SAUCES MUESTRA PROPIEDAD HORIZONTAL, naturaleza: persona jurídica de propiedad horizontal, domicilio: BUCARAMANGA, representante: p2 }
+        persona p2: { numero: cc-52345678, nombre: CARLOS PRUEBA MUESTRA }
+    - &acta
+      tipo: acta-asamblea
+      entidades:
+        negocio n: { copropiedad: p1, asamblea_acta: "24", asamblea_fecha: "2026-03-28", asamblea_clase: ordinaria }
+        persona p1: { numero: nit-900654321, nombre: EDIFICIO LOS SAUCES MUESTRA PROPIEDAD HORIZONTAL }
+  datos: { negocio: { extincion_total: "true", extincion_causa: Decisión unánime de los propietarios, extincion_acreedores: Todos aceptaron por escrito la extinción } }
+por-destruccion:
+  actos: [extincion-ph]
+  documentos: [*certificado, *existencia, *acta]
+  datos: { negocio: { extincion_total: "true", extincion_causa: "Destrucción o deterioro de al menos el 75 % de la edificación, sin decisión de reconstruirla", asamblea_mayoria: Al menos el 70 % de los coeficientes de todo el edificio o conjunto } }
+faltan-documentos: { actos: [extincion-ph], documentos: [*certificado] }
+falta-un-acreedor-y-es-parcial:
+  actos: [extincion-ph]
+  documentos: [*certificado, *existencia, *acta]
+  datos: { negocio: { extincion_total: "false", extincion_causa: Decisión unánime de los propietarios, extincion_acreedores: Falta la aceptación de alguno } }
+por-orden-judicial:
+  actos: [extincion-ph]
+  documentos: [*certificado, *existencia, *acta]
+  datos: { negocio: { extincion_total: "true", extincion_causa: Orden judicial o administrativa } }
