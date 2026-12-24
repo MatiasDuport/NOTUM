@@ -6,6 +6,7 @@ venta-parcial: { nombre: Venta parcial de un inmueble, familia: Compraventas, si
 sustitucion-patrimonio: { nombre: Sustitución de patrimonio de familia, familia: Vivienda familiar y patrimonio de familia, motivo: "Lleva dos inmuebles con papeles distintos, el que se libera y el que queda protegido, y NOTUM todavía no puede separarlos ni poner un código registral a cada uno (Decreto 19 de 2012, arts. 84 a 88)" }
 actualizacion-linderos: { nombre: Actualización de área o linderos, familia: "Aclaración, resciliación y ratificación", motivo: "La decide el gestor catastral con un acto administrativo, no una escritura (Resolución Conjunta IGAC 1101 y SNR 11344 de 2020). Un error de transcripción se corrige con una aclaración" }
 donacion: { nombre: Donación, familia: "Donación, permuta y dación", sinonimos: [insinuación] }
+venta-mejoras: { nombre: Venta de mejoras en suelo ajeno, familia: Compraventas, motivo: "Tiene otro código registral que la venta de posesión, y falta definir cómo se acreditan las mejoras y qué debe decir el dueño del suelo" }
 hipoteca-cerrada: { nombre: Hipoteca de cuantía determinada, familia: Hipotecas y cancelaciones, sinonimos: [hipoteca cerrada] }
 ampliacion-hipoteca: { nombre: Ampliación o modificación de hipoteca, familia: Hipotecas y cancelaciones }
 cancelacion-parcial-hipoteca: { nombre: Cancelación parcial de hipoteca, familia: Hipotecas y cancelaciones, sinonimos: [mayor extensión, liberación] }

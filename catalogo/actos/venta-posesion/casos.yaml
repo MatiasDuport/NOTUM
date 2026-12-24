@@ -1,0 +1,46 @@
+# Cada caso arma un expediente (evals/casos.ts); sus pendientes y su minuta esperados están en casos/<nombre>.txt.
+# Quien vende compró antes la posesión; el dominio sigue a nombre de otra persona.
+simple:
+  actos: [venta-posesion]
+  documentos:
+    - &certificado
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: LOTE LA PRADERA, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 20 METROS, CON LA VÍA; POR EL SUR, EN 20 METROS, CON EL RÍO", area: 200 M2, total_anotaciones: "2" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2002-05-04", despacho: NOTARIA 2 DE CALI }
+        titulo t2: { numero: "95", fecha: "2014-02-11", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: p2, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0608", nombre: COMPRAVENTA POSESIÓN CON ANTECEDENTE REGISTRAL, titulo: t2, valor: "5000000", de: p2, a: p1, cancela: "" }
+    - &promesa
+      tipo: promesa-compraventa
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: casado, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
+        persona p2: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO, estado_civil: casado, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
+        inmueble i1: { matricula: 370-555111 }
+        negocio n: { vendedores: p1, compradores: p2, inmuebles: i1, precio: "30000000", forma_pago: "de contado, a la firma de la escritura pública" }
+    - &vende { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &compra { tipo: identidad, entidades: { persona p1: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO } } }
+  datos:
+    persona:cc-51234567: &vendedora { sociedad_conyugal: Hace parte de la sociedad vigente }
+    inmueble:370-555111: { hipotecas: null, embargo: "false", afectacion_vivienda: "false", patrimonio_familia: "false", usufructo: "false", propiedad_horizontal: "false", otras_cargas: null }
+    negocio: { posesion_origen: "compró la posesión a Bruno Rincón Muestra por la escritura pública 95 del 11 de febrero de 2014 de la Notaría 2 de Cali", posesion_desde: "2014-02-11" }
+con-predial-y-usufructo:
+  actos: [venta-posesion]
+  documentos:
+    - *certificado
+    - *promesa
+    - *vende
+    - *compra
+    - tipo: predial
+      entidades:
+        inmueble i1: { matricula: 370-555111, predial_numero: "555001", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA, predial_titular: BRUNO RINCÓN MUESTRA, predial_vigencia: "2026", predial_avaluo: "45000000" }
+  datos:
+    inmueble:370-555111: { hipotecas: null, embargo: "false", afectacion_vivienda: "false", patrimonio_familia: "false", usufructo: "true", propiedad_horizontal: "false", otras_cargas: null }
+    persona:cc-51234567: *vendedora
+    negocio: { posesion_origen: "ocupa el lote desde la muerte de su dueño, sin documento", posesion_desde: "2004-01-01" }
+faltan-documentos: { actos: [venta-posesion], expediente: 36, sin: [certificado-tradicion, predial, paz-y-salvo-municipal, promesa-compraventa] }
+vende-el-dueno-inscrito: { actos: [venta-posesion], expediente: 36, datos: { negocio: { posesion_origen: "escritura pública 366 de 2011", posesion_desde: "2011-09-15" } } }

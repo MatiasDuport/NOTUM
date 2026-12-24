@@ -1,0 +1,34 @@
+nombre: Venta de posesión
+familia: Compraventas
+sinonimos: [poseedor, falsa tradición, derechos de posesión]
+codigo: "0608"
+valor: negocio.precio
+orden: 21
+admite: []
+incluye: [disposicion]
+requisitos:
+  - { documento: promesa-compraventa, inicial: true, efecto: apoya, fuente: "Decreto 960 de 1970, arts. 25, 27 y 34 (2026-12-23)" }
+  - { id: posesion-un-inmueble, mensaje: Esta minuta vende la posesión de un solo inmueble. Deja solo ese, si: papeles.inmueble.size > 1, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 32 (2026-12-23)" }
+  - { id: posee-quien-es-dueno, mensaje: "Quien vende aparece como propietario en el certificado de tradición: corresponde una compraventa, no una venta de posesión", cada: transferente, si: "papeles.inmueble[0].conocido.propietarios contains persona", efecto: bloquea, fuente: "Decreto 960 de 1970, art. 32 (2026-12-23)" }
+  - { id: posesion-registro, mensaje: "Verifica en el certificado que la posesión de quien vende tenga antecedente: el código 0608 es para la que ya está inscrita. Esta venta no transfiere el dominio y se inscribe como falsa tradición", cada: inmueble, si: inmueble.matricula, efecto: advierte, fuente: "Ley 1579 de 2012, art. 8, par. 3 (2026-12-23)" }
+  # La ley exige los comprobantes al transferir el dominio; aquí se dejan escritos si se aportan.
+  - { documento: [predial, paz-y-salvo-municipal], cada: inmueble, si: "inmueble.documentos contains 'predial' or inmueble.documentos contains 'paz-y-salvo-municipal'", efecto: constancia, clausula: comprobantes-fiscales, fuente: "Decreto 960 de 1970, art. 44 (2026-12-23)" }
+  - { id: posesion-sin-predial, mensaje: No está el impuesto predial ni el paz y salvo municipal. Verifica que el inmueble esté al día, cada: inmueble, si: ["not inmueble.documentos contains 'predial'", "not inmueble.documentos contains 'paz-y-salvo-municipal'"], efecto: advierte, fuente: "Ley 1430 de 2010, art. 60 (2026-12-23)" }
+  - { documento: consulta-redam, cada: transferente, si: "persona.tipo == 'natural'", inicial: true, efecto: constancia, clausula: constancia-redam, fuente: "Ley 2097 de 2021, art. 6, num. 3 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [negocio.inmuebles, certificado-tradicion] }
+  # El certificado muestra al dueño inscrito, no a quien posee.
+  transferente: { etiqueta: Parte vendedora, tipo: persona, origen: [negocio.vendedores] }
+  adquirente: { etiqueta: Parte compradora, tipo: persona, origen: [negocio.compradores] }
+clausulas:
+  - posesion-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - posesion-origen
+  - { usar: posesion-libertad, cada: inmueble }
+  - precio
+  - precio-real
+  - entrega
+  - posesion-saneamiento
+  - { usar: sociedad-conyugal, cada: transferente, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - compraventa-aceptacion

@@ -326,3 +326,7 @@ negocio.parte_destino: { nombre: Destino que tendrá la parte que se vende, tipo
 # Pacto de retroventa
 negocio.retroventa_valor: { nombre: Lo que se debe devolver para recobrar el inmueble, tipo: dinero } # Código Civil, art. 1939
 negocio.retroventa_meses: { nombre: "Plazo para recobrar el inmueble, en meses", tipo: entero } # Código Civil, art. 1943: no más de cuatro años
+
+# Venta de posesión: de dónde viene el derecho de quien no tiene título inscrito (Decreto 960 de 1970, art. 32)
+negocio.posesion_origen: { nombre: "De dónde viene la posesión: cómo la obtuvo quien vende, de quién y con qué documento", tipo: texto }
+negocio.posesion_desde: { nombre: Fecha desde la que posee, tipo: fecha }
