@@ -157,7 +157,6 @@ negocio.asamblea_fecha: { nombre: Fecha de la asamblea, tipo: fecha, pide: "fech
 negocio.asamblea_clase: { nombre: Clase de reunión de la asamblea, tipo: texto, pide: "clase de reunión: ordinaria, extraordinaria, de segunda convocatoria o no presencial" }
 negocio.asamblea_mayoria: { nombre: Votos con los que se aprobó, tipo: texto, opciones: [Al menos el 70 % de los coeficientes de todo el edificio o conjunto, Menos del 70 %] } # Ley 675 de 2001, art. 46
 negocio.reforma_adiciona: { nombre: La reforma adiciona unidades privadas o una etapa, tipo: booleano } # Ley 675 de 2001, arts. 6 y 7
-negocio.reforma_texto: { nombre: Texto de la reforma aprobada, tipo: literal }
 negocio.extincion_total: { nombre: Se extingue toda la propiedad horizontal, tipo: booleano } # Ley 675 de 2001, art. 10
 negocio.extincion_causa: { nombre: Causa de la extinción, tipo: texto, opciones: [Decisión unánime de los propietarios, "Destrucción o deterioro de al menos el 75 % de la edificación, sin decisión de reconstruirla", Orden judicial o administrativa] } # Ley 675 de 2001, art. 9
 negocio.extincion_acreedores: { nombre: Acreedores con garantía real, tipo: texto, opciones: [No hay, Todos aceptaron por escrito la extinción, Falta la aceptación de alguno] } # Ley 675 de 2001, art. 9, num. 2
@@ -233,7 +232,7 @@ persona.acta_numero: { nombre: Número del acta de la decisión, tipo: numero }
 persona.acta_fecha: { nombre: Fecha de la reunión, tipo: fecha }
 persona.acta_copia: { nombre: "Está la copia del acta, autorizada por el secretario o por un representante de la sociedad", tipo: booleano } # Código de Comercio, art. 189
 persona.autorizacion_vigilancia: { nombre: Autorización de la entidad que vigila a la sociedad, tipo: texto, opciones: [No requiere autorización previa, Se protocoliza la autorización, Falta la autorización] } # Ley 222 de 1995, art. 84, num. 7; Código de Comercio, art. 145
-negocio.reforma_texto: { nombre: "Artículos de los estatutos, como quedan después de la reforma", tipo: literal } # se insertan tal cual
+negocio.reforma_texto: { nombre: "Artículos reformados, como quedan después de la reforma", tipo: literal } # se insertan tal cual
 negocio.capital_reforma: { nombre: Qué pasa con el capital de la sociedad, tipo: texto, opciones: [No cambia, Aumenta, Disminuye] }
 negocio.aumento_capital: { nombre: En cuánto aumenta el capital, tipo: dinero, si_falta: null } # solo si aumenta
 negocio.cedentes: { nombre: Quienes ceden las cuotas, tipo: persona, multiple: true }

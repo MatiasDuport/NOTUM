@@ -1,8 +1,8 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble construido (declaración de construcción).
 - bloquea: Falta: valor de la construcción, sin el terreno.
 - bloquea: Falta: área construida.
 - bloquea: Falta: descripción de la construcción: pisos, dependencias y materiales.
-- bloquea: Falta decir quién o qué es: inmueble construido (declaración de construcción).
 - bloquea: Falta: documento de identidad.
 - bloquea: Falta: certificado de tradición y libertad.
 - constancia: Falta: licencia urbanística o acto de reconocimiento.

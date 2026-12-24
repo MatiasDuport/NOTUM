@@ -1,9 +1,9 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: parte acreedora (hipoteca de cuantía determinada).
 - bloquea: Falta: valor del crédito.
 - bloquea: Falta: estado civil (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: domicilio (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: origen, plazo, intereses y forma de pago de la deuda.
-- bloquea: Falta decir quién o qué es: parte acreedora (hipoteca de cuantía determinada).
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
 MINUTA
@@ -48,7 +48,7 @@ SÉPTIMA. **CONDICIONES DE LA OBLIGACIÓN:** [PENDIENTE: Origen, plazo, interese
 
 OCTAVA. **EXTENSIÓN:** La hipoteca se extiende a los aumentos y mejoras que reciba el inmueble.
 
-NOVENA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE HIPOTECANTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de BERNARDO IVÁN CIFUENTES QUINTERO es [PENDIENTE: Estado civil], que el inmueble con matrícula 300-3174379 no está afectado a vivienda familiar.
+NOVENA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE HIPOTECANTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de BERNARDO IVÁN CIFUENTES QUINTERO es [PENDIENTE: Estado civil], y que el inmueble con matrícula 300-3174379 no está afectado a vivienda familiar.
 
 DÉCIMA. **REGISTRO:** La hipoteca solo vale si se inscribe en el registro de instrumentos públicos, y solo puede inscribirse dentro de los noventa (90) días hábiles siguientes al otorgamiento de esta escritura. Su fecha se cuenta desde la inscripción.
 

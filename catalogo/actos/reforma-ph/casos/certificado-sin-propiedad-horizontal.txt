@@ -1,5 +1,5 @@
 PENDIENTES
-- bloquea: Falta: texto de la reforma aprobada.
+- bloquea: Falta: artículos reformados, como quedan después de la reforma.
 - bloquea: Falta: votos con los que se aprobó.
 - bloquea: Falta: la reforma adiciona unidades privadas o una etapa.
 - bloquea: El certificado no muestra un reglamento de propiedad horizontal vigente. Carga el del folio general del edificio o conjunto (300-5126799).
@@ -36,7 +36,7 @@ SEGUNDA. **DECISIÓN DE LA ASAMBLEA:** La asamblea general de propietarios de **
 
 TERCERA. **REFORMA:** LA PARTE QUE REFORMA EL REGLAMENTO eleva a escritura pública la reforma aprobada, con este texto:
 
-[PENDIENTE: Texto de la reforma aprobada].
+[PENDIENTE: Artículos reformados, como quedan después de la reforma].
 
 CUARTA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos inscribir esta reforma en el folio de matrícula 300-5126799.
 

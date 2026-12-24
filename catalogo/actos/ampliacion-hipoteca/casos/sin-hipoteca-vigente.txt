@@ -1,9 +1,9 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: hipoteca que se amplía (ampliación de hipoteca).
+- bloquea: Falta decir quién o qué es: parte acreedora (ampliación de hipoteca).
 - bloquea: Falta: suma en que se amplía la hipoteca.
 - bloquea: Falta: estado civil (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: domicilio (BERNARDO IVÁN CIFUENTES QUINTERO).
-- bloquea: Falta decir quién o qué es: hipoteca que se amplía (ampliación de hipoteca).
-- bloquea: Falta decir quién o qué es: parte acreedora (ampliación de hipoteca).
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
 MINUTA
@@ -44,7 +44,7 @@ QUINTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE HIPOTECANTE declara que el inmueble
 
 SEXTA. **ALCANCE:** La suma en que se amplía la hipoteca garantiza las obligaciones de LA PARTE HIPOTECANTE con LA PARTE ACREEDORA, por capital, intereses y gastos de cobranza, en los términos de los documentos en que consten. La hipoteca inicial conserva su fecha; lo que se amplía tiene la de su propia inscripción. En lo demás, la escritura de constitución queda como está.
 
-SÉPTIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE HIPOTECANTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de BERNARDO IVÁN CIFUENTES QUINTERO es [PENDIENTE: Estado civil], que el inmueble con matrícula 300-3174379 no está afectado a vivienda familiar.
+SÉPTIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE HIPOTECANTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de BERNARDO IVÁN CIFUENTES QUINTERO es [PENDIENTE: Estado civil], y que el inmueble con matrícula 300-3174379 no está afectado a vivienda familiar.
 
 OCTAVA. **REGISTRO:** La ampliación solo vale si se inscribe en el registro de instrumentos públicos, dentro de los noventa (90) días hábiles siguientes al otorgamiento de esta escritura. Se solicita al Registrador inscribirla en el folio de matrícula 300-3174379.
 

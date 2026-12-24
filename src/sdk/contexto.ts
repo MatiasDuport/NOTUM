@@ -363,6 +363,8 @@ export class Contexto {
       id,
       nombre: a.nombre,
       codigo: a.codigo ?? null,
+      // Hay actos sobre un inmueble que se inscriben y no tienen código propio en la tabla.
+      registra: Boolean(a.codigo) || Object.values(a.papeles).some((p) => p.tipo === "inmueble"),
       valor: a.valor ? this.#valorDelActo(id, a.valor, a.sin_cuantia) : null,
       papeles: Object.entries(a.papeles)
         .filter(([, p]) => p.tipo === "persona")

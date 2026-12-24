@@ -1,7 +1,7 @@
 PENDIENTES
-- bloquea: Falta: qué contrato se ratifica y entre quiénes se hizo.
 - bloquea: Falta decir quién o qué es: escritura que contiene el contrato (ratificación de contrato).
 - bloquea: Falta decir quién o qué es: parte que ratifica (ratificación de contrato).
+- bloquea: Falta: qué contrato se ratifica y entre quiénes se hizo.
 - advierte: Falta: escritura anterior (300-3174379).
 - bloquea: La nulidad por objeto o causa ilícita no se sanea con la ratificación de las partes.
 - advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.

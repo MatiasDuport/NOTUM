@@ -1,7 +1,7 @@
 PENDIENTES
-- bloquea: Falta: valor de la garantía que corresponde a lo que se libera.
 - bloquea: Falta decir quién o qué es: hipoteca que se cancela en parte (cancelación parcial de hipoteca).
 - bloquea: Falta decir quién o qué es: parte acreedora que libera (cancelación parcial de hipoteca).
+- bloquea: Falta: valor de la garantía que corresponde a lo que se libera.
 - bloquea: Falta: documento de identidad.
 - advierte: Si la hipoteca solo grava este inmueble, o se pagó toda la deuda, corresponde la cancelación de hipoteca, no la parcial.
 

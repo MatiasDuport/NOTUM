@@ -1,10 +1,10 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble (aclaración de escritura).
+- bloquea: Falta decir quién o qué es: escritura que se aclara (aclaración de escritura).
 - bloquea: Falta: lo que dice la escritura, tal como está.
 - bloquea: Falta: lo que debe decir.
 - bloquea: Falta: qué error tiene la escritura.
 - bloquea: Falta: documentos que muestran el error.
-- bloquea: Falta decir quién o qué es: inmueble (aclaración de escritura).
-- bloquea: Falta decir quién o qué es: escritura que se aclara (aclaración de escritura).
 - bloquea: Falta: certificado de tradición y libertad.
 - advierte: Falta: escritura anterior.
 - advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.

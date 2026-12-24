@@ -1,7 +1,7 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble (actualización de nomenclatura).
 - bloquea: Falta: dirección nueva del inmueble.
 - bloquea: Falta: certificado que trae la dirección nueva: quién lo expidió, número y fecha.
-- bloquea: Falta decir quién o qué es: inmueble (actualización de nomenclatura).
 - bloquea: Falta: certificado de tradición y libertad.
 - advierte: Sirve cuando la autoridad catastral cambió la dirección. Si la dirección quedó mal escrita en una escritura, corresponde una aclaración.
 - advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.

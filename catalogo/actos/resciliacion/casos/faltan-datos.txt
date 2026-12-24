@@ -1,9 +1,9 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: parte que vendió (resciliación de compraventa).
 - bloquea: Falta: precio de la compraventa que se deja sin efecto.
 - bloquea: Falta: estado civil (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: domicilio (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: cómo se devuelven el precio y el inmueble.
-- bloquea: Falta decir quién o qué es: parte que vendió (resciliación de compraventa).
 - advierte: Falta: escritura anterior (300-3174379).
 - advierte: Deben firmar todas las personas que vendieron y todas las que compraron en esa escritura. Verifica que estén.
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.

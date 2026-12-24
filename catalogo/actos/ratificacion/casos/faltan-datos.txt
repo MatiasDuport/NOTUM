@@ -1,9 +1,9 @@
 PENDIENTES
-- bloquea: Falta: qué contrato se ratifica y entre quiénes se hizo.
-- bloquea: Falta: por qué se ratifica.
 - bloquea: Falta decir quién o qué es: inmueble (ratificación de contrato).
 - bloquea: Falta decir quién o qué es: escritura que contiene el contrato (ratificación de contrato).
 - bloquea: Falta decir quién o qué es: parte que ratifica (ratificación de contrato).
+- bloquea: Falta: qué contrato se ratifica y entre quiénes se hizo.
+- bloquea: Falta: por qué se ratifica.
 - bloquea: Falta: certificado de tradición y libertad.
 - advierte: Falta: escritura anterior.
 - advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.

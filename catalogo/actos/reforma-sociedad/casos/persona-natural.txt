@@ -4,7 +4,7 @@ PENDIENTES
 - bloquea: Falta: órgano que tomó la decisión (CC-51234567).
 - bloquea: Falta: fecha de la reunión (CC-51234567).
 - bloquea: Falta: número del acta de la decisión (CC-51234567).
-- bloquea: Falta: artículos de los estatutos, como quedan después de la reforma.
+- bloquea: Falta: artículos reformados, como quedan después de la reforma.
 - bloquea: Falta: qué pasa con el capital de la sociedad.
 - bloquea: Falta: está la copia del acta, autorizada por el secretario o por un representante de la sociedad (CC-51234567).
 - bloquea: Falta: documento de identidad (CC-51234567).
@@ -36,7 +36,7 @@ SEGUNDA. **DECISIÓN DE LA SOCIEDAD:** La [PENDIENTE: Órgano que tomó la decis
 
 TERCERA. **REFORMA:** LA SOCIEDAD QUE SE REFORMA eleva a escritura pública la reforma aprobada. Los artículos reformados de sus estatutos quedan así:
 
-[PENDIENTE: Artículos de los estatutos, como quedan después de la reforma]
+[PENDIENTE: Artículos reformados, como quedan después de la reforma]
 
 Los demás artículos de los estatutos no cambian.
 
