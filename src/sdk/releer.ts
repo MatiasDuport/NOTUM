@@ -220,7 +220,18 @@ export function combinar(
   });
 
   // Lo que solo vio la minoría de las relecturas es un error de lectura, no otra entidad.
-  const validos = registros.filter((r) => r.veces * 2 > relecturas.length);
+  // Tampoco un tercero que se mencionó sin número, si nadie lo nombra y ninguna relectura volvió a verlo.
+  const nombrados = new Set(
+    documento.entidades.flatMap((e) => e.datos.flatMap((d) => partir(d.valor ?? ""))),
+  );
+  const sobra = (r: Registro) =>
+    r.entidad.clase === "persona" &&
+    r.entidad.datos.some((d) => d.campo === "persona.numero" && d.valor === null) &&
+    !nombrados.has(r.entidad.ref) &&
+    campos.some((c) => claseDe(c) === "persona") &&
+    relecturas.filter((l) => l.entidades.length).length >= 4 &&
+    emparejadas.every((usados) => !usados.has(r));
+  const validos = registros.filter((r) => r.veces * 2 > relecturas.length && !sobra(r));
   const previas = Math.max(1, documento.lecturas?.tipo.length ?? 1);
   const relleno = (n: number) => Array<string | null>(n).fill(ILEGIBLE);
 

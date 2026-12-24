@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import type { Documento } from "#shared/caso.ts";
+import { type Documento, ILEGIBLE } from "#shared/caso.ts";
 import { cargarCatalogo } from "./catalogo.ts";
 import type { ClienteIA, Peticion } from "./claude.ts";
 import { esquemaLectura, extractDocuments, instrucciones, LecturaImposible } from "./extractDocuments.ts";
@@ -325,6 +325,32 @@ test("una persona que solo ve la minoría de las relecturas no se agrega; la que
       catalogo,
     ).entidades.length;
   expect([con(2, 1, 1, 1), con(2, 2, 2, 1)]).toEqual([1, 2]);
+});
+
+test("un tercero sin número que ninguna relectura vuelve a ver se quita; con número, o si otro dato lo nombra, no", () => {
+  const con = (numero: string | null, vistas = 4, nombrado = false) => {
+    const doc = leido("ANA PEREZ", "CC 1234561");
+    doc.entidades.push({
+      ref: "banco",
+      clase: "persona",
+      datos: [visto("persona.nombre", "BANCO MUESTRA S.A."), visto("persona.numero", numero)],
+    });
+    if (nombrado)
+      doc.entidades.push({ ref: "n", clase: "negocio", datos: [visto("negocio.compradores", "banco")] });
+    const ve = relectura("ANA PEREZ", "CC 1234561");
+    const relecturas = [0, 1, 2, 3].map((i) => (i < vistas ? ve : { ...ve, entidades: [] }));
+    return combinar(doc, relecturas, ["persona.nombre", "persona.numero"], catalogo).entidades.some(
+      (e) => e.ref === "banco",
+    );
+  };
+  expect(con(null)).toBe(false);
+  // Una relectura sin respuesta no dice que no esté.
+  expect([con("NIT 900123456-8"), con(ILEGIBLE), con(null, 4, true), con(null, 3)]).toEqual([
+    true,
+    true,
+    true,
+    true,
+  ]);
 });
 
 test("una relectura sin respuesta cuenta como ilegible", async () => {

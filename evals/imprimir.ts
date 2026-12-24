@@ -289,7 +289,8 @@ async function entregar(page: Page, { entrada, piezas, modo }: Entrega, r: Azar)
 }
 
 export async function abrirImprenta(): Promise<Imprenta> {
-  const navegador: Browser = await chromium.launch({ channel: "chrome" });
+  // Con la tarjeta gráfica, Chrome a veces repite la hoja en mosaico y la corta.
+  const navegador: Browser = await chromium.launch({ channel: "chrome", args: ["--disable-gpu"] });
   const contexto = await navegador.newContext({
     deviceScaleFactor: 2,
     viewport: { width: 1000, height: 1333 },
