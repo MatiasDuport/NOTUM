@@ -1,0 +1,23 @@
+simple:
+  actos: [transferencia-tierras]
+  expediente: 51
+  sin: [identidad, promesa-compraventa]
+  documentos: &cedulas
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-1068880487, nombre: OSCAR BARRERA CÁRDENAS } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+  datos:
+    persona:nit-900765431: &unidad { nombre: UNIDAD ADMINISTRATIVA ESPECIAL DE MUESTRA PARA LA RESTITUCIÓN DE TIERRAS, entidad_publica: "true", naturaleza: unidad administrativa especial, domicilio: BOGOTÁ D.C., representante: "persona:cc-51234567", cargo_publico: "directora territorial, según la Resolución de nombramiento número 20 del 2 de febrero de 2025, el acta de posesión número 8 del 5 de febrero de 2025 y la Resolución de delegación número 31 del 1 de marzo de 2025" }
+    persona:cc-51234567: { nombre: ALBA RINCÓN MUESTRA }
+    persona:cc-1068880487: { estado_civil: divorciado, domicilio: BUCARAMANGA, sociedad_conyugal: Es un bien propio y no hace parte de ella }
+    inmueble:300-5126799: { linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2; POR EL SUR, EN 6 METROS, CON LA CALLE 97" }
+    negocio: &sentencia { otra_parte: "persona:nit-900765431", valor_acto: "289000000", restitucion_sentencia: "el Juzgado Primero Civil del Circuito Especializado en Restitución de Tierras de Bucaramanga, radicado 2020-00123, del 5 de mayo de 2025" }
+con-afectacion-y-hipoteca: # el poder y las cancelaciones quedan pendientes
+  actos: [transferencia-tierras, cancelacion-afectacion]
+  expediente: 21
+  sin: [promesa-compraventa, carta-banco]
+  datos:
+    persona:nit-900765431: *unidad
+    persona:cc-51234567: { nombre: ALBA RINCÓN MUESTRA }
+    negocio: *sentencia
+faltan-datos: { actos: [transferencia-tierras], expediente: 51, sin: [promesa-compraventa] }
+transfiere-a-la-victima: { actos: [transferencia-tierras], expediente: 36, sin: [promesa-compraventa], datos: { negocio: { otra_parte: "persona:cc-42177389" } } }

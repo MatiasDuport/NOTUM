@@ -1,0 +1,67 @@
+simple:
+  actos: [venta-entidad-publica]
+  documentos:
+    - &certificado
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555222, direccion: LOTE 7 BARRIO LA MUESTRA, municipio: CALI, codigo_catastral: "760010003", linderos: "POR EL NORTE, EN 10 METROS, CON LA VÍA; POR EL SUR, EN 10 METROS, CON EL LOTE 8", area: 120 M2, total_anotaciones: "1" }
+        persona p1: { numero: nit-900765432, nombre: MUNICIPIO DE MUESTRA }
+        persona p2: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2002-05-04", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p2, a: p1, cancela: "" }
+    - &predial { tipo: paz-y-salvo-municipal, entidades: { inmueble i1: { matricula: 370-555222, municipal_numero: "4455", municipal_fecha: "2026-11-20", municipal_oficina: SECRETARÍA DE HACIENDA DE CALI, municipal_titular: MUNICIPIO DE MUESTRA, municipal_identificacion: nit-900765432, municipal_vence: "2026-12-31" } } }
+    - &firma { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &compra { tipo: identidad, entidades: { persona p1: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO } } }
+  datos:
+    persona:nit-900765432: &municipio { entidad_publica: "true", domicilio: MUESTRA, representante: "persona:cc-51234567", cargo_publico: "alcaldesa, según el acta de posesión número 1 del 1 de enero de 2024, de la Notaría Única de Muestra" }
+    persona:cc-51234567: { nombre: ALBA RINCÓN MUESTRA }
+    persona:cc-51234570: &comprador { estado_civil: soltero, domicilio: CALI }
+    inmueble:370-555222: &libre { hipotecas: null, embargo: "false", afectacion_vivienda: "false", patrimonio_familia: "false", usufructo: "false", propiedad_horizontal: "false", otras_cargas: null }
+    negocio: &venta
+      compradores: "persona:cc-51234570"
+      precio: "95000000"
+      forma_pago: "la suma de $95.000.000, ya consignada en la tesorería municipal"
+      bien_publico: Es un bien fiscal
+      venta_autorizacion: "el Acuerdo número 12 del 3 de marzo de 2026, del Concejo Municipal de Muestra"
+      venta_seleccion: "la subasta pública adjudicada por la Resolución número 88 del 9 de octubre de 2026"
+      preferencia_anteriores: "Se les ofreció el inmueble y lo rechazaron, o no respondieron en dos meses"
+ejido-a-una-pareja:
+  # compra quien está casado; con estipulaciones
+  actos: [venta-entidad-publica]
+  documentos: [*certificado, *predial, *firma, *compra, { tipo: identidad, entidades: { persona p1: { numero: cc-51234571, nombre: ELISA EJEMPLO FICTICIA } } }]
+  datos:
+    persona:nit-900765432: *municipio
+    persona:cc-51234567: { nombre: ALBA RINCÓN MUESTRA }
+    persona:cc-51234570: { estado_civil: casado, domicilio: CALI, conyuge: "persona:cc-51234571" }
+    persona:cc-51234571: { nombre: ELISA EJEMPLO FICTICIA, estado_civil: casado, domicilio: CALI }
+    inmueble:370-555222: *libre
+    negocio:
+      compradores: "persona:cc-51234570"
+      precio: "95000000"
+      forma_pago: "la suma de $95.000.000, ya consignada en la tesorería municipal"
+      venta_autorizacion: "el Acuerdo número 12 del 3 de marzo de 2026, del Concejo Municipal de Muestra"
+      venta_seleccion: "la subasta pública adjudicada por la Resolución número 88 del 9 de octubre de 2026"
+      bien_publico: Es un ejido o un baldío urbano del municipio
+      preferencia_anteriores: "La ley no lo exige para este inmueble"
+      preferencia_razon: "el municipio no lo adquirió por compra a un particular, sino por ser ejido"
+      vivienda_familiar: Los cónyuges o compañeros acuerdan no afectarlo
+      otro_inmueble_afectado: "false"
+      otras_estipulaciones: "LA PARTE COMPRADORA destina el inmueble a vivienda."
+uso-publico-y-sin-oferta:
+  actos: [venta-entidad-publica]
+  documentos: [*certificado, *predial, *firma, *compra]
+  datos:
+    persona:nit-900765432: *municipio
+    persona:cc-51234570: *comprador
+    inmueble:370-555222: *libre
+    negocio:
+      compradores: "persona:cc-51234570"
+      precio: "95000000"
+      forma_pago: "la suma de $95.000.000, ya consignada en la tesorería municipal"
+      venta_autorizacion: "el Acuerdo número 12 del 3 de marzo de 2026, del Concejo Municipal de Muestra"
+      venta_seleccion: "la subasta pública adjudicada por la Resolución número 88 del 9 de octubre de 2026"
+      bien_publico: Es un bien de uso público
+      preferencia_anteriores: Falta ofrecérselo o no ha vencido el plazo
+faltan-datos: { actos: [venta-entidad-publica], documentos: [*certificado] }
+vende-un-particular: { actos: [venta-entidad-publica], expediente: 36 }

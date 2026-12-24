@@ -1,0 +1,27 @@
+simple:
+  actos: [certificacion-ocupacion]
+  expediente: 10
+  sin: [identidad, promesa-compraventa, existencia-representacion]
+  documentos:
+    - &licencia { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de construcción en la modalidad de obra nueva, licencia_numero: 76001-1-22-0101, licencia_fecha: "2022-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE CALI, licencia_vence: null } } }
+    - &sociedad { tipo: existencia-representacion, entidades: { persona p1: { numero: nit-826687586, nombre: CONSTRUCTORA FORERO FICTICIA S.A.S., naturaleza: sociedad por acciones simplificada, domicilio: CALI, representante: p2 }, persona p2: { numero: cc-1090510718, nombre: OLGA YEPES CORREDOR } } }
+    - &cedula { tipo: identidad, entidades: { persona p1: { numero: cc-1090510718, nombre: OLGA YEPES CORREDOR } } }
+  datos:
+    negocio: &certificacion
+      ocupacion_lista: "true"
+      ocupacion_fecha: "2026-11-15"
+      ocupacion_supervisor: "Bruno Supuesto Ejemplo, cédula de ciudadanía 79123456, matrícula profesional 25202-12345"
+      ocupacion_alcance: Toda la edificación
+      ocupacion_obra: Edificio Mirador de la Muestra
+en-la-misma-venta-de-una-etapa:
+  actos: [compraventa, certificacion-ocupacion]
+  expediente: 10
+  documentos: [*licencia]
+  datos: { negocio: { ocupacion_lista: "true", ocupacion_fecha: "2026-11-15", ocupacion_supervisor: "Bruno Supuesto Ejemplo, cédula de ciudadanía 79123456, matrícula profesional 25202-12345", ocupacion_alcance: Una etapa, ocupacion_obra: Torre 2 del Conjunto Mirador de la Muestra, interes_social: "false" } }
+faltan-datos: { actos: [certificacion-ocupacion], expediente: 10, sin: [promesa-compraventa] }
+sin-certificacion-y-otra-licencia:
+  actos: [certificacion-ocupacion]
+  expediente: 10
+  sin: [promesa-compraventa]
+  documentos: [{ tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de subdivisión urbana, licencia_numero: 76001-1-22-0102, licencia_fecha: "2022-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE CALI, licencia_vence: null } } }]
+  datos: { negocio: { ocupacion_lista: "false" } }

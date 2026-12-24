@@ -1,0 +1,33 @@
+nombre: Cesión obligatoria de zonas de uso público
+familia: Englobe, desenglobe y loteo
+sinonimos: [cesión urbanística, espacio público, vías, zonas verdes, cesión al municipio, cesión de bienes obligatoria]
+codigo: "0124" # en la tabla de ocho cifras, 01330000
+orden: 54
+incluye: [predio, cesion-publica]
+requisitos:
+  - { documento: licencia-urbanistica, inicial: true, efecto: bloquea, fuente: &incorporacion "Decreto 1077 de 2015, art. 2.2.6.1.4.6 (2026-12-24)" }
+  - { documento: planos, inicial: true, efecto: advierte, fuente: *incorporacion }
+  - { id: cesion-licencia-de-otra-clase, mensaje: "La cesión sale de una licencia de urbanización, parcelación o construcción, y esta es de otra clase", si: ["negocio.licencia_clase | no_dice: 'urbanizaci'", "negocio.licencia_clase | no_dice: 'parcelaci'", "negocio.licencia_clase | no_dice: 'construcci'"], efecto: bloquea, fuente: *incorporacion }
+  - { id: cesion-con-lotes, mensaje: "Si la licencia también divide el terreno en lotes, usa la constitución de urbanización o de parcelación, que ya incluye esta cesión", si: negocio.conocido.licencia_clase, efecto: advierte, fuente: *incorporacion }
+  - { id: cesion-licencia-vencida, mensaje: "La licencia está vencida. Verifica si se revalidó y si las obras de las zonas de cesión se ejecutaron: si no, se cumple la condición resolutoria", si: [negocio.conocido.licencia_vence, negocio.licencia_vence < hoy], efecto: advierte, fuente: *incorporacion }
+  - { id: cesiones-sin-linderos, mensaje: La descripción de las áreas de cesión no menciona sus linderos, si: "negocio.cesiones | no_dice: 'linder'", efecto: advierte, fuente: *incorporacion }
+  - { id: cesion-un-inmueble, mensaje: "Esta minuta cede áreas de un solo inmueble. Deja solo ese", si: papeles.inmueble.size > 1, efecto: bloquea, fuente: "Ley 1579 de 2012, art. 16, par. 1 (2026-12-23)" }
+  - { id: cesion-propiedad-horizontal, mensaje: "El inmueble está en propiedad horizontal: segregarle un área exige reformar el reglamento, y esta minuta no lo cubre", cada: inmueble, si: inmueble.propiedad_horizontal, efecto: bloquea, fuente: "Ley 675 de 2001, arts. 4 y 5 (2026-12-23)" }
+  - { id: cesion-rural, mensaje: "El predio es rural y segregarle un área exige revisar la Unidad Agrícola Familiar: usa la constitución de parcelación", cada: inmueble, si: inmueble.rural, efecto: bloquea, fuente: "Ley 160 de 1994, arts. 44 y 45 (2026-12-23)" }
+  - { id: cesion-avisar, mensaje: "Quien urbaniza o construye debe avisar de esta escritura a la entidad municipal que administra el espacio público", si: negocio.conocido.cesiones, efecto: advierte, fuente: *incorporacion }
+papeles:
+  inmueble: { etiqueta: Inmueble del que se ceden áreas, tipo: inmueble, origen: [certificado-tradicion] }
+  propietario: { etiqueta: Parte propietaria, tipo: persona, origen: [inmueble.propietarios] }
+clausulas:
+  - cesion-zonas
+  - { usar: identificacion-inmueble, cada: inmueble }
+  - { usar: predio-tradicion, cada: inmueble }
+  - { usar: predio-libertad, cada: inmueble }
+  - licencia-urbanistica
+  - { usar: predio-planos, si: "documentos contains 'planos'" }
+  - urbanizacion-cesiones
+  - parte-restante
+  - urbanizacion-cesion-gratuita
+  - urbanizacion-condicion
+  - cesion-registro
+  - { usar: comprobantes-fiscales, cada: inmueble, si: "inmueble.documentos contains 'predial' or inmueble.documentos contains 'paz-y-salvo-municipal'" }

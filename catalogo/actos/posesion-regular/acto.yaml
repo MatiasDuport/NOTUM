@@ -1,0 +1,31 @@
+nombre: Declaración de posesión regular
+familia: Compraventas
+sinonimos: [poseedor, titulación, prescripción, saneamiento de la propiedad, estrato uno y dos, Ley 1183]
+codigo: "0619"
+orden: 50
+incluye: [disposicion-posesion]
+requisitos:
+  - { documento: solicitud-notarial, inicial: true, efecto: bloquea, fuente: "Ley 1183 de 2008, art. 5 (2026-12-24)" }
+  - { documento: planos, mensaje: "Faltan los planos catastrales del inmueble", inicial: true, efecto: bloquea, fuente: &anexos "Ley 1183 de 2008, art. 6 (2026-12-24)" }
+  - { id: regular-un-inmueble, mensaje: Esta minuta declara la posesión de un solo inmueble. Deja solo ese, si: papeles.inmueble.size > 1, efecto: bloquea, fuente: "Ley 1183 de 2008, art. 5 (2026-12-24)" }
+  - { id: regular-dueno, mensaje: "Quien pide la declaración aparece como propietario en el certificado: este trámite es para quien no tiene título inscrito", cada: poseedor, si: "papeles.inmueble[0].conocido.propietarios contains persona", efecto: bloquea, fuente: &quienes "Ley 1183 de 2008, art. 1 (2026-12-24)" }
+  - { id: regular-rural, mensaje: Este trámite es solo para inmuebles urbanos, cada: inmueble, si: inmueble.rural, efecto: bloquea, fuente: *quienes }
+  - { id: regular-estrato, mensaje: Este trámite es solo para inmuebles de estrato uno o dos, si: "negocio.estrato == 'Otro'", efecto: bloquea, fuente: *quienes }
+  - { id: regular-otro-circulo, mensaje: El trámite se hace ante un notario del círculo donde está el inmueble, si: negocio.inmueble_en_circulo == false, efecto: bloquea, fuente: *quienes }
+  - { id: regular-menos-de-un-ano, mensaje: La posesión debe llevar por lo menos un año continuo, si: "negocio.posesion_desde | despues_de: hoy, -1", efecto: bloquea, fuente: "Ley 1183 de 2008, art. 2, num. 1 (2026-12-24)" }
+  - { id: regular-sin-pruebas, mensaje: "Faltan la certificación catastral, los recibos de impuestos pagados por quien pide la declaración con al menos un año de antigüedad, o las pruebas de la posesión", si: negocio.posesion_pruebas == false, efecto: bloquea, fuente: *anexos }
+  - { id: regular-planeacion, mensaje: "La autoridad de planeación no se ha pronunciado, y sin su respuesta no se puede autorizar la escritura", si: "negocio.posesion_planeacion == 'Todavía no ha respondido'", efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.6.2 (2026-12-24)" }
+  - { id: regular-planeacion, mensaje: "El trámite no procede: el inmueble está en zona de protección o de alto riesgo, en un desarrollo no autorizado, o es de uso público o fiscal", si: "negocio.posesion_planeacion == 'Respondió que el inmueble no cumple'", efecto: bloquea, fuente: "Ley 1183 de 2008, art. 9; Decreto 1069 de 2015, art. 2.2.6.6.2 (2026-12-24)" }
+  - { id: regular-oposicion, mensaje: "Alguien se opuso: el notario debe archivar el trámite", si: negocio.posesion_oposicion, efecto: bloquea, fuente: *quienes }
+  - { id: regular-desplazamiento, mensaje: "Verifica en el certificado que no haya una medida de protección por desplazamiento: con ella el registrador no inscribe esta escritura", si: negocio.conocido.posesion_desde, efecto: advierte, fuente: "Decreto 1069 de 2015, art. 2.2.6.6.3 (2026-12-24)" }
+  - { id: regular-reparto, mensaje: "Si hay varias notarías en el círculo, verifica que la solicitud haya llegado por reparto", si: negocio.conocido.posesion_desde, efecto: advierte, fuente: "Ley 1183 de 2008, art. 15 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [certificado-tradicion] }
+  poseedor: { etiqueta: Parte poseedora, tipo: persona, origen: [negocio.poseedores] }
+clausulas:
+  - regular-solicitud
+  - { usar: identificacion-inmueble, cada: inmueble }
+  - regular-posesion
+  - regular-juramento
+  - regular-pruebas
+  - regular-efectos

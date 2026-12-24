@@ -1,0 +1,43 @@
+nombre: Venta voluntaria por utilidad pública
+familia: Compraventas
+sinonimos: [enajenación voluntaria, expropiación, oferta de compra, obra pública, interés social, infraestructura]
+codigo: "0125" # en la tabla de ocho cifras, 01250002
+valor: negocio.precio
+orden: 20
+admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
+incluye: [disposicion, enajenacion, dominio]
+requisitos:
+  - { documento: promesa-compraventa, inicial: true, efecto: apoya, fuente: "Decreto 960 de 1970, arts. 25, 27 y 34 (2026-12-23)" }
+  - { id: voluntaria-comprador, mensaje: "Quien compra no puede ser una persona natural: por utilidad pública solo compran la Nación, las entidades territoriales y las demás entidades que autoriza la ley", cada: adquirente, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: &competentes "Ley 388 de 1997, art. 59 (2026-12-24)" }
+  - { id: voluntaria-competencia, mensaje: "No es una entidad pública. Verifica que la ley o sus estatutos le permitan comprar por utilidad pública", cada: adquirente, si: ["persona.tipo == 'juridica'", persona.entidad_publica == false], efecto: advierte, fuente: *competentes }
+  - { id: voluntaria-parcial, mensaje: "Esta minuta vende todo el inmueble. Si la obra solo necesita una parte, usa la venta parcial", si: negocio.conocido.utilidad_fin, efecto: advierte, fuente: "Decreto 1077 de 2015, art. 2.2.6.1.1.6, par. 3 (2026-12-24)" }
+  - { id: voluntaria-oferta-inscrita, mensaje: "La entidad debe pedir que se cancele la inscripción de la oferta de compra: sin eso no se inscribe esta escritura", si: negocio.oferta_inscrita, efecto: advierte, fuente: "Ley 9 de 1989, art. 14 (Ley 3 de 1991, art. 34) (2026-12-24)" }
+  - { id: voluntaria-saldo-sin-garantia, mensaje: "Queda un saldo del precio y falta la garantía bancaria incondicional, que se entrega al otorgar la escritura", si: "negocio.voluntaria_saldo == 'Queda un saldo y no hay garantía bancaria'", efecto: bloquea, fuente: "Ley 9 de 1989, art. 15 (2026-12-24)" }
+  - { id: voluntaria-restitucion, mensaje: "El inmueble o quien vende aparece en el registro de tierras despojadas, en un proceso de restitución o con una medida de protección. La ley entiende que no puede vender voluntariamente", si: [negocio.saneamiento_automatico, "negocio.tierras_despojadas == 'Hay alguna de esas anotaciones, solicitudes o procesos'"], efecto: bloquea, fuente: "Ley 1682 de 2013, art. 21, par. 2 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [negocio.inmuebles, certificado-tradicion] }
+  transferente: { etiqueta: Parte vendedora, tipo: persona, origen: [inmueble.propietarios], coincide: [negocio.vendedores] }
+  adquirente: { etiqueta: Parte compradora, tipo: persona, origen: [negocio.compradores] }
+  # La cláusula de vivienda familiar lo lee; aquí nunca hay nadie, porque no compra una persona natural.
+  conyuge: { etiqueta: Parte que consiente, tipo: persona, origen: [adquirente.conyuge], si: "persona.tipo == 'natural' and persona.tipo == 'juridica'" }
+sugiere:
+  - { acto: cancelacion-hipoteca, cada: inmueble, si: "inmueble.hipotecas.size > 0", mensaje: "El inmueble tiene una hipoteca vigente y debe transferirse libre de gravámenes, salvo que la entidad asuma esa deuda", fuente: "Ley 9 de 1989, art. 14 (Ley 3 de 1991, art. 34) (2026-12-24)" }
+  - { acto: cancelacion-afectacion, cada: inmueble, si: inmueble.afectacion_vivienda, efecto: bloquea, mensaje: El inmueble está afectado a vivienda familiar, fuente: "Ley 258 de 1996, arts. 3 y 4 (2026-12-23)" }
+  - { acto: cancelacion-patrimonio, cada: inmueble, si: inmueble.patrimonio_familia, efecto: bloquea, mensaje: El inmueble tiene patrimonio de familia y esta minuta solo cubre cancelarlo en la misma escritura, fuente: "Ley 70 de 1931, art. 23 (2026-12-23)" }
+clausulas:
+  - voluntaria-fin
+  - compraventa-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: tradicion, cada: inmueble, una_vez: true }
+  - { usar: compraventa-libertad, cada: inmueble }
+  - precio
+  - voluntaria-saldo
+  - precio-real
+  - entrega
+  - saneamiento
+  - { usar: voluntaria-saneamiento, si: negocio.saneamiento_automatico }
+  - { usar: sociedad-conyugal, cada: transferente, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - compraventa-vivienda-familiar
+  - { usar: voluntaria-registro, si: negocio.oferta_inscrita }
+  - compraventa-aceptacion

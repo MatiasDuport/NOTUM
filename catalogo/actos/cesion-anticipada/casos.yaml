@@ -1,0 +1,34 @@
+simple:
+  actos: [cesion-anticipada]
+  expediente: 51
+  sin: [identidad, promesa-compraventa, consulta-redam]
+  documentos:
+    - &cedula { tipo: identidad, entidades: { persona p1: { numero: cc-1068880487, nombre: OSCAR BARRERA CÁRDENAS } } }
+    - &planos { tipo: planos, entidades: { inmueble i1: { matricula: 300-5126799 } } }
+  datos: &datos
+    cesion-anticipada.propietario: { estado_civil: divorciado, domicilio: BUCARAMANGA }
+    cesion-anticipada.inmueble: { linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2; POR EL SUR, EN 6 METROS, CON LA CALLE 97" }
+    negocio: &negocio
+      anticipada_predio: "true"
+      anticipada_proyecto: "la construcción de un jardín infantil municipal"
+      anticipada_acta_lista: "true"
+      anticipada_acta: "acta número 5 del 3 de noviembre de 2026, de la Secretaría de Planeación de Bucaramanga"
+      cesiones: "ZONA A. Destinada a equipamiento, con un área de 40 M2. Linderos: por el norte, en 6 metros, con la parte restante; por el sur, en 6 metros, con la calle 97."
+      restante_area: 74,36 M2
+      restante_linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2; POR EL SUR, EN 6 METROS, CON LA ZONA A"
+varios-propietarios-sin-planos:
+  actos: [cesion-anticipada]
+  expediente: 60
+  sin: [promesa-compraventa, consulta-redam]
+  datos:
+    cesion-anticipada.propietario: { estado_civil: soltero, domicilio: BOGOTÁ D.C. }
+    negocio:
+      anticipada_predio: "true"
+      anticipada_proyecto: "la construcción de un jardín infantil municipal"
+      anticipada_acta_lista: "true"
+      cesiones: "ZONA A. Destinada a equipamiento, con un área de 40 M2. Linderos: por el norte, en 6 metros, con la parte restante; por el sur, en 6 metros, con la calle 97."
+      restante_area: 74,36 M2
+      restante_linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2; POR EL SUR, EN 6 METROS, CON LA ZONA A"
+      anticipada_acta: "acta número 9 del 3 de noviembre de 2026, de la entidad distrital que administra el espacio público"
+faltan-datos: { actos: [cesion-anticipada], expediente: 51, sin: [promesa-compraventa, consulta-redam] }
+sin-acta-y-ya-urbanizado: { actos: [cesion-anticipada], expediente: 51, documentos: [*planos], sin: [promesa-compraventa], datos: { negocio: { anticipada_proyecto: "la construcción de un jardín infantil municipal", anticipada_acta: "acta número 5 del 3 de noviembre de 2026, de la Secretaría de Planeación de Bucaramanga", cesiones: "ZONA A. Destinada a equipamiento, con un área de 40 M2. Linderos: por el norte, en 6 metros, con la parte restante; por el sur, en 6 metros, con la calle 97.", restante_area: "74,36 M2", restante_linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2; POR EL SUR, EN 6 METROS, CON LA ZONA A", anticipada_predio: "false", anticipada_acta_lista: "false" } } }

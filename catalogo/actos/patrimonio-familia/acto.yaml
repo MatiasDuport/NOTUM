@@ -4,15 +4,15 @@ sinonimos: [vivienda de interés social, inembargable]
 codigo: "0315"
 orden: 40
 admite: []
-solo_con: [compraventa]
+solo_con: [compraventa, subsidio-especie]
 requisitos:
   - { id: patrimonio-persona-juridica, mensaje: Solo una persona natural puede constituir patrimonio de familia, cada: constituyente, si: "persona.tipo == 'juridica'", efecto: bloquea, fuente: "Ley 70 de 1931, art. 4 (2026-12-23)" }
   - { id: patrimonio-con-hipoteca, mensaje: El inmueble tiene una hipoteca anterior. Cancélala en esta escritura o quita el patrimonio de familia, cada: inmueble, si: ["inmueble.hipotecas.size > 0", "not inmueble.actos contains 'cancelacion-hipoteca'"], efecto: bloquea, fuente: "Ley 70 de 1931, art. 3 (2026-12-23)" }
   - { id: patrimonio-varios, mensaje: &comun No se puede constituir sobre un inmueble que se tiene en común con quien no es cónyuge ni compañero. Quita el patrimonio de familia, si: papeles.constituyente.size > 2, efecto: bloquea, fuente: "Ley 70 de 1931, art. 3 (2026-12-23)" }
   - { id: patrimonio-en-comun, mensaje: *comun, si: [papeles.constituyente.size == 2, "papeles.constituyente[0].conyuge.numero != papeles.constituyente[1].numero"], efecto: bloquea, fuente: "Ley 70 de 1931, art. 3 (2026-12-23)" }
 papeles:
-  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [compraventa.inmueble] }
-  constituyente: { etiqueta: Parte constituyente, tipo: persona, origen: [compraventa.adquirente] }
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [compraventa.inmueble, subsidio-especie.inmueble] }
+  constituyente: { etiqueta: Parte constituyente, tipo: persona, origen: [compraventa.adquirente, subsidio-especie.adquirente] }
 clausulas:
   - patrimonio-constitucion
   - patrimonio-beneficiarios

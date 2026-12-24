@@ -1,0 +1,64 @@
+# El dueño inscrito es la fiduciaria vocera; el hogar beneficiario lo escribe una persona.
+simple:
+  actos: [subsidio-especie, patrimonio-familia]
+  documentos:
+    - &certificado
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555333, direccion: CASA 12 URBANIZACIÓN LA MUESTRA, municipio: CALI, codigo_catastral: "760010004", linderos: "POR EL NORTE, EN 6 METROS, CON LA VÍA; POR EL SUR, EN 6 METROS, CON LA CASA 30", area: 45 M2, total_anotaciones: "1" }
+        persona p1: { numero: nit-900111222, nombre: FIDUCIARIA FICTICIA S.A. }
+        persona p2: { numero: nit-900123456, nombre: CONSTRUCTORA YEPES FICTICIA S.A.S. }
+        titulo t1: { numero: "812", fecha: "2025-05-04", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "80000000", de: p2, a: p1, cancela: "" }
+    - &fiduciaria
+      tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900111222, nombre: FIDUCIARIA FICTICIA S.A., naturaleza: sociedad anónima de servicios financieros, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+    - &paz { tipo: paz-y-salvo-municipal, entidades: { inmueble i1: { matricula: 370-555333, municipal_numero: "4456", municipal_fecha: "2026-11-20", municipal_oficina: SECRETARÍA DE HACIENDA DE CALI, municipal_titular: FIDUCIARIA FICTICIA S.A., municipal_identificacion: nit-900111222, municipal_vence: "2026-12-31" } } }
+    - &alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &hogar { tipo: identidad, entidades: { persona p1: { numero: cc-51234570, nombre: ELISA EJEMPLO FICTICIA } } }
+  datos:
+    persona:cc-51234570: { nombre: ELISA EJEMPLO FICTICIA, estado_civil: soltero, domicilio: CALI }
+    inmueble:370-555333: &libre { hipotecas: null, embargo: "false", afectacion_vivienda: "false", patrimonio_familia: "false", usufructo: "false", propiedad_horizontal: "false", otras_cargas: null }
+    negocio: &subsidio
+      otra_parte: "persona:cc-51234570"
+      valor_acto: "80000000"
+      patrimonio_autonomo: FIDEICOMISO VIVIENDA MUESTRA
+      contrato_fiducia: "número 302 del 6 de julio de 2022"
+      subsidio_asignacion: "la Resolución número 1500 del 2 de octubre de 2026, de Fonvivienda"
+      subsidio_condicion: "false"
+pareja-por-apoderada-con-condicion:
+  # firma por el hogar quien firma por la fiduciaria
+  actos: [subsidio-especie, patrimonio-familia]
+  documentos:
+    - *certificado
+    - *fiduciaria
+    - *paz
+    - *alba
+    - *hogar
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-79123456, nombre: DARÍO SUPUESTO EJEMPLO } } }
+    - { tipo: poder, entidades: { persona p1: { numero: cc-51234570, nombre: ELISA EJEMPLO FICTICIA, apoderado: p2, representante: null, poder: "poder especial dado a la fiduciaria, autenticado en la Notaría 5 de Cali el 1 de diciembre de 2026" }, persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - { tipo: poder, entidades: { persona p1: { numero: cc-79123456, nombre: DARÍO SUPUESTO EJEMPLO, apoderado: p2, representante: null, poder: "poder especial dado a la fiduciaria, autenticado en la Notaría 5 de Cali el 1 de diciembre de 2026" }, persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+  datos:
+    persona:cc-51234570: { estado_civil: unión marital de hecho, domicilio: CALI, conyuge: "persona:cc-79123456", poder_vivienda_familiar: "true" }
+    persona:cc-79123456: { estado_civil: unión marital de hecho, domicilio: CALI, conyuge: "persona:cc-51234570", poder_vivienda_familiar: "true" }
+    inmueble:370-555333: *libre
+    negocio:
+      valor_acto: "80000000"
+      patrimonio_autonomo: FIDEICOMISO VIVIENDA MUESTRA
+      contrato_fiducia: "número 302 del 6 de julio de 2022"
+      subsidio_asignacion: "la Resolución número 1500 del 2 de octubre de 2026, de Fonvivienda"
+      otra_parte: "persona:cc-51234570 | persona:cc-79123456"
+      subsidio_condicion: "true"
+      vivienda_familiar: Queda afectado
+sin-patrimonio-y-faltan-datos: { actos: [subsidio-especie], documentos: [*certificado, *paz] }
+transfiere-el-municipio:
+  actos: [subsidio-especie, patrimonio-familia]
+  documentos: [*certificado, *paz, *hogar]
+  papeles: { subsidio-especie: { transferente: ["persona:nit-900765432"] } }
+  datos:
+    persona:nit-900765432: { nombre: MUNICIPIO DE MUESTRA, entidad_publica: "true" }
+    inmueble:370-555333: *libre
+    negocio: *subsidio

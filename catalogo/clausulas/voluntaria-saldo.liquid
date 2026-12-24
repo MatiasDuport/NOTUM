@@ -1,0 +1,9 @@
+---
+titulo: PAGO DEL PRECIO
+fuente: "Ley 9 de 1989, art. 15 (2026-12-24)"
+---
+{% case negocio.voluntaria_saldo %}
+{% when 'Queda pagado en su totalidad' %}Al otorgarse esta escritura el precio queda pagado en su totalidad.
+{% when 'Queda un saldo y la entidad entrega una garantía bancaria incondicional' %}Queda pendiente un saldo del precio. LA PARTE COMPRADORA entrega en este acto a LA PARTE VENDEDORA una garantía bancaria incondicional de su pago. Por ese saldo no hay acción para resolver el contrato, y puede cobrarse por la vía ejecutiva.
+{% else %}{{ negocio.voluntaria_saldo }}
+{% endcase %}
