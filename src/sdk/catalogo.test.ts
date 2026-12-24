@@ -72,7 +72,7 @@ describe("rechaza", () => {
     ],
     [
       "un campo mal escrito en una condición",
-      "comunes.yaml",
+      "actos/hipoteca-abierta/acto.yaml",
       "si: inmueble.usufructo",
       "si: inmueble.usufruto",
       /usufruto/,

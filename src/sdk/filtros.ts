@@ -93,6 +93,15 @@ export function area(valor: string): string {
   return `${letras} METROS CUADRADOS (${entera}${decimales ? `,${decimales}` : ""} M2)`;
 }
 
+/** La forma de pago de una promesa, dicha en la escritura: con las cantidades en letras (Decreto 960, art. 19). */
+export const formaPago = (valor: string): string =>
+  valor
+    .replace(/\b(la|esta|dicha) promesa\b(?! de)/gi, "la promesa de compraventa")
+    // Lo que va entre paréntesis ya está escrito en letras.
+    .replace(/(?<!\()\$\s?(\d{1,3}(?:[.,]\d{3})+|\d+)(?:[.,]00)?(?![\d.,]*\d)/g, (_, n: string) =>
+      pesos(n.replace(/\D/g, "")),
+    );
+
 /** Sin saber el género se escriben las dos formas. */
 export const estadoCivil = (valor: string): string =>
   /^(solter|casad|divorciad|viud)o$/i.test(valor) ? `${valor.toLowerCase()}(a)` : valor.toLowerCase();
@@ -115,7 +124,23 @@ export function registrarFiltros(liquid: Liquid, falta: (v: unknown) => boolean)
   registrar("area", area);
   registrar("estado_civil", estadoCivil);
   registrar("mayusculas", (v) => v.toLocaleUpperCase("es"));
+  registrar("forma_pago", formaPago);
   registrar("parrafos", (v) => v.replaceAll("\n", "\n\n"));
+  // Para condiciones: si alguna entidad de la lista tiene ese dato en "sí", y comparar cantidades.
+  liquid.registerFilter("alguno", (xs: { liquidMethodMissing(c: string): unknown }[], campo: string) =>
+    xs.map((x) => x.liquidMethodMissing(campo)).includes(true),
+  );
+  // Lo que se copia de un documento viene con sus propias palabras: se busca dentro.
+  liquid.registerFilter("dice", (v: unknown, x: string) =>
+    String(v ?? "")
+      .toLowerCase()
+      .includes(x),
+  );
+  liquid.registerFilter("mayor_que", (v: unknown, otro: unknown) => Number(v) > Number(otro));
+  liquid.registerFilter(
+    "menos_de_la_mitad_de",
+    (v: unknown, total: unknown) => Number(v) * 2 < Number(total),
+  );
   liquid.registerFilter("lista", (v: unknown) =>
     Array.isArray(v) ? enLista(v.map((x) => x?.valueOf())) : v,
   );

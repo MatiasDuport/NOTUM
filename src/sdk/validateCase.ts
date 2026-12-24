@@ -1,6 +1,6 @@
 import type { Caso, Hecho, Pendiente } from "#shared/caso.ts";
 import { ILEGIBLE } from "#shared/caso.ts";
-import type { DatosNotaria } from "#shared/minuta.ts";
+import type { Entorno } from "#shared/minuta.ts";
 import type { Catalogo } from "./catalogo.ts";
 import { Contexto, claseDeEntidad, sePuedeUsar } from "./contexto.ts";
 import { armar } from "./generateMinute.ts";
@@ -10,25 +10,28 @@ import { type Dicho, dichos, IDENTIDAD } from "./unirHechos.ts";
 import { clave, juntar, mismoValor } from "./valores.ts";
 
 /** Los actos de la solicitud con quién ocupa cada papel, lo haya puesto el código o una persona. */
-export function asignarPapeles(caso: Caso, catalogo: Catalogo, notaria: DatosNotaria): Caso["actos"] {
+export function asignarPapeles(caso: Caso, catalogo: Catalogo, notaria: Entorno): Caso["actos"] {
   const ctx = new Contexto(caso, catalogo, notaria);
   return caso.actos.map(({ id }) => ({
     id,
     papeles: Object.fromEntries(
-      Object.keys(catalogo.actos[id]?.papeles ?? {}).map((papel) => [papel, ctx.papel(id, papel)]),
+      Object.entries(catalogo.actos[id]?.papeles ?? {})
+        // Un papel condicionado se recalcula siempre: la condición puede cambiar.
+        .filter(([, p]) => !p.si)
+        .map(([papel]) => [papel, ctx.papel(id, papel)]),
     ),
   }));
 }
 
 /** Los campos que usa esta solicitud: lo demás no se relee ni se pregunta. */
-export function camposUsados(caso: Caso, catalogo: Catalogo, notaria: DatosNotaria): Set<string> {
+export function camposUsados(caso: Caso, catalogo: Catalogo, notaria: Entorno): Set<string> {
   const ctx = new Contexto(caso, catalogo, notaria);
   revisar(ctx);
   return new Set([...ctx.leidos.values()].map((d) => d.campo));
 }
 
 /** Todo lo que debe resolver una persona. Vacío = la minuta está lista. */
-export function validateCase(caso: Caso, catalogo: Catalogo, notaria: DatosNotaria): Pendiente[] {
+export function validateCase(caso: Caso, catalogo: Catalogo, notaria: Entorno): Pendiente[] {
   const actos = deActos(caso, catalogo);
   if (actos.some((p) => p.efecto === "bloquea") && !caso.actos.some((a) => catalogo.actos[a.id]))
     return actos;
@@ -176,7 +179,7 @@ function dePapeles(ctx: Contexto, requisitos: Requisito[]): Pendiente[] {
   const vendra = porVenir(ctx, requisitos);
   for (const [acto, def] of ctx.actos) {
     const { automatica } = ctx.catalogo.fiabilidad.papeles;
-    const papeles = Object.entries(def.papeles);
+    const papeles = Object.entries(def.papeles).filter(([, p]) => !p.si);
     const completo = papeles.every(([p]) => ctx.papel(acto, p).length);
     if (completo && !automatica.includes(acto) && papeles.some(([p]) => !ctx.fijado(acto, p)))
       salida.push({

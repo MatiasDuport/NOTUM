@@ -3,7 +3,7 @@ PENDIENTES
 - bloquea: Falta: situación del inmueble frente a la sociedad conyugal o patrimonial (ÓSCAR NICOLÁS DUQUE VILLAMIZAR).
 - bloquea: Falta decir quién o qué es: inmueble (patrimonio de familia inembargable).
 - bloquea: Falta decir quién o qué es: parte constituyente (patrimonio de familia inembargable).
-- bloquea: Falta: existencia y representación legal o Poder (BANCO EJEMPLO DEL CENTRO S.A.).
+- bloquea: Falta: existencia y representación legal (BANCO EJEMPLO DEL CENTRO S.A.).
 - advierte: MARCELA BEATRIZ DUQUE VALBUENA tiene documento de identidad y no interviene en la minuta.
 
 MINUTA
@@ -34,7 +34,7 @@ En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría
 
 Comparece **ÓSCAR NICOLÁS DUQUE VILLAMIZAR**, mayor de edad, de estado civil unión marital de hecho, con domicilio en BOGOTÁ D.C., quien se identifica con cédula de ciudadanía número 67.624.471 y obra en nombre propio. En este instrumento se denomina **LA PARTE HIPOTECANTE**.
 
-Comparece **ELENA CIFUENTES CÁRDENAS**, mayor de edad, de estado civil ________, con domicilio en ________, quien se identifica con cédula de ciudadanía número 1.075.834.129, y obra en nombre y representación de **BANCO EJEMPLO DEL CENTRO S.A.**, persona jurídica, NIT 976.288.315-2, con domicilio en [PENDIENTE: Domicilio], según que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE ACREEDORA**.
+Comparece **ELENA CIFUENTES CÁRDENAS**, mayor de edad, de estado civil ________, con domicilio en ________, quien se identifica con cédula de ciudadanía número 1.075.834.129, y obra como representante legal de **BANCO EJEMPLO DEL CENTRO S.A.**, persona jurídica, NIT 976.288.315-2, con domicilio en [PENDIENTE: Domicilio], según certificado de existencia y representación legal que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE ACREEDORA**.
 
 **HIPOTECA ABIERTA SIN LÍMITE DE CUANTÍA**
 
@@ -66,7 +66,7 @@ PRIMERA. **CONSTITUCIÓN:** LA PARTE CONSTITUYENTE constituye patrimonio de fami
 
 SEGUNDA. **BENEFICIARIOS:** El patrimonio de familia se constituye a favor de LA PARTE CONSTITUYENTE, de su cónyuge o compañero(a) permanente, si lo tiene, y de los hijos menores que tenga o llegue a tener.
 
-TERCERA. **EFECTOS:** El inmueble queda inembargable, salvo por quien financie su construcción, adquisición, mejora o subdivisión. Mientras el patrimonio esté vigente no puede hipotecarse a favor de otras personas, y para enajenarlo o cancelarlo se requiere el consentimiento del cónyuge y el de los hijos menores, dado por medio de curador, en los casos que exige la ley.
+TERCERA. **EFECTOS:** El inmueble queda inembargable, salvo por quien financie su construcción, adquisición, mejora o subdivisión. Mientras el patrimonio esté vigente no puede hipotecarse a favor de otras personas, y para enajenarlo o cancelarlo se requiere el consentimiento del cónyuge y el de los hijos menores, dado por medio de curador, en los casos que exige la ley. Mientras la deuda esté vigente, tampoco puede levantarse sin la autorización de LA PARTE ACREEDORA, que se protocolizará con la escritura en que se levante.
 
 CUARTA. **REGISTRO:** La constitución del patrimonio de familia debe inscribirse en el registro de instrumentos públicos dentro de los noventa (90) días hábiles siguientes a la fecha de esta escritura.
 

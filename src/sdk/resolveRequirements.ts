@@ -1,5 +1,5 @@
 import type { Caso } from "#shared/caso.ts";
-import type { DatosNotaria } from "#shared/minuta.ts";
+import type { Entorno } from "#shared/minuta.ts";
 import type { Catalogo, RequisitoCatalogo } from "./catalogo.ts";
 import { type Alcance, Contexto } from "./contexto.ts";
 
@@ -69,13 +69,13 @@ export function requisitosDe(ctx: Contexto): Requisito[] {
   return [...salida.values()];
 }
 
-export const resolveRequirements = (caso: Caso, catalogo: Catalogo, notaria: DatosNotaria): Requisito[] =>
+export const resolveRequirements = (caso: Caso, catalogo: Catalogo, notaria: Entorno): Requisito[] =>
   requisitosDe(new Contexto(caso, catalogo, notaria));
 
 export type Variante = { id: string; nombre: string; entidad: string };
 
 /** Las circunstancias reconocidas, como propiedad horizontal o apoderado. */
-export function identifyVariants(caso: Caso, catalogo: Catalogo, notaria: DatosNotaria): Variante[] {
+export function identifyVariants(caso: Caso, catalogo: Catalogo, notaria: Entorno): Variante[] {
   const ctx = new Contexto(caso, catalogo, notaria);
   return Object.entries(catalogo.comunes.variantes).flatMap(([id, { nombre }]) =>
     ctx.variante(id, {}).flatMap((v) => (v.cumple ? [{ id, nombre, entidad: v.entidad }] : [])),

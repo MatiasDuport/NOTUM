@@ -362,6 +362,9 @@ La seguridad por filas de PostgreSQL (RLS) aísla por notaría `solicitudes`, `d
 - Las partes se nombran "LA PARTE VENDEDORA", sin suponer el género de nadie.
 - `base.docx` declara compatibilidad 14 (Word 2010): con la 15, LibreOffice aprieta los espacios y algún renglón se sale del margen.
 - Una respuesta sobre un número de identidad se guarda como corrección del documento donde se leyó; las demás, como decisión (`src/sdk/responder.ts`).
+- **Papel condicionado** (`si` en un papel): existe solo para quienes lo cumplen. Así comparece y firma el cónyuge que consiente la hipoteca de lo que queda afectado, o que acuerda no afectarlo (Ley 258 de 1996, arts. 3 y 6), y nadie más.
+- **Patrimonio de familia al comprar:** solo con vivienda de interés social vendida por una entidad o con un crédito de al menos la mitad del precio. Sin una de esas vías se bloquea y se pide quitarlo.
+- **Lo que se copia de un documento** viene con sus palabras: las reglas buscan dentro del texto (`dice`), no comparan con la opción exacta.
 
 **PDF:** Gotenberg no trae Arial y usa Liberation Sans, de igual ancho. Para imprimir en papel notarial se usa el Word.
 
@@ -418,7 +421,7 @@ La seguridad por filas de PostgreSQL (RLS) aísla por notaría `solicitudes`, `d
 - [x] `generateMinute`: al regenerar conserva las cláusulas editadas y las marca "Revisar" si cambió su texto base.
 - [x] `exportMinute` y `base.docx`, según §7.6, con Docxtemplater y Gotenberg en `compose.yaml`. Una prueba mide el resultado: estilos, márgenes y tabuladores en el DOCX; hoja, márgenes, renglones por página y guiones en el PDF, con PDF.js. Si la negrita por fragmentos falla, usar `{@rawXml}`, también gratuito.
 - [x] Cuatro actos, en este orden: cancelación de hipoteca; compraventa urbana (con o sin propiedad horizontal, apoderado o persona jurídica); hipoteca abierta sin límite de cuantía; patrimonio de familia constituido al comprar, obligatorio si una persona natural compra vivienda de interés social a una entidad (Ley 9 de 1989, art. 60) y con aviso si se la compra a otra persona natural (el voluntario, con tope y edicto, va en la fase 6). La afectación a vivienda familiar es una cláusula de compraventa e hipoteca; si el inmueble ya tiene una inscrita, ambas exigen cancelarla. Si tiene patrimonio de familia inscrito, la hipoteca exige cancelarlo y la compraventa, cancelarlo o aportar el consentimiento del cónyuge y del curador de los menores (Ley 70 de 1931, arts. 22 y 23). Toda enajenación dice si se aportó la consulta REDAM de cada transferente persona natural, nunca su resultado.
-- [ ] Revisión adversaria: otro agente contrasta cada cláusula y requisito con su fuente y busca exigencias vigentes que falten; lo que no se sostenga se corrige o se retira.
+- [x] Revisión adversaria: otro agente contrasta cada cláusula y requisito con su fuente y busca exigencias vigentes que falten; lo que no se sostenga se corrige o se retira.
 
 **Hecho cuando:** cada acto pasa al menos 4 casos dorados (simple, con variantes, con faltantes, con contradicción) y hay 2 combinados con los papeles que asigna el código (cancelación + compraventa + hipoteca, con un banco que cancela y otro que presta; compraventa + hipoteca + patrimonio de familia); en miles de casos al azar ninguna minuta equivocada sale sin aviso; la hipoteca se agrega sin tocar `src/`; pasan los casos de §10 de esta fase; y recibes las minutas de muestra en Word y PDF, con el formato de §7.6.
 

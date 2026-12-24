@@ -2,4 +2,4 @@
 titulo: INMUEBLE GRAVADO
 fuente: "Ley 1579 de 2012, art. 16, par. 1 (2026-12-23)"
 ---
-La hipoteca recae sobre {% for inmueble in papeles.inmueble %}{% unless forloop.first %} y {% endunless %}el inmueble ubicado en {{ inmueble.direccion }}, municipio de {{ inmueble.municipio }}, con matrícula inmobiliaria {{ inmueble.matricula }}{% endfor %}, donde está inscrita.
+{% for inmueble in papeles.inmueble %}{% capture suyas %}{% for titulo in inmueble.hipotecas %}{% if titulo.actos contains 'cancelacion-hipoteca' %}la constituida por la escritura pública número {{ titulo.numero | numero }}; {% endif %}{% endfor %}{% endcapture %}El inmueble ubicado en {{ inmueble.direccion }}, municipio de {{ inmueble.municipio }}, tiene la matrícula inmobiliaria {{ inmueble.matricula }}, donde {% if papeles.hipoteca.size > 1 %}están inscritas estas hipotecas: {{ suyas }}{% else %}está inscrita la hipoteca.{% endif %} {% endfor %}

@@ -1,5 +1,5 @@
 PENDIENTES
-- Ninguno
+- advierte: Si es una edificación nueva con licencia radicada desde la Ley 1796 de 2016, verifica que la certificación técnica de ocupación esté protocolizada e inscrita.
 
 MINUTA
 
@@ -25,7 +25,7 @@ PARTE COMPRADORA: **INÉS LAURA ARDILA SALDARRIAGA**, cédula de ciudadanía nú
 
 En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
 
-Comparece **OLGA YEPES CORREDOR**, mayor de edad, de estado civil ________, con domicilio en ________, quien se identifica con cédula de ciudadanía número 1.090.510.718, y obra en nombre y representación de **CONSTRUCTORA FORERO FICTICIA S.A.S.**, sociedad por acciones simplificada, NIT 826.687.586-9, con domicilio en MEDELLÍN, según certificado de existencia y representación legal que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE VENDEDORA**.
+Comparece **OLGA YEPES CORREDOR**, mayor de edad, de estado civil ________, con domicilio en ________, quien se identifica con cédula de ciudadanía número 1.090.510.718, y obra como representante legal de **CONSTRUCTORA FORERO FICTICIA S.A.S.**, sociedad por acciones simplificada, NIT 826.687.586-9, con domicilio en MEDELLÍN, según certificado de existencia y representación legal que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE VENDEDORA**.
 
 Comparece **INÉS LAURA ARDILA SALDARRIAGA**, mayor de edad, de estado civil soltero(a), con domicilio en BOGOTÁ D.C., quien se identifica con cédula de ciudadanía número 1.056.422.013 y obra en nombre propio. En este instrumento se denomina **LA PARTE COMPRADORA**.
 
@@ -41,7 +41,7 @@ CUARTA. **TRADICIÓN:** LA PARTE VENDEDORA adquirió el inmueble con matrícula 
 
 QUINTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE VENDEDORA declara que el inmueble con matrícula 370-674453 está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que lo posee materialmente y que no lo ha enajenado antes.
 
-SEXTA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es CIENTO NOVENTA Y CUATRO MILLONES DE PESOS ($194.000.000) MONEDA CORRIENTE, que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: la suma de $19.000.000 como arras, a la firma de esta promesa; la suma de $175.000.000 de contado, a la firma de la escritura pública.
+SEXTA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es CIENTO NOVENTA Y CUATRO MILLONES DE PESOS ($194.000.000) MONEDA CORRIENTE, que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: la suma de DIECINUEVE MILLONES DE PESOS ($19.000.000) MONEDA CORRIENTE como arras, a la firma de la promesa de compraventa; la suma de CIENTO SETENTA Y CINCO MILLONES DE PESOS ($175.000.000) MONEDA CORRIENTE de contado, a la firma de la escritura pública.
 
 SÉPTIMA. **DECLARACIÓN SOBRE EL PRECIO:** Las partes declaran, bajo la gravedad de juramento, que el precio incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale un valor diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
 
@@ -51,11 +51,11 @@ NOVENA. **SANEAMIENTO:** LA PARTE VENDEDORA se obliga al saneamiento por evicci�
 
 DÉCIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE VENDEDORA sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el inmueble con matrícula 370-674453 no está afectado a vivienda familiar.
 
-El notario hizo la misma indagación a LA PARTE COMPRADORA, que declaró bajo la gravedad de juramento su estado civil: INÉS LAURA ARDILA SALDARRIAGA, soltero(a); y que no tiene matrimonio ni unión marital de hecho vigentes, por lo que el inmueble no queda afectado a vivienda familiar.
+El notario hizo la misma indagación a LA PARTE COMPRADORA, que declaró bajo la gravedad de juramento su estado civil: INÉS LAURA ARDILA SALDARRIAGA, soltero(a); y que no tiene sociedad conyugal, matrimonio ni unión marital de hecho vigentes, ni otro inmueble afectado a vivienda familiar, por lo que lo adquirido no queda afectado.
 
-UNDÉCIMA. **ACEPTACIÓN:** LA PARTE COMPRADORA acepta esta escritura y la venta que contiene, y declara recibir lo vendido en los términos expresados.
+UNDÉCIMA. **ACEPTACIÓN:** LA PARTE COMPRADORA acepta esta escritura y la venta que contiene, y recibirá lo vendido en la fecha de entrega.
 
-**COMPROBANTES FISCALES:** Sobre el inmueble con matrícula 370-674453 se protocolizan estos comprobantes fiscales: impuesto predial, documento número 24563265667, pagado el catorce (14) de mayo de dos mil veintiséis (2026) ante Secretaría de Hacienda de CALI, a nombre de CONSTRUCTORA FORERO FICTICIA S.A.S., vigencia 2026, avalúo catastral CIENTO TREINTA Y CINCO MILLONES OCHOCIENTOS MIL PESOS ($135.800.000) MONEDA CORRIENTE. Paz y salvo municipal número 2649900, expedido el cuatro (4) de diciembre de dos mil veintiséis (2026) por Tesorería de CALI, a nombre de CONSTRUCTORA FORERO FICTICIA S.A.S., válido hasta el treinta y uno (31) de diciembre de dos mil veintiséis (2026).
+**COMPROBANTES FISCALES:** Sobre el inmueble con matrícula 370-674453 se protocolizan estos comprobantes fiscales: impuesto predial, documento número 24563265667, pagado el catorce (14) de mayo de dos mil veintiséis (2026) ante Secretaría de Hacienda de CALI, a nombre de CONSTRUCTORA FORERO FICTICIA S.A.S., NIT 826.687.586-9, por OCHOCIENTOS OCHENTA Y TRES MIL PESOS ($883.000) MONEDA CORRIENTE, vigencia 2026, avalúo catastral CIENTO TREINTA Y CINCO MILLONES OCHOCIENTOS MIL PESOS ($135.800.000) MONEDA CORRIENTE. Paz y salvo municipal número 2649900, expedido el cuatro (4) de diciembre de dos mil veintiséis (2026) por Tesorería de CALI, a nombre de CONSTRUCTORA FORERO FICTICIA S.A.S., NIT 826.687.586-9, válido hasta el treinta y uno (31) de diciembre de dos mil veintiséis (2026).
 
 **EXPENSAS COMUNES:** Se protocoliza el paz y salvo de las expensas comunes del inmueble con matrícula 370-674453, expedido por la administración, con corte al treinta y uno (31) de diciembre de dos mil veintiséis (2026).
 

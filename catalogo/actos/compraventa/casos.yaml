@@ -1,6 +1,7 @@
 # Cada caso arma un expediente (evals/casos.ts); sus pendientes y su minuta esperados están en casos/<nombre>.txt.
 simple: { actos: [compraventa], expediente: 36 }
-con-apoderado: { actos: [compraventa], expediente: 47 }
+con-apoderado: { actos: [compraventa], expediente: 47, datos: { compraventa.transferente: { poder_vivienda_familiar: "true" } } }
+poder-que-no-habla-de-la-vivienda-familiar: { actos: [compraventa], expediente: 47, datos: { compraventa.transferente: { poder_vivienda_familiar: "false" } } }
 persona-juridica: { actos: [compraventa], expediente: 10, datos: { negocio: { interes_social: "false" } } }
 varios-inmuebles:
   actos: [compraventa]
@@ -18,7 +19,21 @@ varios-inmuebles:
       entidades:
         inmueble i1: { matricula: 300-777777, predial_numero: "555001", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA, predial_titular: BERNARDO IVÁN CIFUENTES QUINTERO, predial_vigencia: "2026", predial_avaluo: "7000000" }
   papeles: { compraventa: { inmueble: ["inmueble:300-3174379", "inmueble:300-777777"] } }
-vivienda-familiar-queda-afectada: { actos: [compraventa], expediente: 52, datos: { compraventa.transferente: { sociedad_conyugal: Hace parte de la sociedad vigente }, negocio: { vivienda_familiar: Queda afectado } } }
+vivienda-familiar-queda-afectada: { actos: [compraventa], expediente: 51, datos: { compraventa.inmueble: { linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2" }, compraventa.transferente: { sociedad_conyugal: Hace parte de una sociedad disuelta y sin liquidar }, negocio: { vivienda_familiar: Queda afectado } } }
+vivienda-familiar-de-quienes-no-son-pareja: { actos: [compraventa], expediente: 52, datos: { compraventa.transferente: { sociedad_conyugal: Hace parte de la sociedad vigente }, negocio: { vivienda_familiar: Queda afectado } } }
+acuerdan-no-afectar:
+  actos: [compraventa]
+  expediente: 51
+  documentos:
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+  datos:
+    compraventa.inmueble: { linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2" }
+    compraventa.transferente: { sociedad_conyugal: Es un bien propio y no hace parte de ella }
+    persona:cc-1067348931: { conyuge: "persona:cc-51234567" }
+    persona:cc-51234567: { estado_civil: casado, domicilio: BUCARAMANGA }
+    negocio: { vivienda_familiar: Los cónyuges o compañeros acuerdan no afectarlo, otro_inmueble_afectado: "false" }
 faltan-documentos: { actos: [compraventa], expediente: 36, sin: [certificado-tradicion, predial, paz-y-salvo-municipal, consulta-redam] }
 ya-afectado: { actos: [compraventa], expediente: 21 }
 con-patrimonio-de-familia-sin-consentimiento: { actos: [compraventa], expediente: 49, sin: [consentimiento-patrimonio] }

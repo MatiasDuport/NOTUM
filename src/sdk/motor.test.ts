@@ -239,3 +239,122 @@ test("los ordinales vuelven a empezar en cada acto", () => {
     "TRIGÉSIMA SEGUNDA",
   ]);
 });
+
+describe("lo que exige la ley y no se puede dejar pasar", () => {
+  const PAREJA = "Los cónyuges o compañeros acuerdan no afectarlo";
+  const compra = (expediente: number, datos: Definicion["datos"] = {}, actos = ["compraventa"]) =>
+    armar({ expediente, datos, actos });
+  const frena = (c: Caso) =>
+    pendientes(c)
+      .filter((p) => p.efecto === "bloquea")
+      .map((p) => p.id);
+  const banco = (nit: string, cc: string) => ({
+    tipo: "existencia-representacion",
+    entidades: {
+      "persona p1": {
+        numero: nit,
+        nombre: "BANCO X",
+        naturaleza: "banco",
+        domicilio: "CALI",
+        representante: "p2",
+      },
+      "persona p2": { numero: cc, nombre: "ALBA RINCÓN MUESTRA" },
+    },
+  });
+  const CONYUGE = "persona:cc-51234567";
+  const identidad = {
+    tipo: "identidad",
+    entidades: { "persona p1": { numero: "cc-51234567", nombre: "ALBA RINCÓN MUESTRA" } },
+  };
+
+  test("el patrimonio de familia necesita vivienda de interés social o crédito", () => {
+    const actos = ["compraventa", "patrimonio-familia"];
+    expect(frena(compra(36, {}, actos))).toContain("requisito/patrimonio-sin-via");
+    expect(frena(compra(24, { negocio: { interes_social: "false" } }, actos))).toContain(
+      "requisito/patrimonio-sin-vis",
+    );
+    const poco = responder(
+      compra(31, {}, [...actos, "hipoteca-abierta"]),
+      catalogo,
+      { entidad: "negocio", campo: "negocio.credito_valor" },
+      ["1000000"],
+    );
+    expect(frena(poco)).toContain("requisito/patrimonio-credito-menor");
+  });
+  test("quien consiente la hipoteca de lo que queda afectado comparece y firma", () => {
+    const actos = ["compraventa", "hipoteca-abierta"];
+    const def = { expediente: 31, actos, documentos: [banco("nit-900123456", "cc-51234568"), identidad] };
+    const c = armar({ ...def, datos: { negocio: { vivienda_familiar: "Queda afectado" } } });
+    const comprador = asignarPapeles(c, catalogo, NOTARIA)[0]?.papeles?.adquirente?.[0] ?? "";
+    expect(frena(c)).toContain(`dato/${comprador}/persona.conyuge/`);
+    const con = escribir(c, catalogo, comprador, { "persona.conyuge": [CONYUGE] });
+    expect(texto(con)).toContain(
+      "**ALBA RINCÓN MUESTRA**, cónyuge o compañero(a) permanente de quien compra",
+    );
+    expect(texto(con)).toMatch(/Comparece \*\*ALBA RINCÓN MUESTRA\*\*.*LA PARTE QUE CONSIENTE/);
+    // Sin hipoteca no hace falta que comparezca.
+    const sola = compra(31, { negocio: { vivienda_familiar: "Queda afectado" } });
+    expect(frena(sola).join()).not.toContain("persona.conyuge");
+  });
+  test("dos que compran y son pareja deciden juntos, sin repetir a nadie", () => {
+    const uno = "persona:cc-1010242013";
+    const otro = "persona:cc-91737190";
+    const c = compra(40, {
+      [uno]: { conyuge: otro },
+      [otro]: { conyuge: uno },
+      negocio: { vivienda_familiar: PAREJA, otro_inmueble_afectado: "false" },
+    });
+    expect(texto(c)).toContain(
+      "de común acuerdo entre cónyuges o compañeros permanentes, deciden no someter",
+    );
+    expect(texto(c)).not.toContain("PARTE QUE CONSIENTE");
+  });
+  test("quien compra con otra persona no afecta el inmueble", () => {
+    const datos = {
+      "persona:cc-1010242013": { conyuge: CONYUGE },
+      negocio: { vivienda_familiar: "Queda afectado" },
+    };
+    expect(frena(compra(40, datos))).toContain("requisito/afectacion-en-comun");
+  });
+  test.each(["Hace parte de la sociedad vigente", "EL INMUEBLE HACE PARTE DE LA SOCIEDAD CONYUGAL VIGENTE"])(
+    "no hay sociedad conyugal vigente con el matrimonio disuelto: %s",
+    (sociedad_conyugal) => {
+      const c = compra(51, { "compraventa.transferente": { sociedad_conyugal } });
+      expect(frena(c)).toContain("requisito/sociedad-imposible/persona:cc-1068880487");
+    },
+  );
+  test("una entidad no se representa solo con un poder", () => {
+    const c = armar({ expediente: 10, sin: ["existencia-representacion"] });
+    expect(frena(c).some((id) => id.startsWith("requisito/existencia-representacion/"))).toBe(true);
+  });
+  test("los comprobantes vencidos y el precio bajo se avisan", () => {
+    const de = (hoy: string, c = armar()) => validateCase(c, catalogo, { ...NOTARIA, hoy }).map((p) => p.id);
+    expect(de("2027-01-02")).toEqual([`requisito/municipal-vencido/${INMUEBLE}`]);
+    expect(de("2027-01-02", armar({ sin: ["paz-y-salvo-municipal"] }))).toEqual([
+      `requisito/predial-de-otro-ano/${INMUEBLE}`,
+    ]);
+    const barato = responder(armar(), catalogo, { entidad: "negocio", campo: "negocio.precio" }, ["1000"]);
+    expect(ids(barato)).toEqual([`requisito/precio-menor-que-avaluo/${INMUEBLE}`]);
+  });
+  test("cancelar un crédito de vivienda es un acto sin cuantía, y dos hipotecas suman la suya", () => {
+    const hipotecas = ["titulo:100-2001-01-01", "titulo:200-2002-02-02"];
+    const datos = (vivienda: string) =>
+      Object.fromEntries(
+        hipotecas.map((h, i) => [
+          h,
+          { despacho: "NOTARIA 1 DE CALI", cuantia: String((i + 1) * 1000000), credito_vivienda: vivienda },
+        ]),
+      );
+    const cancela = (vivienda: string) =>
+      texto(
+        armar({
+          actos: ["cancelacion-hipoteca"],
+          papeles: { "cancelacion-hipoteca": { hipoteca: hipotecas } },
+          datos: datos(vivienda),
+        }),
+      );
+    expect(cancela("true")).toContain("**VALOR:** SIN CUANTÍA");
+    expect(cancela("false")).toContain("**VALOR:** TRES MILLONES DE PESOS ($3.000.000)");
+    expect(cancela("false").match(/declara ser titular actual del crédito/g)).toHaveLength(2);
+  });
+});
