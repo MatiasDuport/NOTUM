@@ -1,0 +1,5 @@
+---
+titulo: RECONOCIMIENTO
+fuente: "Ley 75 de 1968, arts. 1 y 2 (2026-12-24)"
+---
+LA PARTE QUE RECONOCE declara que reconoce como hijo(a) suyo(a) {% case negocio.hijo_situacion %}{% when 'Aún no ha nacido' %}al que espera **{{ negocio.hijo_gestante | mayusculas }}** y que aún no ha nacido{% when 'Es menor de edad', 'Es mayor de edad' %}a **{{ negocio.hijo_nombre | mayusculas }}**, {% if negocio.hijo_situacion == 'Es menor de edad' %}menor{% else %}mayor{% endif %} de edad, cuyo nacimiento consta en este registro civil, del que se protocoliza copia: {{ negocio.registro_civil }}{% when 'Ya murió' %}a **{{ negocio.hijo_nombre | mayusculas }}**, que ya murió{% else %}{{ negocio.hijo_situacion }}{% endcase %}. Este reconocimiento es irrevocable.

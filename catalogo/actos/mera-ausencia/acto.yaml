@@ -1,0 +1,28 @@
+nombre: Declaración de mera ausencia
+familia: Familia y estado civil
+sinonimos: [desaparecido, desaparición, administrador de bienes]
+orden: 69
+admite: []
+requisitos:
+  - { documento: solicitud-notarial, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.2.2 (2026-12-24)" }
+  - { documento: registro-civil, mensaje: Falta el registro civil de nacimiento del ausente, inicial: true, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.2.3, num. 1 (2026-12-24)" }
+  - { documento: edicto, efecto: bloquea, fuente: &tramite "Decreto 1069 de 2015, art. 2.2.6.15.2.2.4 (2026-12-24)" }
+  - { id: ausencia-representado, mensaje: "Quien ya representa al ausente cuida de sus intereses, y esta minuta nombra un administrador. Defínelo con el notario", si: negocio.ausente_representado, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.2.2, par. (2026-12-24)" }
+  - { id: ausencia-terminos, mensaje: "Aún no se cumplen los términos: diez días hábiles de edicto y otros diez desde que se desfijó y se publicó", si: negocio.ausente_terminos == false, efecto: bloquea, fuente: *tramite }
+  - { id: ausencia-edicto-fechas, mensaje: El edicto no pudo desfijarse antes de fijarse ni después de hoy, si: negocio.edicto_desfijado <= negocio.edicto_fijado or negocio.edicto_desfijado > hoy, efecto: bloquea, fuente: *tramite }
+  - { id: ausencia-novedad, mensaje: "Con noticias del ausente, oposición o un hecho que lo impida, no se puede declarar la ausencia ante notario", si: "negocio.ausente_resultado != 'No se supo de su paradero ni hubo oposición'", efecto: bloquea, fuente: "Decreto 1069 de 2015, arts. 2.2.6.15.1.5 y 2.2.6.15.2.2.4 (2026-12-24)" }
+  - { id: ausencia-un-administrador, mensaje: Esta minuta nombra un solo administrador, si: papeles.administrador.size > 1, efecto: bloquea, fuente: &escritura "Decreto 1069 de 2015, art. 2.2.6.15.2.2.6 (2026-12-24)" }
+  - { id: ausencia-administrador-ausente, mensaje: "El administrador debe firmar en persona: así acepta el encargo", cada: administrador, si: persona.apoderado, efecto: bloquea, fuente: *escritura }
+  - { id: ausencia-anexos, mensaje: "Verifica la denuncia, la vigencia de la cédula del ausente, las pruebas del interés y de los bienes, y que este sea el círculo de su último domicilio. La caución cubre el 20 % de los bienes y 200 salarios mínimos mensuales por perjuicios morales", si: papeles.solicitante.size > 0, efecto: advierte, fuente: "Decreto 1069 de 2015, arts. 2.2.6.15.2.2.1, 2.2.6.15.2.2.3 y 2.2.6.15.2.2.6 (2026-12-24)" }
+papeles:
+  solicitante: { etiqueta: Parte solicitante, tipo: persona, origen: [negocio.otorgantes] }
+  administrador: { etiqueta: Parte administradora, tipo: persona, origen: [negocio.administrador] }
+clausulas:
+  - ausencia-solicitud
+  - ausencia-hechos
+  - ausencia-bienes
+  - ausencia-tramite
+  - ausencia-declaracion
+  - ausencia-administrador
+  - ausencia-caucion
+  - ausencia-inscripcion

@@ -1,0 +1,72 @@
+PENDIENTES
+- bloquea: Falta: valor del patrimonio inicial.
+- bloquea: Falta: estado civil (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: domicilio (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: nombre de la fundación.
+- bloquea: Falta: municipio del domicilio principal de la fundación.
+- bloquea: Falta: objeto de la fundación.
+- bloquea: Falta: qué aporta cada fundador y cómo lo entrega.
+- bloquea: Falta: estatutos completos.
+- bloquea: Falta: administradores, representantes legales y revisor fiscal si lo hay: nombre, documento y cargo.
+- bloquea: Falta: es una entidad con normas propias: educación, vigilancia privada, iglesia, seguridad social, sindicato, partido u organización comunal.
+- bloquea: Falta: con este acto se transfieren inmuebles o derechos sobre ellos.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** CONSTITUCIÓN DE FUNDACIÓN. **VALOR:** [PENDIENTE: Valor del patrimonio inicial]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE FUNDADORA: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y obra en nombre propio. En este instrumento se denomina **LA PARTE FUNDADORA**.
+
+**CONSTITUCIÓN DE FUNDACIÓN**
+
+PRIMERA. **CONSTITUCIÓN:** LA PARTE FUNDADORA constituye una fundación, persona jurídica de derecho privado sin ánimo de lucro, denominada **[PENDIENTE: Nombre de la fundación]**, con domicilio principal en [PENDIENTE: Municipio del domicilio principal de la fundación]. La fundación se rige por los estatutos que contiene esta escritura y, en lo que no prevean, por la ley.
+
+SEGUNDA. **OBJETO:** El objeto de la fundación es el siguiente:
+
+[PENDIENTE: Objeto de la fundación].
+
+TERCERA. **PATRIMONIO:** El patrimonio inicial de la fundación es de [PENDIENTE: Valor del patrimonio inicial]. LA PARTE FUNDADORA lo aporta así:
+
+[PENDIENTE: Qué aporta cada fundador y cómo lo entrega].
+
+CUARTA. **ESTATUTOS:** Los estatutos de **[PENDIENTE: Nombre de la fundación]** son los siguientes:
+
+[PENDIENTE: Estatutos completos].
+
+QUINTA. **ADMINISTRADORES:** LA PARTE FUNDADORA designa a estas personas para los siguientes cargos:
+
+[PENDIENTE: Administradores, representantes legales y revisor fiscal si lo hay: nombre, documento y cargo].
+
+SEXTA. **REGISTRO:** El notario advirtió que esta escritura debe inscribirse en la cámara de comercio con jurisdicción en [PENDIENTE: Municipio del domicilio principal de la fundación]. La fundación es una persona jurídica distinta de LA PARTE FUNDADORA solo a partir de ese registro.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad y los demás datos.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

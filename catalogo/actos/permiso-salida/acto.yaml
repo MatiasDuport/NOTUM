@@ -1,0 +1,16 @@
+nombre: Permiso de salida del país de un menor
+familia: Familia y estado civil
+sinonimos: [viaje, autorización, hijos menores]
+orden: 68
+admite: []
+requisitos:
+  - { documento: registro-civil, mensaje: Falta el registro civil de nacimiento del menor, inicial: true, efecto: bloquea, fuente: "Decreto 1260 de 1970, art. 105; Ley 1098 de 2006, art. 110 (Ley 1878 de 2018, art. 9) (2026-12-24)" }
+  - { id: salida-sin-escritura, mensaje: "La ley no exige escritura: también sirve un documento autenticado ante notario o cónsul", si: papeles.autoriza.size > 0, efecto: advierte, fuente: &permiso "Ley 1098 de 2006, art. 110 (Ley 1878 de 2018, art. 9) (2026-12-24)" }
+  - { id: salida-falta-un-padre, mensaje: "Si el menor viaja con otra persona, el permiso lo dan ambos padres. Si uno murió o perdió la patria potestad, verifica la prueba", si: ["negocio.salida_compania == 'Con otra persona'", papeles.autoriza.size == 1], efecto: advierte, fuente: *permiso }
+  - { id: salida-demasiados, mensaje: El permiso lo dan los padres del menor y aquí hay más de dos personas, si: papeles.autoriza.size > 2, efecto: bloquea, fuente: *permiso }
+  - { id: salida-pasada, mensaje: La fecha de salida ya pasó, si: negocio.salida_fecha < hoy, efecto: bloquea, fuente: *permiso }
+  - { id: salida-regreso, mensaje: La fecha de regreso es anterior a la de salida, si: negocio.salida_regreso < negocio.salida_fecha, efecto: bloquea, fuente: *permiso }
+papeles:
+  autoriza: { etiqueta: Parte que da el permiso, tipo: persona, origen: [negocio.otorgantes] }
+clausulas:
+  - salida-permiso

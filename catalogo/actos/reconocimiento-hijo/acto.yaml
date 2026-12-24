@@ -1,0 +1,15 @@
+nombre: Reconocimiento de hijo
+familia: Familia y estado civil
+sinonimos: [paternidad, filiación, hijo extramatrimonial]
+orden: 67
+admite: []
+requisitos:
+  - { documento: registro-civil, mensaje: Falta el registro civil de nacimiento del hijo que se reconoce, si: "negocio.hijo_situacion != 'Aún no ha nacido'", efecto: bloquea, fuente: "Decreto 1260 de 1970, arts. 22 y 60 (2026-12-24)" }
+  - { id: reconocimiento-otro-padre, mensaje: "La ley ya le atribuye otro padre a ese hijo. Primero debe resolverse ante el juez", si: negocio.hijo_otro_padre, efecto: bloquea, fuente: "Código Civil, arts. 213 y 214 (Ley 1060 de 2006, arts. 1 y 2) (2026-12-24)" }
+  - { id: reconocimiento-hijo-muerto, mensaje: "El hijo ya murió. El reconocimiento se notificaría a sus descendientes y esta minuta no lo cubre", si: "negocio.hijo_situacion == 'Ya murió'", efecto: bloquea, fuente: "Código Civil, art. 244; Ley 75 de 1968, art. 4 (2026-12-24)" }
+papeles:
+  reconoce: { etiqueta: Parte que reconoce, tipo: persona, origen: [negocio.otorgantes] }
+clausulas:
+  - reconocimiento-declaracion
+  - reconocimiento-notificacion
+  - reconocimiento-registro

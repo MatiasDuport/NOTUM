@@ -1,0 +1,14 @@
+nombre: Escritura de comparecencia
+familia: "Aclaración, resciliación y ratificación"
+sinonimos: [constancia de comparecencia, promesa, incumplimiento, no se presentó]
+orden: 71
+admite: []
+requisitos:
+  - { documento: promesa-compraventa, mensaje: "Falta la promesa. Si la escritura se prometió en otro contrato, ten a la mano ese documento", efecto: advierte, fuente: &prueba "Decreto 1069 de 2015, art. 2.2.6.1.2.9.1 (2026-12-24)" }
+  - { id: comparecencia-futura, mensaje: La fecha en que concurrió todavía no llega, si: negocio.concurre_fecha > hoy, efecto: bloquea, fuente: *prueba }
+papeles:
+  concurre: { etiqueta: Parte que concurre, tipo: persona, origen: [negocio.otorgantes] }
+clausulas:
+  - concurrencia
+  - concurrencia-motivo
+  - concurrencia-documentos

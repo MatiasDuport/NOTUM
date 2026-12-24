@@ -1,0 +1,21 @@
+nombre: Inventario solemne de bienes de hijos menores
+familia: Familia y estado civil
+sinonimos: [curador especial, segundas nupcias, matrimonio, unión marital]
+valor: negocio.inventario_valor
+orden: 59
+admite: []
+requisitos:
+  - { documento: solicitud-notarial, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.3.2 (2026-12-24)" }
+  - { documento: registro-civil, mensaje: Falta el registro civil de nacimiento de los hijos, inicial: true, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.3.3, num. 1 (2026-12-24)" }
+  - { documento: inventario-hijos, mensaje: "Falta el inventario que presenta el curador especial, por escrito y firmado", efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.3.5 (2026-12-24)" }
+  - { id: inventario-un-solicitante, mensaje: "Lo pide solo quien se va a casar o a declarar la unión, y presenta el inventario un solo curador", si: papeles.solicitante.size > 1 or papeles.curador.size > 1, efecto: bloquea, fuente: "Decreto 1069 de 2015, arts. 2.2.6.15.2.3.1 y 2.2.6.15.2.3.4 (2026-12-24)" }
+  - { id: inventario-sobra, mensaje: "Si la nueva pareja es el otro padre o madre de los hijos, no se requiere este inventario", si: negocio.inventario_otro_progenitor, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.3.1, par. (2026-12-24)" }
+  - { id: inventario-curador-ajeno, mensaje: "El curador especial lo designa el notario de la lista oficial, y no puede ser quien pide el inventario", cada: curador, si: papeles.solicitante contains persona, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.3.4 (2026-12-24)" }
+  - { id: inventario-propiedad, mensaje: Verifica que estén los documentos que prueban que los bienes son de los hijos, si: negocio.conocido.inventario_bienes, efecto: advierte, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.3.3, num. 2 (2026-12-24)" }
+papeles:
+  solicitante: { etiqueta: Parte solicitante, tipo: persona, origen: [negocio.otorgantes] }
+  curador: { etiqueta: Parte curadora especial, tipo: persona, origen: [negocio.curador_especial] }
+clausulas:
+  - inventario-solicitud
+  - inventario-curador
+  - inventario-vigencia

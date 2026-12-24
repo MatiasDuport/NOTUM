@@ -1,0 +1,13 @@
+---
+titulo: SILENCIO ADMINISTRATIVO POSITIVO
+fuente: "Ley 1437 de 2011, arts. 15, 84 y 85 (2026-12-24)"
+---
+LA PARTE INTERESADA presentó esta petición:
+
+{{ negocio.silencio_peticion | parrafos }}
+
+El silencio tiene efecto positivo según esta norma:
+
+{{ negocio.silencio_norma | parrafos }}
+
+{% if negocio.silencio_jura == true %}LA PARTE INTERESADA declara, bajo la gravedad del juramento, que no le fue notificada la decisión dentro del término previsto.{% elsif negocio.silencio_jura == false %}LA PARTE INTERESADA no hace la declaración jurada que exige la ley.{% else %}{{ negocio.silencio_jura }}{% endif %}

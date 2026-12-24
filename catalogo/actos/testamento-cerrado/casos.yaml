@@ -1,0 +1,34 @@
+simple:
+  actos: [ testamento-cerrado ]
+  documentos:
+    - &dato1 { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &dato2 { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }
+    - &dato3 { tipo: identidad, entidades: { persona p1: { numero: cc-52345678, nombre: CLARA PINO SUPUESTO } } }
+    - &dato4 { tipo: identidad, entidades: { persona p1: { numero: cc-80345679, nombre: HUGO PRUEBA MODELO } } }
+    - &dato5 { tipo: identidad, entidades: { persona p1: { numero: cc-43999888, nombre: IRENE YEPES FICTICIA } } }
+    - &dato6 { tipo: identidad, entidades: { persona p1: { numero: cc-79111222, nombre: DARÍO PEÑA EJEMPLO } } }
+  papeles: &dato7 { testamento-cerrado: { testador: [ persona:cc-51234567 ], testigo: [ persona:cc-79234568, persona:cc-52345678, persona:cc-80345679, persona:cc-43999888, persona:cc-79111222 ] } }
+  datos:
+    testamento-cerrado.testigo: &dato8 { estado_civil: soltero, domicilio: CALI }
+    persona:cc-51234567: { estado_civil: viudo, domicilio: CALI, nacionalidad: colombiana, nacimiento_fecha: 1950-04-12, nacimiento_lugar: "Palmira, Valle del Cauca", edad: "76" }
+    negocio: { testamento_cubierta: "Sobre blanco de papel, en buen estado, cerrado con dos sellos rojos de lacre redondos, uno en cada extremo de la solapa." }
+con-marca-del-testador:
+  actos: [ testamento-cerrado ]
+  documentos: [ *dato1, *dato2, *dato3, *dato4, *dato5, *dato6 ]
+  papeles: *dato7
+  datos:
+    testamento-cerrado.testigo: *dato8
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI, nacionalidad: colombiana, nacimiento_fecha: 1950-12-30, nacimiento_lugar: "Palmira, Valle del Cauca", edad: "75" }
+    negocio:
+      testamento_cubierta: |-
+        1. Sobre de manila cosido.
+        2. Marca de tinta azul sobre la costura.
+faltantes: { actos: [ testamento-cerrado ], documentos: [ *dato1, *dato2 ], papeles: { testamento-cerrado: { testador: [ persona:cc-51234567 ], testigo: [ persona:cc-79234568 ] } } }
+contradicciones:
+  actos: [ testamento-cerrado ]
+  documentos: [ *dato1, *dato2, *dato3, *dato4 ]
+  papeles: { testamento-cerrado: { testador: [ persona:cc-51234567 ], testigo: [ persona:cc-51234567, persona:cc-79234568, persona:cc-52345678 ] } }
+  datos:
+    testamento-cerrado.testigo: *dato8
+    persona:cc-51234567: { estado_civil: viudo, domicilio: CALI, nacionalidad: colombiana, nacimiento_fecha: 1950-04-12, nacimiento_lugar: "Palmira, Valle del Cauca", edad: "60", firma_lectura: Lee y no puede firmar }
+    negocio: { testamento_cubierta: Sobre blanco con un sello de lacre. }
