@@ -1,0 +1,51 @@
+simple:
+  actos: [englobe]
+  expediente: 51
+  sin: &venta [identidad, promesa-compraventa, predial, paz-y-salvo-municipal, consulta-redam]
+  documentos:
+    - &cedula { tipo: identidad, entidades: { persona p1: { numero: cc-1068880487, nombre: OSCAR BARRERA CÁRDENAS } } }
+    - tipo: certificado-tradicion
+      entidades:
+        inmueble i1: { matricula: 300-777777, direccion: KR 49 97 8, municipio: BUCARAMANGA, codigo_catastral: "680010001", linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 3; POR EL SUR, EN 6 METROS, CON EL LOTE DE LA KR 49 # 97 - 2", area: 100.00 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-1068880487, nombre: OSCAR BARRERA CÁRDENAS }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE BUCARAMANGA }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "9000000", de: p2, a: p1, cancela: "" }
+  datos: &datos
+    englobe.propietario: { estado_civil: divorciado, domicilio: BUCARAMANGA }
+    inmueble:300-5126799: { linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE DE LA KR 49 # 97 - 8; POR EL SUR, EN 6 METROS, CON LA CALLE 97" }
+    negocio: { englobe_contiguos: "true", englobe_nombre: LOTE LOS SAUCES MUESTRA, englobe_area: 214.36 M2, englobe_linderos: "por el norte, en 6 metros, con el lote 3; por el sur, en 6 metros, con la calle 97." }
+dos-propietarios-y-un-inmueble-hipotecado:
+  actos: [englobe]
+  expediente: 60
+  sin: [identidad, promesa-compraventa, predial, paz-y-salvo-municipal, consulta-redam, cancelacion-banco, escritura-anterior]
+  documentos:
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-21343784, nombre: ELENA AURORA RINCÓN MUÑOZ } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-75145241, nombre: EDUARDO BERNARDO QUINTERO IBÁÑEZ } } }
+    - tipo: certificado-tradicion
+      entidades:
+        inmueble i1: { matricula: 50N-777777, direccion: DG 93 39 74, municipio: BOGOTÁ D.C., codigo_catastral: null, linderos: "POR EL NORTE, CON LA DIAGONAL 93", area: 90.00 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-21343784, nombre: ELENA AURORA RINCÓN MUÑOZ }
+        persona p2: { numero: cc-75145241, nombre: EDUARDO BERNARDO QUINTERO IBÁÑEZ }
+        persona p3: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE BOGOTA D.C. }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "9000000", de: p3, a: "p1 | p2", cancela: "" }
+  datos:
+    englobe.propietario: { estado_civil: soltero, domicilio: BOGOTÁ D.C. }
+    inmueble:50N-111744: { linderos: "POR EL SUR, CON EL LOTE DE LA DG 93 # 39 - 74" }
+    negocio: { englobe_contiguos: "true", englobe_nombre: LOTE MUESTRA, englobe_area: 191.62 M2, englobe_linderos: "por el norte, con la diagonal 93; por el sur, con predio vecino." }
+un-solo-inmueble: { actos: [englobe], expediente: 51, sin: *venta }
+propietarios-distintos-y-no-contiguos:
+  actos: [englobe]
+  expediente: 51
+  sin: *venta
+  documentos:
+    - *cedula
+    - tipo: certificado-tradicion
+      entidades:
+        inmueble i1: { matricula: 300-777777, direccion: KR 49 97 8, municipio: BUCARAMANGA, codigo_catastral: "680010001", linderos: "POR EL NORTE, CON EL LOTE 3", area: 100.00 M2, total_anotaciones: "1" }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p3: { numero: cc-52345678, nombre: CARLOS PRUEBA MUESTRA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE BUCARAMANGA }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "9000000", de: p3, a: p2, cancela: "" }
+  datos: { negocio: { englobe_contiguos: "false" } }

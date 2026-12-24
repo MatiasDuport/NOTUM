@@ -1,0 +1,5 @@
+---
+titulo: PREDIO ENGLOBADO
+fuente: "Decreto 1069 de 2015, art. 2.2.6.1.2.1.12 (2026-12-23)"
+---
+El predio que resulta se denomina {{ negocio.englobe_nombre }}, está en el municipio de {{ papeles.inmueble | map: "municipio" | uniq | lista }} y tiene un área de {{ negocio.englobe_area | area }}. Sus linderos son: {{ negocio.englobe_linderos }}
