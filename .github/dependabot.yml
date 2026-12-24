@@ -8,9 +8,13 @@ updates:
   - package-ecosystem: docker-compose
     directories: [/, /despliegue]
     schedule: { interval: weekly }
+    # Otra versión mayor de PostgreSQL exige migrar los datos y cambiar a la vez el servidor y las copias: se hace a mano.
+    ignore: [{ dependency-name: postgres, update-types: ["version-update:semver-major"] }]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
   - package-ecosystem: docker
     directory: /
     schedule: { interval: weekly }
+    # Otra versión mayor de PostgreSQL exige migrar los datos y cambiar a la vez el servidor y las copias: se hace a mano.
+    ignore: [{ dependency-name: postgres, update-types: ["version-update:semver-major"] }]
