@@ -72,6 +72,13 @@ requisitos:
     - { id: lotes-sin-linderos, mensaje: La descripción de los lotes no menciona sus linderos, si: "negocio.lotes | downcase | split: 'linder' | size | at_most: 2 | dice: '1'", efecto: advierte, fuente: "Decreto 1069 de 2015, art. 2.2.6.1.2.1.11 (2026-12-23)" }
     - { id: menor-que-unidad-agricola, mensaje: "Un predio rural no se puede dividir por debajo de la Unidad Agrícola Familiar, salvo las excepciones de la ley", cada: inmueble, si: [inmueble.rural, "negocio.unidad_agricola == 'Ninguna de las anteriores'"], efecto: bloquea, fuente: "Ley 160 de 1994, arts. 44 y 45 (2026-12-23)" }
     - { id: baldio-adjudicado, mensaje: "Si el predio fue un baldío adjudicado, verifica si dividirlo necesita autorización de la autoridad de tierras", cada: inmueble, si: inmueble.rural, efecto: advierte, fuente: "Ley 160 de 1994, art. 72 (2026-12-23)" }
+  traspaso: # transferir sin precio de venta: lo mismo que `enajenacion`, con el valor del acto
+    - { documento: [predial, paz-y-salvo-municipal], cada: inmueble, inicial: true, efecto: bloquea, clausula: comprobantes-fiscales, fuente: "Ley 1430 de 2010, art. 60 (2026-12-23)" }
+    - { id: predial-de-otro-ano, mensaje: El predial cargado no es de este año. Verifica que el inmueble esté al día, cada: inmueble, si: ["inmueble.documentos contains 'predial'", "not inmueble.documentos contains 'paz-y-salvo-municipal'", inmueble.predial_vigencia != anio], efecto: advierte, fuente: "Ley 1430 de 2010, art. 60 (2026-12-23)" }
+    - { id: municipal-vencido, mensaje: El paz y salvo municipal está vencido, cada: inmueble, si: ["inmueble.documentos contains 'paz-y-salvo-municipal'", inmueble.municipal_vence < hoy], efecto: advierte, fuente: "Decreto 960 de 1970, art. 44 (2026-12-23)" }
+    - { id: valor-menor-que-avaluo, mensaje: "El valor del acto es menor que el avalúo catastral, y el registro liquida sobre el mayor", cada: inmueble, si: ["inmueble.documentos contains 'predial'", "inmueble.predial_avaluo | mayor_que: negocio.valor_acto"], efecto: advierte, fuente: "Resolución SNR RES-2026-001726-6, art. 6 (2026-12-23)" }
+    - { documento: consulta-redam, cada: transferente, si: "persona.tipo == 'natural'", inicial: true, efecto: constancia, clausula: constancia-redam, fuente: "Ley 2097 de 2021, art. 6, num. 3 (2026-12-23)" }
+    - { documento: paz-y-salvo-administracion, variante: propiedad-horizontal, efecto: constancia, clausula: constancia-administracion, fuente: "Ley 675 de 2001, art. 29 (2026-12-23)" }
 
 apertura:
   - encabezado

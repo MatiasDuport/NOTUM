@@ -27,11 +27,17 @@ declaracion-construccion: { nombre: Declaración de construcción, familia: "Eng
 uso-habitacion: { nombre: Uso o habitación, familia: "Usufructo, fideicomiso civil y servidumbres" }
 fideicomiso-civil: { nombre: Fideicomiso civil, familia: "Usufructo, fideicomiso civil y servidumbres" }
 servidumbre: { nombre: Servidumbre, familia: "Usufructo, fideicomiso civil y servidumbres" }
-transferencia-leasing: { nombre: Transferencia por leasing habitacional, familia: "Leasing, comodato y fiducia" }
 comodato: { nombre: Comodato, familia: "Leasing, comodato y fiducia", sinonimos: [préstamo de uso] }
 arrendamiento: { nombre: Arrendamiento, familia: "Leasing, comodato y fiducia" }
 fiducia-mercantil: { nombre: Fiducia mercantil, familia: "Leasing, comodato y fiducia" }
 restitucion-fiducia: { nombre: Restitución de fiducia mercantil, familia: "Leasing, comodato y fiducia" }
+constitucion-sociedad: { nombre: Constitución de sociedad, familia: Sociedades }
+reforma-sociedad: { nombre: Reforma de sociedad, familia: Sociedades, sinonimos: [estatutos] }
+cesion-cuotas: { nombre: Cesión de cuotas sociales, familia: Sociedades }
+transformacion-sociedad: { nombre: Transformación de sociedad, familia: Sociedades }
+fusion: { nombre: Fusión, familia: Sociedades }
+escision: { nombre: Escisión, familia: Sociedades }
+liquidacion-sociedad: { nombre: Liquidación de sociedad, familia: Sociedades }
 matrimonio-civil: { nombre: Matrimonio civil, familia: Familia y estado civil }
 capitulaciones: { nombre: Capitulaciones matrimoniales, familia: Familia y estado civil }
 union-marital: { nombre: Declaración de unión marital de hecho, familia: Familia y estado civil }
