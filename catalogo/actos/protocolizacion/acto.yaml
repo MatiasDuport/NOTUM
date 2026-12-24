@@ -1,0 +1,20 @@
+nombre: Protocolización de documentos
+familia: "Aclaración, resciliación y ratificación"
+sinonimos: [protocolizar, matrimonio religioso, matrimonio ante juez, matrimonio en el exterior, divorcio ante juez, sucesión judicial, silencio administrativo, testamento cerrado, apertura]
+valor: negocio.protocoliza_valor
+orden: 70
+admite: []
+requisitos:
+  - { id: protocolizar-antes-registro, mensaje: "Lo que está sujeto a registro se registra antes de protocolizarlo. Verifica que ya esté inscrito", si: "negocio.protocoliza_clase == 'Matrimonio religioso' or negocio.protocoliza_clase == 'Matrimonio celebrado en el exterior' or negocio.protocoliza_clase == 'Divorcio decretado por un juez' or negocio.protocoliza_clase == 'Proceso judicial de sucesión' or negocio.protocoliza_clase == 'Otros documentos'", efecto: advierte, fuente: "Decreto 960 de 1970, art. 58 (2026-12-24)" }
+  - { id: protocolizar-exterior, mensaje: "Verifica que el documento extranjero esté apostillado o legalizado y, si no está en español, con su traducción oficial", si: "negocio.protocoliza_clase == 'Matrimonio celebrado en el exterior'", efecto: advierte, fuente: "Código General del Proceso, art. 251 (2026-12-24)" }
+  - { id: protocolizar-sucesion-valor, mensaje: Escribe el patrimonio líquido de la sucesión como valor de lo que se protocoliza, si: ["negocio.protocoliza_clase == 'Proceso judicial de sucesión'", negocio.protocoliza_valor == nil], efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.13.2.2.6 (2026-12-24)" }
+  - { id: protocolizar-silencio-norma, mensaje: "El silencio de la autoridad solo es positivo si una norma especial lo dice. Verifica esa norma, que el término venció y que esté la constancia o copia de la petición radicada", si: "negocio.protocoliza_clase == 'Silencio administrativo positivo'", efecto: advierte, fuente: &silencio "Ley 1437 de 2011, arts. 15, 84 y 85 (2026-12-24)" }
+  - { id: protocolizar-silencio-jura, mensaje: "Sin jurar que no le notificaron la decisión a tiempo no se puede invocar el silencio positivo", si: ["negocio.protocoliza_clase == 'Silencio administrativo positivo'", negocio.silencio_jura == false], efecto: bloquea, fuente: *silencio }
+  - { id: protocolizar-silencio-valor, mensaje: "Los documentos del silencio positivo no tienen valor económico. Quita el valor", si: ["negocio.protocoliza_clase == 'Silencio administrativo positivo'", negocio.protocoliza_valor], efecto: bloquea, fuente: *silencio }
+  - { id: protocolizar-testamento, mensaje: "Lo protocoliza el notario que abrió y publicó el testamento, con el acta de la diligencia", si: "negocio.protocoliza_clase contains 'Testamento cerrado'", efecto: advierte, fuente: "Decreto 960 de 1970, arts. 60, 64 y 66 (2026-12-24)" }
+papeles:
+  interesado: { etiqueta: Parte interesada, tipo: persona, origen: [negocio.otorgantes] }
+clausulas:
+  - protocolizacion-documentos
+  - { usar: protocolizacion-silencio, si: "negocio.protocoliza_clase == 'Silencio administrativo positivo'" }
+  - protocolizacion-efectos

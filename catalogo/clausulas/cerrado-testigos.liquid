@@ -1,0 +1,5 @@
+---
+titulo: TESTIGOS
+fuente: "Código Civil, arts. 1078 y 1080; Ley 36 de 1931, arts. 1 y 3 (2026-12-24)"
+---
+Son testigos {% for persona in papeles.testigo %}{% unless forloop.first %}; {% endunless %}**{{ persona.nombre | mayusculas }}**, con domicilio y vecindad en {{ persona.domicilio }}{% endfor %}. Los mismos testigos y el mismo notario estuvieron presentes durante todo el acto, y firman esta escritura con LA PARTE TESTADORA.

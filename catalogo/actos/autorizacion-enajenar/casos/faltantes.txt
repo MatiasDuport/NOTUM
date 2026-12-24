@@ -1,0 +1,73 @@
+PENDIENTES
+- bloquea: Falta: hijos menores de edad (no van los mayores): nombre, documento, fecha y lugar de nacimiento, domicilio y registro civil.
+- bloquea: Falta: quiénes piden la autorización.
+- bloquea: Falta: bienes o cuotas que se van a enajenar: los inmuebles, con ubicación, dirección, matrícula, cédula catastral y valor catastral; los demás, con su valor estimado.
+- bloquea: Falta: razones por las que hace falta enajenar los bienes.
+- bloquea: Falta: destino que se dará al producto de la enajenación.
+- bloquea: Falta: respuesta del Defensor de Familia sobre la enajenación.
+- bloquea: Falta: entre los bienes que se van a enajenar hay un inmueble.
+- bloquea: Falta: solicitud al notario.
+- bloquea: Falta el registro civil de nacimiento del menor.
+- advierte: Verifica que el menor tenga su domicilio en este círculo notarial y que no se pida enajenar todos sus bienes como un conjunto.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** AUTORIZACIÓN PARA ENAJENAR BIENES DE MENORES. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE SOLICITANTE: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y obra en nombre propio. En este instrumento se denomina **LA PARTE SOLICITANTE**.
+
+**AUTORIZACIÓN PARA ENAJENAR BIENES DE MENORES**
+
+PRIMERA. **SOLICITUD:** LA PARTE SOLICITANTE pidió al notario, por escrito y bajo la gravedad del juramento, autorización para enajenar bienes de quien es menor de edad:
+
+[PENDIENTE: Hijos menores de edad (no van los mayores): nombre, documento, fecha y lugar de nacimiento, domicilio y registro civil]
+
+LA PARTE SOLICITANTE actúa [PENDIENTE: Quiénes piden la autorización].
+
+SEGUNDA. **BIENES:** La autorización se pide para enajenar estos bienes, con el valor que declara LA PARTE SOLICITANTE:
+
+[PENDIENTE: Bienes o cuotas que se van a enajenar: los inmuebles, con ubicación, dirección, matrícula, cédula catastral y valor catastral; los demás, con su valor estimado].
+
+TERCERA. **RAZONES Y DESTINO:** La enajenación es necesaria por estas razones:
+
+[PENDIENTE: Razones por las que hace falta enajenar los bienes]
+
+LA PARTE SOLICITANTE declara que destinará el producto de la enajenación, conforme a esas razones, a lo siguiente, y se compromete a cumplirlo:
+
+[PENDIENTE: Destino que se dará al producto de la enajenación].
+
+CUARTA. **DEFENSOR DE FAMILIA:** El notario comunicó la solicitud a la Defensoría de Familia del domicilio del menor. [PENDIENTE: Respuesta del Defensor de Familia sobre la enajenación].
+
+QUINTA. **AUTORIZACIÓN:** El notario deja constancia de que se cumplieron los requisitos legales y autoriza la enajenación directa de los bienes descritos. Esta autorización tiene una vigencia de seis (6) meses desde el otorgamiento de esta escritura; vencido ese plazo, se extingue. Se protocolizan la solicitud, sus anexos y todo lo actuado.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad y los demás datos.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

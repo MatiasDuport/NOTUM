@@ -1,0 +1,5 @@
+---
+titulo: APELLIDO DEL CÓNYUGE
+fuente: "Decreto 1260 de 1970, art. 94 (Decreto 999 de 1988, art. 6, inc. 2) (2026-12-24)"
+---
+LA PARTE QUE CAMBIA SU NOMBRE está casado(a), según el registro civil de matrimonio ({{ negocio.matrimonio_registro }}) que se protocoliza, y dispone {% case negocio.apellido_conyuge %}{% when 'Se adiciona' %}adicionar a su nombre{% when 'Se suprime' %}suprimir de su nombre{% else %}{{ negocio.apellido_conyuge }}{% endcase %} el apellido de su cónyuge, precedido de la preposición «de». En adelante su nombre es **{{ negocio.nombre_nuevo | mayusculas }}**.

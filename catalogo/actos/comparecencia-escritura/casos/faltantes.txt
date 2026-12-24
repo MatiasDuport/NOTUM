@@ -1,0 +1,61 @@
+PENDIENTES
+- bloquea: Falta: estado civil (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: domicilio (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: fecha en que concurrió a la notaría.
+- bloquea: Falta: hora en que concurrió, como en: diez de la mañana.
+- bloquea: Falta: contrato en que se prometió la escritura: clase, fecha, partes, bien, y lugar, día y hora fijados.
+- bloquea: Falta: por qué no se otorgó la escritura prometida, según quien compareció.
+- bloquea: Falta: documentos que presentó.
+- advierte: Falta la promesa. Si la escritura se prometió en otro contrato, ten a la mano ese documento.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** ESCRITURA DE COMPARECENCIA. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE QUE CONCURRE: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y obra en nombre propio. En este instrumento se denomina **LA PARTE QUE CONCURRE**.
+
+**ESCRITURA DE COMPARECENCIA**
+
+PRIMERA. **COMPARECENCIA:** El notario da testimonio de que LA PARTE QUE CONCURRE se presentó en esta notaría el [PENDIENTE: Fecha en que concurrió a la notaría], a las [PENDIENTE: Hora en que concurrió, como en: diez de la mañana], para otorgar la escritura pública que se prometió en este contrato:
+
+[PENDIENTE: Contrato en que se prometió la escritura: clase, fecha, partes, bien, y lugar, día y hora fijados].
+
+SEGUNDA. **ESCRITURA NO OTORGADA:** La escritura prometida no se otorgó. LA PARTE QUE CONCURRE declara que fue por lo siguiente:
+
+[PENDIENTE: Por qué no se otorgó la escritura prometida, según quien compareció].
+
+TERCERA. **DOCUMENTOS PRESENTADOS:** El notario deja constancia de que LA PARTE QUE CONCURRE presentó estos documentos:
+
+[PENDIENTE: Documentos que presentó].
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad y los demás datos.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

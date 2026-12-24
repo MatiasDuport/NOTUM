@@ -1,0 +1,9 @@
+---
+titulo: SUSTITUCIÓN
+fuente: "Código Civil, art. 2161 (2026-12-24)"
+---
+LA PARTE QUE SUSTITUYE sustituye {% case negocio.sustitucion_alcance %}{% when 'Todo el poder' %}ese poder, en su totalidad,{% when 'Solo una parte' %}una parte de ese poder{% else %}{{ negocio.sustitucion_alcance }}{% endcase %} a favor de {% for persona in negocio.sustituto %}{% unless forloop.first %}{% if forloop.last %} y de {% else %}, de {% endif %}{% endunless %}**{{ persona.nombre | mayusculas }}**, {{ persona.numero | documento }}{% endfor %}{% if negocio.sustitucion_alcance == 'Solo una parte' %}, solo para estas facultades:
+
+{{ negocio.sustitucion_facultades | parrafos }}
+
+La{% else %}. La{% endif %} sustitución no da más facultades que las conferidas en el poder. Quien la recibe la acepta de manera expresa o al ejercerla.

@@ -1,0 +1,7 @@
+---
+titulo: DEFENSOR DE FAMILIA
+fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.1.4 (2026-12-24)"
+---
+El notario comunicó la solicitud a la Defensoría de Familia del domicilio del menor. {% case negocio.enajena_defensor %}{% when 'La aprobó' %}El Defensor de Familia aprobó la enajenación.{% when 'La condicionó' %}El Defensor de Familia condicionó la enajenación a lo siguiente, que LA PARTE SOLICITANTE debe cumplir:
+
+{{ negocio.enajena_condiciones | parrafos }}{% when 'No se pronunció dentro de los quince días hábiles' %}Se deja constancia de que el Defensor de Familia no se pronunció dentro de los quince (15) días hábiles que fija la ley.{% when 'La negó' %}El Defensor de Familia negó la enajenación.{% else %}{{ negocio.enajena_defensor }}.{% endcase %}

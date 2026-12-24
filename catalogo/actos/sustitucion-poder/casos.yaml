@@ -1,0 +1,47 @@
+simple:
+  actos: [ sustitucion-poder ]
+  documentos: [ &dato1 { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }, &dato2 { tipo: escritura-anterior, entidades: { titulo t1: { numero: "1482", fecha: 2021-04-09, despacho: NOTARÍA 6 DE CALI } } } ]
+  papeles: &dato3 { sustitucion-poder: { sustituye: [ persona:cc-51234567 ], poder: [ titulo:1482-2021-04-09 ] } }
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-79111222: { nombre: DARÍO PEÑA EJEMPLO }
+    persona:cc-79234568: { nombre: BRUNO SALAS EJEMPLO }
+    titulo:1482-2021-04-09: { despacho: NOTARÍA 6 DE CALI }
+    negocio: { poderdantes: persona:cc-79111222, sustituto: persona:cc-79234568, sustitucion_permiso: Lo permite sin decir a quién, sustitucion_alcance: Todo el poder }
+una-parte-sin-autorizacion:
+  actos: [ sustitucion-poder ]
+  documentos: [ *dato1, *dato2 ]
+  papeles: *dato3
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-79111222: { nombre: DARÍO PEÑA EJEMPLO }
+    persona:cc-79234568: { nombre: BRUNO SALAS EJEMPLO }
+    titulo:1482-2021-04-09: { despacho: NOTARÍA 6 DE CALI }
+    negocio:
+      poderdantes: persona:cc-79111222
+      sustituto: persona:cc-79234568
+      sustitucion_permiso: No dice nada
+      sustitucion_alcance: Solo una parte
+      sustitucion_facultades: Representar al poderdante ante la Oficina de Catastro de Cali.
+      otras_estipulaciones: Quien sustituye puede reasumir el poder en cualquier momento.
+a-la-persona-autorizada:
+  actos: [ sustitucion-poder ]
+  documentos: [ *dato1, *dato2 ]
+  papeles: *dato3
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-79111222: { nombre: DARÍO PEÑA EJEMPLO }
+    persona:cc-79234568: { nombre: BRUNO SALAS EJEMPLO }
+    titulo:1482-2021-04-09: { despacho: NOTARÍA 6 DE CALI }
+    negocio: { poderdantes: persona:cc-79111222, sustituto: persona:cc-79234568, sustitucion_permiso: Lo permite a favor de esa persona, sustitucion_alcance: Todo el poder }
+faltantes: { actos: [ sustitucion-poder ], documentos: [ *dato1 ], papeles: { sustitucion-poder: { sustituye: [ persona:cc-51234567 ] } } }
+prohibida-y-a-si-mismo:
+  actos: [ sustitucion-poder ]
+  documentos: [ *dato1, *dato2 ]
+  papeles: *dato3
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-79111222: { nombre: DARÍO PEÑA EJEMPLO }
+    persona:cc-79234568: { nombre: BRUNO SALAS EJEMPLO }
+    titulo:1482-2021-04-09: { despacho: NOTARÍA 6 DE CALI }
+    negocio: { poderdantes: persona:cc-79111222, sustituto: persona:cc-51234567, sustitucion_permiso: Lo prohíbe, sustitucion_alcance: Todo el poder }

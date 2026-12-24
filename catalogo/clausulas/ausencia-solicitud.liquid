@@ -1,0 +1,13 @@
+---
+titulo: SOLICITUD
+fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.2.2, nums. 2, 3, 4 y 8 (2026-12-24)"
+---
+LA PARTE SOLICITANTE pidió al notario declarar la mera ausencia de **{{ negocio.ausente_nombre | mayusculas }}**, de quien informa estos datos:
+
+{{ negocio.ausente_datos | parrafos }}
+
+LA PARTE SOLICITANTE está formada por {% for persona in papeles.solicitante %}{% unless forloop.first %}; {% endunless %}**{{ persona.nombre | mayusculas }}**, de {{ persona.edad | numero }} años y nacionalidad {{ persona.nacionalidad }}{% endfor %}. Su interés legítimo es el siguiente:
+
+{{ negocio.ausente_interes | parrafos }}
+
+LA PARTE SOLICITANTE declara, bajo la gravedad del juramento, que no conoce a otras personas con igual o mejor derecho.

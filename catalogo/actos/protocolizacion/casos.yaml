@@ -1,0 +1,72 @@
+simple:
+  actos: [protocolizacion]
+  documentos:
+    - &alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+  papeles: &papeles { protocolizacion: { interesado: ["persona:cc-51234567"] } }
+  datos:
+    persona:cc-51234567: &datos { estado_civil: casado, domicilio: CALI }
+    negocio: { protocoliza_clase: Matrimonio civil ante juez, protocoliza_documentos: "Acta del matrimonio de Alba Rincón Muestra y Bruno Salas Ejemplo, celebrado el 10 de diciembre de 2026 ante el Juzgado 1 Civil Municipal de Cali, en 6 hojas." }
+matrimonio-religioso:
+  actos: [protocolizacion]
+  documentos: [*alba]
+  papeles: *papeles
+  datos:
+    persona:cc-51234567: *datos
+    negocio: { protocoliza_clase: Matrimonio religioso, protocoliza_documentos: "Acta de matrimonio de la Parroquia Muestra de Cali, del 5 de octubre de 2026, y certificación de competencia del ministro, en 2 hojas." }
+matrimonio-en-el-exterior:
+  actos: [protocolizacion]
+  documentos: [*alba]
+  papeles: *papeles
+  datos:
+    persona:cc-51234567: *datos
+    negocio: { protocoliza_clase: Matrimonio celebrado en el exterior, protocoliza_documentos: "Acta de matrimonio 123 del Registro Civil de Quito, Ecuador, del 5 de octubre de 2026, apostillada, en 3 hojas." }
+divorcio-ante-juez:
+  actos: [protocolizacion]
+  documentos: [*alba]
+  papeles: *papeles
+  datos:
+    persona:cc-51234567: *datos
+    negocio: { protocoliza_clase: Divorcio decretado por un juez, protocoliza_documentos: "Sentencia del Juzgado 1 de Familia de Cali del 2 de noviembre de 2026, con constancia de ejecutoria, en 8 hojas." }
+sucesion-judicial:
+  actos: [protocolizacion]
+  documentos: [*alba]
+  papeles: *papeles
+  datos:
+    persona:cc-51234567: *datos
+    negocio: { protocoliza_clase: Proceso judicial de sucesión, protocoliza_documentos: "Partición y sentencia que la aprueba, del Juzgado 1 de Familia de Cali, del 2 de noviembre de 2026, en 30 hojas.", protocoliza_valor: "250000000" }
+silencio-positivo:
+  actos: [protocolizacion]
+  documentos: [*alba]
+  papeles: *papeles
+  datos:
+    persona:cc-51234567: *datos
+    negocio: { protocoliza_clase: Silencio administrativo positivo, protocoliza_documentos: "Copia radicada de la petición, en 4 hojas.", silencio_peticion: "Licencia de construcción pedida a la Curaduría 1 de Muestra el 1 de septiembre de 2026, con radicado 0001.", silencio_norma: "Norma especial de muestra, que fija un término de 45 días hábiles.", silencio_jura: "true" }
+testamento-ya-abierto:
+  actos: [protocolizacion]
+  documentos: [*alba]
+  papeles: *papeles
+  datos:
+    persona:cc-51234567: *datos
+    negocio: { protocoliza_clase: Testamento cerrado ya abierto y publicado, protocoliza_documentos: "Testamento de Darío Salas Ficticio, sobre que lo contenía y acta de apertura y publicación del 10 de diciembre de 2026, en 9 hojas." }
+otros-con-cuantia:
+  actos: [protocolizacion]
+  documentos: [*alba]
+  papeles: *papeles
+  datos:
+    persona:cc-51234567: *datos
+    negocio: { protocoliza_clase: Otros documentos, protocoliza_documentos: "Contrato de obra del 3 de febrero de 2026, en 12 hojas.", protocoliza_valor: "80000000" }
+faltantes: { actos: [protocolizacion], documentos: [*alba], papeles: *papeles }
+silencio-sin-jurar-y-con-valor:
+  actos: [protocolizacion]
+  documentos: [*alba]
+  papeles: *papeles
+  datos:
+    persona:cc-51234567: *datos
+    negocio: { protocoliza_clase: Silencio administrativo positivo, protocoliza_documentos: "Copia radicada de la petición, en 4 hojas.", protocoliza_valor: "1000000", silencio_peticion: "Licencia pedida el 1 de septiembre de 2026.", silencio_norma: "Norma especial de muestra.", silencio_jura: "false" }
+sucesion-sin-valor:
+  actos: [protocolizacion]
+  documentos: [*alba]
+  papeles: *papeles
+  datos:
+    persona:cc-51234567: *datos
+    negocio: { protocoliza_clase: Proceso judicial de sucesión, protocoliza_documentos: "Partición y sentencia, en 30 hojas." }

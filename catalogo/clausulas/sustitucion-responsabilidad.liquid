@@ -1,0 +1,5 @@
+---
+titulo: AUTORIZACIÓN Y RESPONSABILIDAD
+fuente: "Código Civil, arts. 2161 a 2164 (2026-12-24)"
+---
+LA PARTE QUE SUSTITUYE declara que {% case negocio.sustitucion_permiso %}{% when 'Lo permite a favor de esa persona' %}el poder autoriza expresamente sustituirlo a favor de esa persona. Se forma así un nuevo mandato entre quien dio el poder y quien recibe la sustitución, que solo quien dio el poder puede revocar{% when 'Lo permite sin decir a quién' %}el poder autoriza expresamente sustituirlo, sin decir a favor de quién. LA PARTE QUE SUSTITUYE responde si quien recibe la sustitución era notoriamente incapaz o insolvente{% when 'No dice nada' %}el poder no prohíbe sustituirlo ni lo autoriza expresamente. LA PARTE QUE SUSTITUYE responde por los hechos de quien recibe la sustitución como por los suyos propios, y quien dio el poder solo queda obligado ante terceros si la autoriza o la ratifica, de manera expresa o tácita{% when 'Lo prohíbe' %}el poder prohíbe sustituirlo{% else %}{{ negocio.sustitucion_permiso }}{% endcase %}.

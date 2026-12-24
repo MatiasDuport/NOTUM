@@ -602,3 +602,84 @@ negocio.mixta_autorizacion: { nombre: "Ley, ordenanza o acuerdo que autoriza cre
 negocio.mixta_condiciones: { nombre: Condiciones de esa norma para la participación del Estado, tipo: literal } # Código de Comercio, art. 462
 negocio.mixta_caracter: { nombre: Carácter de la sociedad de economía mixta, tipo: texto, opciones: [nacional, departamental, distrital, municipal] } # Ley 489 de 1998, art. 98
 negocio.mixta_vinculacion: { nombre: "Organismo al que queda vinculada la sociedad, con su preposición: al Ministerio de…, a la Secretaría de…", tipo: texto } # Código de Comercio, art. 462
+
+# Filiación, menores, ausencia, protocolizaciones, constancias y fundaciones. Los escribe una persona
+negocio.otorgantes: { nombre: Personas que piden y firman esta escritura, tipo: persona, multiple: true }
+negocio.hijo_situacion: { nombre: Situación del hijo(a) que se reconoce, tipo: texto, opciones: [Es menor de edad, Es mayor de edad, Aún no ha nacido, Ya murió] } # Ley 75 de 1968, art. 2
+negocio.hijo_nombre: { nombre: "Nombre del hijo(a), como figura en su registro civil", tipo: nombre }
+negocio.hijo_gestante: { nombre: "Nombre de la persona que espera al hijo(a)", tipo: nombre }
+negocio.hijo_otro_padre: { nombre: "Otra persona ya figura como padre del hijo(a), o la madre estaba casada o en unión marital con otra persona al concebirlo(a)", tipo: booleano } # Código Civil, art. 213
+negocio.legitimacion_caso: { nombre: Situación de los hijos cuando los padres se casaron, tipo: texto, opciones: [Ya habían nacido y al menos uno de los padres no los había reconocido, Ya habían nacido y ambos padres los habían reconocido, Aún no habían nacido] } # Código Civil, arts. 237 a 239
+negocio.legitimados: { nombre: "Hijos que se legitiman: nombre, documento, registro civil de nacimiento y si son mayores, menores o ya murieron", tipo: literal } # Código Civil, art. 239
+negocio.menores: { nombre: "Hijos menores de edad (no van los mayores): nombre, documento, fecha y lugar de nacimiento, domicilio y registro civil", tipo: literal } # la interdicción de los mayores ya no existe: Ley 1996 de 2019, art. 53
+negocio.inventario_motivo: { nombre: Para qué se hace el inventario, tipo: texto, opciones: [contraer matrimonio civil, declarar su unión marital de hecho, declarar su sociedad patrimonial de hecho] } # Decreto 1069 de 2015, art. 2.2.6.15.2.3.1
+negocio.inventario_otro_progenitor: { nombre: La nueva pareja es el otro padre o madre de esos hijos, tipo: booleano } # Decreto 1069 de 2015, art. 2.2.6.15.2.3.1, par.
+negocio.curador_especial: { nombre: Curador(a) especial que designó el notario, tipo: persona } # Decreto 1069 de 2015, art. 2.2.6.15.2.3.4
+negocio.inventario_bienes: { nombre: "Inventario que presentó el curador: cada bien con su valor; los inmuebles, con dirección, matrícula, cédula catastral y valor catastral", tipo: literal }
+negocio.inventario_valor: { nombre: Valor total de los bienes inventariados, tipo: dinero } # Decreto 1069 de 2015, art. 2.2.6.15.2.3.8
+negocio.custodia_acuerdo: { nombre: "Acuerdo de custodia: con quién vive cada hijo y cómo se reparten su cuidado", tipo: literal, redacta: "Lo que LA PARTE PROGENITORA acuerda sobre con quién vive cada hijo y cómo se reparten su cuidado." }
+negocio.visitas_acuerdo: { nombre: "Acuerdo de visitas: días, horas, vacaciones y fechas especiales", tipo: literal, redacta: "Las visitas que acuerda LA PARTE PROGENITORA: días, horas, vacaciones y fechas especiales." }
+negocio.salida_compania: { nombre: Con quién viaja el menor, tipo: texto, opciones: [Con el otro padre o madre, Con otra persona] } # Ley 1098 de 2006, art. 110
+negocio.salida_acompanante: { nombre: Nombre de quien viaja con el menor, tipo: nombre }
+negocio.salida_destino: { nombre: Lugar de destino del viaje, tipo: texto }
+negocio.salida_proposito: { nombre: "Propósito del viaje, como en: vacaciones", tipo: texto }
+negocio.salida_fecha: { nombre: Fecha en que sale del país, tipo: fecha }
+negocio.salida_regreso: { nombre: Fecha en que regresa al país, tipo: fecha }
+negocio.representacion_menor: { nombre: Quiénes piden la autorización, tipo: texto, opciones: [Los padres, Un solo padre o madre, Un guardador nombrado por el juez] } # Decreto 1069 de 2015, art. 2.2.6.15.2.1.1
+negocio.representacion_prueba: { nombre: "Documento que lo acredita: registro civil de defunción del otro padre, o providencia que nombró al guardador, con su ejecutoria y posesión", tipo: texto } # Decreto 1069 de 2015, art. 2.2.6.15.2.1.3
+negocio.enajena_inmueble: { nombre: Entre los bienes que se van a enajenar hay un inmueble, tipo: booleano }
+negocio.enajena_bienes: { nombre: "Bienes o cuotas que se van a enajenar: los inmuebles, con ubicación, dirección, matrícula, cédula catastral y valor catastral; los demás, con su valor estimado", tipo: literal } # Decreto 1069 de 2015, art. 2.2.6.15.2.1.2, nums. 4 y 5
+negocio.enajena_razones: { nombre: Razones por las que hace falta enajenar los bienes, tipo: literal }
+negocio.enajena_destino: { nombre: Destino que se dará al producto de la enajenación, tipo: literal }
+negocio.enajena_defensor: { nombre: Respuesta del Defensor de Familia sobre la enajenación, tipo: texto, opciones: [La aprobó, La condicionó, No se pronunció dentro de los quince días hábiles, La negó] } # Decreto 1069 de 2015, art. 2.2.6.15.2.1.4
+negocio.enajena_condiciones: { nombre: Condiciones que puso el Defensor de Familia, tipo: literal }
+negocio.ausente_nombre: { nombre: Nombre de la persona ausente, tipo: nombre }
+negocio.ausente_datos: { nombre: "Datos del ausente: documento, sexo, estado civil, nacionalidad, último domicilio, su dirección y correo electrónico", tipo: literal } # Decreto 1069 de 2015, art. 2.2.6.15.2.2.2, num. 4
+negocio.ausente_representado: { nombre: "El ausente dejó un apoderado o tiene representante legal", tipo: booleano } # Decreto 1069 de 2015, art. 2.2.6.15.2.2.2, par.
+negocio.ausente_interes: { nombre: "Interés de cada solicitante: parentesco u otro, y documento que lo prueba", tipo: literal }
+negocio.ausente_hechos: { nombre: "Hechos de la desaparición: fecha, lugar y circunstancias en que se vio al ausente por última vez", tipo: literal }
+negocio.ausente_busqueda: { nombre: "Medios usados para buscarlo y autoridades a las que se acudió, con la denuncia", tipo: literal }
+negocio.ausente_bienes: { nombre: Bienes y deudas del ausente, tipo: literal }
+negocio.ausente_publicaciones: { nombre: "Publicaciones del edicto: periódico de la capital, periódico y emisora del último domicilio, con sus fechas", tipo: literal } # Decreto 1069 de 2015, art. 2.2.6.15.2.2.4, num. 2
+negocio.ausente_autoridades: { nombre: "Respuesta del Ministerio Público, Migración, Policía, Registraduría y Medicina Legal", tipo: literal } # Decreto 1069 de 2015, art. 2.2.6.15.2.2.4, num. 3
+negocio.ausente_terminos: { nombre: "El edicto estuvo fijado diez días hábiles, y pasaron otros diez desde que se desfijó y se publicó", tipo: booleano }
+negocio.ausente_resultado: { nombre: Resultado del trámite, tipo: texto, opciones: [No se supo de su paradero ni hubo oposición, Se supo de su paradero o de su muerte, Hubo oposición o una autoridad informó algo que impide seguir] }
+negocio.administrador: { nombre: Persona que administrará los bienes del ausente, tipo: persona }
+negocio.administrador_clase: { nombre: "Clase de administración, con sus facultades y obligaciones", tipo: literal } # Decreto 1069 de 2015, art. 2.2.6.15.2.2.6
+negocio.administrador_remuneracion: { nombre: "Remuneración del administrador, o que no la tiene", tipo: texto }
+negocio.administrador_caucion: { nombre: "Caución del administrador: póliza (número, aseguradora, valor y vigencia), hipoteca o prenda", tipo: literal }
+negocio.sexo_nuevo: { nombre: Componente sexo que debe quedar en el registro, tipo: texto, opciones: [Femenino (F), Masculino (M), No Binario (NB), Transgénero (T)] } # Decreto 1069 de 2015, art. 2.2.6.12.4.3
+negocio.nombre_identitario: { nombre: Nombre identitario de la persona, tipo: nombre, si_falta: null } # Decreto 1069 de 2015, art. 2.2.6.12.4.4: así se la debe llamar en el trámite
+negocio.sexo_con_nombre: { nombre: También cambia su nombre en esta escritura, tipo: booleano } # Decreto 1069 de 2015, art. 2.2.6.12.4.3
+negocio.apellido_conyuge: { nombre: Qué se hace con el apellido del cónyuge, tipo: texto, opciones: [Se adiciona, Se suprime] } # Decreto 1260 de 1970, art. 94 (Decreto 999 de 1988, art. 6)
+negocio.sustituto: { nombre: Persona que recibe el poder por sustitución, tipo: persona, multiple: true }
+negocio.poderdantes: { nombre: Personas que dieron el poder que se sustituye, tipo: persona, multiple: true }
+negocio.sustitucion_permiso: { nombre: Qué dice el poder sobre sustituirlo, tipo: texto, opciones: [Lo permite a favor de esa persona, Lo permite sin decir a quién, No dice nada, Lo prohíbe] } # Código Civil, arts. 2161 a 2163
+negocio.sustitucion_alcance: { nombre: Qué se sustituye, tipo: texto, opciones: [Todo el poder, Solo una parte] }
+negocio.sustitucion_facultades: { nombre: Facultades que se sustituyen, tipo: literal }
+negocio.protocoliza_clase: { nombre: Qué se protocoliza, tipo: texto, opciones: [Matrimonio religioso, Matrimonio civil ante juez, Matrimonio celebrado en el exterior, Divorcio decretado por un juez, Proceso judicial de sucesión, Silencio administrativo positivo, Testamento cerrado ya abierto y publicado, Otros documentos] }
+negocio.protocoliza_documentos: { nombre: "Documentos que se protocolizan: clase, quién los expidió, fecha y número de hojas", tipo: literal }
+negocio.protocoliza_valor: { nombre: "Valor de lo que se protocoliza, si lo tiene; en una sucesión, el patrimonio líquido", tipo: dinero, si_falta: null } # Decreto 1069 de 2015, art. 2.2.6.13.2.2.6
+negocio.silencio_peticion: { nombre: "Petición: qué se pidió, a qué autoridad, en qué fecha y con qué radicado", tipo: literal }
+negocio.silencio_norma: { nombre: Norma que da efecto positivo al silencio y término que fija, tipo: literal } # Ley 1437 de 2011, art. 84
+negocio.silencio_jura: { nombre: "Jura que no le notificaron la decisión dentro del término", tipo: booleano } # Ley 1437 de 2011, art. 85
+negocio.concurre_fecha: { nombre: Fecha en que concurrió a la notaría, tipo: fecha }
+negocio.concurre_hora: { nombre: "Hora en que concurrió, como en: diez de la mañana", tipo: texto }
+negocio.concurre_promesa: { nombre: "Contrato en que se prometió la escritura: clase, fecha, partes, bien, y lugar, día y hora fijados", tipo: literal }
+negocio.concurre_motivo: { nombre: "Por qué no se otorgó la escritura prometida, según quien compareció", tipo: literal }
+negocio.concurre_documentos: { nombre: Documentos que presentó, tipo: literal } # Decreto 1069 de 2015, art. 2.2.6.1.2.9.1
+negocio.testamento_solo_revoca: { nombre: "El testamento solo revoca otro anterior, sin disposiciones nuevas", tipo: booleano, si_falta: null } # Decreto 1069 de 2015, art. 2.2.6.1.2.3.2
+negocio.testamento_revocado: { nombre: "Testamento que se revoca: clase, escritura, fecha y notaría, y si se revoca todo o qué parte", tipo: literal } # Código Civil, arts. 1270 y 1273
+negocio.testamento_cubierta: { nombre: "Cubierta del testamento: clase, estado y forma de los sellos, marcas y señales", tipo: literal } # Ley 36 de 1931, art. 2
+negocio.copia_perdida: { nombre: Qué pasó con la primera copia, tipo: texto, opciones: [se extravió, se perdió, fue hurtada, se destruyó] } # Decreto 1069 de 2015, art. 2.2.6.15.2.8.1
+negocio.copia_obligacion: { nombre: "Obligación que contiene la escritura: clase, valor, deudor y acreedor", tipo: literal }
+negocio.copia_vigencia: { nombre: Estado de la obligación, tipo: texto, opciones: [No se ha extinguido, Se extinguió en parte, Se extinguió del todo] }
+negocio.copia_extinguido: { nombre: En qué parte se extinguió la obligación, tipo: literal }
+negocio.copia_acreedor: { nombre: Persona a favor de quien se expide la copia, tipo: persona }
+negocio.fundacion_nombre: { nombre: Nombre de la fundación, tipo: texto }
+negocio.fundacion_domicilio: { nombre: Municipio del domicilio principal de la fundación, tipo: texto }
+negocio.fundacion_especial: { nombre: "Es una entidad con normas propias: educación, vigilancia privada, iglesia, seguridad social, sindicato, partido u organización comunal", tipo: booleano } # Decreto 2150 de 1995, art. 45
+negocio.fundacion_objeto: { nombre: Objeto de la fundación, tipo: literal }
+negocio.fundacion_patrimonio: { nombre: Valor del patrimonio inicial, tipo: dinero }
+negocio.fundacion_aportes: { nombre: Qué aporta cada fundador y cómo lo entrega, tipo: literal }
+negocio.fundacion_administradores: { nombre: "Administradores, representantes legales y revisor fiscal si lo hay: nombre, documento y cargo", tipo: literal }
