@@ -1,0 +1,34 @@
+nombre: Patrimonio de familia voluntario
+familia: Vivienda familiar y patrimonio de familia
+sinonimos: [inembargable, proteger la casa, Ley 70]
+codigo: "0315"
+orden: 42
+requisitos:
+  - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Decreto 1069 de 2015, arts. 2.2.6.9.4 y 2.2.6.9.6 (2026-12-23)" }
+  - { documento: predial, cada: inmueble, inicial: true, efecto: apoya, fuente: "Decreto 1069 de 2015, art. 2.2.6.9.6 (2026-12-23)" }
+  - { id: voluntario-persona-juridica, mensaje: Solo una persona natural puede constituir patrimonio de familia, cada: constituyente, si: "persona.tipo == 'juridica'", efecto: bloquea, fuente: "Ley 70 de 1931, art. 4; Decreto 1069 de 2015, art. 2.2.6.9.1 (2026-12-23)" }
+  - { id: voluntario-varios, mensaje: &comun No se puede constituir sobre un inmueble que se tiene en común con quien no es cónyuge ni compañero, si: papeles.constituyente.size > 2, efecto: bloquea, fuente: &uno "Ley 70 de 1931, art. 3; Decreto 1069 de 2015, art. 2.2.6.9.1 (2026-12-23)" }
+  - { id: voluntario-en-comun, mensaje: *comun, si: [papeles.constituyente.size == 2, "papeles.constituyente[0].tipo == 'natural'", "papeles.constituyente[0].conyuge.numero != papeles.constituyente[1].numero"], efecto: bloquea, fuente: *uno }
+  - { id: voluntario-tope, mensaje: El avalúo catastral pasa de 250 salarios mínimos mensuales y no se puede constituir, si: negocio.patrimonio_dentro_tope == false, efecto: bloquea, fuente: *uno }
+  - { id: voluntario-hipotecado, mensaje: "El inmueble tiene una hipoteca que no fue para adquirirlo. Hay que cancelarla antes", cada: inmueble, si: ["inmueble.hipotecas.size > 0", negocio.hipoteca_adquisicion == false], efecto: bloquea, fuente: *uno }
+  - { id: voluntario-hipoteca-de-compra, mensaje: "El inmueble tiene hipoteca. El decreto la admite si fue para adquirirlo, pero otro de sus literales no la admite en ningún caso: consúltalo con el notario", cada: inmueble, si: ["inmueble.hipotecas.size > 0", negocio.hipoteca_adquisicion], efecto: advierte, fuente: *uno }
+  - { id: voluntario-embargado, mensaje: El inmueble tiene un embargo vigente y debe estar libre de él, cada: inmueble, si: inmueble.embargo, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.9.1 (2026-12-23)" }
+  - { id: voluntario-ya-tiene, mensaje: El inmueble ya tiene patrimonio de familia, cada: inmueble, si: inmueble.patrimonio_familia, efecto: bloquea, fuente: "Ley 70 de 1931, art. 8 (2026-12-23)" }
+  - { id: voluntario-otro, mensaje: Quien constituye ya tiene vigente otro patrimonio de familia, si: negocio.patrimonio_otro, efecto: bloquea, fuente: "Ley 70 de 1931, art. 8; Decreto 1069 de 2015, art. 2.2.6.9.6 (2026-12-23)" }
+  - { id: voluntario-union-reciente, mensaje: La unión marital de hecho debe llevar dos años o más, cada: constituyente, si: ["persona.tipo == 'natural'", "persona.estado_civil == 'unión marital de hecho'", negocio.union_dos_anos == false], efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.9.4 (2026-12-23)" }
+  - { id: voluntario-oposicion, mensaje: Un acreedor se opuso y no dio su consentimiento. El notario lo deja en un acta y termina el trámite, si: "negocio.patrimonio_oposicion == 'Un acreedor se opuso y no aceptó'", efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.9.5 (2026-12-23)" }
+  - { id: voluntario-publicacion, mensaje: La publicación en el periódico debe hacerse mientras el edicto está fijado. Revisa las fechas, si: "negocio.edicto_publicado < negocio.edicto_fijado or negocio.edicto_publicado > negocio.edicto_desfijado", efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.9.5 (2026-12-23)" }
+  - { id: voluntario-anexos, mensaje: "Se otorga ante notario del círculo donde está el inmueble, y se protocolizan el avalúo catastral vigente y los registros civiles del matrimonio y del nacimiento de los beneficiarios. Verifica que estén", si: papeles.constituyente.size > 0, efecto: advierte, fuente: "Decreto 1069 de 2015, arts. 2.2.6.9.1 y 2.2.6.9.6 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [certificado-tradicion] }
+  constituyente: { etiqueta: Parte constituyente, tipo: persona, origen: [inmueble.propietarios] }
+clausulas:
+  - voluntario-constitucion
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: adquisicion, cada: inmueble }
+  - voluntario-beneficiarios
+  - voluntario-declaraciones
+  - voluntario-tramite
+  - voluntario-efectos
+  - patrimonio-registro

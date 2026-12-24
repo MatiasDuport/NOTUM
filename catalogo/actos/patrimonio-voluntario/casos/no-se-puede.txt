@@ -1,0 +1,95 @@
+PENDIENTES
+- bloquea: Falta: estado civil (CÉSAR FORERO ARDILA).
+- bloquea: Falta: domicilio (CÉSAR FORERO ARDILA).
+- bloquea: Falta: estado civil (ÓSCAR SERGIO JARAMILLO GAITÁN).
+- bloquea: Falta: domicilio (ÓSCAR SERGIO JARAMILLO GAITÁN).
+- bloquea: Falta: beneficiarios: nombre, documento, domicilio, estado civil y parentesco con quien constituye.
+- bloquea: Falta: quien constituye tiene acreedores que pueden verse afectados.
+- bloquea: Falta: periódico en que se publicó el edicto.
+- bloquea: Falta: cónyuge o compañero(a) permanente (CÉSAR FORERO ARDILA).
+- bloquea: El avalúo catastral pasa de 250 salarios mínimos mensuales y no se puede constituir.
+- bloquea: El inmueble ya tiene patrimonio de familia (50N-2492743).
+- bloquea: Quien constituye ya tiene vigente otro patrimonio de familia.
+- bloquea: Un acreedor se opuso y no dio su consentimiento. El notario lo deja en un acta y termina el trámite.
+- bloquea: La publicación en el periódico debe hacerse mientras el edicto está fijado. Revisa las fechas.
+- advierte: Se otorga ante notario del círculo donde está el inmueble, y se protocolizan el avalúo catastral vigente y los registros civiles del matrimonio y del nacimiento de los beneficiarios. Verifica que estén.
+- advierte: LAURA CAMILA VILLAMIZAR MUÑOZ tiene documento de identidad y no interviene en la minuta.
+- advierte: LUCÍA OLGA QUINTERO ECHEVERRI tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** 50N-2492743
+
+**CÓDIGO CATASTRAL:** 451911945929421736946117214267
+
+**UBICACIÓN DEL INMUEBLE:** TV 21 # 47 - 81 TO 5 AP 1004, BOGOTÁ D.C.
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0315 PATRIMONIO DE FAMILIA VOLUNTARIO. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE CONSTITUYENTE: **CÉSAR FORERO ARDILA**, cédula de ciudadanía número 1.051.887.146
+
+PARTE CONSTITUYENTE: **ÓSCAR SERGIO JARAMILLO GAITÁN**, cédula de ciudadanía número 42.551.093
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **CÉSAR FORERO ARDILA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 1.051.887.146 y obra en nombre propio. En este instrumento se denomina **LA PARTE CONSTITUYENTE**.
+
+Comparece **ÓSCAR SERGIO JARAMILLO GAITÁN**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 42.551.093 y obra en nombre propio. En este instrumento se denomina **LA PARTE CONSTITUYENTE**.
+
+**PATRIMONIO DE FAMILIA VOLUNTARIO**
+
+PRIMERA. **CONSTITUCIÓN:** LA PARTE CONSTITUYENTE constituye de manera voluntaria patrimonio de familia inembargable sobre el inmueble ubicado en TV 21 # 47 - 81 TO 5 AP 1004, municipio de BOGOTÁ D.C., con matrícula inmobiliaria 50N-2492743, cuyo avalúo catastral vigente es de CIEN MILLONES CIEN MIL PESOS ($100.100.000) MONEDA CORRIENTE. Ese avalúo no pasa de doscientos cincuenta (250) salarios mínimos mensuales legales vigentes, y se protocoliza con este instrumento.
+
+SEGUNDA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en TV 21 # 47 - 81 TO 5 AP 1004, municipio de BOGOTÁ D.C., identificado con la matrícula inmobiliaria 50N-2492743 y con el código catastral 451911945929421736946117214267, con un área de OCHENTA Y SIETE PUNTO SESENTA Y DOS METROS CUADRADOS (87,62 M2). Sus linderos son: Por el norte, en 17.79 metros, con zona común; por el sur, en 19.42 metros, con predio vecino; por el oriente, en 21.39 metros, con vía pública; por el occidente, en 9.41 metros, con muro medianero.
+
+TERCERA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula 50N-2492743 está sometido al régimen de propiedad horizontal, según la escritura pública número CINCO MIL SETECIENTOS CINCUENTA Y CINCO (5.755) del primero (1) de agosto de dos mil (2000), de NOTARIA 29 DE BOGOTA D.C. Comprende, además del bien privado, el derecho sobre los bienes comunes en la proporción que señala el reglamento.
+
+CUARTA. **ADQUISICIÓN:** **CÉSAR FORERO ARDILA** y **ÓSCAR SERGIO JARAMILLO GAITÁN** adquirieron el inmueble con matrícula 50N-2492743 por el título número MIL SETECIENTOS NOVENTA Y UNO (1.791) del ocho (8) de agosto de dos mil once (2011), de NOTARIA 2 DE CALI, inscrito en ese folio de matrícula inmobiliaria.
+
+QUINTA. **BENEFICIARIOS:** El patrimonio de familia se constituye a favor de: [PENDIENTE: Beneficiarios: nombre, documento, domicilio, estado civil y parentesco con quien constituye].
+
+SEXTA. **DECLARACIONES:** LA PARTE CONSTITUYENTE declara bajo la gravedad de juramento que constituye este patrimonio únicamente para favorecer a los beneficiarios; que no tiene vigente otro patrimonio de familia inembargable; que el inmueble es de su propiedad y no lo posee proindiviso con otra persona distinta de los cónyuges o compañeros que lo constituyen; que el inmueble está libre de embargo, hipoteca, censo y anticresis; y que tiene acreedores que pueden verse afectados con esta constitución.
+
+SÉPTIMA. **EMPLAZAMIENTO:** Presentada la solicitud con sus anexos, el notario emplazó a quienes quisieran oponerse, con un edicto fijado en la notaría por quince (15) días, del tres (3) de noviembre de dos mil veintiséis (2026) al veinticinco (25) de noviembre de dos mil veintiséis (2026), y publicado una vez en el periódico [PENDIENTE: Periódico en que se publicó el edicto], el primero (1) de diciembre de dos mil veintiséis (2026). Un acreedor se opuso y no aceptó.
+
+OCTAVA. **EFECTOS:** El inmueble queda inembargable y, mientras el patrimonio de familia esté vigente, no puede hipotecarse. Para enajenarlo o cancelar el patrimonio se requiere el consentimiento del cónyuge y el de los hijos menores, dado por medio de curador, en los casos que exige la ley.
+
+NOVENA. **REGISTRO:** La constitución del patrimonio de familia debe inscribirse en el registro de instrumentos públicos dentro de los noventa (90) días hábiles siguientes a la fecha de esta escritura.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**CÉSAR FORERO ARDILA**
+
+cédula de ciudadanía número 1.051.887.146
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ÓSCAR SERGIO JARAMILLO GAITÁN**
+
+cédula de ciudadanía número 42.551.093
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

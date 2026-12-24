@@ -1,0 +1,5 @@
+---
+titulo: EMPLAZAMIENTO
+fuente: "Decreto 1069 de 2015, arts. 2.2.6.9.4 a 2.2.6.9.6 (2026-12-23)"
+---
+Presentada la solicitud con sus anexos, el notario emplazó a quienes quisieran oponerse, con un edicto fijado en la notaría por quince (15) días, del {{ negocio.edicto_fijado | fecha }} al {{ negocio.edicto_desfijado | fecha }}, y publicado una vez en el periódico {{ negocio.edicto_periodico }}, el {{ negocio.edicto_publicado | fecha }}. {% case negocio.patrimonio_oposicion %}{% when 'Nadie se opuso' %}Nadie se opuso.{% when 'Un acreedor se opuso y luego dio su consentimiento' %}Un acreedor se opuso y después dio su consentimiento, que se protocoliza.{% else %}{{ negocio.patrimonio_oposicion }}.{% endcase %}

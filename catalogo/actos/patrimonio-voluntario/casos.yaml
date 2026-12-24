@@ -1,0 +1,40 @@
+simple:
+  actos: [patrimonio-voluntario]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    "persona:cc-28553605": { estado_civil: soltero, domicilio: BUCARAMANGA, apoderado: null }
+    negocio:
+      patrimonio_beneficiarios: "LUNA CIFUENTES MUESTRA, menor de edad, registro civil de nacimiento número 1098000001, con domicilio en BUCARAMANGA, de estado civil soltera, hija de quien constituye."
+      patrimonio_dentro_tope: "true"
+      patrimonio_otro: "false"
+      patrimonio_acreedores: "false"
+      edicto_fijado: "2026-11-03"
+      edicto_desfijado: "2026-11-25"
+      edicto_periodico: El Diario de Muestra
+      edicto_publicado: "2026-11-10"
+      patrimonio_oposicion: Nadie se opuso
+con-hipoteca-de-compra: # unión marital, un acreedor que se opuso y aceptó
+  actos: [patrimonio-voluntario]
+  expediente: 53
+  sin: [promesa-compraventa]
+  datos:
+    patrimonio-voluntario.constituyente: { estado_civil: unión marital de hecho, domicilio: CALI, apoderado: null }
+    negocio:
+      patrimonio_beneficiarios: "ALBA RINCÓN MUESTRA, cédula de ciudadanía número 51.234.567, con domicilio en CALI, en unión marital de hecho, compañera permanente de quien constituye.\nTOMÁS DUQUE RINCÓN, menor de edad, tarjeta de identidad número 1098000002, con domicilio en CALI, de estado civil soltero, hijo de ambas."
+      patrimonio_dentro_tope: "true"
+      patrimonio_otro: "false"
+      patrimonio_acreedores: "true"
+      hipoteca_adquisicion: "true"
+      union_dos_anos: "true"
+      edicto_fijado: "2026-11-03"
+      edicto_desfijado: "2026-11-25"
+      edicto_periodico: El Diario de Muestra
+      edicto_publicado: "2026-11-10"
+      patrimonio_oposicion: Un acreedor se opuso y luego dio su consentimiento
+faltan-datos: { actos: [patrimonio-voluntario], expediente: 36, sin: [promesa-compraventa, predial] }
+no-se-puede:
+  actos: [patrimonio-voluntario]
+  expediente: 49
+  sin: [promesa-compraventa]
+  datos: { negocio: { patrimonio_dentro_tope: "false", patrimonio_otro: "true", edicto_fijado: "2026-11-03", edicto_desfijado: "2026-11-25", edicto_publicado: "2026-12-01", patrimonio_oposicion: Un acreedor se opuso y no aceptó } }

@@ -1,0 +1,6 @@
+---
+titulo: DECLARACIONES
+fuente: "Ley 70 de 1931, art. 8; Decreto 1069 de 2015, arts. 2.2.6.9.1, 2.2.6.9.4 y 2.2.6.9.6 (2026-12-23)"
+---
+{% assign union = false %}{% for persona in papeles.constituyente %}{% if persona.tipo == 'natural' and persona.estado_civil == 'unión marital de hecho' %}{% assign union = true %}{% endif %}{% endfor %}
+LA PARTE CONSTITUYENTE declara bajo la gravedad de juramento que constituye este patrimonio únicamente para favorecer a los beneficiarios; que no tiene vigente otro patrimonio de familia inembargable; que el inmueble es de su propiedad y no lo posee proindiviso con otra persona{% if papeles.constituyente.size > 1 %} distinta de los cónyuges o compañeros que lo constituyen{% endif %};{% if union %} que su unión marital de hecho lleva dos años o más;{% endif %}{% assign con = false %}{% for inmueble in papeles.inmueble %}{% if inmueble.hipotecas.size > 0 %}{% assign con = true %}{% endif %}{% endfor %} que el inmueble está libre de embargo{% unless con %}, hipoteca{% endunless %}, censo y anticresis;{% if con %} que la hipoteca inscrita se constituyó para adquirirlo;{% endif %} y que {% if negocio.patrimonio_acreedores %}tiene acreedores que pueden verse afectados con esta constitución{% else %}no tiene acreedores que puedan verse afectados con esta constitución{% endif %}.

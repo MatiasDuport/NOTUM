@@ -161,6 +161,18 @@ negocio.reforma_texto: { nombre: Texto de la reforma aprobada, tipo: literal }
 negocio.extincion_total: { nombre: Se extingue toda la propiedad horizontal, tipo: booleano } # Ley 675 de 2001, art. 10
 negocio.extincion_causa: { nombre: Causa de la extinción, tipo: texto, opciones: [Decisión unánime de los propietarios, "Destrucción o deterioro de al menos el 75 % de la edificación, sin decisión de reconstruirla", Orden judicial o administrativa] } # Ley 675 de 2001, art. 9
 negocio.extincion_acreedores: { nombre: Acreedores con garantía real, tipo: texto, opciones: [No hay, Todos aceptaron por escrito la extinción, Falta la aceptación de alguno] } # Ley 675 de 2001, art. 9, num. 2
+# Patrimonio de familia voluntario: Decreto 1069 de 2015, arts. 2.2.6.9.1 a 2.2.6.9.6
+negocio.patrimonio_beneficiarios: { nombre: "Beneficiarios: nombre, documento, domicilio, estado civil y parentesco con quien constituye", tipo: literal }
+negocio.patrimonio_dentro_tope: { nombre: El avalúo catastral no pasa de 250 salarios mínimos mensuales, tipo: booleano }
+negocio.patrimonio_otro: { nombre: Quien constituye tiene vigente otro patrimonio de familia, tipo: booleano }
+negocio.patrimonio_acreedores: { nombre: Quien constituye tiene acreedores que pueden verse afectados, tipo: booleano }
+negocio.hipoteca_adquisicion: { nombre: La hipoteca vigente se constituyó para adquirir el inmueble, tipo: booleano }
+negocio.edicto_fijado: { nombre: Fecha en que se fijó el edicto, tipo: fecha }
+negocio.edicto_desfijado: { nombre: Fecha en que se desfijó el edicto, tipo: fecha }
+negocio.edicto_periodico: { nombre: Periódico en que se publicó el edicto, tipo: texto }
+negocio.edicto_publicado: { nombre: Fecha de la publicación del edicto, tipo: fecha }
+negocio.patrimonio_oposicion: { nombre: Resultado del edicto, tipo: texto, opciones: [Nadie se opuso, Un acreedor se opuso y luego dio su consentimiento, Un acreedor se opuso y no aceptó] }
+
 # Aclaración: Decreto 960 de 1970, arts. 102 a 104
 negocio.aclaracion_escritura: { nombre: Escritura que se aclara, tipo: titulo }
 negocio.aclaracion_error: { nombre: Qué error tiene la escritura, tipo: texto, opciones: ["Nomenclatura, descripción, código catastral, título citado o nombre, y se ve en los documentos", "Linderos o área mal transcritos, y se ve en los documentos", "Otro error, o uno que no se ve en los documentos", Se equivocaron de inmueble] } # decide quién firma
