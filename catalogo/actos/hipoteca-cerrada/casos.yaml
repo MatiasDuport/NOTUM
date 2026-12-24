@@ -54,3 +54,31 @@ deuda-ajena: # quien hipoteca responde por lo que debe otra persona
 con-afectacion: { actos: [hipoteca-cerrada], expediente: 21, sin: [promesa-compraventa] }
 falta-la-deuda: { actos: [hipoteca-cerrada], expediente: 36, sin: [promesa-compraventa] }
 con-patrimonio-de-familia: { actos: [hipoteca-cerrada], expediente: 49 }
+sustitucion-de-garantia: # el mismo crédito pasa a respaldarse con otro inmueble
+  actos: [hipoteca-cerrada, cancelacion-hipoteca]
+  expediente: 19
+  sin: [identidad, promesa-compraventa]
+  documentos:
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-26804888, nombre: EDUARDO MAURICIO VALBUENA HENAO } } }
+    - tipo: certificado-tradicion
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 CASA 4, municipio: CALI, codigo_catastral: "760010001", linderos: "POR EL NORTE, CON EL LOTE 3", area: 90.00 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-26804888, nombre: EDUARDO MAURICIO VALBUENA HENAO }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "90000000", de: p2, a: p1, cancela: "" }
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-950745037, nombre: BANCO MUESTRA NACIONAL S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-1060454781, nombre: EDUARDO TOMÁS YEPES MONTOYA }
+  papeles:
+    hipoteca-cerrada: { inmueble: ["inmueble:370-555111"] }
+    cancelacion-hipoteca: { inmueble: ["inmueble:370-5867171"] }
+  datos:
+    "persona:cc-26804888": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    cancelacion-hipoteca.hipoteca: { credito_vivienda: "false" }
+    negocio:
+      credito_banco: "persona:nit-950745037"
+      credito_valor: "54250000"
+      deuda_de_hipotecante: "true"
+      credito_condiciones: "Esta hipoteca sustituye, entre las mismas partes y por el mismo crédito, la que se cancela en este instrumento. Las condiciones del crédito no cambian."

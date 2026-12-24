@@ -1,6 +1,6 @@
 nombre: Ratificación de contrato
 familia: "Aclaración, resciliación y ratificación"
-sinonimos: [convalidar, sanear, venta de cosa ajena, obró sin poder]
+sinonimos: [convalidar, sanear, venta de cosa ajena, obró sin poder, ratificación de hipoteca]
 codigo: "0146"
 orden: 52
 requisitos:
@@ -10,6 +10,7 @@ requisitos:
   - { id: ratifica-el-dueno, mensaje: "Debe ratificar quien era dueño del inmueble cuando se vendió. Compruébalo en el certificado", si: "negocio.ratificacion_motivo | dice: 'inmueble suyo'", efecto: advierte, fuente: "Código Civil, art. 1874 (2026-12-23)" }
   - { id: ratifica-quien-puede, mensaje: "Debe ratificar quien tiene derecho a pedir la nulidad, y ser capaz de contratar. Si la nulidad es absoluta, ratifican todas las partes", si: "negocio.ratificacion_motivo | dice: 'vicio'", efecto: advierte, fuente: "Código Civil, arts. 1742, 1743, 1755 y 1756 (2026-12-23)" }
   - { id: ratificar-afectado, mensaje: "El inmueble está afectado a vivienda familiar: para enajenarlo o gravarlo firman ambos cónyuges o compañeros. Verifica que los dos ratifiquen", cada: inmueble, si: inmueble.afectacion_vivienda, efecto: advierte, fuente: "Ley 258 de 1996, art. 3 (2026-12-23)" }
+  - { id: ratificar-hipoteca, mensaje: "El registro tiene códigos propios para ratificar una hipoteca (0218) o su ampliación (0217). Cambia el 0146 que trae la minuta", si: "negocio.ratificacion_contrato | dice: 'hipoteca'", efecto: advierte, fuente: "Resolución SNR 7448 de 2021, art. 6; Código Civil, art. 2437 (2026-12-24)" }
 papeles:
   inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [certificado-tradicion] }
   escritura: { etiqueta: Escritura que contiene el contrato, tipo: titulo, origen: [negocio.ratificacion_escritura] }
