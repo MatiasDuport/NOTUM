@@ -35,3 +35,12 @@ licencia-vencida:
     - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de subdivisión urbana, licencia_numero: 68001-1-24-0101, licencia_fecha: "2024-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: "2025-03-25" } } }
   datos: *datos
 en-propiedad-horizontal: { actos: [desenglobe], expediente: 36, sin: *venta }
+licencia-de-construccion:
+  actos: [desenglobe]
+  expediente: 51
+  sin: *venta
+  documentos:
+    - *cedula
+    - *planos
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de construcción en la modalidad de ampliación, licencia_numero: 68001-1-26-0505, licencia_fecha: "2026-05-04", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: null } } }
+  datos: *datos

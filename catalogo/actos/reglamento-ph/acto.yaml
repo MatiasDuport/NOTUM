@@ -16,6 +16,8 @@ requisitos:
   - { id: reglamento-sin-destinacion, mensaje: El reglamento no dice la destinación de las unidades privadas, si: "negocio.ph_reglamento | downcase | split: 'destina' | size | at_most: 2 | dice: '1'", efecto: advierte, fuente: "Ley 675 de 2001, art. 5, num. 7 (2026-12-23)" }
   - { id: reglamento-sin-construccion, mensaje: El reglamento no trae las especificaciones de construcción ni las condiciones de seguridad y salubridad, si: "negocio.ph_reglamento | downcase | split: 'seguridad' | size | at_most: 2 | dice: '1'", efecto: advierte, fuente: "Ley 675 de 2001, art. 5, num. 8 (2026-12-23)" }
   - { id: reglamento-sin-administracion, mensaje: El reglamento no menciona a la asamblea de propietarios, si: "negocio.ph_reglamento | downcase | split: 'asamblea' | size | at_most: 2 | dice: '1'", efecto: advierte, fuente: "Ley 675 de 2001, art. 5 (2026-12-23)" }
+  - { id: conjunto-por-etapas, mensaje: "El reglamento no menciona etapas. Si el conjunto se desarrolla por etapas, debe decirlo, regular cómo se integran y dar coeficientes provisionales", si: "negocio.ph_reglamento | downcase | split: 'etap' | size | at_most: 2 | dice: '1'", efecto: advierte, fuente: "Ley 675 de 2001, art. 7 (2026-12-23)" }
+  - { id: comparar-planos, mensaje: "Compara las unidades, sus áreas y linderos con la licencia y los planos: si no coinciden, el notario debe dejar constancia en la escritura", si: negocio.conocido.ph_unidades, efecto: advierte, fuente: "Ley 675 de 2001, art. 6, par. (2026-12-23)" }
 papeles:
   inmueble: { etiqueta: Inmueble que se somete, tipo: inmueble, origen: [certificado-tradicion] }
   propietario: { etiqueta: Parte propietaria, tipo: persona, origen: [inmueble.propietarios] }

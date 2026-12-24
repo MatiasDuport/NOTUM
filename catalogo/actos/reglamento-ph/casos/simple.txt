@@ -1,5 +1,6 @@
 PENDIENTES
-- Ninguno
+- advierte: El reglamento no menciona etapas. Si el conjunto se desarrolla por etapas, debe decirlo, regular cómo se integran y dar coeficientes provisionales.
+- advierte: Compara las unidades, sus áreas y linderos con la licencia y los planos: si no coinciden, el notario debe dejar constancia en la escritura.
 
 MINUTA
 
@@ -37,7 +38,7 @@ CUARTA. **GRAVÁMENES Y LIMITACIONES:** LA PARTE PROPIETARIA declara que el inmu
 
 QUINTA. **LICENCIA:** Se protocoliza con este instrumento este acto de la autoridad urbanística: licencia de construcción en la modalidad de obra nueva, número 68001-1-26-0101, del diez (10) de marzo de dos mil veintiséis (2026), de CURADURÍA URBANA 1 DE BUCARAMANGA.
 
-SEXTA. **PLANOS APROBADOS:** Se protocolizan con este instrumento los planos aprobados por la autoridad competente, conforme a los cuales se identifican las unidades privadas y se señalan las áreas y los bienes comunes.
+SEXTA. **PLANOS APROBADOS:** Se protocolizan con este instrumento los planos aprobados por la autoridad competente, que muestran las unidades privadas y señalan las áreas y los bienes comunes.
 
 SÉPTIMA. **UNIDADES PRIVADAS:** Los bienes de dominio particular son los siguientes:
 

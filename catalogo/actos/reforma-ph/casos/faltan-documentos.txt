@@ -1,9 +1,10 @@
 PENDIENTES
 - bloquea: Falta: artículos reformados, como quedan después de la reforma.
 - bloquea: Falta: votos con los que se aprobó.
-- bloquea: Falta: la reforma adiciona unidades privadas o una etapa.
+- bloquea: Falta: la reforma adiciona unidades privadas o una etapa, o desafecta un bien común.
 - bloquea: Falta: documento de identidad.
 - bloquea: Falta: acta de la asamblea de propietarios.
+- advierte: Los proyectos de vivienda de interés social o prioritario de cinco o menos unidades no necesitan el certificado de existencia, pero esta minuta aún no cubre ese caso.
 
 MINUTA
 

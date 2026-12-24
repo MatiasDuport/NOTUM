@@ -8,9 +8,10 @@ PENDIENTES
 - bloquea: Falta: áreas de cesión pública: ubicación, área y linderos de cada una.
 - bloquea: Falta: es un predio rural (300-5126799).
 - bloquea: Falta: documento de identidad (OSCAR BARRERA CARDENAS).
-- bloquea: Falta: licencia urbanística o acto de reconocimiento.
+- bloquea: Falta la licencia urbanística. La división que ordena una sentencia o exige una obra de utilidad pública no la necesita, pero esta minuta no cubre esos casos.
 - advierte: Falta: planos.
-- advierte: Falta: impuesto predial o Paz y salvo municipal (300-5126799).
+- bloquea: Falta el impuesto predial o el paz y salvo municipal. Esta minuta trata la cesión al municipio como una transferencia y pide que el inmueble esté al día (300-5126799).
+- advierte: Si la licencia compensa las cesiones en dinero o en otros inmuebles, esta minuta no lo cubre.
 
 MINUTA
 
@@ -27,6 +28,8 @@ MINUTA
 **UBICACIÓN DEL INMUEBLE:** KR 49 # 97 - 2, BUCARAMANGA
 
 **NATURALEZA JURÍDICA DEL ACTO:** 0909 CONSTITUCIÓN DE URBANIZACIÓN. **VALOR:** SIN CUANTÍA
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0124 CESIÓN OBLIGATORIA DE ZONAS CON DESTINO A USO PÚBLICO. **VALOR:** SIN CUANTÍA
 
 **PERSONAS QUE INTERVIENEN EN EL ACTO:**
 

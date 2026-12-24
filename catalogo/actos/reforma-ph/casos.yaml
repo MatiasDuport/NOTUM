@@ -40,3 +40,7 @@ mayoria-insuficiente-y-no-presencial:
         persona p1: { numero: nit-900654321, nombre: EDIFICIO LOS SAUCES MUESTRA PROPIEDAD HORIZONTAL }
   datos: { negocio: { asamblea_mayoria: Menos del 70 %, reforma_adiciona: "true", reforma_texto: "Se agrega la etapa 2." } }
 certificado-sin-propiedad-horizontal: { actos: [reforma-ph], expediente: 51, sin: [identidad, promesa-compraventa, predial, paz-y-salvo-municipal, consulta-redam], documentos: [*existencia, *acta] }
+cambio-de-coeficientes:
+  actos: [reforma-ph]
+  documentos: [*certificado, *existencia, *acta]
+  datos: { negocio: { asamblea_mayoria: Al menos el 70 % de los coeficientes de todo el edificio o conjunto, reforma_adiciona: "false", reforma_texto: "El coeficiente del apartamento 101 es 48 % y el del apartamento 201 es 52 %, por un error aritmético en su cálculo." } }

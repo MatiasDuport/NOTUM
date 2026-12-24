@@ -8,6 +8,8 @@ PENDIENTES
 - advierte: El reglamento no dice la destinación de las unidades privadas.
 - advierte: El reglamento no trae las especificaciones de construcción ni las condiciones de seguridad y salubridad.
 - advierte: El reglamento no menciona a la asamblea de propietarios.
+- advierte: El reglamento no menciona etapas. Si el conjunto se desarrolla por etapas, debe decirlo, regular cómo se integran y dar coeficientes provisionales.
+- advierte: Compara las unidades, sus áreas y linderos con la licencia y los planos: si no coinciden, el notario debe dejar constancia en la escritura.
 
 MINUTA
 
@@ -45,7 +47,7 @@ CUARTA. **GRAVÁMENES Y LIMITACIONES:** LA PARTE PROPIETARIA declara que el inmu
 
 QUINTA. **LICENCIA:** Se protocoliza con este instrumento este acto de la autoridad urbanística: licencia de subdivisión urbana, número 11001-2-26-0202, del ocho (8) de abril de dos mil veintiséis (2026), de CURADURÍA URBANA 2 DE BOGOTÁ D.C., vigente hasta el veintidós (22) de abril de dos mil veintisiete (2027).
 
-SEXTA. **PLANOS APROBADOS:** Se protocolizan con este instrumento los planos aprobados por la autoridad competente, conforme a los cuales se identifican las unidades privadas y se señalan las áreas y los bienes comunes.
+SEXTA. **PLANOS APROBADOS:** Se protocolizan con este instrumento los planos aprobados por la autoridad competente, que muestran las unidades privadas y señalan las áreas y los bienes comunes.
 
 SÉPTIMA. **UNIDADES PRIVADAS:** Los bienes de dominio particular son los siguientes:
 

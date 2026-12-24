@@ -1,6 +1,6 @@
 PENDIENTES
 - bloquea: Falta: linderos (001-762550).
-- advierte: Si la licencia se radicó desde el 1 de julio de 2017, verifica si la edificación necesita la certificación técnica de ocupación y si ya se protocolizó.
+- advierte: Si la licencia se radicó desde el 1 de julio de 2017 y el proyecto tiene 2.000 m² o más, verifica que la certificación técnica de ocupación esté protocolizada e inscrita.
 
 MINUTA
 

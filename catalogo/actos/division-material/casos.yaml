@@ -46,3 +46,15 @@ reparto-y-tamano-no-permitidos:
   datos:
     division-material.inmueble: { rural: "true" }
     negocio: { lotes_titularidad: Se reparten entre los propietarios, unidad_agricola: Ninguna de las anteriores }
+licencia-de-reloteo:
+  actos: [division-material]
+  expediente: 51
+  sin: *venta
+  documentos:
+    - *cedula
+    - *planos
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de reloteo, licencia_numero: 68001-1-26-0606, licencia_fecha: "2026-05-04", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: "2027-05-19" } } }
+  datos:
+    division-material.propietario: { estado_civil: divorciado, domicilio: BUCARAMANGA }
+    division-material.inmueble: *predio
+    negocio: *lotes

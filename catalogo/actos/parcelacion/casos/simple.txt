@@ -1,5 +1,5 @@
 PENDIENTES
-- advierte: Si el predio fue un baldío adjudicado, verifica si dividirlo necesita autorización de la autoridad de tierras (300-5126799).
+- advierte: Si el predio viene de un baldío adjudicado, protocoliza la autorización de la autoridad de tierras para dividirlo: sin ella el registrador puede negar la inscripción (300-5126799).
 
 MINUTA
 
@@ -16,6 +16,8 @@ MINUTA
 **UBICACIÓN DEL INMUEBLE:** KR 49 # 97 - 2, BUCARAMANGA
 
 **NATURALEZA JURÍDICA DEL ACTO:** 0976 CONSTITUCIÓN DE PARCELACIÓN. **VALOR:** SIN CUANTÍA
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0124 CESIÓN OBLIGATORIA DE ZONAS CON DESTINO A USO PÚBLICO. **VALOR:** SIN CUANTÍA
 
 **PERSONAS QUE INTERVIENEN EN EL ACTO:**
 
@@ -53,7 +55,7 @@ NOVENA. **CESIÓN GRATUITA:** Este acto implica la cesión gratuita de las zonas
 
 DÉCIMA. **CONDICIÓN RESOLUTORIA:** La cesión está sujeta a condición resolutoria, que se cumple si las obras o la dotación de las zonas de cesión no se ejecutan en su totalidad durante la vigencia de la licencia o de su revalidación.
 
-UNDÉCIMA. **PREDIO RURAL:** El inmueble con matrícula 300-5126799 es rural. LA PARTE PROPIETARIA declara, respecto de la Unidad Agrícola Familiar del municipio o zona, que los predios que resultan de superficie menor se constituyen para un fin principal distinto a la explotación agrícola: vivienda campestre.
+UNDÉCIMA. **PREDIO RURAL:** El inmueble con matrícula 300-5126799 es rural. LA PARTE PROPIETARIA declara, respecto de la Unidad Agrícola Familiar del municipio o zona, que los lotes privados de superficie menor se constituyen para un fin principal distinto a la explotación agrícola: vivienda campestre.
 
 DUODÉCIMA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos inscribir este acto en el folio de matrícula 300-5126799, abrir un folio para cada lote y para cada área de cesión pública, esta a nombre del municipio o distrito, y trasladar a los folios nuevos los gravámenes, limitaciones y afectaciones vigentes.
 

@@ -1,7 +1,7 @@
 PENDIENTES
 - bloquea: Reformar el reglamento exige el 70 % de los coeficientes de todo el edificio o conjunto, no solo de quienes asistieron.
 - bloquea: La reforma del reglamento no se puede aprobar en una reunión no presencial.
-- bloquea: Integrar una etapa o agregar unidades es una adición al régimen, con licencia y planos, que esta minuta aún no cubre.
+- bloquea: Integrar una etapa, agregar unidades o desafectar un bien común exige licencia, planos o autorizaciones que esta minuta aún no cubre.
 
 MINUTA
 

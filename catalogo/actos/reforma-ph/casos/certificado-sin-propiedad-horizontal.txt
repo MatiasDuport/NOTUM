@@ -1,7 +1,7 @@
 PENDIENTES
 - bloquea: Falta: artículos reformados, como quedan después de la reforma.
 - bloquea: Falta: votos con los que se aprobó.
-- bloquea: Falta: la reforma adiciona unidades privadas o una etapa.
+- bloquea: Falta: la reforma adiciona unidades privadas o una etapa, o desafecta un bien común.
 - bloquea: El certificado no muestra un reglamento de propiedad horizontal vigente. Carga el del folio general del edificio o conjunto (300-5126799).
 
 MINUTA

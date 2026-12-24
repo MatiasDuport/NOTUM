@@ -36,3 +36,6 @@ licencia-de-subdivision:
     - *planos
     - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de subdivisión urbana, licencia_numero: 68001-1-26-0101, licencia_fecha: "2026-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: "2027-03-25" } } }
   datos: *datos
+con-embargo-sin-autorizacion: { actos: [loteo], expediente: 31, sin: [promesa-compraventa, consulta-redam, autorizacion-embargo] }
+con-embargo-autorizado: { actos: [loteo], expediente: 31, sin: [promesa-compraventa, consulta-redam] }
+con-vivienda-familiar: { actos: [loteo], expediente: 21, sin: [promesa-compraventa, consulta-redam] }

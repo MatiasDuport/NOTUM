@@ -3,6 +3,7 @@ PENDIENTES
 - bloquea: Falta: se extingue toda la propiedad horizontal.
 - bloquea: Falta: documento de identidad.
 - bloquea: Falta: acta de la asamblea de propietarios.
+- advierte: Los proyectos de vivienda de interés social o prioritario de cinco o menos unidades no necesitan el certificado de existencia, pero esta minuta aún no cubre ese caso.
 
 MINUTA
 

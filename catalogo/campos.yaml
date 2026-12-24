@@ -156,7 +156,7 @@ negocio.asamblea_acta: { nombre: Número del acta de asamblea, tipo: texto, pide
 negocio.asamblea_fecha: { nombre: Fecha de la asamblea, tipo: fecha, pide: "fecha de la reunión, no la de la firma del acta" }
 negocio.asamblea_clase: { nombre: Clase de reunión de la asamblea, tipo: texto, pide: "clase de reunión: ordinaria, extraordinaria, de segunda convocatoria o no presencial" }
 negocio.asamblea_mayoria: { nombre: Votos con los que se aprobó, tipo: texto, opciones: [Al menos el 70 % de los coeficientes de todo el edificio o conjunto, Menos del 70 %] } # Ley 675 de 2001, art. 46
-negocio.reforma_adiciona: { nombre: La reforma adiciona unidades privadas o una etapa, tipo: booleano } # Ley 675 de 2001, arts. 6 y 7
+negocio.reforma_adiciona: { nombre: "La reforma adiciona unidades privadas o una etapa, o desafecta un bien común", tipo: booleano } # Ley 675 de 2001, arts. 6, 7, 20 y 21
 negocio.extincion_total: { nombre: Se extingue toda la propiedad horizontal, tipo: booleano } # Ley 675 de 2001, art. 10
 negocio.extincion_causa: { nombre: Causa de la extinción, tipo: texto, opciones: [Decisión unánime de los propietarios, "Destrucción o deterioro de al menos el 75 % de la edificación, sin decisión de reconstruirla", Orden judicial o administrativa] } # Ley 675 de 2001, art. 9
 negocio.extincion_acreedores: { nombre: Acreedores con garantía real, tipo: texto, opciones: [No hay, Todos aceptaron por escrito la extinción, Falta la aceptación de alguno] } # Ley 675 de 2001, art. 9, num. 2

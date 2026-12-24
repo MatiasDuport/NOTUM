@@ -8,7 +8,7 @@ PENDIENTES
 - bloquea: Falta: linderos de la parte restante.
 - bloquea: Falta: es un predio rural (300-5126799).
 - bloquea: Falta: documento de identidad (OSCAR BARRERA CARDENAS).
-- bloquea: Falta: licencia urbanística o acto de reconocimiento.
+- bloquea: Falta la licencia urbanística. La división que ordena una sentencia o exige una obra de utilidad pública no la necesita, pero esta minuta no cubre esos casos.
 - advierte: Falta: planos.
 
 MINUTA

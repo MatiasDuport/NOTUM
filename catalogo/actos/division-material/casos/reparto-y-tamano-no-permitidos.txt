@@ -8,10 +8,10 @@ PENDIENTES
 - bloquea: Falta: documento de identidad (IRENE OLGA URIBE SALDARRIAGA).
 - bloquea: Falta: documento de identidad (ELENA JIMENA CIFUENTES URIBE).
 - advierte: Falta: planos.
-- bloquea: Repartir los lotes entre los propietarios transfiere derechos de unos a otros, y esta minuta aún no lo cubre.
+- bloquea: Repartir los lotes entre los propietarios divide la comunidad, y esta minuta aún no lo cubre.
 - bloquea: Un predio rural no se puede dividir por debajo de la Unidad Agrícola Familiar, salvo las excepciones de la ley (50N-4956257).
-- advierte: Si el predio fue un baldío adjudicado, verifica si dividirlo necesita autorización de la autoridad de tierras (50N-4956257).
-- advierte: La licencia no parece de subdivisión, urbanización ni parcelación. Verifica que autorice esta división.
+- advierte: Si el predio viene de un baldío adjudicado, protocoliza la autorización de la autoridad de tierras para dividirlo: sin ella el registrador puede negar la inscripción (50N-4956257).
+- bloquea: La licencia no es de subdivisión, reloteo, urbanización ni parcelación y no sirve para esta división.
 
 MINUTA
 

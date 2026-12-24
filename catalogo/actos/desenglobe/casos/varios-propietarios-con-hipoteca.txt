@@ -3,7 +3,8 @@ PENDIENTES
 - bloquea: Falta: documento de identidad (EDUARDO BERNARDO QUINTERO IBAÑEZ).
 - advierte: El inmueble tiene gravámenes o limitaciones vigentes. Verifica si impiden este acto o exigen el consentimiento de alguien (50N-111744).
 - advierte: Falta: planos.
-- advierte: Si el predio fue un baldío adjudicado, verifica si dividirlo necesita autorización de la autoridad de tierras (50N-111744).
+- advierte: Si el predio viene de un baldío adjudicado, protocoliza la autorización de la autoridad de tierras para dividirlo: sin ella el registrador puede negar la inscripción (50N-111744).
+- advierte: La licencia es de urbanización o parcelación. Si trae áreas de cesión pública que aún no están en una escritura, usa la constitución de urbanización o de parcelación.
 
 MINUTA
 

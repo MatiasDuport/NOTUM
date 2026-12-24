@@ -3,7 +3,8 @@ PENDIENTES
 - bloquea: Falta: documento de identidad (ELENA JIMENA CIFUENTES URIBE).
 - advierte: Falta: planos.
 - advierte: La descripción de los lotes no menciona sus linderos.
-- advierte: Si el predio fue un baldío adjudicado, verifica si dividirlo necesita autorización de la autoridad de tierras (50N-4956257).
+- advierte: Verifica que la licencia de subdivisión autorice expresamente la excepción a la Unidad Agrícola Familiar (50N-4956257).
+- advierte: Si el predio viene de un baldío adjudicado, protocoliza la autorización de la autoridad de tierras para dividirlo: sin ella el registrador puede negar la inscripción (50N-4956257).
 
 MINUTA
 

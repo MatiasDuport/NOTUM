@@ -7,7 +7,7 @@ PENDIENTES
 - bloquea: Falta: linderos de la parte restante.
 - bloquea: Falta: es un predio rural (300-3174379).
 - bloquea: Falta: documento de identidad (BERNARDO IVAN CIFUENTES QUINTERO).
-- bloquea: Falta: licencia urbanística o acto de reconocimiento.
+- bloquea: Falta la licencia urbanística. La división que ordena una sentencia o exige una obra de utilidad pública no la necesita, pero esta minuta no cubre esos casos.
 - advierte: Falta: planos.
 - bloquea: El inmueble está sometido a propiedad horizontal: dividirlo exige reformar el reglamento, y esta minuta no lo cubre (300-3174379).
 

@@ -8,8 +8,8 @@ PENDIENTES
 - bloquea: Falta: área del predio englobado.
 - bloquea: Falta: linderos del predio englobado.
 - bloquea: Falta: documento de identidad (ALBA RINCÓN MUESTRA).
-- bloquea: No es de todos los propietarios. Unir inmuebles de dueños distintos transfiere derechos de unos a otros, y esta minuta no lo cubre (300-5126799).
-- bloquea: No es de todos los propietarios. Unir inmuebles de dueños distintos transfiere derechos de unos a otros, y esta minuta no lo cubre (300-777777).
+- bloquea: No es de todos los propietarios. Esta minuta solo une inmuebles de los mismos dueños (300-5126799).
+- bloquea: No es de todos los propietarios. Esta minuta solo une inmuebles de los mismos dueños (300-777777).
 - advierte: Verifica que los propietarios tengan la misma proporción en todos los inmuebles.
 - bloquea: Solo se engloban inmuebles que formen un solo terreno.
 

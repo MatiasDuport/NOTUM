@@ -3,9 +3,9 @@ PENDIENTES
 - bloquea: Falta: documento de identidad (EDUARDO BERNARDO QUINTERO IBAÑEZ).
 - advierte: El inmueble tiene gravámenes o limitaciones vigentes. Verifica si impiden este acto o exigen el consentimiento de alguien (50N-111744).
 - advierte: Falta: planos.
-- advierte: Si el predio fue un baldío adjudicado, verifica si dividirlo necesita autorización de la autoridad de tierras (50N-111744).
+- advierte: Si el predio viene de un baldío adjudicado, protocoliza la autorización de la autoridad de tierras para dividirlo: sin ella el registrador puede negar la inscripción (50N-111744).
+- bloquea: Falta el impuesto predial o el paz y salvo municipal. Esta minuta trata la cesión al municipio como una transferencia y pide que el inmueble esté al día (50N-111744).
 - advierte: La descripción de las áreas de cesión no menciona sus linderos.
-- advierte: Falta: impuesto predial o Paz y salvo municipal (50N-111744).
 
 MINUTA
 
@@ -22,6 +22,8 @@ MINUTA
 **UBICACIÓN DEL INMUEBLE:** DG 93 # 39 - 68, BOGOTÁ D.C.
 
 **NATURALEZA JURÍDICA DEL ACTO:** 0976 CONSTITUCIÓN DE PARCELACIÓN. **VALOR:** SIN CUANTÍA
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0124 CESIÓN OBLIGATORIA DE ZONAS CON DESTINO A USO PÚBLICO. **VALOR:** SIN CUANTÍA
 
 **PERSONAS QUE INTERVIENEN EN EL ACTO:**
 
@@ -59,9 +61,9 @@ OCTAVA. **CESIÓN GRATUITA:** Este acto implica la cesión gratuita de las zonas
 
 NOVENA. **CONDICIÓN RESOLUTORIA:** La cesión está sujeta a condición resolutoria, que se cumple si las obras o la dotación de las zonas de cesión no se ejecutan en su totalidad durante la vigencia de la licencia o de su revalidación.
 
-DÉCIMA. **PREDIO RURAL:** El inmueble con matrícula 50N-111744 es rural. LA PARTE PROPIETARIA declara, respecto de la Unidad Agrícola Familiar del municipio o zona, que todos los predios que resultan la igualan o la superan.
+DÉCIMA. **PREDIO RURAL:** El inmueble con matrícula 50N-111744 es rural. LA PARTE PROPIETARIA declara, respecto de la Unidad Agrícola Familiar del municipio o zona, que todos los lotes privados la igualan o la superan.
 
-UNDÉCIMA. **TITULARIDAD:** Este acto no transfiere derechos entre quienes integran LA PARTE PROPIETARIA: los predios que resultan siguen siendo de todos ellos, en común y en las mismas proporciones que tienen en el inmueble.
+UNDÉCIMA. **TITULARIDAD:** Este acto no transfiere derechos entre quienes integran LA PARTE PROPIETARIA: los lotes privados siguen siendo de todos ellos, en común y en las mismas proporciones que tienen en el inmueble.
 
 DUODÉCIMA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos inscribir este acto en el folio de matrícula 50N-111744, abrir un folio para cada lote y para cada área de cesión pública, esta a nombre del municipio o distrito, y trasladar a los folios nuevos los gravámenes, limitaciones y afectaciones vigentes.
 
