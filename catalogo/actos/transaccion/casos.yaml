@@ -1,0 +1,30 @@
+# Cada caso arma un expediente (evals/casos.ts); sus pendientes y su minuta esperados están en casos/<nombre>.txt.
+simple:
+  actos: [transaccion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-42177389: { estado_civil: divorciado, domicilio: BOGOTÁ D.C. }
+    negocio:
+      valor_transferencia: "300000000"
+      controversia: |-
+        Bernardo Víctor Acosta Cifuentes afirma que pagó las obras hechas en el inmueble entre 2019 y 2024 y pide que se le reconozcan.
+        Bernardo Iván Cifuentes Quintero acepta que las obras se hicieron, pero discute su valor.
+      controversia_estado: Todavía no hay proceso judicial
+      transaccion_acuerdos: |-
+        Bernardo Víctor Acosta Cifuentes renuncia a cobrar las obras descritas.
+        Cada parte paga los honorarios de su abogado.
+  papeles: { transaccion: { adquirente: ["persona:cc-42177389"] } }
+# Hay proceso y quien transfiere obra por apoderado.
+con-proceso-y-apoderado:
+  actos: [transaccion]
+  expediente: 47
+  sin: [promesa-compraventa]
+  datos:
+    transaccion.transferente: { estado_civil: viudo, domicilio: BOGOTÁ D.C., poder_vivienda_familiar: "true", sociedad_conyugal: La sociedad está disuelta y liquidada }
+    persona:cc-1075880588: { estado_civil: divorciado, domicilio: BUCARAMANGA }
+    negocio: { valor_transferencia: "330000000", controversia: "Nicolás Tobón Ardila demandó el cumplimiento de un contrato de obra, y Patricia Jimena Jaramillo Mahecha se opuso.", controversia_estado: Ya hay un proceso judicial, controversia_proceso: "Juzgado 3 Civil del Circuito de Medellín, radicado 2025-00100, demandante Nicolás Tobón Ardila, demandada Patricia Jimena Jaramillo Mahecha", transaccion_acuerdos: "Nicolás Tobón Ardila desiste de la demanda." }
+  papeles: { transaccion: { adquirente: ["persona:cc-1075880588"] } }
+faltan-documentos: { actos: [transaccion], expediente: 36, sin: [promesa-compraventa, certificado-tradicion, predial, paz-y-salvo-municipal] }
+con-usufructo-y-patrimonio: { actos: [transaccion], expediente: 49, sin: [promesa-compraventa] }

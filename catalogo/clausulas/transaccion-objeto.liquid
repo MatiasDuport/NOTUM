@@ -1,0 +1,5 @@
+---
+titulo: TRANSFERENCIA
+fuente: "Código Civil, arts. 756 y 2469 (2026-12-23)"
+---
+Como parte del acuerdo, LA PARTE QUE TRANSFIERE transfiere a título de transacción a favor de LA PARTE QUE RECIBE, que adquiere al mismo título, el derecho de dominio y la posesión que tiene y ejerce sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican{% else %}el inmueble que se identifica{% endif %} en este instrumento con {% if papeles.inmueble.size > 1 %}las matrículas inmobiliarias{% else %}la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}.

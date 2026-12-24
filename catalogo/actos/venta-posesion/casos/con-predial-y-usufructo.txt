@@ -1,5 +1,5 @@
 PENDIENTES
-- advierte: Verifica en el certificado que la posesión de quien vende tenga antecedente: el código 0608 es para la que ya está inscrita. Esta venta no transfiere el dominio y se inscribe como falsa tradición (370-555111).
+- advierte: Verifica en el certificado que la posesión de quien vende tenga antecedente: el código 0608 es para la que ya está inscrita. Esta venta no transfiere el dominio, y el registro solo recibe la falsa tradición en los casos que permite la ley (370-555111).
 - constancia: Falta: consulta REDAM (ALBA RINCÓN MUESTRA).
 
 MINUTA
