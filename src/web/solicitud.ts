@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Cambio, CatalogoVista, SolicitudVista } from "#shared/api.ts";
+import type { Cambio, CatalogoVista, Redaccion, SolicitudVista } from "#shared/api.ts";
 import { Fallo, mensajeDe, pedir } from "./api.ts";
 
 export type Cambiar = (cambio: Cambio) => Promise<void>;
@@ -62,6 +62,13 @@ export function useSolicitud(id: string) {
     [enCola, traer],
   );
 
+  /** No cambia la solicitud: el texto vuelve a la persona, que lo revisa y lo guarda. */
+  const redactar = useCallback(
+    async (campo: string, nota: string) =>
+      (await pedir<Redaccion>("POST", `/solicitudes/${id}/redactar`, { campo, nota })).texto,
+    [id],
+  );
+
   const leyendo = vista?.estado === "leyendo";
   useEffect(() => {
     if (perdida) return;
@@ -77,7 +84,7 @@ export function useSolicitud(id: string) {
     };
   }, [recargar, leyendo, perdida]);
 
-  return { vista, error, perdida, recargar, cambiar, reintentar, quitarArchivo };
+  return { vista, error, perdida, recargar, cambiar, reintentar, quitarArchivo, redactar };
 }
 export type Solicitud = ReturnType<typeof useSolicitud>;
 

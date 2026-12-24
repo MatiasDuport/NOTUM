@@ -119,6 +119,12 @@ export function EditorDato({
             <label htmlFor={id} className="mb-1 block text-sm text-suave">
               {ofrecidas.length ? "Otro" : def.nombre}
             </label>
+            {def.seRedacta && (
+              <p className="mb-2 text-sm text-suave">
+                Escribe el texto final, o una nota con todos los datos y pulsa "Redactar con IA". Revisa lo
+                que devuelva antes de guardar.
+              </p>
+            )}
             {largo ? (
               <textarea
                 {...comun}
@@ -147,6 +153,15 @@ export function EditorDato({
           >
             Guardar
           </Boton>
+          {def.seRedacta && (
+            <Boton
+              ocupado={ocupado}
+              disabled={!texto.trim()}
+              onClick={() => correr(async () => setTexto(await solicitud.redactar(campo, texto)))}
+            >
+              Redactar con IA
+            </Boton>
+          )}
           {def.puedeFaltar && (
             <Boton variante="suave" ocupado={ocupado} onClick={() => responder([])}>
               No hay

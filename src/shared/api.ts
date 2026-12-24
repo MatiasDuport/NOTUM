@@ -58,6 +58,8 @@ export const Cambio = z.discriminatedUnion("tipo", [
 export type Cambio = z.infer<typeof Cambio>;
 export const PedirCambio = z.strictObject({ version: z.int().min(0), cambio: Cambio });
 export const NuevaSolicitud = z.strictObject({ actos: z.array(corto).max(20) });
+export const PedirRedaccion = z.strictObject({ campo: corto, nota: z.string().trim().min(1).max(5000) });
+export type Redaccion = { texto: string };
 export const Buscar = z.strictObject({ texto: z.string().trim().max(200) });
 
 export type EstadoSolicitud = "borrador" | "leyendo" | "con preguntas" | "lista";
@@ -134,7 +136,15 @@ export type CatalogoVista = {
   /** `puedeFaltar`: "no hay" es una respuesta válida. */
   campos: Record<
     string,
-    { nombre: string; tipo: TipoCampo; multiple: boolean; puedeFaltar: boolean; opciones?: string[] }
+    {
+      nombre: string;
+      tipo: TipoCampo;
+      multiple: boolean;
+      puedeFaltar: boolean;
+      opciones?: string[];
+      /** La IA puede redactarlo a partir de una nota. */
+      seRedacta?: boolean;
+    }
   >;
   documentos: Record<string, { nombre: string; campos: string[] }>;
 };
