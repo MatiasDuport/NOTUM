@@ -1,0 +1,5 @@
+---
+titulo: ACTUALIZACIÓN DE LA NOMENCLATURA
+fuente: "Decreto 960 de 1970, arts. 30 y 31 (2026-12-23)"
+---
+{% assign inmueble = papeles.inmueble[0] %}En el folio de matrícula inmobiliaria {{ inmueble.matricula }}{% if inmueble.codigo_catastral %}, con código catastral {{ inmueble.codigo_catastral }}{% endif %}, el inmueble aparece con esta dirección: {{ inmueble.direccion }}, municipio de {{ inmueble.municipio }}. LA PARTE TITULAR declara que su nomenclatura actual es {{ negocio.nomenclatura_nueva }}, según este documento, que se protocoliza: {{ negocio.nomenclatura_soporte }}.

@@ -9,6 +9,7 @@ patrimonio-voluntario: { nombre: Patrimonio de familia voluntario, familia: Vivi
 sustitucion-patrimonio: { nombre: Sustitución de patrimonio de familia, familia: Vivienda familiar y patrimonio de familia }
 actualizacion-inmueble: { nombre: "Actualización de área, linderos o nomenclatura", familia: "Aclaración, resciliación y ratificación" }
 ratificacion: { nombre: Ratificación, familia: "Aclaración, resciliación y ratificación" }
+actualizacion-linderos: { nombre: Actualización de área o linderos, familia: "Aclaración, resciliación y ratificación", motivo: "La decide el gestor catastral con un acto administrativo, no una escritura (Resolución Conjunta IGAC 1101 y SNR 11344 de 2020). Un error de transcripción se corrige con una aclaración" }
 poder-general: { nombre: Poder general, familia: Poderes }
 poder-especial: { nombre: Poder especial, familia: Poderes }
 revocatoria-poder: { nombre: Revocatoria de poder, familia: Poderes }

@@ -1,0 +1,40 @@
+PENDIENTES
+- bloquea: Falta: dirección nueva del inmueble.
+- bloquea: Falta: certificado que trae la dirección nueva: quién lo expidió, número y fecha.
+- bloquea: Falta decir quién o qué es: inmueble (actualización de nomenclatura).
+- bloquea: Falta: certificado de tradición y libertad.
+- advierte: Sirve cuando la autoridad catastral cambió la dirección. Si la dirección quedó mal escrita en una escritura, corresponde una aclaración.
+- advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.
+- advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0904 ACTUALIZACIÓN DE NOMENCLATURA. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**ACTUALIZACIÓN DE NOMENCLATURA**
+
+PRIMERA. **ACTUALIZACIÓN DE LA NOMENCLATURA:** En el folio de matrícula inmobiliaria [PENDIENTE: Inmueble], con código catastral [PENDIENTE: Inmueble], el inmueble aparece con esta dirección: [PENDIENTE: Inmueble], municipio de [PENDIENTE: Inmueble]. LA PARTE TITULAR declara que su nomenclatura actual es [PENDIENTE: Dirección nueva del inmueble], según este documento, que se protocoliza: [PENDIENTE: Certificado que trae la dirección nueva: quién lo expidió, número y fecha].
+
+SEGUNDA. **ALCANCE:** Solo se actualiza la dirección. El inmueble es el mismo, y no cambian su área, sus linderos ni sus títulos.
+
+TERCERA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos actualizar la nomenclatura en el folio de matrícula [PENDIENTE: Inmueble].
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

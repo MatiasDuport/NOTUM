@@ -1,0 +1,20 @@
+simple:
+  actos: [actualizacion-inmueble]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    "persona:cc-28553605": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio:
+      nomenclatura_nueva: "Diagonal 125 # 73 - 10, torre 6, apartamento 404"
+      nomenclatura_soporte: certificado de nomenclatura número 4521 del 10 de noviembre de 2026, expedido por la oficina de catastro de BUCARAMANGA
+dos-duenos:
+  actos: [actualizacion-inmueble]
+  expediente: 49
+  sin: [promesa-compraventa]
+  datos:
+    actualizacion-inmueble.titular: { estado_civil: casado, domicilio: BOGOTÁ D.C., apoderado: null }
+    negocio:
+      nomenclatura_nueva: "Transversal 21 # 49 - 05, torre 5, apartamento 1004"
+      nomenclatura_soporte: certificación catastral número 88 del 2 de diciembre de 2026
+faltan-datos: { actos: [actualizacion-inmueble], expediente: 36, sin: [promesa-compraventa, certificado-tradicion] }
+misma-direccion: { actos: [actualizacion-inmueble], expediente: 36, sin: [promesa-compraventa], datos: { negocio: { nomenclatura_nueva: "DG 125 # 71 - 53 TO 6 AP 404" } } }

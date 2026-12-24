@@ -169,6 +169,10 @@ negocio.aclaracion_dice: { nombre: "Lo que dice la escritura, tal como está", t
 negocio.aclaracion_correcto: { nombre: Lo que debe decir, tipo: literal }
 negocio.aclaracion_soporte: { nombre: Documentos que muestran el error, tipo: texto } # recibo, título anterior, documento de identidad…: se protocolizan
 
+# Actualización de nomenclatura: el cambio lo hace la autoridad catastral, no las partes
+negocio.nomenclatura_nueva: { nombre: Dirección nueva del inmueble, tipo: texto }
+negocio.nomenclatura_soporte: { nombre: "Certificado que trae la dirección nueva: quién lo expidió, número y fecha", tipo: texto }
+
 # Resciliación de una compraventa: Código Civil, arts. 1602 y 1625
 negocio.resciliacion_vendedores: { nombre: Quienes vendieron en la escritura que se deja sin efecto, tipo: persona, multiple: true }
 negocio.resciliacion_precio: { nombre: Precio de la compraventa que se deja sin efecto, tipo: dinero }
