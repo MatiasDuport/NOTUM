@@ -1,0 +1,6 @@
+---
+titulo: FIRMA A RUEGO
+fuente: "Decreto 960 de 1970, art. 39 (2026-12-24)"
+---
+{% assign rogado = persona.rogado %}
+**{{ persona.nombre | mayusculas }}** manifestó que no {% if persona.firma_lectura contains 'puede firmar' %}puede{% else %}sabe{% endif %} firmar. Por ello rogó a **{{ rogado.nombre | mayusculas }}**, mayor de edad, con domicilio en {{ rogado.domicilio }}, quien se identifica con {{ rogado.numero | documento }}, que suscriba esta escritura en su nombre. **{{ rogado.nombre | mayusculas }}** la suscribe y, a continuación, **{{ persona.nombre | mayusculas }}** imprime la huella de su {{ persona.huella }}, de lo cual el notario deja testimonio.

@@ -1,11 +1,23 @@
 ---
-fuente: "Decreto 960 de 1970, arts. 38 y 39 (2026-12-23)"
+fuente: "Decreto 960 de 1970, arts. 38 y 39 (2026-12-24)"
 ---
+{% capture obra %}{% if persona.calidades.size > 0 %}en nombre propio{% endif %}{% for otra in persona.representa %}{% if forloop.first %}{% if persona.calidades.size > 0 %} y {% endif %}en representación de {% else %} y {% endif %}{{ otra.nombre | mayusculas }}{% endfor %}{% endcapture %}
+{% assign ruego = false %}{% unless actos contains 'testamento' %}{% if persona.firma_lectura contains 'firmar' %}{% assign ruego = true %}{% endif %}{% endunless %}
+{% if ruego %}
+**{{ persona.rogado.nombre | mayusculas }}**
+
+{{ persona.rogado.numero | documento }}
+
+Firma a ruego de **{{ persona.nombre | mayusculas }}**, {{ persona.numero | documento }}, quien obra {{ obra }}
+
+Huella del {{ persona.huella }} de {{ persona.nombre | mayusculas }}: ________
+{% else %}
 **{{ persona.nombre | mayusculas }}**
 
 {{ persona.numero | documento }}
 
-{% if persona.calidades.size > 0 %}En nombre propio{% endif %}{% for otra in persona.representa %}{% if forloop.first %}{% if persona.calidades.size > 0 %} y en{% else %}En{% endif %} representación de {% else %} y {% endif %}{{ otra.nombre | mayusculas }}{% endfor %}
+{{ obra | replace_first: 'en', 'En' }}
+{% endif %}
 
 Dirección: ________ Teléfono: ________
 

@@ -65,6 +65,7 @@ const CLASES: Record<string, string> = {
   cc: "cédula de ciudadanía número",
   ce: "cédula de extranjería número",
   ti: "tarjeta de identidad número",
+  rc: "registro civil de nacimiento con NUIP",
   pa: "pasaporte número",
   nit: "NIT",
 };
@@ -74,6 +75,10 @@ export function documento(valor: string): string {
   if (clase === "nit") return `NIT ${cifras(n)}-${digitoNit(n)}`;
   return `${CLASES[clase] ?? clase} ${/^\d+$/.test(n) ? cifras(n) : n}`;
 }
+
+/** Años cumplidos en una fecha. */
+export const edad = (nacio: string, hoy: string): number =>
+  Number(hoy.slice(0, 4)) - Number(nacio.slice(0, 4)) - (hoy.slice(5) < nacio.slice(5) ? 1 : 0);
 
 /** SETENTA Y DOS PUNTO CINCUENTA METROS CUADRADOS (72,50 M2); si no entiende el área, la deja igual. */
 export function area(valor: string): string {
@@ -144,6 +149,7 @@ export function registrarFiltros(liquid: Liquid, falta: (v: unknown) => boolean)
   // Un texto que falta no "no dice" algo: se pregunta.
   liquid.registerFilter("no_dice", (v: unknown, x: string) => !falta(v) && Boolean(v) && !dice(v, x));
   liquid.registerFilter("mayor_que", (v: unknown, otro: unknown) => Number(v) > Number(otro));
+  liquid.registerFilter("edad", (v: unknown, hoy: string) => (falta(v) || !v ? v : edad(String(v), hoy)));
   // ¿La fecha es posterior a la otra más tantos años y meses? AAAA-MM-DD se compara como texto.
   liquid.registerFilter("despues_de", (v: unknown, otra: unknown, anios = 0, meses = 0) => {
     if (falta(v) || falta(otra) || !v || !otra) return false;

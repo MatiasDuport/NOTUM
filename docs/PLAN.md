@@ -283,6 +283,7 @@ papeles:                                                   # mismos nombres en t
   transferente: { etiqueta: Vendedor, tipo: persona, origen: [inmueble.propietarios] }
   adquirente:   { etiqueta: Comprador, tipo: persona, origen: [negocio.compradores] }
   inmueble:     { tipo: inmueble, origen: [negocio.inmuebles, certificado-tradicion] }   # los de la promesa o, sin ella, los que tengan certificado
+menores: [transferente, adquirente]                        # papeles en que un menor de edad puede actuar por sus padres; en los demás, y sin esta línea, se bloquea
 sugiere:                                                   # avisa mientras falte marcar el acto; con `efecto: bloquea`, lo exige
   - { acto: cancelacion-hipoteca, cada: inmueble, si: "inmueble.hipotecas.size > 0" }
   - { acto: cancelacion-afectacion, cada: inmueble, si: "inmueble.afectacion_vivienda", efecto: bloquea, fuente: "Instrucción SNR 01-46 de 2001 (2026-12-23)" }
@@ -300,6 +301,7 @@ clausulas:
 - **Dato desconocido:** nunca equivale a "no". Si ningún documento cargado lo trae, haya o no alguno que lo admita, toma el `si_falta` de su campo; el "no consta" de los que lo admiten necesita respaldo. Sin `si_falta`, se pregunta y bloquea. Un "no consta" que obtuvo el cálculo, como una hipoteca sin cuantía, ya es una respuesta.
 - **Efectos:** `bloquea` se resuelve aportando el documento, respondiendo la duda o corrigiendo el dato; nunca con "Revisado". `constancia` imprime siempre su `clausula`, una vez por cada entidad a la que se pide y con el `aportado` de esa entidad; si falta el documento, una persona pulsa "Dejar constancia" y completa sus datos. `advierte`, como todo hallazgo de la IA, se cierra con "Revisado".
 - **`origen`:** el código asigna el papel con el primer origen que aplique y puede poner varias entidades: dos dueños venden juntos. El papel de otro acto aplica si ese acto está en la solicitud, aunque siga vacío. En la hipoteca: `[compraventa.adquirente, inmueble.propietarios]`; en la cancelación: `[inmueble.hipotecas.acreedor]`. Si ninguno aplica o no identifica a quién se refiere, se pregunta quién es quién. Si una persona lo cambia y deja de coincidir con su origen, inmueble por inmueble, advierte.
+- **Quien no puede leer o firmar:** no se pregunta en cada minuta. Se agrega `persona.firma_lectura` en "Todos los datos"; al llenarlo se pide lo que falte y salen la lectura del notario, la firma a ruego y la huella.
 - **`sugiere`** se evalúa por cada entidad y avisa mientras no figure en el acto sugerido: una hipoteca nueva sobre el garaje vuelve a sugerir su cancelación. Con `efecto: bloquea` el acto es obligatorio; si aún no está disponible, el aviso pide otorgarlo antes en otra escritura y cargar el certificado nuevo.
 - **Texto impuesto por un banco o abogado:** campo de tipo `texto` que se pega a mano, no sale de la lectura y se imprime tal cual.
 - **Minuta** = apertura común + título y cláusulas de cada acto en `orden` + constancias + cierre común (§7.6). El ordinal (PRIMERA, SEGUNDA…) se pone al mostrar y exportar, solo en las cláusulas, y vuelve a empezar en cada acto.

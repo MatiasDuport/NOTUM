@@ -22,6 +22,19 @@ persona.poder_vivienda_familiar: { nombre: El poder declara sobre la afectación
 persona.apoderado: { nombre: Apoderado, tipo: persona, si_falta: null, manda: [poder], pide: "a quién le dio poder esta persona natural" } # de una persona natural: si no aparece, no hay
 persona.representante: { nombre: Representante, tipo: persona, manda: [poder, existencia-representacion], pide: "quién firma o representa a esta persona jurídica" } # quien firma por una persona jurídica
 
+# Un menor de edad que actúa por medio de sus padres
+persona.padres: { nombre: Padre y madre que representan al menor, tipo: persona, multiple: true } # la ejercen los dos (Código Civil, art. 307)
+persona.padre_unico: { nombre: Por qué representa al menor uno solo de sus padres, tipo: texto, opciones: [El otro le delegó la representación por escrito, El otro murió, Solo uno lo(a) reconoció, Lo decidió un juez] } # Código Civil, art. 307
+persona.padre_unico_prueba: { nombre: "Documento que prueba esa razón, con su artículo: el registro civil de defunción, serial…, de la Notaría…", tipo: texto }
+persona.autorizacion_venta: { nombre: Autorización para vender el inmueble del menor, tipo: texto, opciones: [La dio el juez, La dio el notario, Todavía no la tiene] } # Código Civil, art. 303; Código General del Proceso, art. 617, num. 1
+persona.autorizacion_venta_datos: { nombre: "Datos de esa autorización, con su artículo: la escritura pública número…, del…, de la Notaría…", tipo: texto }
+persona.autorizacion_venta_vence: { nombre: "Último día para usar esa autorización: seis meses desde la escritura del notario, o el plazo que fijó el juez", tipo: fecha } # Decreto 1069 de 2015, art. 2.2.6.15.2.1.5; Código General del Proceso, art. 581
+
+# Quien no puede leer o firmar: no se pregunta, se agrega en «Todos los datos». Las opciones que dicen «firmar» llevan firma a ruego.
+persona.firma_lectura: { nombre: Cómo lee y firma, tipo: texto, si_falta: Lee y firma, opciones: [Lee y firma, Lee y no puede firmar, No sabe leer y firma, No sabe leer ni firmar, No sabe leer ni puede firmar, Es ciega y firma, Es ciega y no puede firmar, Es sorda y no sabe leer] } # Decreto 960 de 1970, arts. 35, 36 y 39
+persona.rogado: { nombre: Persona a quien ruega que firme, tipo: persona }
+persona.huella: { nombre: Huella que imprime, tipo: texto, opciones: [índice derecho, índice izquierdo, pulgar derecho, pulgar izquierdo] }
+
 inmueble.matricula: { nombre: Matrícula inmobiliaria, tipo: matricula, identifica: true, manda: [certificado-tradicion], pide: "número de matrícula inmobiliaria con su círculo, como 50C-123456" }
 inmueble.direccion: { nombre: Dirección, tipo: direccion, identifica: true, manda: [certificado-tradicion], pide: "dirección del inmueble que se negocia, con torre, apartamento o lote; sin el municipio ni el departamento" }
 inmueble.codigo_catastral: { nombre: Código catastral, tipo: texto, si_falta: null, manda: [certificado-tradicion, predial], pide: "código o cédula catastral actual, no el anterior" }

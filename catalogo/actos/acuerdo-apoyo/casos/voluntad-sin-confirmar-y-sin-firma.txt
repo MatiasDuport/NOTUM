@@ -1,7 +1,7 @@
 PENDIENTES
 - bloquea: La entrevista previa no confirmó la voluntad de la parte titular. Sin eso no se puede otorgar la escritura.
 - bloquea: La fecha de la entrevista previa es posterior a hoy. Corrígela.
-- bloquea: La parte titular no puede firmar, y esta minuta aún no cubre la firma a ruego ni otro mecanismo.
+- bloquea: La parte titular no puede firmar. En «Todos los datos», agrégale «Cómo lee y firma» y la minuta llevará la firma a ruego; esta minuta no cubre otro mecanismo (ALBA RINCÓN MUESTRA).
 
 MINUTA
 
