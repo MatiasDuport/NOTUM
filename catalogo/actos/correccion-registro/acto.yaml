@@ -10,6 +10,7 @@ requisitos:
   - { id: correccion-sexo, mensaje: "Corregir el sexo tiene un trámite propio. Cambia esta minuta por «Corrección del componente sexo»", si: "negocio.correccion_clase contains 'sexo'", efecto: bloquea, fuente: "Decreto 1069 de 2015, arts. 2.2.6.12.4.1 a 2.2.6.12.4.9 (Decreto 732 de 2026, art. 1) (2026-12-23)" }
   - { id: correccion-estado-civil, mensaje: "Con esta escritura no se puede alterar el estado civil", si: "negocio.correccion_clase contains 'estado civil'", efecto: bloquea, fuente: "Decreto 1260 de 1970, arts. 91 y 95 (Decreto 999 de 1988, art. 4) (2026-12-23)" }
   - { id: correccion-calidad, mensaje: "Verifica la prueba de que es representante legal o heredero de la persona inscrita", si: "negocio.correccion_calidad != 'la persona inscrita'", efecto: advierte, fuente: "Decreto 1260 de 1970, art. 90 (Decreto 999 de 1988, art. 3) (2026-12-23)" }
+  - { id: registro-en-notaria, mensaje: "Si el registro está en una notaría del lugar donde reside, la escritura debe otorgarse en esa misma notaría. Verifícalo", si: papeles.solicitante.size > 0, efecto: advierte, fuente: "Decreto 999 de 1988, art. 7 (Decreto 1555 de 1989, art. 1) (2026-12-24)" }
 papeles:
   solicitante: { etiqueta: Parte que pide la corrección, tipo: persona, origen: [negocio.inscrito] }
 clausulas:
