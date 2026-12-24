@@ -181,6 +181,9 @@ function certificado(m: Modelo): Pieza {
     if (!titulos.has(t)) titulos.set(t, `t${titulos.size + 1}`);
     return titulos.get(t) ?? "";
   };
+  // Aparte del azar de la historia, para que un adorno no cambie los datos.
+  const adorno = alAzarDe(m.matricula);
+  const turno = 100_000 + adorno.entero(800_000);
   const [duenos, remite] = [new Set(m.vendedores.map((v) => v.numero)), r.si(0.4)];
   const parte = (rotulo: string, q: Parte, dueno: boolean) => {
     const clase = q.numero.startsWith("nit") ? "NIT" : q.numero.startsWith("ce") ? "CE" : "CC";
@@ -223,8 +226,8 @@ function certificado(m: Modelo): Pieza {
     html:
       membrete(
         `<h2>OFICINA DE REGISTRO DE INSTRUMENTOS PUBLICOS DE ${ciudad.oficina}</h2>${titulo("CERTIFICADO DE TRADICION<br>MATRICULA INMOBILIARIA")}` +
-          `<div class="parte"><span>Certificado generado con el Pin No: ${2_612_000_000 + r.entero(9_000_000)}</span><b>Nro Matrícula: ${m.matricula}</b></div>` +
-          `<div class="parte"><span>Pagina {n} TURNO: 2026-${100_000 + r.entero(800_000)}</span><span>Impreso el ${larga(fecha)} a las 10:${10 + r.entero(49)}:21 AM</span></div>`,
+          `<div class="parte"><span>Certificado generado con el Pin No: ${2_612_000_000 + adorno.entero(9_000_000)}</span><b>Nro Matrícula: ${m.matricula}</b></div>` +
+          `<div class="parte"><span>Pagina {n} TURNO: 2026-${turno}</span><span>Impreso el ${larga(fecha)} a las 10:${10 + r.entero(49)}:21 AM</span></div>`,
       ) +
       p(
         '<b>"ESTE CERTIFICADO REFLEJA LA SITUACION JURIDICA DEL INMUEBLE HASTA LA FECHA Y HORA DE SU EXPEDICION"</b>',
@@ -233,7 +236,7 @@ function certificado(m: Modelo): Pieza {
         `CIRCULO REGISTRAL: ${ciudad.circulo} - ${ciudad.oficina} DEPTO: ${sinTildes(ciudad.depto)} MUNICIPIO: ${sinTildes(ciudad.municipio)} VEREDA: ${sinTildes(ciudad.municipio)}`,
       ) +
       p(
-        `FECHA APERTURA: ${corta(anotaciones[0]?.titulo.fecha ?? fecha)} RADICACION: ${1_000_000 + r.entero(9_000_000)} CON: CERTIFICADO`,
+        `FECHA APERTURA: ${corta(anotaciones[0]?.titulo.fecha ?? fecha)} RADICACION: ${1_000_000 + adorno.entero(9_000_000)} CON: CERTIFICADO`,
       ) +
       p(`CODIGO CATASTRAL: ${m.catastral}`) +
       p("ESTADO DEL FOLIO: <b>ACTIVO</b>") +
@@ -242,9 +245,7 @@ function certificado(m: Modelo): Pieza {
       filas.map((f) => f.html).join("") +
       p(`<b>NRO TOTAL DE ANOTACIONES: *${anotaciones.length}*</b>`) +
       p("SALVEDADES: (Información Anterior o Corregida)") +
-      p(
-        `<b>USUARIO: Muestra TURNO: 2026-${100_000 + r.entero(800_000)} FECHA: ${corta(fecha)}</b><br>EXPEDIDO EN: BOGOTA`,
-      ) +
+      p(`<b>USUARIO: Muestra TURNO: 2026-${turno} FECHA: ${corta(fecha)}</b><br>EXPEDIDO EN: BOGOTA`) +
       firma("El Registrador", "Firma mecánica") +
       p(
         "FIN DE ESTE DOCUMENTO. El interesado debe comunicar cualquier falla o error en el registro de los documentos.",
@@ -711,6 +712,7 @@ function consentimiento(m: Modelo): Pieza {
 
 function redam(m: Modelo, q: Parte): Pieza {
   const encabezado = "REGISTRO DE DEUDORES ALIMENTARIOS MOROSOS - REDAM";
+  const adorno = alAzarDe(q.numero);
   return {
     html:
       titulo(encabezado) +
@@ -719,8 +721,8 @@ function redam(m: Modelo, q: Parte): Pieza {
       p(
         "Esta certificación es válida siempre que el tipo y el número del documento de identificación coincidan con los aquí registrados.",
       ) +
-      p(`Se expide en Bogotá el ${corta(m.fechas.otra, "/")} 10:${10 + m.r.entero(49)} AM`) +
-      p(`Código de verificación: ${cifras(m.r, 10)}`),
+      p(`Se expide en Bogotá el ${corta(m.fechas.otra, "/")} 10:${10 + adorno.entero(49)} AM`) +
+      p(`Código de verificación: ${cifras(adorno, 10)}`),
     verdad: verdad("consulta-redam", encabezado, m.fechas.otra, [
       ["persona", "p1", { ...quien(q), redam_consulta: m.fechas.otra }],
     ]),
