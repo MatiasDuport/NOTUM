@@ -1,0 +1,28 @@
+nombre: Transferencia a título de beneficio
+familia: Leasing, comodato y fiducia
+sinonimos: [beneficio en fiducia mercantil, transferencia al beneficiario, beneficiario de área, fideicomiso inmobiliario]
+codigo: "0164"
+valor: negocio.valor_acto
+orden: 23
+incluye: [disposicion, traspaso, dominio]
+requisitos:
+  - { id: fiduciaria-natural, mensaje: "Transfiere una fiduciaria, y quien aparece como dueño es una persona natural", cada: transferente, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: "Código de Comercio, art. 1226 (2026-12-24)" }
+  - { id: recibe-la-fiduciaria, mensaje: "La fiduciaria no puede quedarse con los bienes de la fiducia que administra", cada: adquirente, si: "persona.id == papeles.transferente[0].id", efecto: bloquea, fuente: "Código de Comercio, art. 1244 (2026-12-24)" }
+  - { id: nit-propio, mensaje: "Ese es el NIT propio de la fiduciaria. Escribe el que usa para identificar sus fideicomisos", cada: transferente, si: negocio.fideicomiso_nit == persona.numero, efecto: bloquea, fuente: "Instrucción SNR 12 de 2014; Estatuto Tributario, art. 102, num. 5 (2026-12-24)" }
+  - { id: recibe-beneficiario, mensaje: "Verifica en el contrato que quien recibe es beneficiario, o que se le cedieron esos derechos, y que se cumplió lo que el contrato exige para transferirle. Si es el fideicomitente o sus herederos y la fiducia terminó, usa la restitución", si: negocio.conocido.beneficio_motivo, efecto: advierte, fuente: "Código de Comercio, arts. 1226, 1234, num. 7, y 1242 (2026-12-24)" }
+  - { id: beneficio-con-vivienda-familiar, mensaje: "El inmueble tiene afectación a vivienda familiar o patrimonio de familia, y esta minuta no cubre los consentimientos: cancélalos antes", cada: inmueble, si: "inmueble.afectacion_vivienda or inmueble.patrimonio_familia", efecto: bloquea, fuente: "Ley 258 de 1996, art. 3; Ley 70 de 1931, art. 23 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se transfiere, tipo: inmueble, origen: [certificado-tradicion] }
+  transferente: { etiqueta: Parte fiduciaria, tipo: persona, origen: [inmueble.propietarios] }
+  adquirente: { etiqueta: Parte beneficiaria, tipo: persona, origen: [negocio.otra_parte] }
+  conyuge: { etiqueta: Parte que consiente, tipo: persona, origen: [adquirente.conyuge], si: ["persona.tipo == 'natural'", "persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho'", "negocio.vivienda_familiar == 'Los cónyuges o compañeros acuerdan no afectarlo'"] } # Ley 258 de 1996, art. 6
+clausulas:
+  - restitucion-antecedente
+  - beneficio-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: dominio-libertad, cada: inmueble }
+  - valor-acto
+  - transferencia-vivienda-familiar
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - aceptacion

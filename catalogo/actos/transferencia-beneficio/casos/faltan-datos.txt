@@ -1,0 +1,48 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble que se transfiere (transferencia a título de beneficio).
+- bloquea: Falta decir quién o qué es: parte beneficiaria (transferencia a título de beneficio).
+- bloquea: Falta: valor que las partes dan al acto.
+- bloquea: Falta: nombre del patrimonio autónomo.
+- bloquea: Falta: NIT de los fideicomisos de la fiduciaria, distinto del propio; en una cesión, el de la que recibe.
+- bloquea: Falta: número y fecha del contrato de fiducia.
+- bloquea: Falta: por qué se transfiere ya al beneficiario.
+- bloquea: Falta: certificado de tradición y libertad.
+- constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla.
+- advierte: INÉS LAURA ARDILA SALDARRIAGA tiene documento de identidad y no interviene en la minuta.
+- advierte: OLGA YEPES CORREDOR tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO UNO SEIS CUATRO (0164) TRANSFERENCIA A TÍTULO DE BENEFICIO. **VALOR:** [PENDIENTE: Valor que las partes dan al acto]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**TRANSFERENCIA A TÍTULO DE BENEFICIO**
+
+PRIMERA. **TRADICIÓN Y ANTECEDENTE:** LA PARTE FIDUCIARIA adquirió el inmueble con matrícula [PENDIENTE: Inmueble que se transfiere] por el título número [PENDIENTE: Inmueble que se transfiere] del [PENDIENTE: Inmueble que se transfiere], de [PENDIENTE: Inmueble que se transfiere], inscrito en ese folio de matrícula inmobiliaria. LA PARTE FIDUCIARIA actúa en calidad de vocera y administradora del patrimonio autónomo denominado [PENDIENTE: Nombre del patrimonio autónomo], identificado con [PENDIENTE: NIT de los fideicomisos de la fiduciaria, distinto del propio; en una cesión, el de la que recibe], en el que tiene lo que transfiere separado de sus bienes propios, en desarrollo del contrato de fiducia mercantil [PENDIENTE: Número y fecha del contrato de fiducia].
+
+SEGUNDA. **TRANSFERENCIA A TÍTULO DE BENEFICIO:** LA PARTE FIDUCIARIA, en la calidad en que actúa, transfiere a título de beneficio en fiducia mercantil a favor de LA PARTE BENEFICIARIA, que adquiere al mismo título, el derecho de dominio que tiene sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria [PENDIENTE: Inmueble que se transfiere]. Lo hace en cumplimiento del contrato de fiducia, en el que LA PARTE BENEFICIARIA tiene la calidad de beneficiaria, por este motivo: [PENDIENTE: Por qué se transfiere ya al beneficiario]. El inmueble sale así del patrimonio autónomo.
+
+TERCERA. **VALOR DEL ACTO:** Las partes fijan el valor de este acto en [PENDIENTE: Valor que las partes dan al acto].
+
+CUARTA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a quien transfiere sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y este declaró bajo la gravedad de juramento que el inmueble con matrícula [PENDIENTE: Inmueble que se transfiere] estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento.
+
+QUINTA. **ACEPTACIÓN:** Las partes aceptan esta escritura y los derechos y obligaciones que contiene para cada una.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

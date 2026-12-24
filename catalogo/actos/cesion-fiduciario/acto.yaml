@@ -1,0 +1,29 @@
+nombre: Cesión de posición contractual de fiduciario
+familia: Leasing, comodato y fiducia
+sinonimos: [cambio de fiduciaria, sustitución de fiduciaria, patrimonio autónomo]
+codigo: "0957" # sin cuantía: Resolución SNR RES-2026-001726-6, art. 10, lit. q
+orden: 24
+incluye: [predio]
+requisitos:
+  - { id: cede-persona-natural, mensaje: "Cede una fiduciaria, y quien aparece como dueño es una persona natural", cada: cedente, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: "Código de Comercio, art. 1226 (2026-12-24)" }
+  - { id: recibe-persona-natural, mensaje: Solo una entidad autorizada puede ser fiduciaria y aquí es una persona natural, cada: cesionaria, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: "Código de Comercio, art. 1226 (2026-12-24)" }
+  - { id: fiduciaria-autorizada, mensaje: Verifica que la fiduciaria que recibe esté autorizada por la Superintendencia Financiera, cada: cesionaria, si: "persona.tipo == 'juridica'", efecto: advierte, fuente: "Código de Comercio, art. 1226 (2026-12-24)" }
+  - { id: cesion-a-si-misma, mensaje: La fiduciaria que cede y la que recibe son la misma, cada: cesionaria, si: "persona.id == papeles.cedente[0].id", efecto: bloquea, fuente: "Código de Comercio, art. 887 (2026-12-24)" }
+  - { id: nit-propio, mensaje: "Ese es el NIT propio de la fiduciaria. Escribe el que usa para identificar sus fideicomisos", cada: cesionaria, si: negocio.fideicomiso_nit == persona.numero, efecto: bloquea, fuente: "Instrucción SNR 12 de 2014; Estatuto Tributario, art. 102, num. 5 (2026-12-24)" }
+  - { id: contrato-permite-ceder, mensaje: "Verifica en el contrato que se pueda ceder y si además deben aceptarlo los beneficiarios, y que aquí firmen todos los fideicomitentes. Si el fideicomitente no quiere liberar a la fiduciaria que cede, debe decirlo ahora: escríbelo en las otras estipulaciones", si: negocio.conocido.contrato_fiducia, efecto: advierte, fuente: "Código de Comercio, arts. 887 y 893 (2026-12-24)" }
+  - { id: permiso-financiera, mensaje: "Verifica si se necesita permiso de la Superintendencia Financiera: lo exigen la renuncia de la fiduciaria y la cesión de más del 25 % de sus activos, pasivos y contratos. Si el cambio viene de una fusión, no es una cesión y no va por esta minuta", si: negocio.conocido.contrato_fiducia, efecto: advierte, fuente: "Código de Comercio, art. 1232; Estatuto Orgánico del Sistema Financiero, arts. 60, 68 y 71 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble del patrimonio autónomo, tipo: inmueble, origen: [certificado-tradicion] }
+  cedente: { etiqueta: Parte fiduciaria que cede, tipo: persona, origen: [inmueble.propietarios] }
+  cesionaria: { etiqueta: Parte fiduciaria que recibe, tipo: persona, origen: [negocio.otra_parte] }
+  fideicomitente: { etiqueta: Parte fideicomitente, tipo: persona, origen: [negocio.fideicomitentes] }
+clausulas:
+  - cesion-fiduciario-antecedente
+  - cesion-fiduciario-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - cesion-fiduciario-aceptacion
+  - cesion-fiduciario-efectos
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - cesion-fiduciario-registro
+  - aceptacion

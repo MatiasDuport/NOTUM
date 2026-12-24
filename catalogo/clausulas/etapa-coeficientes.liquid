@@ -1,0 +1,7 @@
+---
+titulo: COEFICIENTES DE COPROPIEDAD
+fuente: "Texto que aporta la parte propietaria; Ley 675 de 2001, art. 7 (2026-12-24)"
+---
+Con esta etapa se calculan de nuevo los coeficientes de copropiedad de todos los bienes privados de las etapas integradas al conjunto, que {% if negocio.etapa_ultima == true %}quedan definitivos porque esta es la última etapa{% else %}son provisionales hasta que se integre la última etapa{% endif %}:
+
+{{ negocio.etapa_coeficientes | parrafos }}

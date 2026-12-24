@@ -167,6 +167,12 @@ negocio.construccion_valor: { nombre: "Valor de la construcción, sin el terreno
 negocio.ph_nombre: { nombre: Nombre del edificio o conjunto, tipo: texto } # Ley 675 de 2001, art. 5, num. 2
 negocio.ph_unidades: { nombre: "Unidades privadas: nomenclatura, área y linderos de cada una", tipo: literal } # Ley 675 de 2001, art. 5, num. 4
 negocio.ph_reglamento: { nombre: "Texto del reglamento: bienes comunes, coeficientes, destinación, construcción y administración", tipo: literal } # Ley 675 de 2001, art. 5, nums. 5 a 8
+negocio.etapas_previstas: { nombre: La escritura que constituyó la propiedad horizontal prevé las etapas y cómo integrarlas, tipo: booleano } # Ley 675 de 2001, art. 7
+negocio.propietario_inicial: { nombre: Quien otorga es el propietario inicial del conjunto, tipo: booleano } # Ley 675 de 2001, art. 7
+negocio.etapa_nombre: { nombre: Etapa que se integra, tipo: texto } # como la llama el reglamento
+negocio.etapa_comunes: { nombre: "Bienes comunes de la etapa: cuáles son y dónde están", tipo: literal } # Ley 675 de 2001, art. 7
+negocio.etapa_coeficientes: { nombre: Coeficientes recalculados de todas las unidades de las etapas integradas, tipo: literal } # Ley 675 de 2001, art. 7
+negocio.etapa_ultima: { nombre: Es la última etapa del conjunto, tipo: booleano } # Ley 675 de 2001, art. 7: deja definitivos los coeficientes
 negocio.copropiedad: { nombre: Persona jurídica de la propiedad horizontal, tipo: persona, pide: "la persona jurídica del edificio o conjunto cuya asamblea se reunió" }
 negocio.asamblea_acta: { nombre: Número del acta de asamblea, tipo: texto, pide: "número del acta" }
 negocio.asamblea_fecha: { nombre: Fecha de la asamblea, tipo: fecha, pide: "fecha de la reunión, no la de la firma del acta" }
@@ -235,6 +241,13 @@ negocio.instrucciones: { nombre: Instrucciones y facultades de la fiduciaria, ti
 negocio.duracion_fiducia: { nombre: Duración de la fiducia, tipo: texto }
 negocio.remuneracion: { nombre: Remuneración de la fiduciaria, tipo: texto } # Código de Comercio, art. 1237
 negocio.causa_restitucion: { nombre: Motivo de la restitución, tipo: texto } # Código de Comercio, art. 1240
+negocio.fiducia_clase: { nombre: Clase de fiducia, tipo: texto, opciones: [En garantía de obligaciones, De administración o de otra clase] } # Decreto 2555 de 2010, arts. 2.5.5.7.1 a 2.5.5.7.3
+negocio.garantia_obligaciones: { nombre: "Obligaciones que garantiza la fiducia: quién debe, a quién, cuánto y según qué documento", tipo: texto }
+negocio.fideicomiso_nit: { nombre: "NIT de los fideicomisos de la fiduciaria, distinto del propio; en una cesión, el de la que recibe", tipo: documento } # Estatuto Tributario, art. 102, num. 5
+negocio.adicion_prevista: { nombre: El contrato de fiducia permite que se le agreguen bienes y se cumplen sus condiciones, tipo: booleano }
+negocio.adicion_titulo: { nombre: A qué título se transfiere lo que se agrega, tipo: texto, opciones: ["Fiducia mercantil: se aportan más bienes al mismo contrato", "Compraventa, permuta, donación u otro contrato"] } # Resolución SNR 13781 de 2014
+negocio.beneficio_motivo: { nombre: Por qué se transfiere ya al beneficiario, tipo: texto } # Código de Comercio, art. 1234, num. 7
+negocio.fideicomitentes: { nombre: Fideicomitentes del contrato de fiducia, tipo: persona, multiple: true }
 negocio.destino: { nombre: Destino del inmueble arrendado, tipo: texto, opciones: [Vivienda urbana, Comercio, Otro uso] } # Ley 820 de 2003, arts. 2 y 3; Código de Comercio, art. 518
 negocio.canon: { nombre: Canon mensual, tipo: dinero }
 negocio.forma_pago_canon: { nombre: Cuándo y cómo se paga el canon, tipo: texto }

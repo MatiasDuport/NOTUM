@@ -1,7 +1,7 @@
 nombre: Reforma del reglamento de propiedad horizontal
 familia: Propiedad horizontal
-sinonimos: [reforma de estatutos del edificio, cambio de reglamento, modificación de coeficientes]
-codigo: "0331"
+sinonimos: [reforma de estatutos del edificio, cambio de reglamento, modificación de coeficientes, reforma de condominio, cambio de régimen de copropiedad, adaptar el reglamento a la Ley 675]
+codigo: "0331" # también reforma un condominio (0330) y pasa un reglamento antiguo a la Ley 675 de 2001 (0306): arts. 86 y 87
 orden: 56
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 8 y 52 (2026-12-23)" }
@@ -9,7 +9,7 @@ requisitos:
   - { id: sin-propiedad-horizontal, mensaje: El certificado no muestra un reglamento de propiedad horizontal vigente. Carga el del folio general del edificio o conjunto, cada: inmueble, si: inmueble.propiedad_horizontal == false, efecto: bloquea, fuente: "Ley 675 de 2001, art. 4; Ley 1579 de 2012, art. 52 (2026-12-23)" }
   - { id: mayoria-insuficiente, mensaje: "Reformar el reglamento exige el 70 % de los coeficientes de todo el edificio o conjunto, no solo de quienes asistieron", si: "negocio.asamblea_mayoria == 'Menos del 70 %'", efecto: bloquea, fuente: "Ley 675 de 2001, art. 46, num. 5 (2026-12-23)" }
   - { id: reunion-no-presencial, mensaje: La reforma del reglamento no se puede aprobar en una reunión no presencial, si: "negocio.asamblea_clase | downcase | dice: 'no presencial'", efecto: bloquea, fuente: "Ley 675 de 2001, art. 46, par. (2026-12-23)" }
-  - { id: adicion-al-regimen, mensaje: "Integrar una etapa, agregar unidades o desafectar un bien común exige licencia, planos o autorizaciones que esta minuta aún no cubre", si: negocio.reforma_adiciona, efecto: bloquea, fuente: "Ley 675 de 2001, arts. 6, 7, 20 y 21 (2026-12-23)" }
+  - { id: adicion-al-regimen, mensaje: "Integrar una etapa, agregar unidades o desafectar un bien común exige licencia, planos o autorizaciones que esta minuta aún no cubre. Si es una etapa que el reglamento ya previó, usa la adición al régimen", si: negocio.reforma_adiciona, efecto: bloquea, fuente: "Ley 675 de 2001, arts. 6, 7, 20 y 21 (2026-12-23)" }
   - { id: cambia-coeficientes, mensaje: "La reforma menciona los coeficientes: si los cambia, verifica que sea por una de las cuatro causas de la ley y revisa el folio de cada unidad", si: "negocio.reforma_texto | dice: 'coeficiente'", efecto: advierte, fuente: "Ley 675 de 2001, art. 28; Ley 1579 de 2012, art. 52 (2026-12-23)" }
   - { id: certificado-exento, mensaje: "Los proyectos de vivienda de interés social o prioritario de cinco o menos unidades no necesitan el certificado de existencia, pero esta minuta aún no cubre ese caso", si: "not documentos contains 'existencia-representacion'", efecto: advierte, fuente: "Ley 675 de 2001, art. 8, par. (Ley 2079 de 2021, art. 42) (2026-12-23)" }
 papeles:

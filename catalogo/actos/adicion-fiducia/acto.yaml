@@ -1,0 +1,36 @@
+nombre: Transferencia por adición a fiducia mercantil
+familia: Leasing, comodato y fiducia
+sinonimos: [adicionar bienes a una fiducia, aportar un inmueble a un fideicomiso, incremento de fiducia, patrimonio autónomo]
+codigo: "0189"
+valor: negocio.valor_acto
+orden: 22
+admite: [cancelacion-afectacion, cancelacion-patrimonio]
+incluye: [disposicion, traspaso]
+requisitos:
+  - { id: fiduciaria-natural, mensaje: Solo una entidad autorizada puede ser fiduciaria y aquí es una persona natural, cada: fiduciaria, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: "Código de Comercio, art. 1226 (2026-12-24)" }
+  - { id: fiduciaria-autorizada, mensaje: Verifica que la fiduciaria esté autorizada por la Superintendencia Financiera, cada: fiduciaria, si: "persona.tipo == 'juridica'", efecto: advierte, fuente: "Código de Comercio, art. 1226 (2026-12-24)" }
+  - { id: nit-propio, mensaje: "Ese es el NIT propio de la fiduciaria. Escribe el que usa para identificar sus fideicomisos", cada: fiduciaria, si: negocio.fideicomiso_nit == persona.numero, efecto: bloquea, fuente: "Instrucción SNR 12 de 2014; Estatuto Tributario, art. 102, num. 5 (2026-12-24)" }
+  - { id: adicion-no-prevista, mensaje: "El contrato de fiducia debe permitir que se le agreguen bienes, y deben cumplirse sus condiciones. Si no, modifícalo antes", si: negocio.adicion_prevista == false, efecto: bloquea, fuente: "Resolución SNR 13781 de 2014 (2026-12-24)" }
+  - { id: adicion-por-otro-titulo, mensaje: "Esta minuta transfiere a título de fiducia mercantil. No cubre agregar el inmueble por una compraventa, una permuta, una donación u otro contrato", si: "negocio.adicion_titulo == 'Compraventa, permuta, donación u otro contrato'", efecto: bloquea, fuente: "Resolución SNR 13781 de 2014 (2026-12-24)" }
+  - { id: titulo-de-la-adicion, mensaje: "La adición no es por sí sola un título, y el registro exige uno que transfiera el dominio. La minuta usa el de fiducia mercantil: confírmalo con la oficina de registro, sobre todo si quien transfiere no es el fideicomitente", si: "negocio.adicion_titulo == 'Fiducia mercantil: se aportan más bienes al mismo contrato'", efecto: advierte, fuente: "Resolución SNR 13781 de 2014; Código de Comercio, arts. 1226 y 1228 (2026-12-24)" }
+  - { id: fiducia-con-usufructo, mensaje: El inmueble tiene usufructo inscrito. Cancélalo antes, cada: inmueble, si: inmueble.usufructo, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 33 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se adiciona, tipo: inmueble, origen: [certificado-tradicion] }
+  transferente: { etiqueta: Parte que transfiere, tipo: persona, origen: [inmueble.propietarios] }
+  fiduciaria: { etiqueta: Parte fiduciaria, tipo: persona, origen: [negocio.otra_parte] }
+sugiere:
+  - { acto: cancelacion-afectacion, cada: inmueble, si: inmueble.afectacion_vivienda, efecto: bloquea, mensaje: "El inmueble está afectado a vivienda familiar, y enajenarlo exige la firma de los dos cónyuges o compañeros", fuente: "Ley 258 de 1996, art. 3 (2026-12-23)" }
+  - { acto: cancelacion-patrimonio, cada: inmueble, si: inmueble.patrimonio_familia, efecto: bloquea, mensaje: El inmueble tiene patrimonio de familia y esta minuta no cubre los consentimientos para disponer de él, fuente: "Ley 70 de 1931, art. 23 (2026-12-23)" }
+clausulas:
+  - adicion-fiducia-antecedente
+  - adicion-fiducia-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: dominio-tradicion, cada: inmueble }
+  - { usar: dominio-libertad, cada: inmueble }
+  - adicion-fiducia-destino
+  - valor-acto
+  - { usar: sociedad-conyugal, cada: transferente, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - { usar: dominio-vivienda-familiar, cada: transferente, si: "persona.tipo == 'natural'" }
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - aceptacion

@@ -26,6 +26,7 @@ simple:
       duracion_fiducia: hasta el 31 de diciembre de 2036
       remuneracion: el cinco por ciento de los cánones recaudados
       valor_acto: "400000000"
+      fiducia_clase: De administración o de otra clase
     persona:cc-28553605: { mayor_edad: "true", estado_civil: soltero, domicilio: CALI }
 casado-y-por-menos-del-avaluo:
   actos: [fiducia-mercantil]
@@ -33,7 +34,31 @@ casado-y-por-menos-del-avaluo:
   sin: [identidad, promesa-compraventa]
   documentos: *partes
   datos:
-    negocio: { otra_parte: "persona:nit-900654321", beneficiarios: "persona:cc-28553605", patrimonio_autonomo: Fideicomiso Muestra, finalidad: vender el inmueble, instrucciones: Vender el inmueble y entregar el precio a quien se beneficia., duracion_fiducia: dos años contados desde esta fecha, remuneracion: "$1.000.000 cada mes", valor_acto: "1000000", otras_estipulaciones: Los gastos de esta escritura los paga LA PARTE FIDEICOMITENTE. }
+    negocio: { fiducia_clase: De administración o de otra clase, otra_parte: "persona:nit-900654321", beneficiarios: "persona:cc-28553605", patrimonio_autonomo: Fideicomiso Muestra, finalidad: vender el inmueble, instrucciones: Vender el inmueble y entregar el precio a quien se beneficia., duracion_fiducia: dos años contados desde esta fecha, remuneracion: "$1.000.000 cada mes", valor_acto: "1000000", otras_estipulaciones: Los gastos de esta escritura los paga LA PARTE FIDEICOMITENTE. }
     persona:cc-28553605: { mayor_edad: "true", estado_civil: casado, domicilio: CALI, sociedad_conyugal: Es un bien propio y no hace parte de ella }
-fiduciaria-persona-natural: { actos: [fiducia-mercantil], expediente: 36, sin: [promesa-compraventa], datos: { negocio: { otra_parte: "persona:cc-42177389", beneficiarios: "persona:cc-28553605", patrimonio_autonomo: Fideicomiso Muestra, finalidad: vender el inmueble, instrucciones: Vender el inmueble y entregar el precio a quien se beneficia., duracion_fiducia: dos años contados desde esta fecha, remuneracion: "$1.000.000 cada mes", valor_acto: "400000000" } } }
-afectado-que-se-levanta-antes: { actos: [fiducia-mercantil], expediente: 21, sin: [promesa-compraventa] }
+fiduciaria-persona-natural: { actos: [fiducia-mercantil], expediente: 36, sin: [promesa-compraventa], datos: { negocio: { fiducia_clase: De administración o de otra clase, otra_parte: "persona:cc-42177389", beneficiarios: "persona:cc-28553605", patrimonio_autonomo: Fideicomiso Muestra, finalidad: vender el inmueble, instrucciones: Vender el inmueble y entregar el precio a quien se beneficia., duracion_fiducia: dos años contados desde esta fecha, remuneracion: "$1.000.000 cada mes", valor_acto: "400000000" } } }
+afectado-que-se-levanta-antes: { actos: [fiducia-mercantil], expediente: 21, sin: [promesa-compraventa], datos: { negocio: { fiducia_clase: De administración o de otra clase } } }
+en-garantia:
+  actos: [fiducia-mercantil]
+  expediente: 36
+  sin: [identidad, promesa-compraventa]
+  documentos: *partes
+  datos:
+    negocio:
+      otra_parte: "persona:nit-900654321"
+      beneficiarios: "persona:nit-900777888 | persona:cc-28553605"
+      patrimonio_autonomo: Fideicomiso Garantía Muestra
+      fiducia_clase: En garantía de obligaciones
+      garantia_obligaciones: "la deuda de BERNARDO IVÁN CIFUENTES QUINTERO con BANCO EJEMPLO FICTICIO S.A. por $300.000.000 de capital, según el pagaré número 45 del 10 de diciembre de 2026, con sus intereses"
+      finalidad: servir de garantía a las obligaciones que se describen en este instrumento
+      instrucciones: |-
+        1. Mantener el inmueble en el patrimonio autónomo mientras existan las obligaciones garantizadas.
+
+        2. Si el banco informa por escrito que no se le pagó, avisar a quien debe y, pasados treinta días sin el pago, vender el inmueble en subasta privada, pagar al banco lo que se le deba y entregar el resto a BERNARDO IVÁN CIFUENTES QUINTERO.
+
+        3. Pagadas las obligaciones, restituir el inmueble a BERNARDO IVÁN CIFUENTES QUINTERO.
+      duracion_fiducia: hasta que se paguen las obligaciones garantizadas
+      remuneracion: "$500.000 cada mes"
+      valor_acto: "400000000"
+    persona:nit-900777888: { nombre: BANCO EJEMPLO FICTICIO S.A. }
+    persona:cc-28553605: { mayor_edad: "true", estado_civil: soltero, domicilio: CALI }

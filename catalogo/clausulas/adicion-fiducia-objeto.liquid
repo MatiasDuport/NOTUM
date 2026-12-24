@@ -1,0 +1,5 @@
+---
+titulo: TRANSFERENCIA Y ADICIÓN
+fuente: "Código de Comercio, arts. 1226 y 1228; Resolución SNR 13781 de 2014 (2026-12-24)"
+---
+LA PARTE QUE TRANSFIERE transfiere a título de fiducia mercantil a favor de LA PARTE FIDUCIARIA, que recibe al mismo título y en la calidad en que actúa, el derecho de dominio que tiene sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}el inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}, para {% if papeles.inmueble.size > 1 %}adicionarlos{% else %}adicionarlo{% endif %} al patrimonio autónomo {{ negocio.patrimonio_autonomo | mayusculas }}.

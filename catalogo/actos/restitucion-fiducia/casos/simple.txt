@@ -1,6 +1,7 @@
 PENDIENTES
 - advierte: Parte fiduciaria: FIDUCIARIA DE MUESTRA S.A.. Pero los documentos dicen CONSTRUCTORA FORERO FICTICIA S.A.S..
-- advierte: Verifica que quien recibe sea el fideicomitente o sus herederos. Si es otro beneficiario, el acto es transferencia a título de beneficio, código 0164, y esta minuta no lo cubre.
+- advierte: Verifica que quien recibe sea el fideicomitente o sus herederos. Si es otro beneficiario, usa la transferencia a título de beneficio.
+- advierte: El registro identifica el patrimonio autónomo con el NIT que la fiduciaria usa para sus fideicomisos, distinto del propio. Escríbelo en las otras estipulaciones.
 - advierte: OLGA YEPES CORREDOR tiene documento de identidad y no interviene en la minuta.
 
 MINUTA

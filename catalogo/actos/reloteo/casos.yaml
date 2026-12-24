@@ -1,0 +1,43 @@
+simple: # dos lotes de los mismos dueños, redistribuidos en tres
+  actos: [reloteo]
+  expediente: 51
+  sin: &venta [identidad, promesa-compraventa, predial, paz-y-salvo-municipal, consulta-redam]
+  documentos:
+    - &cedula { tipo: identidad, entidades: { persona p1: { numero: cc-1068880487, nombre: OSCAR BARRERA CÁRDENAS } } }
+    - tipo: certificado-tradicion
+      entidades:
+        inmueble i1: { matricula: 300-777777, direccion: KR 49 97 8, municipio: BUCARAMANGA, codigo_catastral: "680010001", linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 3; POR EL SUR, EN 6 METROS, CON EL LOTE DE LA KR 49 # 97 - 2", area: 100.00 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-1068880487, nombre: OSCAR BARRERA CÁRDENAS }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE BUCARAMANGA }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "9000000", de: p2, a: p1, cancela: "" }
+    - &licencia { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de subdivisión en la modalidad de reloteo, licencia_numero: 68001-3-26-0303, licencia_fecha: "2026-06-10", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: "2027-06-25" } } }
+    - &planos { tipo: planos, entidades: { inmueble i1: { matricula: 300-5126799 } } }
+  datos:
+    reloteo.propietario: { estado_civil: divorciado, domicilio: BUCARAMANGA }
+    inmueble:300-5126799: { rural: "false", linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE DE LA KR 49 # 97 - 8; POR EL SUR, EN 6 METROS, CON LA CALLE 97" }
+    inmueble:300-777777: { rural: "false" }
+    negocio:
+      numero_lotes: "3"
+      lotes: |-
+        LOTE 1. Área: 71,00 M2. Linderos: por el norte, con el lote 3 vecino; por el sur, con el lote 2; por el occidente, con la carrera 49.
+        LOTE 2. Área: 71,00 M2. Linderos: por el norte, con el lote 1; por el sur, con el lote 3; por el occidente, con la carrera 49.
+        LOTE 3. Área: 72,36 M2. Linderos: por el norte, con el lote 2; por el sur, con la calle 97; por el occidente, con la carrera 49.
+un-inmueble-de-varios-propietarios:
+  actos: [reloteo]
+  expediente: 60
+  sin: [identidad, promesa-compraventa, predial, paz-y-salvo-municipal, consulta-redam, cancelacion-banco, escritura-anterior]
+  documentos:
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de reloteo, licencia_numero: 11001-3-26-0404, licencia_fecha: "2026-05-04", licencia_autoridad: CURADURÍA URBANA 1 DE BOGOTÁ D.C., licencia_vence: "2027-05-19" } } }
+  datos:
+    reloteo.propietario: { estado_civil: soltero, domicilio: BOGOTÁ D.C. }
+    reloteo.inmueble: { rural: "false", linderos: "POR EL NORTE, CON LA CALLE 94" }
+    negocio: { numero_lotes: "2", lotes: "LOTE 1, de 50 M2. Linderos: por el norte, con la calle 94.\nLOTE 2, de 51,62 M2. Linderos: por el sur, con la calle 93.", lotes_titularidad: "De todos los propietarios, en las mismas proporciones" }
+faltan-documentos: { actos: [reloteo], expediente: 51, sin: *venta }
+licencia-de-otra-clase-y-vencida:
+  actos: [reloteo]
+  expediente: 51
+  sin: *venta
+  documentos:
+    - *cedula
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de urbanización, licencia_numero: 68001-1-24-0101, licencia_fecha: "2024-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: "2025-03-25" } } }

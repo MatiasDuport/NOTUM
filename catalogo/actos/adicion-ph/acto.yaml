@@ -1,0 +1,31 @@
+nombre: Adición al régimen de propiedad horizontal
+familia: Propiedad horizontal
+sinonimos: [etapas, integrar una etapa, adición de condominio, segunda etapa del conjunto]
+codigo: "0347" # también para un condominio (0346): Ley 675 de 2001, arts. 63 a 66 y 87
+orden: 56
+incluye: [predio]
+requisitos:
+  - { documento: licencia-urbanistica, inicial: true, efecto: bloquea, fuente: "Ley 675 de 2001, art. 6 (2026-12-24)" }
+  - { documento: planos, inicial: true, efecto: bloquea, fuente: "Ley 675 de 2001, art. 6 (2026-12-24)" }
+  - { id: sin-propiedad-horizontal, mensaje: "El certificado no muestra un reglamento de propiedad horizontal vigente. Carga el del folio general del conjunto, o constituye antes el régimen", cada: inmueble, si: inmueble.propiedad_horizontal == false, efecto: bloquea, fuente: "Ley 675 de 2001, arts. 4 y 7; Ley 1579 de 2012, art. 52 (2026-12-24)" }
+  - { id: etapas-no-previstas, mensaje: "Solo se integra una etapa si la escritura de constitución la previó. Si no, hay que reformar el reglamento, y esta minuta no lo cubre", si: negocio.etapas_previstas == false, efecto: bloquea, fuente: "Ley 675 de 2001, art. 7 (2026-12-24)" }
+  - { id: no-es-propietario-inicial, mensaje: "La ley encarga integrar las etapas al propietario inicial, y esta minuta no cubre que lo haga otra persona", si: negocio.propietario_inicial == false, efecto: bloquea, fuente: "Ley 675 de 2001, art. 7 (2026-12-24)" }
+  - { id: licencia-de-otra-clase, mensaje: La licencia no parece de construcción ni un acto de reconocimiento. Verifica que sirva para adicionar la propiedad horizontal, si: ["negocio.licencia_clase | no_dice: 'construcci'", "negocio.licencia_clase | no_dice: 'reconocimiento'"], efecto: advierte, fuente: "Ley 675 de 2001, art. 6 (2026-12-24)" }
+  - { id: discordancias, mensaje: "Compara las unidades, las áreas y los bienes comunes con la licencia y los planos. Si no coinciden, el notario debe dejar constancia en la escritura, y esta minuta no la trae", si: negocio.conocido.ph_unidades, efecto: advierte, fuente: "Ley 675 de 2001, art. 6, par. (2026-12-24)" }
+  - { id: unidades-sin-linderos, mensaje: La descripción de las unidades privadas no menciona sus linderos, si: "negocio.ph_unidades | no_dice: 'linder'", efecto: advierte, fuente: "Ley 675 de 2001, art. 6 (2026-12-24)" }
+  - { id: coeficientes-de-todo, mensaje: "Verifica que los coeficientes sean los de todas las unidades de las etapas integradas, no solo los de la nueva, y que sumen el 100 %", si: negocio.conocido.etapa_coeficientes, efecto: advierte, fuente: "Ley 675 de 2001, art. 7 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble del conjunto, tipo: inmueble, origen: [certificado-tradicion] }
+  propietario: { etiqueta: Parte propietaria, tipo: persona, origen: [inmueble.propietarios] }
+clausulas:
+  - etapa-adicion
+  - { usar: identificacion-inmueble, cada: inmueble }
+  - { usar: predio-tradicion, cada: inmueble }
+  - { usar: predio-libertad, cada: inmueble }
+  - licencia-urbanistica
+  - ph-planos
+  - ph-unidades
+  - etapa-comunes
+  - etapa-coeficientes
+  - etapa-reglamento
+  - etapa-registro
