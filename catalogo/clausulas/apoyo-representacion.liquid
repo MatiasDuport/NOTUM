@@ -1,0 +1,5 @@
+---
+titulo: REPRESENTACIÓN
+fuente: "Ley 1996 de 2019, arts. 48 y 49 (2026-12-23)"
+---
+{% case negocio.apoyo_representa %}{% when true %}LA PARTE TITULAR confiere mandato expreso a LA PARTE DE APOYO para que la represente en los actos jurídicos indicados en este instrumento y los firme en su nombre.{% when false %}El apoyo no implica representación: LA PARTE DE APOYO no puede celebrar actos jurídicos en nombre de LA PARTE TITULAR.{% else %}{{ negocio.apoyo_representa }}{% endcase %}

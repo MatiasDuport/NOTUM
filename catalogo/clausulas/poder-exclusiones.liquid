@@ -1,0 +1,13 @@
+---
+titulo: LO QUE NO COMPRENDE
+fuente: "Código Civil, arts. 2156, 2158 y 2159 (2026-12-23)"
+---
+{% capture lista %}{% if negocio.facultad_disponer == false %}; comprar, vender, permutar ni dar en pago bienes{% endif %}
+{% if negocio.facultad_garantias == false %}; hipotecar ni dar en garantía los bienes{% endif %}
+{% if negocio.facultad_prestamos == false %}; tomar préstamos ni firmar títulos valores{% endif %}
+{% if negocio.facultad_bancos == false %}; manejar cuentas ni inversiones{% endif %}
+{% if negocio.facultad_autoridades == false %}; hacer trámites ante autoridades{% endif %}
+{% if negocio.facultad_judicial == false %}; representar en procesos judiciales{% endif %}
+{% if negocio.facultad_transigir == false %}; transigir, conciliar, desistir, allanarse ni recibir en procesos y reclamaciones{% endif %}
+{% if papeles.poderdante[0].tipo == 'natural' %}{% if negocio.facultad_herencias == false %}; aceptar ni repudiar herencias, ni intervenir en sucesiones{% endif %}{% endif %}{% endcapture %}
+Este poder no faculta a LA PARTE APODERADA para {{ lista | strip | remove_first: "; " }}.

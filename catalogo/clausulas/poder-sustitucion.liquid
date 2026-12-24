@@ -1,0 +1,5 @@
+---
+titulo: SUSTITUCIÓN
+fuente: "Código Civil, arts. 2161 a 2163; Código General del Proceso, art. 75 (2026-12-23)"
+---
+LA PARTE APODERADA {% case negocio.poder_sustituir %}{% when true %}puede sustituir o delegar este poder, en todo o en parte, y reasumirlo{% when false %}no puede sustituir ni delegar este poder{% else %}{{ negocio.poder_sustituir }}{% endcase %}.

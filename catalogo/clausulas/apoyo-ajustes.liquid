@@ -1,0 +1,5 @@
+---
+titulo: AJUSTES RAZONABLES
+fuente: "Ley 1996 de 2019, arts. 16 y 24; Decreto 1069 de 2015, art. 2.2.4.5.2.4 (Decreto 1429 de 2020) (2026-12-23)"
+---
+{% case negocio.ajustes_requeridos %}{% when true %}Para la comunicación con LA PARTE TITULAR y su participación en el trámite se hicieron estos ajustes razonables: {{ negocio.ajustes_razonables }}. Con ellos se le dio a conocer el contenido de esta escritura.{% when false %}LA PARTE TITULAR manifestó que no requiere ajustes razonables para este trámite.{% else %}{{ negocio.ajustes_requeridos }}{% endcase %}

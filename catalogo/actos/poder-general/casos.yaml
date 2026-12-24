@@ -1,0 +1,62 @@
+simple:
+  actos: [poder-general]
+  documentos:
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+  papeles: { poder-general: { poderdante: ["persona:cc-51234567"] } }
+  datos: &todas
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-79111222: { nombre: DARÍO PEÑA EJEMPLO }
+    negocio: { apoderados: "persona:cc-79111222", facultad_disponer: "true", facultad_garantias: "true", facultad_prestamos: "true", facultad_bancos: "true", facultad_autoridades: "true", facultad_judicial: "true", facultad_transigir: "true", facultad_herencias: "true", poder_sustituir: "false" }
+varios-apoderados-con-limites:
+  actos: [poder-general]
+  documentos:
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-16555444, nombre: SERGIO HOYOS FICTICIO } }
+  papeles: { poder-general: { poderdante: ["persona:cc-51234567", "persona:cc-16555444"] } }
+  datos:
+    persona:cc-51234567: { estado_civil: casado, domicilio: CALI }
+    persona:cc-16555444: { estado_civil: casado, domicilio: CALI }
+    persona:cc-79111222: { nombre: DARÍO PEÑA EJEMPLO }
+    persona:cc-43999888: { nombre: INÉS YEPES EJEMPLO }
+    negocio: { apoderados: "persona:cc-43999888 | persona:cc-79111222", apoderados_actuan: Siempre en conjunto, facultad_disponer: "false", facultad_garantias: "false", facultad_prestamos: "false", facultad_bancos: "true", facultad_autoridades: "true", facultad_judicial: "true", facultad_transigir: "false", facultad_herencias: "false", poder_sustituir: "true", poder_hasta: "2028-12-31", otras_facultades: "Retirar la correspondencia y los paquetes dirigidos a cualquiera de los poderdantes." }
+    "persona:cc-43999888 | persona:cc-79111222": { numero: cc-43999888 } # escribir() toma la lista como una sola entidad
+da-el-poder-una-sociedad:
+  actos: [poder-general]
+  documentos:
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900123456, nombre: PROMOTORA HENAO FICTICIA S.A.S., naturaleza: sociedad por acciones simplificada, domicilio: CALI, representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+  papeles: { poder-general: { poderdante: ["persona:nit-900123456"] } }
+  datos:
+    persona:cc-79111222: { nombre: DARÍO PEÑA EJEMPLO }
+    negocio: { apoderados: "persona:cc-79111222", facultad_disponer: "false", facultad_garantias: "false", facultad_prestamos: "false", facultad_bancos: "false", facultad_autoridades: "true", facultad_judicial: "true", facultad_transigir: "true", poder_sustituir: "true" }
+faltan-datos:
+  actos: [poder-general]
+  papeles: { poder-general: { poderdante: ["persona:cc-51234567"] } }
+  datos:
+    persona:cc-51234567: { nombre: ALBA RINCÓN MUESTRA }
+    negocio: { facultad_disponer: "true" }
+apoderado-de-si-mismo-y-fecha-pasada:
+  actos: [poder-general]
+  documentos:
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+  papeles: { poder-general: { poderdante: ["persona:cc-51234567"] } }
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    negocio: { apoderados: "persona:cc-51234567", facultad_disponer: "false", facultad_garantias: "false", facultad_prestamos: "false", facultad_bancos: "true", facultad_autoridades: "true", facultad_judicial: "false", facultad_transigir: "false", facultad_herencias: "false", poder_sustituir: "false", poder_hasta: "2026-01-31" }
+actua-por-otro-poder:
+  actos: [poder-general]
+  documentos:
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+    - tipo: poder
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, apoderado: p2, representante: null, poder: Poder especial autenticado en la Notaría 2 de CALI el 3 de noviembre de 2026 }
+        persona p2: { numero: cc-79111222, nombre: DARÍO PEÑA EJEMPLO }
+  papeles: { poder-general: { poderdante: ["persona:cc-51234567"] } }
+  datos: *todas

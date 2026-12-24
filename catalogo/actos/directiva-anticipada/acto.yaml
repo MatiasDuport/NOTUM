@@ -1,0 +1,37 @@
+nombre: Directiva anticipada
+familia: Poderes
+sinonimos: [voluntad anticipada, decisiones de salud, discapacidad]
+orden: 54
+requisitos:
+  - { id: titular-persona-juridica, mensaje: "La parte titular debe ser una persona natural", cada: titular, si: "persona.tipo == 'juridica'", efecto: bloquea, fuente: "Ley 1996 de 2019, art. 21 (2026-12-23)" }
+  - { id: titular-por-apoderado, mensaje: "Hay un poder según el cual la parte titular actúa por medio de otra persona, y el notario debe entrevistarla y comprobar su voluntad. Si ese documento no hace falta, quítalo", cada: titular, si: "persona.documentos contains 'poder' or persona.conocido.apoderado", efecto: bloquea, fuente: "Ley 1996 de 2019, art. 16; Decreto 1069 de 2015, art. 2.2.4.5.2.4, num. 3 (2026-12-23)" }
+  - { id: varios-titulares, mensaje: "Esta minuta es de una sola parte titular. Haz otra escritura para cada persona", si: papeles.titular.size > 1, efecto: bloquea, fuente: "Ley 1996 de 2019, art. 16; Decreto 1069 de 2015, art. 2.2.4.5.2.4, num. 3 (2026-12-23)" }
+  - { id: titular-es-apoyo, mensaje: La parte titular también figura como persona de apoyo. Corrige quién presta el apoyo, cada: titular, si: papeles.apoyo contains persona, efecto: bloquea, fuente: "Ley 1996 de 2019, art. 15 (2026-12-23)" }
+  - { id: entrevista-sin-confirmar, mensaje: La entrevista previa no confirmó la voluntad de la parte titular. Sin eso no se puede otorgar la escritura, si: "negocio.entrevista_resultado == 'No la confirmó o hay dudas'", efecto: bloquea, fuente: "Ley 1996 de 2019, art. 16; Decreto 1069 de 2015, art. 2.2.4.5.2.4, num. 3 (2026-12-23)" }
+  - { id: entrevista-futura, mensaje: La fecha de la entrevista previa es posterior a hoy. Corrígela, si: negocio.entrevista_fecha > hoy, efecto: bloquea, fuente: "Ley 1996 de 2019, art. 16 (2026-12-23)" }
+  - { id: titular-no-puede-firmar, mensaje: "La parte titular no puede firmar, y esta minuta aún no cubre la firma a ruego ni otro mecanismo", si: negocio.titular_puede_firmar == false, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 39; Decreto 1069 de 2015, art. 2.2.4.5.2.4, num. 5 (2026-12-23)" }
+  - { id: apoyo-ya-vigente, mensaje: Ya hay otro acuerdo de apoyo o directiva anticipada vigente. Revisa si debe modificarse o terminarse y si se contradice con este documento, si: negocio.apoyo_vigente, efecto: advierte, fuente: "Ley 1996 de 2019, arts. 20 y 31; Decreto 1069 de 2015, art. 2.2.4.5.2.4, num. 1 (2026-12-23)" }
+  - { id: directiva-varios-apoyos, mensaje: "Esta minuta aún no cubre una directiva con más de una persona de apoyo", si: "negocio.directiva_apoyos == 'Más de una'", efecto: bloquea, fuente: "Ley 1996 de 2019, art. 23, num. 6 (2026-12-23)" }
+  - { id: directiva-de-salud, mensaje: "La directiva incluye decisiones de salud. Si también debe servir como documento de voluntad anticipada, revisa que cumpla los requisitos propios de ese documento", si: negocio.directiva_salud, efecto: advierte, fuente: "Resolución 2665 de 2018 del Ministerio de Salud y Protección Social, art. 4 (2026-12-23)" }
+papeles:
+  titular: { etiqueta: Parte titular, tipo: persona, origen: [identidad] }
+  # shortcut: solo una persona de apoyo, porque un papel con condición sale de un campo de un solo valor; ampliar cuando el motor admita varios.
+  apoyo: { etiqueta: Parte de apoyo, tipo: persona, origen: [titular.apoyo], si: ["negocio.directiva_apoyos == 'Una'"] }
+clausulas:
+  - apoyo-entrevista
+  - apoyo-ajustes
+  - apoyo-actos
+  - directiva-decisiones
+  - directiva-voluntad
+  - { usar: apoyo-designacion, si: "negocio.directiva_apoyos == 'Una'" }
+  - { usar: directiva-colaboracion, si: ["negocio.directiva_apoyos == 'Una'", negocio.apoyo_colaboro] }
+  - { usar: apoyo-funciones, si: "negocio.directiva_apoyos == 'Una'" }
+  - { usar: apoyo-representacion, si: "negocio.directiva_apoyos == 'Una'" }
+  - { usar: apoyo-obligaciones, si: "negocio.directiva_apoyos == 'Una'" }
+  - { usar: apoyo-inhabilidades, si: "negocio.directiva_apoyos == 'Una'" }
+  - { usar: apoyo-vigencia, si: "negocio.directiva_apoyos == 'Una'" }
+  - { usar: apoyo-comunicacion, si: "negocio.directiva_apoyos == 'Una'" }
+  - directiva-obligatoriedad
+  - { usar: directiva-historia-clinica, si: [negocio.directiva_salud, negocio.historia_clinica] }
+  - directiva-modificacion
+  - apoyo-publicidad

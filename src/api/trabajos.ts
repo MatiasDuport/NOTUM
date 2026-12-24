@@ -7,6 +7,7 @@ import type { Catalogo } from "#sdk/catalogo.ts";
 import type { ClienteIA, crearClienteIA } from "#sdk/claude.ts";
 import { extractDocuments, LecturaImposible } from "#sdk/extractDocuments.ts";
 import { type Abierto, ArchivoRechazado, abrirArchivo } from "#sdk/paginas.ts";
+import { redactar } from "#sdk/redactar.ts";
 import { porReleer, releer } from "#sdk/releer.ts";
 import { reviewCase } from "#sdk/reviewCase.ts";
 import { Turnos } from "#sdk/turnos.ts";
@@ -37,6 +38,9 @@ const CLAVE_MALA = "La clave de lectura con IA no funciona. Escribe a soporte de
 const SUSPENDIDA = "El acceso de esta notaría está suspendido. Escribe a soporte de NOTUM.";
 const CAIDA = "La lectura con IA no responde ahora. Reinténtalo en unos minutos o escribe los datos.";
 const MANO = "No se pudo leer. Súbelo de nuevo, en partes, o escribe sus datos.";
+
+const SIN_REDACTAR =
+  "La IA no logró redactarlo sin agregar datos. Escribe la nota con más detalle o redacta el texto.";
 
 /** Llamadas a Claude a la vez por solicitud. */
 const A_LA_VEZ = 8;
@@ -132,6 +136,18 @@ export function crearTrabajos(op: {
     if (estado === 401 || estado === 403) return CLAVE_MALA;
     if (estado === 400 || estado === 413) return MANO;
     return t.retryCount >= t.retryLimit ? CAIDA : null;
+  }
+  /** Redacta en el momento: hay alguien esperando, así que nada se reintenta en segundo plano. */
+  async function redactarYa(d: Datos, que: Parameters<typeof redactar>[0]): Promise<string> {
+    const texto = await clienteDe(d)
+      .then((ia) => redactar(que, ia))
+      .catch((e) => {
+        const aviso = definitivo(e, { data: d, retryCount: 1, retryLimit: 1 });
+        if (!(e instanceof IADetenida)) avisar(e, "redactar");
+        throw new ErrorApi(503, "ia", aviso ?? CAIDA);
+      });
+    if (!texto) throw new ErrorApi(422, "redaccion", SIN_REDACTAR);
+    return texto;
   }
   /** pg-boss guarda el error: que no lleve nada del expediente. */
   const reintentar = (e: unknown, donde: string): never => {
@@ -293,6 +309,7 @@ export function crearTrabajos(op: {
 
   return {
     encolar,
+    redactar: redactarYa,
     leer,
     repasar,
     async iniciar(): Promise<void> {

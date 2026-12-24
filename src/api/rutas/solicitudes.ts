@@ -13,12 +13,15 @@ import {
   nitidez,
   type Recuadro,
 } from "#sdk/paginas.ts";
+import { puedeFaltar } from "#sdk/responder.ts";
 import { resumen, searchActs } from "#sdk/searchActs.ts";
 import {
   Buscar,
   type CatalogoVista,
   NuevaSolicitud,
   PedirCambio,
+  PedirRedaccion,
+  type Redaccion,
   type ResumenSolicitud,
   type SolicitudVista,
 } from "#shared/api.ts";
@@ -326,6 +329,23 @@ export function rutasSolicitudes(app: FastifyInstance, servicios: Servicios): vo
     }
   });
 
+  // --- Redacción ---
+
+  app.post("/api/solicitudes/:id/redactar", trabajador, async (req): Promise<Redaccion> => {
+    const id = parametro(req, "id");
+    const { campo, nota } = PedirRedaccion.parse(req.body);
+    const def = base.campos[campo];
+    if (!def?.redacta) throw new ErrorApi(400, "campo", "Ese dato no se redacta con IA.");
+    await mia(req, (tx) => abrir(tx, id, base), "leer");
+    const { notaria } = quien(req);
+    return {
+      texto: await trabajos.redactar(
+        { notaria, solicitud: id },
+        { nombre: def.nombre, guia: def.redacta, nota },
+      ),
+    };
+  });
+
   // --- Descarga ---
 
   for (const formato of ["docx", "pdf"] as const)
@@ -393,8 +413,9 @@ export function vistaCatalogo(catalogo: Catalogo): Omit<CatalogoVista, "frecuent
           nombre: c.nombre,
           tipo: c.tipo,
           multiple: c.multiple,
-          puedeFaltar: c.multiple || c.si_falta === null,
+          puedeFaltar: puedeFaltar(catalogo, id),
           ...(c.opciones ? { opciones: c.opciones } : {}),
+          ...(c.redacta ? { seRedacta: true } : {}),
         },
       ]),
     ),

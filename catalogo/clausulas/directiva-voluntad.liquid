@@ -1,0 +1,5 @@
+---
+titulo: VOLUNTAD POSTERIOR
+fuente: "Ley 1996 de 2019, arts. 27 y 28 (2026-12-23)"
+---
+{% case negocio.voluntad_perenne %}{% when true %}LA PARTE TITULAR incluye una cláusula de voluntad perenne: deja sin valor, de manera anticipada, las declaraciones que haga después de esta escritura y que contradigan las decisiones contenidas en ella, mientras no modifique, sustituya o revoque la cláusula por el trámite legal.{% if negocio.directiva_salud %} En las decisiones de salud, la cláusula puede obviarse.{% endif %}{% when false %}Esta directiva no contiene cláusula de voluntad perenne: la voluntad y las preferencias que LA PARTE TITULAR exprese después prevalecen sobre ella.{% else %}{{ negocio.voluntad_perenne }}{% endcase %}

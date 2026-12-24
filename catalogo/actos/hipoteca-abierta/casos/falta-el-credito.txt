@@ -1,8 +1,8 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: parte acreedora (hipoteca abierta sin límite de cuantía).
 - bloquea: Falta: valor del crédito.
 - bloquea: Falta: estado civil (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: domicilio (BERNARDO IVÁN CIFUENTES QUINTERO).
-- bloquea: Falta decir quién o qué es: parte acreedora (hipoteca abierta sin límite de cuantía).
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
 MINUTA
@@ -47,7 +47,7 @@ SÉPTIMA. **VALOR DEL CRÉDITO:** Para liquidar el impuesto de registro se deja 
 
 OCTAVA. **EXTENSIÓN:** La hipoteca se extiende a los aumentos y mejoras que reciba el inmueble.
 
-NOVENA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE HIPOTECANTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de BERNARDO IVÁN CIFUENTES QUINTERO es [PENDIENTE: Estado civil], que el inmueble con matrícula 300-3174379 no está afectado a vivienda familiar.
+NOVENA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE HIPOTECANTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de BERNARDO IVÁN CIFUENTES QUINTERO es [PENDIENTE: Estado civil], y que el inmueble con matrícula 300-3174379 no está afectado a vivienda familiar.
 
 DÉCIMA. **ACEPTACIÓN:** LA PARTE ACREEDORA acepta la hipoteca que se constituye a su favor.
 

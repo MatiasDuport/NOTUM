@@ -1,0 +1,5 @@
+---
+titulo: AFECTACIÓN A VIVIENDA FAMILIAR
+fuente: "Ley 258 de 1996, art. 6; Instrucción SNR 01-46 de 2001, num. II (2026-12-23)"
+---
+LA PARTE PODERDANTE declara bajo la gravedad de juramento que {% for persona in papeles.poderdante %}{% if persona.tipo == 'natural' %}el estado civil de {{ persona.nombre | mayusculas }} es {{ persona.estado_civil | estado_civil }}, {% endif %}{% endfor %}y que {% for inmueble in negocio.inmuebles_poder %}{% unless forloop.first %} y {% endunless %}el inmueble con matrícula {{ inmueble.matricula }} {% case inmueble.afectacion_vivienda %}{% when true %}está{% when false %}no está{% else %}{{ inmueble.afectacion_vivienda }}{% endcase %} afectado a vivienda familiar{% endfor %}. Faculta a LA PARTE APODERADA para transmitir esta declaración al firmar la escritura pública.

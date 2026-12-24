@@ -231,7 +231,7 @@ export class Contexto {
     if (def?.si) quienes = this.#condicionado(acto, def);
     else if (!fijado)
       for (const o of def?.origen ?? []) {
-        const r = this.origen(acto, o, true);
+        const r = this.origen(acto, o, true, def?.tipo);
         if (!r) continue;
         quienes = r;
         break;
@@ -256,16 +256,17 @@ export class Contexto {
     return this.#caso.actos.find((a) => a.id === acto)?.papeles?.[papel];
   }
 
-  /** null = ese origen no aplica. `usar`: lo que falte para resolverlo se pregunta. */
-  origen(acto: string, ruta: string, usar: boolean): string[] | null {
+  /** null = ese origen no aplica. `usar`: lo que falte para resolverlo se pregunta. `tipo`: el del papel. */
+  origen(acto: string, ruta: string, usar: boolean, tipo = "inmueble"): string[] | null {
     const [primero = "", ...resto] = ruta.split(".");
     if (primero === "negocio") return this.#seguir(["negocio"], resto, usar);
     if (this.catalogo.documentos[primero]) {
       const ids = new Set(this.deTipo([primero]));
-      const inmuebles = [...this.#documentos].filter(
-        ([e, docs]) => e.startsWith("inmueble:") && !docs.isDisjointFrom(ids),
+      const suyas = [...this.#documentos].flatMap(([e, docs]) =>
+        claseDeEntidad(e) === tipo && !docs.isDisjointFrom(ids) ? [e] : [],
       );
-      return inmuebles.length ? inmuebles.map(([e]) => e).sort() : null;
+      // Entre varias cédulas, el documento no dice quién es quién: se pregunta.
+      return suyas.length === 1 || (suyas.length && tipo === "inmueble") ? suyas.sort() : null;
     }
     if (primero in (this.catalogo.actos[acto]?.papeles ?? {})) {
       const base = this.papel(acto, primero);

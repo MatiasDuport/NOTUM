@@ -38,7 +38,7 @@ export function EditorDato({
 }) {
   const def = catalogo.campos[campo];
   const id = useId();
-  const { ocupado, error, correr } = useAccion();
+  const { ocupado, error, setError, correr } = useAccion();
   const [marcados, setMarcados] = useState(actuales);
   const [texto, setTexto] = useState(def && !def.multiple && !esEntidad(def.tipo) ? (actuales[0] ?? "") : "");
   if (!def) return null;
@@ -61,6 +61,7 @@ export function EditorDato({
   const enviar = (e: FormEvent) => {
     e.preventDefault();
     const otro = texto.trim();
+    if (def.multiple && !marcados.length && !otro && !def.puedeFaltar) return setError("Di al menos uno.");
     void responder(def.multiple ? [...marcados, ...(otro ? [otro] : [])] : otro ? [otro] : []);
   };
   const largo =
@@ -119,6 +120,12 @@ export function EditorDato({
             <label htmlFor={id} className="mb-1 block text-sm text-suave">
               {ofrecidas.length ? "Otro" : def.nombre}
             </label>
+            {def.seRedacta && (
+              <p className="mb-2 text-sm text-suave">
+                Escribe el texto final, o una nota con todos los datos y pulsa "Redactar con IA". Revisa lo
+                que devuelva antes de guardar.
+              </p>
+            )}
             {largo ? (
               <textarea
                 {...comun}
@@ -147,6 +154,15 @@ export function EditorDato({
           >
             Guardar
           </Boton>
+          {def.seRedacta && (
+            <Boton
+              ocupado={ocupado}
+              disabled={!texto.trim()}
+              onClick={() => correr(async () => setTexto(await solicitud.redactar(campo, texto)))}
+            >
+              Redactar con IA
+            </Boton>
+          )}
           {def.puedeFaltar && (
             <Boton variante="suave" ocupado={ocupado} onClick={() => responder([])}>
               No hay

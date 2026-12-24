@@ -14,6 +14,8 @@ const Campo = z.strictObject({
   si_falta: z.string().nullable().optional(),
   pide: z.string().optional(),
   opciones: z.array(z.string()).optional(),
+  /** Qué se espera de un campo `literal` que Claude puede redactar a partir de una nota. */
+  redacta: z.string().optional(),
 });
 
 const ancla = z.string().transform((fuente, ctx) => {
@@ -222,6 +224,8 @@ export function cargarCatalogo(carpeta = CARPETA): Catalogo {
     const leidos = new Set(Object.values(documentos).flatMap((d) => d.campos));
     for (const [id, c] of Object.entries(campos))
       if (leidos.has(id) || c.identifica) exige(c.pide, `campos.yaml: ${id} se lee y no dice qué se pide`);
+    for (const [id, c] of Object.entries(campos))
+      exige(!c.redacta || c.tipo === "literal", `campos.yaml: ${id} se redacta y no es literal`);
     for (const [id, f] of Object.entries(fiabilidad)) {
       for (const d of f.automatica)
         exige(

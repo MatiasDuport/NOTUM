@@ -1,0 +1,5 @@
+---
+titulo: ENTREVISTA PREVIA
+fuente: "Ley 1996 de 2019, arts. 16 y 22; Decreto 1069 de 2015, arts. 2.2.4.5.2.2 y 2.2.4.5.2.4 (Decreto 1429 de 2020) (2026-12-23)"
+---
+El {{ negocio.entrevista_fecha | fecha }}, en {{ negocio.entrevista_lugar }}, antes de este otorgamiento, el notario se entrevistó por separado con LA PARTE TITULAR y le explicó el trámite y sus consecuencias. {% if negocio.entrevista_resultado == 'Confirmó su voluntad' %}LA PARTE TITULAR confirmó de manera inequívoca su voluntad de {% if actos contains 'acuerdo-apoyo' %}celebrar este acuerdo de apoyo{% else %}otorgar esta directiva anticipada{% endif %}, y el notario verificó que su contenido se ajusta a la voluntad y las preferencias de ella y a la ley.{% else %}Resultado: {{ negocio.entrevista_resultado }}.{% endif %}

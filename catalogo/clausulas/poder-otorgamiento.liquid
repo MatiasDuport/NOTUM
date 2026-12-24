@@ -1,0 +1,5 @@
+---
+titulo: OTORGAMIENTO DEL PODER
+fuente: "Código Civil, arts. 2142, 2149 y 2156; Código General del Proceso, art. 74; Decreto 19 de 2012, art. 89 (2026-12-23)"
+---
+LA PARTE PODERDANTE confiere poder {% if actos contains 'poder-general' %}general{% else %}especial{% endif %} a {% for persona in negocio.apoderados %}{% unless forloop.first %}{% if forloop.last %}, y a {% else %}, a {% endif %}{% endunless %}**{{ persona.nombre | mayusculas }}**, quien se identifica con {{ persona.numero | documento }}{% endfor %}, en adelante LA PARTE APODERADA, para que la represente {% if actos contains 'poder-general' %}en la administración de todos sus bienes y en los demás negocios que aquí se expresan{% else %}en este asunto: {{ negocio.poder_asunto }}{% endif %}.

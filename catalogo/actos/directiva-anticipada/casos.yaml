@@ -1,0 +1,29 @@
+simple: # sin persona de apoyo
+  actos: [directiva-anticipada]
+  documentos: &alba
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+  papeles: &papeles { directiva-anticipada: { titular: ["persona:cc-51234567"] } }
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    negocio: { entrevista_fecha: "2026-12-18", entrevista_lugar: la sede de la notaría, entrevista_resultado: Confirmó su voluntad, ajustes_requeridos: "false", titular_puede_firmar: "true", apoyo_vigente: "false", actos_apoyo: Los contratos sobre la vivienda de LA PARTE TITULAR., decisiones_anticipadas: "1. Seguir viviendo en su casa.\n2. No arrendar la casa ni entregarla en comodato.", voluntad_perenne: "false", directiva_salud: "false", directiva_apoyos: Ninguna }
+salud-con-apoyo-y-voluntad-perenne:
+  actos: [directiva-anticipada]
+  documentos:
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-79111222, nombre: DARÍO PEÑA EJEMPLO } }
+  papeles: *papeles
+  datos:
+    persona:cc-51234567: { estado_civil: viudo, domicilio: CALI, apoyo: "persona:cc-79111222" }
+    persona:cc-79111222: { estado_civil: soltero, domicilio: CALI }
+    negocio: { entrevista_fecha: "2026-12-18", entrevista_lugar: el domicilio de LA PARTE TITULAR, entrevista_resultado: Confirmó su voluntad, ajustes_requeridos: "true", ajustes_razonables: lectura pausada y texto en letra grande, titular_puede_firmar: "true", apoyo_vigente: "false", actos_apoyo: El consentimiento para tratamientos médicos., decisiones_anticipadas: "1. Recibir los tratamientos en la ciudad de Cali.\n2. Que se le explique cada procedimiento con palabras sencillas.", voluntad_perenne: "true", directiva_salud: "true", historia_clinica: "true", directiva_apoyos: Una, apoyo_colaboro: "true", funciones_apoyo: Acompañar a LA PARTE TITULAR a las citas médicas y dar a conocer esta directiva., apoyo_representa: "false", apoyo_duracion: cinco (5) años, apoyo_medio: carta entregada en el domicilio de LA PARTE TITULAR }
+faltan-datos: { actos: [directiva-anticipada], papeles: *papeles, datos: { persona:cc-51234567: { nombre: ALBA RINCÓN MUESTRA }, negocio: { directiva_apoyos: Una } } }
+varios-apoyos-y-voluntad-sin-confirmar:
+  actos: [directiva-anticipada]
+  documentos: *alba
+  papeles: *papeles
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    negocio: { entrevista_fecha: "2026-12-18", entrevista_lugar: la sede de la notaría, entrevista_resultado: No la confirmó o hay dudas, ajustes_requeridos: "false", titular_puede_firmar: "true", apoyo_vigente: "false", actos_apoyo: Los contratos sobre la vivienda de LA PARTE TITULAR., decisiones_anticipadas: Seguir viviendo en su casa., voluntad_perenne: "false", directiva_salud: "false", directiva_apoyos: Más de una }

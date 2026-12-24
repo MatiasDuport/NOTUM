@@ -1,5 +1,5 @@
 # Diccionario de datos. Un campo nuevo se agrega aquí; el código no cambia.
-#   tipo: texto, nombre, direccion, documento, matricula, dinero, fecha, entero, codigo, booleano; literal (se pega a mano y se imprime igual, con sus párrafos); o persona, inmueble, titulo (apuntan a otra entidad)
+#   tipo: texto, nombre, direccion, documento, matricula, dinero, fecha, entero, codigo, booleano; literal (se pega a mano y se imprime igual, con sus párrafos; con `redacta`, la IA puede escribirlo a partir de una nota); o persona, inmueble, titulo (apuntan a otra entidad)
 #   multiple: varios valores · identifica: sirve para reconocer a la entidad y se admite en cualquier documento
 #   nombre: cómo lo ve el trabajador · opciones: respuestas posibles cuando se pregunta
 #   pide: lo que se le pregunta a Claude; obligatorio en los campos que se leen
@@ -78,6 +78,47 @@ negocio.interes_social: { nombre: Es vivienda de interés social, tipo: booleano
 negocio.razon_cancelacion: { nombre: Razón para cancelar el patrimonio de familia, tipo: texto } # Decreto 19 de 2012, art. 88, lit. c
 negocio.autorizacion_judicial: { nombre: "Decisión del juez de familia que nombra curador y autoriza cancelar (juzgado, número y fecha)", tipo: texto } # solo con hijos menores: Consejo de Estado, concepto 2151 de 2013
 negocio.clausulas_banco: { nombre: Cláusulas que exige el banco, tipo: literal, si_falta: null } # se insertan tal cual
+
+# Poderes y apoyos: también los escribe una persona
+negocio.apoderados: { nombre: Apoderado o apoderados, tipo: persona, multiple: true } # se nombran y no comparecen: la aceptación puede ser tácita (Código Civil, art. 2150)
+negocio.apoderados_actuan: { nombre: Cómo actúan los apoderados, tipo: texto, opciones: [Cada uno por separado, Siempre en conjunto] } # solo si son varios (Código Civil, arts. 2153 y 2198)
+negocio.poder_sustituir: { nombre: El apoderado puede sustituir o delegar el poder, tipo: booleano } # Código Civil, art. 2161
+negocio.poder_hasta: { nombre: Fecha en que termina el poder, tipo: fecha, si_falta: null } # sin ella, rige hasta que se revoque (Código Civil, art. 2189)
+negocio.facultad_disponer: { nombre: "El apoderado puede comprar, vender, permutar y dar en pago bienes, incluidos inmuebles", tipo: booleano } # lo que no es administrar necesita facultad expresa (Código Civil, art. 2158)
+negocio.facultad_garantias: { nombre: El apoderado puede hipotecar o dar en garantía los bienes, tipo: booleano } # vender no comprende hipotecar (Código Civil, art. 2169)
+negocio.facultad_prestamos: { nombre: El apoderado puede tomar préstamos y firmar títulos valores, tipo: booleano }
+negocio.facultad_bancos: { nombre: El apoderado puede manejar cuentas e inversiones, tipo: booleano } # colocar dinero a interés pide autorización expresa (Código Civil, art. 2172)
+negocio.facultad_autoridades: { nombre: "El apoderado puede hacer trámites ante autoridades, incluidos los de impuestos", tipo: booleano }
+negocio.facultad_judicial: { nombre: El apoderado puede representar en procesos judiciales, tipo: booleano } # Código General del Proceso, art. 74
+negocio.facultad_transigir: { nombre: "El apoderado puede transigir, conciliar, desistir, allanarse y recibir en procesos y reclamaciones", tipo: booleano } # Código General del Proceso, art. 77
+negocio.facultad_herencias: { nombre: El apoderado puede aceptar o repudiar herencias e intervenir en sucesiones, tipo: booleano } # solo si da el poder una persona natural
+negocio.otras_facultades: { nombre: Otras facultades o límites del poder, tipo: literal, redacta: "Otras facultades que LA PARTE PODERDANTE da a LA PARTE APODERADA, o los límites que le pone.", si_falta: null }
+negocio.poder_asunto: { nombre: Asunto del poder especial, tipo: texto } # determinado y claramente identificado (Código General del Proceso, art. 74)
+negocio.facultades: { nombre: Facultades del apoderado, tipo: literal, redacta: "Las facultades que LA PARTE PODERDANTE da a LA PARTE APODERADA para el asunto del poder." }
+negocio.poder_condiciones: { nombre: "Condiciones del negocio encargado, como precio mínimo o plazo", tipo: literal, redacta: "Las condiciones que LA PARTE APODERADA debe respetar en el negocio que se le encarga.", si_falta: null }
+negocio.poder_inmueble: { nombre: El poder se refiere a un inmueble, tipo: texto, opciones: ["No", "Sí, para venderlo, gravarlo o limitarlo", "Sí, para otro fin"] }
+negocio.inmuebles_poder: { nombre: Inmueble o inmuebles a que se refiere el poder, tipo: inmueble, multiple: true } # Decreto 19 de 2012, art. 89
+negocio.poder_revocado: { nombre: Clase del poder que se revoca, tipo: texto, opciones: [general, especial] }
+negocio.entrevista_fecha: { nombre: Fecha de la entrevista previa con el titular, tipo: fecha } # Decreto 1069 de 2015, art. 2.2.4.5.2.4
+negocio.entrevista_lugar: { nombre: Lugar de la entrevista previa con el titular, tipo: texto }
+negocio.entrevista_resultado: { nombre: Resultado de la entrevista previa con el titular, tipo: texto, opciones: [Confirmó su voluntad, No la confirmó o hay dudas] }
+negocio.ajustes_requeridos: { nombre: El titular requirió ajustes razonables, tipo: booleano } # Ley 1996 de 2019, arts. 16 y 24
+negocio.ajustes_razonables: { nombre: Ajustes razonables que se hicieron, tipo: texto }
+negocio.titular_puede_firmar: { nombre: El titular puede firmar, tipo: booleano } # si no, firma a ruego o con otro mecanismo
+negocio.apoyo_vigente: { nombre: El titular ya tiene un acuerdo de apoyo o una directiva anticipada vigente, tipo: booleano }
+negocio.actos_apoyo: { nombre: Actos jurídicos para los que se formaliza el acuerdo de apoyo o la directiva, tipo: literal } # Ley 1996 de 2019, arts. 15 y 21
+negocio.funciones_apoyo: { nombre: Funciones de la persona de apoyo y su alcance, tipo: literal, redacta: "Lo que hace LA PARTE DE APOYO para ayudar a LA PARTE TITULAR a decidir, y hasta dónde llega." }
+negocio.apoyo_representa: { nombre: La persona de apoyo puede representar al titular y firmar por él, tipo: booleano } # exige mandato expreso (Ley 1996 de 2019, art. 48)
+negocio.otras_obligaciones_apoyo: { nombre: Otras obligaciones acordadas con la persona de apoyo, tipo: literal, si_falta: null }
+negocio.apoyo_duracion: { nombre: Vigencia del apoyo, tipo: texto, opciones: [seis (6) meses, un (1) año, dos (2) años, tres (3) años, cuatro (4) años, cinco (5) años] } # máximo cinco años (Ley 1996 de 2019, art. 18)
+negocio.apoyo_medio: { nombre: Medio por el que la persona de apoyo avisará al titular que cambia o termina el apoyo, tipo: texto }
+negocio.directiva_apoyos: { nombre: Personas de apoyo en la directiva, tipo: texto, opciones: [Ninguna, Una, Más de una] }
+persona.apoyo: { nombre: Persona de apoyo, tipo: persona } # en el titular de una directiva anticipada
+negocio.apoyo_colaboro: { nombre: La persona de apoyo ayudó a preparar la directiva, tipo: booleano } # Ley 1996 de 2019, art. 23, num. 3
+negocio.decisiones_anticipadas: { nombre: Decisiones anticipadas, tipo: literal } # Ley 1996 de 2019, art. 23, num. 4
+negocio.voluntad_perenne: { nombre: La directiva vale aunque después el titular diga lo contrario (voluntad perenne), tipo: booleano } # Ley 1996 de 2019, art. 28
+negocio.directiva_salud: { nombre: La directiva incluye decisiones de salud, tipo: booleano }
+negocio.historia_clinica: { nombre: El titular pide incorporar la directiva a su historia clínica, tipo: booleano } # Ley 1996 de 2019, art. 30
 
 # Comprobantes fiscales: Decreto 960 de 1970, art. 44
 inmueble.predial_numero: { nombre: Número del recibo predial, tipo: texto, pide: "número del recibo, factura o declaración del impuesto predial" }
