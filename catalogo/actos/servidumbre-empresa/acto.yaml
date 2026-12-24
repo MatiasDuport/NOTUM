@@ -1,0 +1,37 @@
+nombre: Constitución de servidumbre a favor de una empresa
+familia: Usufructo, fideicomiso civil y servidumbres
+sinonimos: [servidumbre de energía eléctrica, línea de transmisión, gasoducto, oleoducto, servicios públicos]
+# Sin código en el encabezado: depende de la clase. Lo dice la cláusula de registro.
+valor: negocio.valor_acto # Resolución SNR RES-2026-001726-6, art. 1, par. 7
+orden: 44
+admite: [cancelacion-afectacion, cancelacion-patrimonio]
+incluye: [disposicion]
+requisitos:
+  - { id: empresa-sin-dominante, mensaje: "Sin predio dominante, esta minuta solo cubre la servidumbre de energía eléctrica, gasoducto, oleoducto, acueducto o aguas negras. Las demás son a favor de otro predio: cambia el tipo de minuta", si: "negocio.clase_servidumbre == 'Tránsito' or negocio.clase_servidumbre == 'Luz' or negocio.clase_servidumbre == 'Aire'", efecto: bloquea, fuente: "Código Civil, art. 879; Ley 142 de 1994, art. 57; Ley 1274 de 2009, art. 1 (2026-12-24)" }
+  - { id: beneficiaria-natural, mensaje: "Quien recibe la servidumbre es una persona natural, y aquí va la empresa que presta el servicio o transporta los hidrocarburos", cada: beneficiario, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: "Ley 142 de 1994, art. 57; Ley 1274 de 2009, art. 1 (2026-12-24)" }
+  - { id: beneficiaria-autorizada, mensaje: Verifica que la empresa preste ese servicio público o transporte hidrocarburos, cada: beneficiario, si: "persona.tipo == 'juridica'", efecto: advierte, fuente: "Ley 142 de 1994, art. 57; Ley 1274 de 2009, arts. 1 y 2 (2026-12-24)" }
+  - { id: servidumbre-indemnizacion, mensaje: "Quien es dueño del predio tiene derecho a que se le indemnicen las incomodidades y los perjuicios. Verifica que las partes lo tuvieron en cuenta al fijar el valor", si: negocio.contraprestacion, efecto: advierte, fuente: "Ley 142 de 1994, art. 57; Ley 1274 de 2009, art. 2 (2026-12-24)" }
+  - { id: servidumbre-con-usufructo, mensaje: "El predio sirviente tiene usufructo inscrito, y la servidumbre no puede perjudicarlo. Verifica si debe comparecer quien tiene el usufructo", cada: inmueble, si: inmueble.usufructo, efecto: advierte, fuente: "Código Civil, art. 855 (2026-12-23)" }
+  - { id: servidumbre-con-insinuacion, mensaje: "Lo que se da gratis y vale más de 50 salarios mínimos mensuales necesita insinuación ante notario, y esta minuta aún no la cubre", si: ["negocio.contraprestacion == 'No se paga nada'", negocio.supera_insinuacion], efecto: bloquea, fuente: "Código Civil, art. 1458; Decreto 1712 de 1989, art. 1 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Predio sirviente, tipo: inmueble, origen: [certificado-tradicion] }
+  transferente: { etiqueta: Parte que constituye la servidumbre, tipo: persona, origen: [inmueble.propietarios] }
+  beneficiario: { etiqueta: Parte beneficiaria, tipo: persona, origen: [negocio.otra_parte] }
+sugiere:
+  - { acto: cancelacion-afectacion, cada: inmueble, si: inmueble.afectacion_vivienda, efecto: bloquea, mensaje: "El inmueble está afectado a vivienda familiar, y otro derecho real sobre él exige la firma de los dos cónyuges o compañeros", fuente: "Ley 258 de 1996, art. 3 (2026-12-23)" }
+  - { acto: cancelacion-patrimonio, cada: inmueble, si: inmueble.patrimonio_familia, efecto: bloquea, mensaje: El inmueble tiene patrimonio de familia y esta minuta no cubre los consentimientos para disponer de él, fuente: "Ley 70 de 1931, art. 23 (2026-12-23)" }
+clausulas:
+  - servidumbre-empresa-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: dominio-tradicion, cada: inmueble }
+  - { usar: dominio-libertad, cada: inmueble }
+  - servidumbre-trazado
+  - servidumbre-empresa-ejercicio
+  - servidumbre-pago
+  - valor-acto
+  - { usar: sociedad-conyugal, cada: transferente, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - { usar: dominio-vivienda-familiar, cada: transferente, si: "persona.tipo == 'natural'" }
+  - servidumbre-empresa-registro
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - aceptacion

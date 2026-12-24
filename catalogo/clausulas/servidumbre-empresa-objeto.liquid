@@ -1,0 +1,5 @@
+---
+titulo: CONSTITUCIÓN DE LA SERVIDUMBRE
+fuente: "Código Civil, arts. 883 y 937; Ley 142 de 1994, art. 57; Ley 1274 de 2009, art. 1 (2026-12-24)"
+---
+LA PARTE QUE CONSTITUYE LA SERVIDUMBRE constituye, a favor de LA PARTE BENEFICIARIA, servidumbre de {% case negocio.clase_servidumbre %}{% when "Energía eléctrica" %}energía eléctrica{% when "Gasoducto" %}gasoducto, para la conducción de gas combustible{% when "Oleoducto" %}oleoducto, para el transporte de hidrocarburos{% when "Acueducto" %}acueducto, para la conducción de agua{% when "Aguas negras" %}aguas negras, para la conducción de aguas residuales{% else %}{{ negocio.clase_servidumbre }}{% endcase %}, sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}el inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}. La servidumbre no tiene predio dominante, y sigue gravando el predio sirviente aunque cambie de dueño.

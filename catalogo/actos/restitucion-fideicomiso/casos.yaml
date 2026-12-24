@@ -1,0 +1,47 @@
+simple:
+  actos: [restitucion-fideicomiso]
+  documentos:
+    - &fideicomiso
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: LOTE 2 VEREDA EL EJEMPLO, municipio: CALI, codigo_catastral: "760010001", linderos: "POR EL NORTE, EN 20 METROS, CON LA VÍA PÚBLICA; POR EL SUR, EN 20 METROS, CON EL LOTE 1", area: 400 M2, total_anotaciones: "2" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234568, nombre: BRUNO EJEMPLO FICTICIO }
+        persona p3: { numero: cc-2345678, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        titulo t2: { numero: "915", fecha: "2013-06-07", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: p1, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0313", nombre: CONSTITUCION DE FIDEICOMISO CIVIL, titulo: t2, valor: null, de: p1, a: p2, cancela: "" }
+    - &alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &bruno { tipo: identidad, entidades: { persona p1: { numero: cc-51234568, nombre: BRUNO EJEMPLO FICTICIO } } }
+    - &predial { tipo: predial, entidades: { inmueble i1: { matricula: 370-555111, predial_numero: "77001122", predial_titular: ALBA RINCÓN MUESTRA, predial_fecha: "2026-03-10", predial_vigencia: "2026", predial_avaluo: "180000000", predial_oficina: SECRETARÍA DE HACIENDA DE CALI } } }
+    - &redam { tipo: consulta-redam, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, redam_consulta: "2026-12-10" } } }
+  datos:
+    inmueble:370-555111: &inmueble { propietarios: "persona:cc-51234567", usufructo: "false", titulo_adquisicion: "titulo:812-2012-05-04" }
+    negocio: { beneficiarios: "persona:cc-51234568", titulo_derecho: "titulo:915-2013-06-07", fiduciario_vivo: "true", condicion: "que BRUNO EJEMPLO FICTICIO obtenga un título universitario antes del 1 de enero de 2030", condicion_incierta: "true", condicion_prueba: "El 4 de diciembre de 2026 BRUNO EJEMPLO FICTICIO recibió el título de ingeniero, según el acta de grado número 45 de la Universidad de Muestra, que se protocoliza." }
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-51234568: { estado_civil: soltero, domicilio: CALI }
+dos-casados:
+  actos: [restitucion-fideicomiso]
+  documentos:
+    - *fideicomiso
+    - *alba
+    - *bruno
+    - &dario { tipo: identidad, entidades: { persona p1: { numero: cc-2345679, nombre: DARÍO RINCÓN FICTICIO } } }
+    - *predial
+    - *redam
+  datos:
+    inmueble:370-555111: *inmueble
+    negocio: { beneficiarios: "persona:cc-51234568 | persona:cc-2345679", titulo_derecho: "titulo:915-2013-06-07", fiduciario_vivo: "true", condicion: "que BRUNO EJEMPLO FICTICIO obtenga un título universitario antes del 1 de enero de 2030", condicion_incierta: "true", condicion_prueba: "Consta en el acta de grado número 45 de la Universidad de Muestra, del 4 de diciembre de 2026, que se protocoliza.", vivienda_familiar: "No procede: se compra en común con otra persona", otro_inmueble_afectado: "false" }
+    persona:cc-51234567: { estado_civil: casado, domicilio: CALI, sociedad_conyugal: Es un bien propio y no hace parte de ella }
+    persona:cc-51234568: { estado_civil: casado, domicilio: CALI }
+    persona:cc-2345679: { estado_civil: casado, domicilio: CALI }
+murio-y-solo-era-plazo:
+  actos: [restitucion-fideicomiso]
+  documentos: [*fideicomiso, *bruno, *predial]
+  datos:
+    inmueble:370-555111: *inmueble
+    negocio: { beneficiarios: "persona:cc-51234568", titulo_derecho: "titulo:915-2013-06-07", fiduciario_vivo: "false", condicion: la muerte de ALBA RINCÓN MUESTRA, condicion_incierta: "false", condicion_prueba: El registro civil de defunción. }
+    persona:cc-51234568: { estado_civil: soltero, domicilio: CALI }
+faltan-datos: { actos: [restitucion-fideicomiso], documentos: [*fideicomiso] }

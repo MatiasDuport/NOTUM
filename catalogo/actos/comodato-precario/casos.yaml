@@ -1,0 +1,34 @@
+simple:
+  actos: [comodato-precario]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    negocio: { otra_parte: "persona:cc-42177389", uso_permitido: guardar los libros de una biblioteca }
+    persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-42177389: { estado_civil: divorciado, domicilio: BOGOTÁ D.C. }
+con-usufructo-inscrito:
+  actos: [comodato-precario]
+  expediente: 16
+  sin: [promesa-compraventa]
+  datos:
+    negocio: { otra_parte: "persona:cc-91304971", uso_permitido: vivir en él }
+    persona:cc-14838992: { estado_civil: casado, domicilio: MEDELLÍN }
+    persona:cc-91304971: { estado_civil: viudo, domicilio: BOGOTÁ D.C. }
+    "inmueble:300-1924592": { linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2" }
+de-varios-a-una-empresa:
+  actos: [comodato-precario]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos:
+    - &energia
+      tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900111222, nombre: ENERGÍA MUESTRA S.A. E.S.P., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-2345679, nombre: DARÍO RINCÓN FICTICIO }
+    - &dario { tipo: identidad, entidades: { persona p1: { numero: cc-2345679, nombre: DARÍO RINCÓN FICTICIO } } }
+  papeles: { comodato-precario: { transferente: ["persona:cc-28553605", "persona:cc-42177389"] } }
+  datos:
+    negocio: { otra_parte: "persona:nit-900111222", uso_permitido: guardar equipos de medición, otras_estipulaciones: LA PARTE COMODATARIA entrega un inventario al recibir el inmueble. }
+    persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-42177389: { estado_civil: divorciado, domicilio: BOGOTÁ D.C. }
+faltan-datos: { actos: [comodato-precario], expediente: 36, sin: [promesa-compraventa] }

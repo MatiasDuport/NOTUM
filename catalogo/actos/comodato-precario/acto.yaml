@@ -1,0 +1,21 @@
+nombre: Comodato a título precario
+familia: Leasing, comodato y fiducia
+sinonimos: [comodato precario, préstamo de uso sin plazo]
+codigo: "0504" # sin cuantía: Resolución SNR RES-2026-001726-6, art. 10, lit. a
+orden: 50
+requisitos:
+  - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 4, 8 y 16 (2026-12-23)" }
+  - { id: comodato-con-usufructo, mensaje: "El inmueble tiene usufructo inscrito, y su goce corresponde a quien tiene el usufructo. Verifica quién lo presta", cada: inmueble, si: inmueble.usufructo, efecto: advierte, fuente: "Código Civil, art. 823 (2026-12-23)" }
+  - { id: comodato-embargado, mensaje: El inmueble tiene un embargo inscrito. Verifica quién puede prestarlo, cada: inmueble, si: inmueble.embargo, efecto: advierte, fuente: "Decreto 960 de 1970, art. 33 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se presta, tipo: inmueble, origen: [certificado-tradicion] }
+  transferente: { etiqueta: Parte comodante, tipo: persona, origen: [inmueble.propietarios] }
+  comodatario: { etiqueta: Parte comodataria, tipo: persona, origen: [negocio.otra_parte] }
+clausulas:
+  - comodato-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - comodato-precario
+  - comodato-cuidado
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - aceptacion

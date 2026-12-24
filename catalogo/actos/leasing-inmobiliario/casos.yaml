@@ -1,0 +1,48 @@
+simple:
+  actos: [leasing-inmobiliario]
+  expediente: 10
+  sin: [promesa-compraventa, existencia-representacion]
+  documentos: &docs
+    - &banco
+      tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-950745037, nombre: BANCO MUESTRA NACIONAL S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-2345679, nombre: DARÍO RINCÓN FICTICIO }
+    - &dario { tipo: identidad, entidades: { persona p1: { numero: cc-2345679, nombre: DARÍO RINCÓN FICTICIO } } }
+  papeles: &papeles { leasing-inmobiliario: { transferente: ["persona:nit-950745037"] } }
+  datos:
+    negocio: { otra_parte: "persona:cc-1056422013", leasing_destino: Vivienda familiar, leasing_canones: "Ciento ochenta (180) cánones mensuales vencidos de $1.900.000, el día 5 de cada mes, por débito a la cuenta de LA PARTE LOCATARIA. La tasa es fija.", meses: "180", fecha_inicio: "2027-01-05", leasing_opcion: "el 1 % del valor comercial que tiene el inmueble a la fecha de esta escritura", valor_acto: "342000000", leasing_opcion_anticipada: "Con aviso escrito de 30 días y el pago de los cánones pendientes." }
+    persona:cc-1056422013: { estado_civil: soltero, domicilio: BOGOTÁ D.C. }
+otro-uso:
+  actos: [leasing-inmobiliario]
+  expediente: 10
+  sin: [promesa-compraventa, existencia-representacion]
+  documentos: *docs
+  papeles: *papeles
+  datos:
+    negocio: { otra_parte: "persona:cc-1056422013", leasing_destino: Otro uso, leasing_canones: "Ciento ochenta (180) cánones mensuales vencidos de $1.900.000, el día 5 de cada mes, por débito a la cuenta de LA PARTE LOCATARIA. La tasa es fija.", meses: "180", fecha_inicio: "2027-01-05", leasing_opcion: "el 1 % del valor comercial que tiene el inmueble a la fecha de esta escritura", valor_acto: "342000000" }
+    persona:cc-1056422013: { estado_civil: soltero, domicilio: BOGOTÁ D.C. }
+vivienda-no-familiar:
+  actos: [leasing-inmobiliario]
+  expediente: 10
+  sin: [promesa-compraventa, existencia-representacion]
+  documentos: *docs
+  papeles: *papeles
+  datos:
+    negocio: { otra_parte: "persona:cc-1056422013", leasing_destino: Vivienda no familiar, leasing_canones: "Ciento ochenta (180) cánones mensuales vencidos de $1.900.000, el día 5 de cada mes, por débito a la cuenta de LA PARTE LOCATARIA. La tasa es fija.", meses: "180", fecha_inicio: "2027-01-05", leasing_opcion: "el 1 % del valor comercial que tiene el inmueble a la fecha de esta escritura", valor_acto: "342000000" }
+    persona:cc-1056422013: { estado_civil: soltero, domicilio: BOGOTÁ D.C. }
+familiar-para-una-empresa:
+  actos: [leasing-inmobiliario]
+  expediente: 16
+  sin: [promesa-compraventa, consulta-redam]
+  documentos:
+    - &energia
+      tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900111222, nombre: ENERGÍA MUESTRA S.A. E.S.P., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-2345679, nombre: DARÍO RINCÓN FICTICIO }
+    - *dario
+  datos:
+    negocio: { otra_parte: "persona:nit-900111222", leasing_destino: Vivienda familiar, leasing_canones: "Ciento ochenta (180) cánones mensuales vencidos de $1.900.000, el día 5 de cada mes, por débito a la cuenta de LA PARTE LOCATARIA. La tasa es fija.", meses: "180", fecha_inicio: "2027-01-05", leasing_opcion: "el 1 % del valor comercial que tiene el inmueble a la fecha de esta escritura", valor_acto: "342000000" }
+    persona:cc-14838992: { estado_civil: casado, domicilio: MEDELLÍN }
+faltan-datos: { actos: [leasing-inmobiliario], expediente: 10, sin: [promesa-compraventa] }

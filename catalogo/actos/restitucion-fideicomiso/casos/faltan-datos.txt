@@ -1,0 +1,70 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: título que constituyó el fideicomiso (restitución de fideicomiso civil).
+- bloquea: Falta decir quién o qué es: parte fiduciaria (restitución de fideicomiso civil).
+- bloquea: Falta decir quién o qué es: parte fideicomisaria (restitución de fideicomiso civil).
+- bloquea: Falta: propietarios (370-555111).
+- bloquea: Falta: condición que hace pasar la propiedad al fideicomisario.
+- bloquea: Falta: cómo y cuándo se cumplió la condición, y qué documento lo prueba.
+- bloquea: Falta: título de adquisición (370-555111).
+- bloquea: Falta: usufructo vigente (370-555111).
+- bloquea: Falta: quien tiene la propiedad fiduciaria está vivo(a).
+- bloquea: Falta: la condición es un hecho futuro que puede ocurrir o no (la sola muerte de una persona no lo es).
+- bloquea: Falta: documento de identidad.
+- advierte: El certificado trae otras cargas o limitaciones (370-555111).
+- bloquea: Falta: impuesto predial o Paz y salvo municipal (370-555111).
+- constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla.
+- advierte: La tabla de códigos registrales no trae uno para restituir el fideicomiso civil. Confirma con la oficina de registro con cuál lo inscribe.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111)
+
+**CÓDIGO CATASTRAL:** SETECIENTOS SESENTA MILLONES DIEZ MIL UNO (760010001)
+
+**UBICACIÓN DEL INMUEBLE:** LOTE DOS (2) VEREDA EL EJEMPLO, CALI
+
+**NATURALEZA JURÍDICA DEL ACTO:** RESTITUCIÓN DE FIDEICOMISO CIVIL. **VALOR:** [PENDIENTE: Avalúo catastral]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**RESTITUCIÓN DE FIDEICOMISO CIVIL**
+
+PRIMERA. **CONDICIÓN CUMPLIDA:** Según ese título, la propiedad pasa a quien se nombró como fideicomisario(a) al cumplirse esta condición: [PENDIENTE: Condición que hace pasar la propiedad al fideicomisario]. La condición se cumplió, y consta así:
+
+[PENDIENTE: Cómo y cuándo se cumplió la condición, y qué documento lo prueba].
+
+SEGUNDA. **RESTITUCIÓN:** LA PARTE FIDUCIARIA transfiere, a título de restitución del fideicomiso civil, a favor de LA PARTE FIDEICOMISARIA, que adquiere al mismo título, el derecho de dominio que tiene sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111). Con la restitución se extingue el fideicomiso.
+
+TERCERA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en LOTE DOS (2) VEREDA EL EJEMPLO, municipio de CALI, identificado con la matrícula inmobiliaria TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111) y con el código catastral SETECIENTOS SESENTA MILLONES DIEZ MIL UNO (760010001), con un área de CUATROCIENTOS METROS CUADRADOS (400 M2). Sus linderos son: POR EL NORTE, EN VEINTE (20) METROS, CON LA VÍA PÚBLICA; POR EL SUR, EN VEINTE (20) METROS, CON EL LOTE UNO (1).
+
+CUARTA. **TRADICIÓN:** [PENDIENTE: Propietarios] adquirió el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111) por el título número [PENDIENTE: Título de adquisición] del [PENDIENTE: Título de adquisición], de [PENDIENTE: Título de adquisición], inscrito en ese folio de matrícula inmobiliaria.
+
+QUINTA. **LIBERTAD Y GRAVÁMENES:** Quien transfiere el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111) declara que no tiene más gravámenes ni limitaciones del dominio que los siguientes: el usufructo inscrito; CONSTITUCION DE FIDEICOMISO CIVIL; fuera de ellos, está libre. Declara también que lo posee materialmente y que no lo ha enajenado antes.
+
+SEXTA. **ENTREGA:** El inmueble se entrega real y materialmente a quien lo recibe, con sus usos, costumbres y servidumbres, el día ________.
+
+SÉPTIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a quien transfiere sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y este declaró bajo la gravedad de juramento que el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111) no está afectado a vivienda familiar.
+
+OCTAVA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos inscribir la restitución y cancelar la inscripción del fideicomiso civil en el folio de matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111).
+
+NOVENA. **ACEPTACIÓN:** Las partes aceptan esta escritura y los derechos y obligaciones que contiene para cada una.
+
+**COMPROBANTES FISCALES:** Sobre el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111) se protocolizan estos comprobantes fiscales:
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

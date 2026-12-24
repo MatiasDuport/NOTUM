@@ -1,0 +1,6 @@
+---
+titulo: MUERTE DE QUIEN TENÍA LA PROPIEDAD FIDUCIARIA
+fuente: "Código Civil, arts. 794 y 810; Decreto 1260 de 1970, art. 105 (2026-12-24)"
+---
+{% assign fallecidos = '' | split: '' %}{% for inmueble in papeles.inmueble %}{% assign fallecidos = fallecidos | concat: inmueble.propietarios %}{% endfor %}{% assign fallecidos = fallecidos | uniq %}
+{% for persona in fallecidos %}**{{ persona.nombre | mayusculas }}**, quien se identificaba con {{ persona.numero | documento }}, falleció el {{ persona.defuncion_fecha | fecha }}, según su registro civil de defunción ({{ persona.defuncion_registro }}), que se protocoliza con este instrumento. {% endfor %}

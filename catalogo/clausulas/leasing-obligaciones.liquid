@@ -1,0 +1,6 @@
+---
+titulo: CONSERVACIÓN Y SEGUROS
+fuente: "Decreto 2555 de 2010, arts. 2.2.1.1.2, lit. b, 2.28.1.2.1, lit. k, y 2.28.1.3.3; Código Civil, arts. 1996, 1997 y 2005 (2026-12-24)"
+---
+{% capture sin_mantenimiento %} LA PARTE ARRENDADORA no asume su mantenimiento.{% endcapture %}{% capture seguro %} El inmueble debe estar amparado por un seguro contra incendio y terremoto, que LA PARTE LOCATARIA puede tomar con la compañía de su elección.{% endcapture %}
+LA PARTE LOCATARIA usa lo que recibe según lo pactado, lo conserva con el cuidado que exige la ley y responde de los deterioros que provengan de su culpa.{% if actos contains 'leasing-inmobiliario' %}{% case negocio.leasing_destino %}{% when 'Otro uso' %}{{ sin_mantenimiento }}{% when 'Vivienda familiar' %}{{ seguro }} LA PARTE ARRENDADORA entrega el inmueble libre de gravámenes y a paz y salvo por impuestos, servicios públicos y administración.{% else %}{{ seguro }}{% endcase %}{% else %}{{ sin_mantenimiento }}{% endif %}

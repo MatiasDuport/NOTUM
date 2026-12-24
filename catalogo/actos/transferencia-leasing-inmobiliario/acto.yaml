@@ -1,0 +1,27 @@
+nombre: Transferencia por leasing inmobiliario
+familia: Leasing, comodato y fiducia
+sinonimos: [opción de compra, locatario, leasing financiero, leasing de local u oficina]
+codigo: "0194" # el de vivienda es 0168 o 0169
+valor: negocio.precio
+orden: 21
+incluye: [disposicion, enajenacion, dominio]
+requisitos:
+  - { id: leasing-de-persona-natural, mensaje: Solo una entidad autorizada puede transferir por leasing financiero y quien transfiere es una persona natural, cada: transferente, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: "Decreto 2555 de 2010, arts. 2.2.1.1.1 y 2.2.1.1.2 (2026-12-24)" }
+  - { id: leasing-entidad-autorizada, mensaje: Verifica que quien transfiere sea una entidad autorizada para hacer leasing financiero, cada: transferente, si: "persona.tipo == 'juridica'", efecto: advierte, fuente: "Decreto 2555 de 2010, arts. 2.2.1.1.1 y 2.2.1.1.2 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [certificado-tradicion] }
+  transferente: { etiqueta: Parte que transfiere, tipo: persona, origen: [inmueble.propietarios] }
+  adquirente: { etiqueta: Parte adquirente, tipo: persona, origen: [negocio.otra_parte] }
+  conyuge: { etiqueta: Parte que consiente, tipo: persona, origen: [adquirente.conyuge], si: ["persona.tipo == 'natural'", "persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho'", "negocio.vivienda_familiar == 'Los cónyuges o compañeros acuerdan no afectarlo'"] } # Ley 258 de 1996, art. 6
+clausulas:
+  - leasing-inmobiliario-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: dominio-tradicion, cada: inmueble }
+  - { usar: dominio-libertad, cada: inmueble }
+  - leasing-precio
+  - precio-real
+  - leasing-tenencia
+  - leasing-vivienda-familiar
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - aceptacion

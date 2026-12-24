@@ -1,0 +1,5 @@
+---
+titulo: REGISTRO
+fuente: "Ley 1579 de 2012, arts. 4 y 8; Resolución SNR 07448 de 2021, art. 6 (2026-12-24)"
+---
+Se solicita al Registrador de Instrumentos Públicos inscribir la servidumbre, código {% case negocio.clase_servidumbre %}{% when 'Energía eléctrica' %}0339{% when 'Gasoducto' %}0340{% when 'Oleoducto' %}0342{% when 'Acueducto' %}0335{% when 'Aguas negras' %}0337{% else %}{{ negocio.clase_servidumbre }}{% endcase %}, en {% if papeles.inmueble.size > 1 %}los folios{% else %}el folio{% endif %} de matrícula {{ papeles.inmueble | map: "matricula" | lista }}.
