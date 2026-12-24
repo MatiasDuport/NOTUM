@@ -1,6 +1,6 @@
 PENDIENTES
 - advierte: El certificado trae otras cargas o limitaciones (370-555111).
-- advierte: Otorgan solo los fideicomisarios, porque quien debía restituir murió. Ninguna ley lo dice de forma expresa; lo apoyan un concepto de la Superintendencia de Notariado y un auto del Tribunal de Bogotá. Solo sirve si la condición incluía esa muerte: decide el notario.
+- advierte: Otorgan solo los fideicomisarios, porque quien debía restituir murió. Ninguna ley lo dice de forma expresa. Un concepto de la Superintendencia de Notariado los llama a ellos, y no a los herederos; un auto del Tribunal de Bogotá cita doctrina en ese sentido, pero mantuvo el inmueble embargado en la sucesión. Solo sirve si la condición incluía esa muerte: decide el notario.
 - advierte: Verifica en el título que reciben todos los fideicomisarios y que viven. El derecho de quien murió antes no pasa a sus herederos, sino al sustituto si lo hay.
 - advierte: La condición que tardó más de treinta años en cumplirse se tiene por fallida, salvo que sea la muerte de quien tiene la propiedad fiduciaria. Verifícala.
 - advierte: Si el fideicomiso fue gratuito y el inmueble valía más de 50 salarios mínimos mensuales, verifica si se insinuó. La ley lo pide en las donaciones fideicomisarias.

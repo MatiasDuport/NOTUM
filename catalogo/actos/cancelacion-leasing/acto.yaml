@@ -6,6 +6,8 @@ orden: 13
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62 (2026-12-24)" }
   - { id: sin-contrato, mensaje: "El certificado no muestra un leasing vigente. Carga un certificado reciente o cambia el tipo de minuta", cada: inmueble, si: inmueble.otras_cargas.size == 0, efecto: bloquea, fuente: "Ley 1579 de 2012, art. 62 (2026-12-24)" }
+  - { id: otra-carga, mensaje: "El certificado muestra otras cargas, pero ninguna dice que sea un leasing. Verifica que lo que se cancela esté inscrito", cada: inmueble, si: [inmueble.otras_cargas.size > 0, "inmueble.otras_cargas | join: ' ' | no_dice: 'leasing'"], efecto: advierte, fuente: "Ley 1579 de 2012, art. 62 (2026-12-24)" }
+  - { id: leasing-devolucion, mensaje: "Si el leasing es de vivienda familiar, la entidad debe devolver a quien lo recibió el saldo que resulte al liquidar el contrato. Verifica que las partes lo tuvieron en cuenta", si: papeles.derecho.size > 0, efecto: advierte, fuente: "Decreto 2555 de 2010, art. 2.28.1.2.4 (2026-12-24)" }
 papeles:
   inmueble: { etiqueta: Inmueble que se libera, tipo: inmueble, origen: [certificado-tradicion] }
   derecho: { etiqueta: Título que contiene el contrato, tipo: titulo, origen: [negocio.titulo_derecho] }

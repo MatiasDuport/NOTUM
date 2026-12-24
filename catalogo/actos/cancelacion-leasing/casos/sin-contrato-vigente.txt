@@ -5,6 +5,7 @@ PENDIENTES
 - bloquea: Falta: domicilio (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: qué pasa con la tenencia del inmueble.
 - bloquea: El certificado no muestra un leasing vigente. Carga un certificado reciente o cambia el tipo de minuta (300-3174379).
+- advierte: Si el leasing es de vivienda familiar, la entidad debe devolver a quien lo recibió el saldo que resulte al liquidar el contrato. Verifica que las partes lo tuvieron en cuenta.
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
 MINUTA

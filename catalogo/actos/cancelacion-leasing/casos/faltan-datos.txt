@@ -3,6 +3,7 @@ PENDIENTES
 - bloquea: Falta decir quién o qué es: parte locataria (cancelación de leasing inmobiliario).
 - bloquea: Falta: qué pasa con la tenencia del inmueble.
 - bloquea: Falta: existencia y representación legal (BANCO MUESTRA NACIONAL S.A.).
+- advierte: Si el leasing es de vivienda familiar, la entidad debe devolver a quien lo recibió el saldo que resulte al liquidar el contrato. Verifica que las partes lo tuvieron en cuenta.
 
 MINUTA
 

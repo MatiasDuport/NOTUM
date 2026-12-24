@@ -1,5 +1,5 @@
 PENDIENTES
-- Ninguno
+- advierte: Si el leasing es de vivienda familiar, la entidad debe devolver a quien lo recibió el saldo que resulte al liquidar el contrato. Verifica que las partes lo tuvieron en cuenta.
 
 MINUTA
 

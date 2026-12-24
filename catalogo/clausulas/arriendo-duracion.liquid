@@ -1,8 +1,8 @@
 ---
 titulo: DURACIÓN
-fuente: "Código Civil, arts. 1973 y 2008; Ley 820 de 2003, arts. 5 y 6; Código de Comercio, arts. 518 y 524 (2026-12-23)"
+fuente: "Código Civil, arts. 1973, 2008, 2009, 2034 y 2043; Ley 820 de 2003, arts. 5 y 6; Código de Comercio, arts. 518 y 524 (2026-12-24)"
 ---
-El arrendamiento dura {{ negocio.meses | numero }} {% if negocio.meses == 1 %}mes{% else %}meses{% endif %}, contados desde el {{ negocio.fecha_inicio | fecha }}. {% case negocio.destino %}
+{% if negocio.arriendo_sin_plazo %}El arrendamiento empieza el {{ negocio.fecha_inicio | fecha }} y no tiene plazo definido. Cualquiera de las partes puede terminarlo si le avisa a la otra con la anticipación que fija la ley.{% else %}El arrendamiento dura {{ negocio.meses | numero }} {% if negocio.meses == 1 %}mes{% else %}meses{% endif %}, contados desde el {{ negocio.fecha_inicio | fecha }}.{% endif %} {% case negocio.destino %}
 {% when 'Vivienda urbana' %}Se prorroga en las condiciones que fija la ley para el arrendamiento de vivienda urbana.
 {% when 'Comercio' %}LA PARTE ARRENDATARIA conserva el derecho de renovación que la ley comercial le reconoce.
 {% endcase %}

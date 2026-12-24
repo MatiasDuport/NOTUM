@@ -1,7 +1,11 @@
 ---
 titulo: CONDICIÓN CUMPLIDA
-fuente: "Código Civil, arts. 794 y 799 (2026-12-24)"
+fuente: "Código Civil, arts. 794 y 799; CSJ, SC2119-2025; Decreto 960 de 1970, art. 6 (2026-12-24)"
 ---
 Según ese título, la propiedad pasa a quien se nombró como fideicomisario(a) al cumplirse esta condición: {{ negocio.condicion }}. La condición se cumplió, y consta así:
 
 {{ negocio.condicion_prueba | parrafos }}
+{% if negocio.condicion_incierta == false %}
+
+El notario advirtió que, para la Corte Suprema de Justicia, la sola muerte de una persona es un plazo y no una condición, y que el fideicomiso que solo depende de ella es inexistente. Quienes otorgan insisten en esta escritura.
+{% endif %}

@@ -37,4 +37,16 @@ a-favor-de-otro-predio:
   documentos: *todos
   datos:
     negocio: { servidumbre_favor: Otro predio, titulares_derecho: "persona:nit-900111222", otra_parte: "persona:nit-900333444", clase_servidumbre: Tránsito, titulo_derecho: "titulo:915-2013-06-07", contraprestacion: No se paga nada, supera_insinuacion: "true", valor_acto: "300000000" }
+# El certificado muestra una carga, pero de otra clase.
+otra-carga:
+  actos: [cesion-servidumbre]
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: LOTE 2 VEREDA EL EJEMPLO, municipio: CALI, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234568, nombre: BRUNO EJEMPLO FICTICIO }
+        titulo t1: { numero: "915", fecha: "2013-06-07", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0313", nombre: CONSTITUCION DE FIDEICOMISO CIVIL, titulo: t1, valor: null, de: p1, a: p2, cancela: "" }
 faltan-datos: { actos: [cesion-servidumbre], documentos: [*red] }
