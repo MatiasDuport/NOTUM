@@ -130,6 +130,11 @@ export function registrarFiltros(liquid: Liquid, falta: (v: unknown) => boolean)
   liquid.registerFilter("alguno", (xs: { liquidMethodMissing(c: string): unknown }[], campo: string) =>
     xs.map((x) => x.liquidMethodMissing(campo)).includes(true),
   );
+  liquid.registerFilter(
+    "ninguno",
+    (xs: { liquidMethodMissing(c: string): unknown }[], campo: string) =>
+      !xs.map((x) => x.liquidMethodMissing(campo)).includes(true),
+  );
   // Lo que se copia de un documento viene con sus propias palabras: se busca dentro.
   liquid.registerFilter("dice", (v: unknown, x: string) =>
     String(v ?? "")

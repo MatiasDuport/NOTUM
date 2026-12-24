@@ -1,0 +1,5 @@
+---
+titulo: AUTORIZACIÓN DEL ACREEDOR
+fuente: "Ley 546 de 1999, art. 22 (2026-12-23)"
+---
+{% case inmueble.autorizacion_acreedor %}{% when 'La dio por escrito y se protocoliza' %}Se protocoliza la autorización del acreedor hipotecario para levantar el patrimonio de familia del inmueble con matrícula {{ inmueble.matricula }}, cuya hipoteca sigue vigente.{% when 'No se requiere: el crédito no es de vivienda' %}LA PARTE QUE CANCELA EL PATRIMONIO declara que la hipoteca vigente sobre el inmueble con matrícula {{ inmueble.matricula }} no garantiza un crédito de vivienda individual, por lo que no aporta autorización del acreedor.{% else %}{{ inmueble.autorizacion_acreedor }}{% endcase %}

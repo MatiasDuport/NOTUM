@@ -94,6 +94,12 @@ const CARGAS = {
   usufructo: "inmueble.usufructo",
   "propiedad-horizontal": "inmueble.propiedad_horizontal",
 } as const;
+/** De estas cargas la minuta cita además la escritura. */
+const ESCRITURAS = {
+  "propiedad-horizontal": "inmueble.reglamento",
+  "afectacion-vivienda": "inmueble.titulos_afectacion",
+  "patrimonio-familia": "inmueble.titulos_patrimonio",
+} as const;
 
 function agregarEstado(entidades: Entidad[], catalogo: Catalogo): void {
   const [inmueble, ...otros] = entidades.filter((e) => e.clase === "inmueble");
@@ -143,9 +149,11 @@ function agregarEstado(entidades: Entidad[], catalogo: Catalogo): void {
     const cargas = [...vigentes("limita"), ...vigentes("pregunta-limita")];
     agregar(inmueble, "inmueble.otras_cargas", juntar(cargas.map((a) => a.nombre)));
   }
-  const reglamento = vigentes("propiedad-horizontal");
-  if (seguro("propiedad-horizontal") && reglamento.every((a) => a.titulo))
-    agregar(inmueble, "inmueble.reglamento", juntar(reglamento.map((a) => a.titulo ?? "")));
+  for (const [efecto, campo] of Object.entries(ESCRITURAS) as [keyof typeof ESCRITURAS, string][]) {
+    const suyas = vigentes(efecto);
+    if (seguro(efecto) && suyas.every((a) => a.titulo))
+      agregar(inmueble, campo, juntar(suyas.map((a) => a.titulo ?? "")));
+  }
 
   const hipotecas = vigentes("hipoteca");
   if (seguro("hipoteca") && hipotecas.every((h) => h.titulo)) {

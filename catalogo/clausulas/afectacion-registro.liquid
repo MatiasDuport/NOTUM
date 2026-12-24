@@ -1,0 +1,5 @@
+---
+titulo: REGISTRO
+fuente: "Ley 258 de 1996, art. 4; Ley 1579 de 2012, arts. 61 y 62 (2026-12-23)"
+---
+Se solicita al Registrador de Instrumentos Públicos cancelar la inscripción de la afectación a vivienda familiar en el folio de matrícula {% assign van = 0 %}{% for inmueble in papeles.inmueble %}{% if inmueble.afectacion_vivienda %}{% if van > 0 %} y {% endif %}{% assign van = van | plus: 1 %}{{ inmueble.matricula }}{% endif %}{% endfor %}.

@@ -1,0 +1,28 @@
+# Expediente 21: una persona en unión marital de hecho, con el inmueble afectado y con hipoteca.
+simple:
+  actos: [cancelacion-afectacion]
+  expediente: 21
+  sin: [promesa-compraventa]
+  documentos: &pareja
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+  datos:
+    cancelacion-afectacion.titular: { conyuge: "persona:cc-51234567", estado_civil: unión marital de hecho, domicilio: MEDELLÍN }
+    persona:cc-51234567: { estado_civil: unión marital de hecho, domicilio: MEDELLÍN }
+sin-afectacion: { actos: [cancelacion-afectacion], expediente: 36, sin: [promesa-compraventa] }
+por-muerte-del-conyuge:
+  actos: [cancelacion-afectacion]
+  expediente: 67
+  sin: [promesa-compraventa]
+  datos:
+    cancelacion-afectacion.titular: { estado_civil: viudo, domicilio: CALI, defuncion_conyuge: "TOMÁS RINCÓN MUESTRA, registro civil de defunción con indicativo serial 09876543 de la Notaría 2 de Cali" }
+quien-la-levanta-es-divorciado: { actos: [cancelacion-afectacion], expediente: 25, sin: [promesa-compraventa], datos: { cancelacion-afectacion.titular: { estado_civil: divorciado, domicilio: CALI } } }
+falta-el-conyuge: { actos: [cancelacion-afectacion], expediente: 121, sin: [promesa-compraventa], datos: { cancelacion-afectacion.titular: { estado_civil: casado } } }
+se-vende-y-se-cancela-la-hipoteca:
+  actos: [compraventa, cancelacion-afectacion, cancelacion-hipoteca]
+  expediente: 21
+  documentos: *pareja
+  datos:
+    compraventa.transferente: { conyuge: "persona:cc-51234567", sociedad_conyugal: Hace parte de la sociedad vigente }
+    persona:cc-51234567: { estado_civil: unión marital de hecho, domicilio: MEDELLÍN }

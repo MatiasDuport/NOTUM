@@ -1,0 +1,5 @@
+---
+titulo: LEVANTAMIENTO
+fuente: "Ley 258 de 1996, art. 4; Instrucción SNR 01-46 de 2001, num. VII (2026-12-23)"
+---
+LA PARTE QUE LEVANTA LA AFECTACIÓN, integrada por los cónyuges o compañeros permanentes, de común acuerdo levanta y cancela en su totalidad la afectación a vivienda familiar inscrita en el folio de matrícula {% assign van = 0 %}{% for inmueble in papeles.inmueble %}{% if inmueble.afectacion_vivienda %}{% if van > 0 %} y {% endif %}{% assign van = van | plus: 1 %}{{ inmueble.matricula }}{% endif %}{% endfor %}.

@@ -11,7 +11,7 @@ certificado-tradicion: # nunca negocio.precio: trae el de la venta anterior
   nombre: Certificado de tradición y libertad
   ancla: "TRADICI[OÓ]N"
   campos: [inmueble.matricula, inmueble.codigo_catastral, inmueble.municipio, inmueble.direccion, inmueble.linderos, inmueble.area, inmueble.total_anotaciones, anotacion.numero, anotacion.codigo, anotacion.nombre, anotacion.titulo, anotacion.valor, anotacion.de, anotacion.a, anotacion.cancela]
-  calcula: [inmueble.propietarios, inmueble.titulo_adquisicion, inmueble.hipotecas, inmueble.embargo, inmueble.afectacion_vivienda, inmueble.patrimonio_familia, inmueble.usufructo, inmueble.propiedad_horizontal, inmueble.reglamento, inmueble.otras_cargas, titulo.acreedor, titulo.deudor, titulo.cuantia]
+  calcula: [inmueble.propietarios, inmueble.titulo_adquisicion, inmueble.hipotecas, inmueble.embargo, inmueble.afectacion_vivienda, inmueble.patrimonio_familia, inmueble.titulos_afectacion, inmueble.titulos_patrimonio, inmueble.usufructo, inmueble.propiedad_horizontal, inmueble.reglamento, inmueble.otras_cargas, titulo.acreedor, titulo.deudor, titulo.cuantia]
 escritura-anterior:
   nombre: Escritura anterior
   ancla: "ESCRITURA"
