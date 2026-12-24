@@ -343,3 +343,14 @@ negocio.controversia: { nombre: "Qué discuten las partes: hechos y lo que pide 
 negocio.controversia_estado: { nombre: Estado de la controversia, tipo: texto, opciones: [Ya hay un proceso judicial, Todavía no hay proceso judicial] }
 negocio.controversia_proceso: { nombre: "El proceso: juzgado, radicado, demandante y demandado", tipo: texto }
 negocio.transaccion_acuerdos: { nombre: "Qué cede o se obliga a hacer cada parte, además de transferir el inmueble", tipo: literal }
+# Familia y sucesión. Lo que redactan las partes o su abogado es literal
+persona.nacimiento_fecha: { nombre: Fecha de nacimiento, tipo: fecha, manda: [registro-civil], pide: "fecha de nacimiento de esta persona" }
+persona.nacimiento_lugar: { nombre: Lugar de nacimiento, tipo: texto, manda: [registro-civil], pide: "municipio y departamento donde nació, o municipio y país si fue en el exterior" }
+persona.tarjeta_profesional: { nombre: Tarjeta profesional de abogado, tipo: texto } # Decreto 902 de 1988, art. 1; Ley 962 de 2005, art. 34
+persona.hijos_otra_pareja: { nombre: "Tiene, de otra pareja, hijos menores de edad o mayores con discapacidad a su cargo", tipo: booleano } # Decreto 1069 de 2015, art. 2.2.6.15.2.3.1
+persona.impedimento: { nombre: Impedimento para casarse y sociedad conyugal anterior, tipo: texto, opciones: [No tiene impedimento para casarse, Tiene un impedimento y su sociedad conyugal anterior está disuelta, Su sociedad conyugal anterior sigue vigente] } # Ley 54 de 1990, art. 2
+negocio.pareja: { nombre: "Cónyuges, contrayentes o compañeros", tipo: persona, multiple: true, pide: "las dos personas que se casan, se divorcian, declaran su unión o liquidan su sociedad" }
+negocio.pareja_residencia: { nombre: Dirección donde vive la pareja, tipo: direccion } # Decreto 1069 de 2015, art. 2.2.6.15.2.5.1
+negocio.union_desde: { nombre: Fecha en que comenzó la unión marital, tipo: fecha }
+negocio.sociedad_patrimonial: { nombre: Declaran también la sociedad patrimonial (la unión lleva dos años o más), tipo: booleano } # Ley 54 de 1990, art. 2
+negocio.sociedad_patrimonial_bienes: { nombre: "Bienes con su avalúo y deudas de la sociedad patrimonial, o que no hay", tipo: literal } # Decreto 1069 de 2015, art. 2.2.6.15.2.5.7

@@ -1,0 +1,5 @@
+---
+titulo: REGISTRO DE NACIMIENTO
+fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.5.2; Decreto 2668 de 1988, arts. 3 y 6 (2026-12-23)"
+---
+{% for persona in papeles.pareja %}{% unless forloop.first %}; {% endunless %}**{{ persona.nombre | mayusculas }}** nació el {{ persona.nacimiento_fecha | fecha }} en {{ persona.nacimiento_lugar }}{% endfor %}. Así consta en las copias de los registros civiles de nacimiento que se protocolizan.

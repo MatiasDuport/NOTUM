@@ -55,7 +55,7 @@ rut:
 registro-civil:
   nombre: Registro civil
   ancla: "REGISTRO CIVIL|REGISTRO DE (NACIMIENTO|MATRIMONIO|DEFUNCI[OÓ]N)"
-  campos: [persona.nombre, persona.numero, persona.estado_civil]
+  campos: [persona.nombre, persona.numero, persona.estado_civil, persona.nacimiento_fecha, persona.nacimiento_lugar]
 autorizacion-embargo:
   nombre: Autorización para vender con embargo
   ancla: "JUZGADO|AUTORIZACI[OÓ]N|EMBARGO"
@@ -80,3 +80,11 @@ acta-asamblea:
   nombre: Acta de la asamblea de propietarios
   ancla: "ASAMBLEA"
   campos: [negocio.copropiedad, negocio.asamblea_acta, negocio.asamblea_fecha, negocio.asamblea_clase]
+solicitud-notarial: # la que abre un trámite ante notario: matrimonio, divorcio, sucesión, corrección
+  nombre: Solicitud al notario
+  ancla: "^(?!.*CR[EÉ]DITO).*SOLICITUD"
+  campos: [negocio.pareja, persona.estado_civil, persona.domicilio, persona.apoderado]
+inventario-hijos: # del curador, sobre los bienes de los hijos de otra pareja: Decreto 1069 de 2015, art. 2.2.6.15.2.3.1
+  nombre: Inventario de bienes de los hijos o declaración de que no hay
+  ancla: "INVENTARIO.*(SOLEMNE|HIJOS|MENORES)|INEXISTENCIA DE BIENES"
+  campos: [persona.nombre, persona.numero]

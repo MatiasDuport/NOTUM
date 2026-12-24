@@ -1,0 +1,41 @@
+simple:
+  actos: [union-marital]
+  documentos:
+    - &solicitud
+      tipo: solicitud-notarial
+      entidades:
+        negocio n1: { pareja: p1 | p2 }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: soltero, domicilio: CALI }
+        persona p2: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO, estado_civil: soltero, domicilio: CALI }
+    - &cedula1 { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &cedula2 { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }
+    - &registro1
+      tipo: registro-civil
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, nacimiento_fecha: "1985-04-12", nacimiento_lugar: "Palmira, Valle del Cauca" } }
+    - &registro2
+      tipo: registro-civil
+      entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO, nacimiento_fecha: "1982-09-01", nacimiento_lugar: "Pasto, Nariño" } }
+  datos:
+    union-marital.pareja: { hijos_otra_pareja: "false" }
+    negocio: { union_desde: "2019-03-01", pareja_residencia: KR 1 2 34 CA 5, sociedad_patrimonial: "false" }
+con-sociedad-patrimonial-e-hijos:
+  actos: [union-marital]
+  documentos: [*solicitud, *cedula1, *cedula2, *registro1, *registro2, { tipo: inventario-hijos, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }]
+  datos:
+    persona:cc-51234567: { hijos_otra_pareja: "false", impedimento: No tiene impedimento para casarse }
+    persona:cc-79234568: { hijos_otra_pareja: "true", impedimento: Tiene un impedimento y su sociedad conyugal anterior está disuelta }
+    negocio:
+      union_desde: "2019-03-01"
+      pareja_residencia: KR 1 2 34 CA 5
+      sociedad_patrimonial: "true"
+      sociedad_patrimonial_bienes: |-
+        1. Automóvil de placas AAA000, avaluado en $40.000.000.
+        2. No hay deudas.
+faltantes: { actos: [union-marital], documentos: [*solicitud, *cedula1] }
+contradicciones:
+  actos: [union-marital]
+  documentos: [*solicitud, *cedula1, *cedula2, *registro1, *registro2]
+  datos:
+    persona:cc-51234567: { hijos_otra_pareja: "true", estado_civil: casado, impedimento: No tiene impedimento para casarse }
+    persona:cc-79234568: { hijos_otra_pareja: "false", impedimento: Su sociedad conyugal anterior sigue vigente }
+    negocio: { union_desde: "2025-08-01", pareja_residencia: KR 1 2 34 CA 5, sociedad_patrimonial: "true", sociedad_patrimonial_bienes: No hay bienes ni deudas. }

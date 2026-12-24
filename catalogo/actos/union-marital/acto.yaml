@@ -1,0 +1,23 @@
+nombre: Declaración de unión marital de hecho
+familia: Familia y estado civil
+sinonimos: [unión libre, compañeros permanentes, sociedad patrimonial]
+orden: 60
+admite: []
+requisitos:
+  - { documento: registro-civil, cada: pareja, inicial: true, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.5.2, num. 1 (2026-12-23)" }
+  - { documento: solicitud-notarial, efecto: advierte, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.5.1 (2026-12-23)" }
+  - { documento: inventario-hijos, cada: pareja, si: persona.hijos_otra_pareja, efecto: bloquea, fuente: "Decreto 1069 de 2015, arts. 2.2.6.15.2.3.1 y 2.2.6.15.2.5.2, num. 2 (2026-12-23)" }
+  - { id: union-dos-personas, mensaje: La unión marital es entre dos personas, si: papeles.pareja.size != 2, efecto: bloquea, fuente: "Ley 54 de 1990, art. 1 (2026-12-23)" }
+  - { id: union-futura, mensaje: La fecha en que comenzó la unión todavía no llega, si: negocio.union_desde > hoy, efecto: bloquea, fuente: "Ley 54 de 1990, art. 1 (2026-12-23)" }
+  - { id: union-menos-de-dos-anos, mensaje: "La unión no completa dos años: quita la sociedad patrimonial o corrige la fecha", si: [negocio.sociedad_patrimonial, "negocio.union_desde | slice: 0, 4 | plus: 2 | mayor_que: anio"], efecto: bloquea, fuente: "Ley 54 de 1990, art. 2 (2026-12-23)" }
+  - { id: union-sociedad-vigente, mensaje: "Con la sociedad conyugal anterior vigente no puede declararse la patrimonial", cada: pareja, si: [negocio.sociedad_patrimonial, "persona.impedimento == 'Su sociedad conyugal anterior sigue vigente'"], efecto: bloquea, fuente: "Ley 54 de 1990, art. 2, lit. b (2026-12-23)" }
+  - { id: union-casado-sin-impedimento, mensaje: "Figura con matrimonio vigente, que es un impedimento para casarse. Corrige uno de los dos datos", cada: pareja, si: [negocio.sociedad_patrimonial, "persona.estado_civil == 'casado'", "persona.impedimento == 'No tiene impedimento para casarse'"], efecto: bloquea, fuente: "Código Civil, art. 140, num. 12; Ley 54 de 1990, art. 2 (2026-12-23)" }
+  - { id: union-prueba-disolucion, mensaje: "Verifica la prueba de que su sociedad conyugal anterior se disolvió antes de comenzar la unión", cada: pareja, si: [negocio.sociedad_patrimonial, "persona.impedimento contains 'está disuelta'"], efecto: advierte, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.5.6, num. 3; Sentencias C-700 de 2013 y C-193 de 2016 (2026-12-23)" }
+papeles:
+  pareja: { etiqueta: Parte compañera permanente, tipo: persona, origen: [negocio.pareja] }
+clausulas:
+  - union-declaracion
+  - nacimiento
+  - hijos-otra-pareja
+  - { usar: union-sociedad, si: negocio.sociedad_patrimonial }
+  - union-anexos
