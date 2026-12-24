@@ -253,7 +253,7 @@ negocio.sustitutos: { nombre: Fideicomisarios sustitutos, tipo: persona, multipl
 # Comprobantes fiscales: Decreto 960 de 1970, art. 44
 inmueble.predial_numero: { nombre: Número del recibo predial, tipo: texto, pide: "número del recibo, factura o declaración del impuesto predial" }
 inmueble.predial_fecha: { nombre: Fecha de pago del predial, tipo: fecha, pide: "fecha en que se pagó el impuesto" }
-inmueble.predial_oficina: { nombre: Entidad que recauda el predial, tipo: texto, pide: "entidad que cobra el impuesto, como la Secretaría de Hacienda; no el banco donde se pagó" }
+inmueble.predial_oficina: { nombre: Entidad que recauda el predial, tipo: texto, pide: "entidad que cobra el impuesto, casi siempre en el encabezado, con su municipio: Secretaría de Hacienda de Cali, Alcaldía de Cali; no el banco donde se pagó" }
 inmueble.predial_titular: { nombre: Contribuyente del predial, tipo: nombre, pide: "nombre del propietario o contribuyente" }
 inmueble.predial_identificacion: { nombre: Identificación del contribuyente del predial, tipo: documento, pide: "clase y número de identificación del propietario o contribuyente" }
 inmueble.predial_valor: { nombre: Valor pagado del predial, tipo: dinero, pide: "total pagado del impuesto; no el avalúo" }

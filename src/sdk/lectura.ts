@@ -65,12 +65,8 @@ export const comoTexto = (p: Pagina): Bloque =>
 
 /** Con quiénes son las partes, a quién representa cada quien: sin eso no se sabe si alguien quedó por fuera. */
 const PARTES = ["negocio.vendedores", "negocio.compradores", "persona.apoderado", "persona.representante"];
-/** Lo que hay que pedir junto con esos campos para que se lean bien. */
-export const conCompania = (campos: string[]): string[] => [
-  ...(PARTES.slice(0, 2).some((c) => campos.includes(c)) ? PARTES : []),
-  // La oficina de un recibo, pedida sola, Claude la da por ausente: es el encabezado.
-  ...campos.filter((c) => c.endsWith("_oficina")).map((c) => c.replace("_oficina", "_numero")),
-];
+export const conPartes = (campos: string[]): string[] =>
+  PARTES.slice(0, 2).some((c) => campos.includes(c)) ? PARTES : [];
 
 /**
  * En una promesa todos venden, compran o representan a alguien, y Claude a veces olvida a uno de varios.

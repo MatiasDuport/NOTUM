@@ -429,21 +429,6 @@ describe("qué se relee", () => {
     ]);
     expect(pide(doc)).toContain("persona.estado_civil");
   });
-  test("la oficina de un recibo, siempre con su número: sola, Claude no la encuentra", () => {
-    const pedidos: string[] = [];
-    const ia: ClienteIA = {
-      pedir: async (p: Peticion<unknown>) => {
-        pedidos.push(p.sistema);
-        return null;
-      },
-    } as ClienteIA;
-    const recibo = documento("predial", [
-      { ref: "i", clase: "inmueble", datos: [visto("inmueble.predial_oficina", "Hacienda", 1)] },
-    ]);
-    return releer(abierto(pagina(1, null)), recibo, ["inmueble.predial_oficina"], catalogo, ia).then(() =>
-      expect(pedidos[0]).toContain("inmueble.predial_numero"),
-    );
-  });
   test("no lo que no aplica a una empresa o a una persona natural", () => {
     expect(pide(una("nit-899999090", "persona.estado_civil", null))).not.toContain("persona.estado_civil");
     expect(pide(una("cc-1234567", "persona.estado_civil", null))).toContain("persona.estado_civil");
