@@ -4,7 +4,7 @@
 #   nombre: cómo lo ve el trabajador · opciones: respuestas posibles cuando se pregunta
 #   pide: lo que se le pregunta a Claude; obligatorio en los campos que se leen
 #   cruza: lo respalda una persona ya respaldada que tenga ese mismo valor en ese campo
-#   amplia: número que ningún otro documento trae; en una imagen se confirma además en un recorte ampliado
+#   amplia: número largo que casi ningún otro documento trae; en una imagen se confirma además en un recorte ampliado
 #   manda: qué documento vale si dos se contradicen; sin él, se pregunta · si_falta: null = si nadie lo trae, no existe; sin él, se pregunta
 
 persona.numero: { nombre: Documento de identidad, tipo: documento, identifica: true, pide: "clase y número del documento: CC, CE, TI, PA (pasaporte) o NIT, y el número; en un NIT, también su dígito de verificación" } # clase y número: cc-123, ce-123, ti-123, pa-AB123, nit-900123456
@@ -39,7 +39,7 @@ persona.huella: { nombre: Huella que imprime, tipo: texto, opciones: [índice de
 
 inmueble.matricula: { nombre: Matrícula inmobiliaria, tipo: matricula, identifica: true, manda: [certificado-tradicion], pide: "número de matrícula inmobiliaria con su círculo, como 50C-123456" }
 inmueble.direccion: { nombre: Dirección, tipo: direccion, identifica: true, manda: [certificado-tradicion], pide: "dirección del inmueble que se negocia, con torre, apartamento o lote; sin el municipio ni el departamento" }
-inmueble.codigo_catastral: { nombre: Código catastral, tipo: catastral, si_falta: null, manda: [certificado-tradicion, predial], pide: "código o cédula catastral actual, no el anterior" }
+inmueble.codigo_catastral: { nombre: Código catastral, tipo: catastral, amplia: true, si_falta: null, manda: [certificado-tradicion, predial], pide: "código o cédula catastral actual, no el anterior" }
 inmueble.municipio: { nombre: Municipio, tipo: texto, manda: [certificado-tradicion], pide: "municipio donde está el inmueble" }
 inmueble.linderos: { nombre: Linderos, tipo: texto, manda: [escritura-anterior, certificado-tradicion], pide: "texto completo de los linderos, sin el área; null si solo remite a una escritura" }
 inmueble.area: { nombre: Área, tipo: texto, manda: [escritura-anterior, certificado-tradicion], pide: "área o cabida, con su unidad" }

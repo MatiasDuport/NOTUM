@@ -15,7 +15,7 @@ import { noAplica } from "./lectura.ts";
 import { clave, juntar, normalizar, partir } from "./valores.ts";
 
 /** Lecturas iguales que respaldan un dato por sí solas. Lo confirma la medición de la fase 1. */
-export const LECTURAS_IGUALES = 5;
+export const LECTURAS_IGUALES = 4;
 
 type Respaldo = Hecho["respaldo"];
 /** `crudo`: como lo leyó Claude, con los "?" en su lugar. */
@@ -513,7 +513,8 @@ function resolver(
   }
 
   const tipoQueManda = def.manda.find((t) => dichos.some((a) => a.origen.doc.tipo === t));
-  const candidatos = tipoQueManda ? dichos.filter((a) => a.origen.doc.tipo === tipoQueManda) : dichos;
+  const mandan = tipoQueManda ? dichos.filter((a) => a.origen.doc.tipo === tipoQueManda) : dichos;
+  const candidatos = [...mandan, ...desmienten(mandan, dichos, campo, def)];
   const porValor = Map.groupBy(candidatos, k);
 
   if (porValor.size > 1) {
@@ -554,6 +555,18 @@ function resolver(
     iguales,
     mandaIlegible && respaldo !== "persona" ? null : respaldo,
   );
+}
+
+/** Los que coinciden en un código catastral que solo cambia una o dos cifras del que se leyó en la foto que manda. */
+function desmienten(mandan: Aporte[], dichos: Aporte[], campo: string, def: Def): Aporte[] {
+  if (def.tipo !== "catastral") return [];
+  const k = (a: Aporte) => claveDe(def, a.dato.valor ?? "");
+  const casi = (a: string, b: string) =>
+    a !== b && a.length === b.length && [...a].filter((x, i) => x !== b[i]).length < 3;
+  const cerca = dichos.filter((a) =>
+    mandan.some((m) => m.origen.doc.paginas.some((p) => !p.texto) && casi(k(m), k(a))),
+  );
+  return [...Map.groupBy(cerca, k).values()].filter((g) => seCruzan(g, campo, def)).flat();
 }
 
 /** Si más de la mitad de sus lecturas es ese valor, con un trozo sin distinguir. */

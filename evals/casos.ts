@@ -3,6 +3,7 @@ import { type Catalogo, cargarCatalogo } from "#sdk/catalogo.ts";
 import { Contexto, claseDeEntidad } from "#sdk/contexto.ts";
 import { caso, documento, entidad } from "#sdk/muestras.ts";
 import { escribir } from "#sdk/responder.ts";
+import { LECTURAS_IGUALES } from "#sdk/unirHechos.ts";
 import { validateCase } from "#sdk/validateCase.ts";
 import { partir } from "#sdk/valores.ts";
 import type { Caso, Documento, Entidad } from "#shared/caso.ts";
@@ -72,11 +73,14 @@ export type Definicion = {
 
 const cincoLecturas = (d: Documento): Documento => ({
   ...d,
-  lecturas: { tipo: Array(5).fill(d.tipo), fecha: Array(5).fill(d.fecha ?? null) },
+  lecturas: {
+    tipo: Array(LECTURAS_IGUALES).fill(d.tipo),
+    fecha: Array(LECTURAS_IGUALES).fill(d.fecha ?? null),
+  },
   paginas: [{ n: 1, texto: false }],
   entidades: d.entidades.map((e) => ({
     ...e,
-    datos: e.datos.map((x) => ({ ...x, lecturas: Array(5).fill(x.valor) })),
+    datos: e.datos.map((x) => ({ ...x, lecturas: Array(LECTURAS_IGUALES).fill(x.valor) })),
   })),
 });
 

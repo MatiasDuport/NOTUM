@@ -43,7 +43,9 @@ const SIN_REDACTAR =
   "La IA no logró redactarlo sin agregar datos. Escribe la nota con más detalle o redacta el texto.";
 
 /** Llamadas a Claude a la vez por solicitud. */
-const A_LA_VEZ = 8;
+const A_LA_VEZ = 24;
+/** Archivos abiertos a la vez entre todas las solicitudes: cada PDF ocupa unos 170 MB. */
+const ABIERTOS = 8;
 
 /** La solicitud se borró mientras tanto. Otro error no se tapa: se reintenta. */
 const noEsta = (e: unknown): null => {
@@ -86,6 +88,7 @@ export function crearTrabajos(op: {
   boss.on("error", (e) => avisar(e, "cola"));
 
   // shortcut: turnos en memoria, valen con un solo proceso; con dos, contarlos en PostgreSQL.
+  const abiertos = new Turnos(ABIERTOS);
   const turnos = new Map<string, Turnos>();
   const conTurno = async <T>(solicitud: string, fn: () => Promise<T>): Promise<T> => {
     const t = turnos.get(solicitud) ?? new Turnos(A_LA_VEZ);
@@ -158,15 +161,21 @@ export function crearTrabajos(op: {
     throw limpio;
   };
 
-  const abrirGuardado = async (a: Archivo): Promise<Abierto> => {
-    const [primero, ...resto] = await Promise.all(a.claves.map((k) => almacen.leer(k)));
-    if (!primero) throw new ArchivoRechazado("danado");
-    return abrirArchivo(
-      a.clase === "pdf"
-        ? { clase: "pdf", contenido: primero }
-        : { clase: "fotos", contenidos: [primero, ...resto] },
-    );
-  };
+  const conAbierto = <T>(a: Archivo, fn: (abierto: Abierto) => Promise<T>): Promise<T> =>
+    abiertos.usar(async () => {
+      const [primero, ...resto] = await Promise.all(a.claves.map((k) => almacen.leer(k)));
+      if (!primero) throw new ArchivoRechazado("danado");
+      const abierto = await abrirArchivo(
+        a.clase === "pdf"
+          ? { clase: "pdf", contenido: primero }
+          : { clase: "fotos", contenidos: [primero, ...resto] },
+      );
+      try {
+        return await fn(abierto);
+      } finally {
+        await abierto.cerrar();
+      }
+    });
 
   /** Al terminar un archivo, la relectura espera a que no quede ninguno leyéndose. */
   async function terminar(tx: Tx, d: Datos): Promise<void> {
@@ -213,12 +222,7 @@ export function crearTrabajos(op: {
       let leidos: Documento[] | undefined = igual?.leidos;
       if (!leidos) {
         const ia = await clienteDe(d, archivo);
-        const abierto = await abrirGuardado(archivo);
-        try {
-          leidos = await extractDocuments(abierto, op.catalogo, ia);
-        } finally {
-          await abierto.cerrar();
-        }
+        leidos = await conAbierto(archivo, (abierto) => extractDocuments(abierto, op.catalogo, ia));
       }
       await acabar({ estado: "leido", motivo: null, leidos });
     } catch (e) {
@@ -257,9 +261,8 @@ export function crearTrabajos(op: {
             const archivo = a.archivos.find((x) => x.id === archivoId);
             if (!archivo) return;
             const ia = await clienteDe(d, archivo);
-            const abierto = await abrirGuardado(archivo);
-            try {
-              await todas(
+            await conAbierto(archivo, (abierto) =>
+              todas(
                 suyos.map(async ([id, campos]) => {
                   const doc = a.caso.documentos[id];
                   if (!doc) return;
@@ -274,10 +277,8 @@ export function crearTrabajos(op: {
                       .where(eq(documentos.id, archivo.id)),
                   );
                 }),
-              );
-            } finally {
-              await abierto.cerrar();
-            }
+              ),
+            );
           }),
         );
         return cerrar(null);
@@ -320,7 +321,7 @@ export function crearTrabajos(op: {
         async ([t]: JobWithMetadata<Datos>[]): Promise<void> => {
           if (t) await fn(t);
         };
-      await boss.work("leer", { ...opciones, localConcurrency: 4 }, uno(leer));
+      await boss.work("leer", { ...opciones, localConcurrency: ABIERTOS }, uno(leer));
       await boss.work("repasar", { ...opciones, localConcurrency: 4 }, uno(repasar));
       await boss.work("abandonados", { ...opciones, pollingIntervalSeconds: 5 }, uno(abandonar));
     },

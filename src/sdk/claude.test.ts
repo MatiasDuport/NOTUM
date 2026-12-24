@@ -3,7 +3,12 @@ import { z } from "zod";
 import { costoDe, crearClienteIA, type Uso } from "./claude.ts";
 
 /** Una respuesta de la API, evento por evento. */
-function responder(texto: string, stop_reason = "end_turn", cuerpos: unknown[] = []): typeof fetch {
+function responder(
+  texto: string,
+  stop_reason = "end_turn",
+  cuerpos: unknown[] = [],
+  cache: object = {},
+): typeof fetch {
   const eventos = [
     {
       type: "message_start",
@@ -15,7 +20,7 @@ function responder(texto: string, stop_reason = "end_turn", cuerpos: unknown[] =
         content: [],
         stop_reason: null,
         stop_sequence: null,
-        usage: { input_tokens: 1000, output_tokens: 1 },
+        usage: { input_tokens: 1000, output_tokens: 1, ...cache },
       },
     },
     {
@@ -90,6 +95,46 @@ test("un error de la API se registra y se lanza, sin reintentar", async () => {
   });
   await expect(ia.pedir(peticion)).rejects.toMatchObject({ status: 529 });
   expect([llamadas, usos[0]?.resultado]).toEqual([1, "error"]);
+});
+
+test("lo que sale de la caché cuenta como entrada y se cobra a su precio", async () => {
+  const cuerpos: Record<string, unknown>[] = [];
+  const cache = { cache_creation_input_tokens: 2000, cache_read_input_tokens: 10_000 };
+  const { ia, usos } = cliente(responder('{"tipo":"predial","valor":null}', "end_turn", cuerpos, cache));
+  await ia.pedir({ ...peticion, sistema: "con caché" });
+  expect(cuerpos[0]?.system).toEqual([
+    { type: "text", text: "con caché", cache_control: { type: "ephemeral" } },
+  ]);
+  expect(usos).toMatchObject([{ entrada: 13_000, salida: 200 }]);
+  // 1000 nuevos, 2000 guardados a 1,25 y 10.000 reusados a 0,1; más la salida.
+  expect(usos[0]?.costo).toBeCloseTo((4500 * 0.11 + 200 * 0.55) / 1e6, 10);
+});
+
+test("las que comparten instrucciones esperan a que la primera empiece a responder", async () => {
+  const enviadas: (() => void)[] = [];
+  const bien = responder('{"tipo":"predial","valor":null}');
+  const { ia } = cliente(async (...a) => {
+    await new Promise<void>((sigue) => enviadas.push(sigue));
+    return bien(...a);
+  });
+  const pedir = (sistema: string) => ia.pedir({ ...peticion, sistema });
+  const varias = [pedir("iguales"), pedir("iguales"), pedir("iguales"), pedir("otras")];
+  await expect.poll(() => enviadas.length).toBe(2);
+  await new Promise((r) => setTimeout(r, 50));
+  expect(enviadas).toHaveLength(2);
+  for (const sigue of enviadas.splice(0)) sigue();
+  await expect.poll(() => enviadas.length).toBe(2);
+  for (const sigue of enviadas) sigue();
+  expect(await Promise.all(varias)).toHaveLength(4);
+});
+
+test("si la primera falla, las demás no se quedan esperando", async () => {
+  let n = 0;
+  const bien = responder('{"tipo":"predial","valor":null}');
+  const { ia } = cliente(async (...a) => (n++ ? bien(...a) : new Response("{}", { status: 529 })));
+  const pedir = () => ia.pedir({ ...peticion, sistema: "falla" });
+  const [primera, segunda] = await Promise.allSettled([pedir(), pedir()]);
+  expect([primera.status, segunda.status]).toEqual(["rejected", "fulfilled"]);
 });
 
 test("pasar de 100.000 tokens de entrada cuesta cinco veces más", () => {

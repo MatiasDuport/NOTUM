@@ -9,7 +9,7 @@ import {
   identificadores,
   imagen,
   REFS,
-  REGLAS,
+  reglas,
   revisar,
   texto,
 } from "./lectura.ts";
@@ -41,7 +41,7 @@ export function instrucciones(catalogo: Catalogo): string {
   const tipos = Object.entries(catalogo.documentos)
     .map(([id, d]) => `- ${id}: ${d.nombre}. Responde: ${d.campos.join(", ")}`)
     .join("\n");
-  return `${REGLAS}
+  return `${reglas(true)}
 
 Un archivo puede traer un documento, varios, o partes de uno. Separa cada documento, aunque compartan página, y di en qué páginas está; toda página pertenece a algún documento. Los dos lados de una cédula son un solo documento. El reverso de una cédula sin su frente es un documento "identidad" sin entidades.
 

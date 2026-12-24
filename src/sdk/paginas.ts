@@ -115,9 +115,10 @@ function pagina(n: number, texto: string | null, original: () => Promise<Buffer>
       const { mitades, tono } = VERSIONES[v % VERSIONES.length] as (typeof VERSIONES)[number];
       const [x1, y1, x2, y2] = recuadro;
       const a = (p: number) => y1 + (y2 - y1) * p;
-      // Las mitades se montan para no partir un renglón.
+      // Las mitades se montan para no partir un renglón. Van con el detalle de la página entera: con más, cuestan más y no aciertan más.
+      const maximo = mitades ? TOKENS_IMAGEN * 0.55 : TOKENS_IMAGEN;
       const partes: Recuadro[] = mitades ? [[x1, y1, x2, a(0.55)], [x1, a(0.45), x2, y2]] : [recuadro]; // biome-ignore format: se lee mejor junto
-      return Promise.all(partes.map(async (p) => (await sacar(p, tono)).jpeg));
+      return Promise.all(partes.map(async (p) => (await sacar(p, tono, maximo)).jpeg));
     },
   };
 }

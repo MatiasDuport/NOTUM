@@ -35,12 +35,12 @@ describe("respaldo", () => {
       enConflicto: false,
     });
   });
-  test("cinco lecturas iguales valen; cuatro, no", () => {
-    expect(
-      unir({ "a/1": cedula("cc-1001", "ANA UNO", 5) })("persona:cc-1001", "persona.nombre")?.respaldo,
-    ).toBe("relectura");
+  test("cuatro lecturas iguales valen; tres, no", () => {
     expect(
       unir({ "a/1": cedula("cc-1001", "ANA UNO", 4) })("persona:cc-1001", "persona.nombre")?.respaldo,
+    ).toBe("relectura");
+    expect(
+      unir({ "a/1": cedula("cc-1001", "ANA UNO", 3) })("persona:cc-1001", "persona.nombre")?.respaldo,
     ).toBeNull();
   });
   test("dos documentos de distinto tipo se cruzan", () => {
@@ -101,6 +101,32 @@ describe("respaldo", () => {
     expect(con([tapado, tapado, tapado, "?"])).toBe("relectura");
     expect(con([tapado, "?", "?", "?"])).toBeNull();
     expect(con(Array(4).fill(`${"2".repeat(12)}?${"1".repeat(17)}`))).toBeNull();
+  });
+  test("si dos documentos coinciden y la foto del que manda difiere en una o dos cifras, se pregunta", () => {
+    const con = (de: Record<string, string>, texto = false) => {
+      const docs = Object.entries(de).map(([tipo, valor], n): [string, Documento] => {
+        const i = entidad("inmueble", "i1", { matricula: "50C-1", codigo_catastral: valor }, 5);
+        return [
+          `${n}/1`,
+          { titulo: "PAZ Y SALVO MUNICIPAL", ...documento(tipo, [i]), paginas: [{ n: 1, texto }] },
+        ];
+      });
+      return unir(Object.fromEntries(docs))("inmueble:50C-1", "inmueble.codigo_catastral");
+    };
+    const [bien, mal, ajeno] = ["1".repeat(30), `${"1".repeat(29)}7`, "2".repeat(30)];
+    const tres = (certificado: string) => ({
+      "certificado-tradicion": certificado,
+      predial: bien,
+      "paz-y-salvo-municipal": bien,
+    });
+    expect(con(tres(mal))).toMatchObject({ enConflicto: true, valores: [bien, mal] });
+    // Uno solo pudo leerse mal; con otro código, o en un PDF con texto, vale el certificado.
+    expect(con({ "certificado-tradicion": mal, predial: bien })).toMatchObject({
+      valores: [mal],
+      enConflicto: false,
+    });
+    expect(con(tres(ajeno))).toMatchObject({ valores: [ajeno], enConflicto: false });
+    expect(con(tres(mal), true)).toMatchObject({ valores: [mal], enConflicto: false });
   });
   test("un código catastral puesto donde iba la matrícula no crea otro inmueble", () => {
     const de = (tipo: string, matricula: string) =>
@@ -210,7 +236,7 @@ describe("respaldo", () => {
     const codigo = cert.entidades
       .find((e) => e.clase === "anotacion")
       ?.datos.find((d) => d.campo === "anotacion.codigo");
-    codigo?.lecturas?.splice(4);
+    codigo?.lecturas?.splice(3);
     expect(unir({ "c/1": cert })("inmueble:50C-100", "inmueble.propietarios")?.respaldo).toBeNull();
   });
   test("la cédula dice que es natural y mayor; el NIT, que es jurídica", () => {
@@ -271,14 +297,14 @@ describe("identidad", () => {
 
 describe("un número mal leído que es el de otra persona", () => {
   const ajena = cedula("cc-1002", "ANA UNO", 5);
-  ajena.entidades[0]?.datos.splice(0, 1, leido("persona.numero", "cc-1002", 4));
+  ajena.entidades[0]?.datos.splice(0, 1, leido("persona.numero", "cc-1002", 3));
   test("deja sin respaldo a la persona que recibe los datos", () => {
     const h = unir({ "a/1": ajena, "b/1": cedula("cc-1002", "LUIS DOS", 5) });
     expect(h("persona:cc-1002", "persona.numero")?.respaldo).toBeNull();
   });
   test("también si ese documento solo trae el nombre", () => {
     const sinNumero = documento("promesa-compraventa", [
-      entidad("persona", "x", { nombre: "LUIS DOS" }, 4),
+      entidad("persona", "x", { nombre: "LUIS DOS" }, 3),
       entidad("negocio", "n", { vendedores: "x" }, 5),
     ]);
     const h = unir({ "a/1": promesa({}, { p2: ["cc-1002", "LUIS DOS"] }, 5), "a/2": sinNumero });
@@ -326,7 +352,7 @@ test("un número con un solo dígito tapado, y el mismo nombre, es el que los de
     })("persona:cc-1234567", "persona.numero")?.respaldo;
   expect(con("CC ?.234.567")).toBe("relectura");
   // Dos tapados, otro dígito distinto, pocas lecturas, o un número entero que tampoco es firme.
-  expect([con("CC ?.23?.567"), con("CC ?.234.568"), con("CC ?.234.567", 4)]).toEqual([null, null, null]);
+  expect([con("CC ?.23?.567"), con("CC ?.234.568"), con("CC ?.234.567", 3)]).toEqual([null, null, null]);
   expect(con("CC ?.234.567", 5, 1)).toBeNull();
 });
 
@@ -337,7 +363,7 @@ test("un certificado más nuevo de otro inmueble no tapa la duda sobre un númer
   dudoso.entidades
     .find((e) => e.ref === "p1")
     ?.datos.find((d) => d.campo === "persona.numero")
-    ?.lecturas?.splice(4);
+    ?.lecturas?.splice(3);
   const otro = certificado(PERSONAS, [{ ...VENTA, a: ["p2"] }], { matricula: "50C-200" });
   const h = unir({ "a/1": dudoso, "b/1": otro });
   expect(h("inmueble:50C-100", "inmueble.propietarios")?.valores).toEqual(["persona:cc-1002"]);
@@ -403,7 +429,7 @@ describe("contradicciones", () => {
     flojo.lecturas = { tipo: ["certificado-tradicion"], fecha: ["2026-12-01"] };
     for (const e of flojo.entidades)
       if (e.clase === "anotacion")
-        for (const d of e.datos) if (d.campo === "anotacion.cancela") d.lecturas?.splice(4);
+        for (const d of e.datos) if (d.campo === "anotacion.cancela") d.lecturas?.splice(3);
     expect(unir({ "a/1": flojo, "b/1": viejo })("inmueble:50C-100", "inmueble.embargo")?.respaldo).toBeNull();
   });
   test("sin fecha segura, no se elige", () => {

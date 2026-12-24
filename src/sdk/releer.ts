@@ -10,10 +10,11 @@ import {
   conPartes,
   describir,
   entidadLeida,
+  entidadSinCita,
   identificadores,
   imagen,
   REFS,
-  REGLAS,
+  reglas,
   revisar,
   texto,
 } from "./lectura.ts";
@@ -21,9 +22,9 @@ import type { Abierto, Pagina, Recuadro } from "./paginas.ts";
 import { dichos, documentosListos, LECTURAS_IGUALES, unirHechos } from "./unirHechos.ts";
 import { clave, juntar, normalizar, partir } from "./valores.ts";
 
-/** Primera lectura, cuatro relecturas y, si no bastan, dos más. Después se pregunta: no hay bucles. */
-const TANDAS = [4, 2];
-const MAXIMO = 7;
+/** Primera lectura, tres relecturas y, si no bastan, dos más. Después se pregunta: no hay bucles. */
+const TANDAS = [LECTURAS_IGUALES - 1, 2];
+const MAXIMO = LECTURAS_IGUALES + 2;
 
 type Relectura = { tipo: string; fecha: string | null; entidades: Entidad[] };
 
@@ -52,13 +53,13 @@ export async function releer(
   const pedidos = conIdentidad([...campos, ...conPartes(campos).filter((c) => suyos.includes(c))], catalogo);
   // Un documento puede no traer con qué identificar a alguien: callarlo no es que esté ilegible.
   const exigidos = pedidos.filter((c) => suyos.includes(c));
-  const esquema = z.object({
+  const leidos = pedidos.length ? pedidos : identificadores(catalogo);
+  const respuesta = {
     tipo: z.enum([...Object.keys(catalogo.documentos), "otro"]),
     fecha: z.string().nullable(),
-    entidades: z.array(entidadLeida(pedidos.length ? pedidos : identificadores(catalogo))),
-  });
+  };
   const nombre = catalogo.documentos[documento.tipo]?.nombre ?? "documento";
-  const sistema = `${REGLAS}
+  const sistema = (conCita: boolean) => `${reglas(conCita)}
 
 Las páginas traen un documento, y pueden traer partes de otros. Transcribe solo el documento principal: el que está en las páginas marcadas como propias. Si una página viene en dos imágenes, son su mitad de arriba y su mitad de abajo, y comparten unos renglones.
 
@@ -94,11 +95,15 @@ ${describir(pedidos, catalogo)}`;
         vistas.set(p.n, { ...p, texto: null });
       }
     }
+    const conCita = [...vistas.values()].some((p) => p.texto !== null);
     const r = await ia.pedir({
       operacion: "releer",
-      sistema,
+      sistema: sistema(conCita),
       contenido: [...contenido, texto(`El documento principal parece ser: ${nombre}. Transcríbelo.`)],
-      esquema,
+      esquema: z.object({
+        ...respuesta,
+        entidades: z.array(conCita ? entidadLeida(leidos) : entidadSinCita(leidos)),
+      }),
     });
     return r && { ...r, entidades: revisar(r.entidades, exigidos, vistas, catalogo) };
   };
@@ -117,7 +122,7 @@ ${describir(pedidos, catalogo)}`;
   return confirmar(resultado, propias, pedidos, catalogo, ia);
 }
 
-/** Lo que no se confirma en el recorte ampliado deja de tener cinco lecturas iguales: se pregunta. */
+/** Lo que no se confirma en el recorte ampliado deja de tener las lecturas iguales que hacen falta: se pregunta. */
 async function confirmar(
   doc: Documento,
   propias: Pagina[],
@@ -132,8 +137,8 @@ async function confirmar(
     if (!pagina || pagina.texto !== null || !firme(d, catalogo)) return d;
     const vistas = await ampliar(pagina, d.valor, def.pide, ia);
     if (!vistas) return d;
-    // El recorte quita el respaldo, nunca lo da: con cuatro de sus lecturas y dos previas no hay cinco iguales.
-    const quedan = [...d.lecturas.slice(0, 2), ...vistas.slice(0, 4)];
+    // El recorte quita el respaldo, nunca lo da: ni sus tres lecturas ni las dos previas llegan a cuatro iguales.
+    const quedan = [d.valor, d.valor, ...vistas.slice(0, LECTURAS_IGUALES - 1)];
     const relleno = Array<string>(MAXIMO - quedan.length).fill(ILEGIBLE);
     return masLeido({ ...d, lecturas: [...quedan, ...relleno] }, catalogo);
   };
@@ -151,7 +156,7 @@ function vecinasDe(archivo: Abierto, documento: Documento): Pagina[] {
   return archivo.paginas.filter((p) => !suyas.includes(p.n) && (p.n === primera - 1 || p.n === ultima + 1));
 }
 
-/** Si dos lecturas más podrían completar las cinco iguales de algún dato. */
+/** Si dos lecturas más podrían completar las iguales que le faltan a algún dato. */
 function puedeMejorar(doc: Documento, campos: string[], catalogo: Catalogo): boolean {
   const deben = (lecturas: (string | null)[], veces: number) =>
     veces < LECTURAS_IGUALES && lecturas.length < MAXIMO && veces + 2 >= LECTURAS_IGUALES;
@@ -254,7 +259,12 @@ export function combinar(
   const respondidas = relecturas.filter((l) => l.entidades.length).length;
   const sobra = (r: Registro): boolean => {
     const { clase, ref, datos } = r.entidad;
-    if (!["persona", "titulo"].includes(clase) || ref.startsWith("nueva-") || respondidas < 4) return false;
+    if (
+      !["persona", "titulo"].includes(clase) ||
+      ref.startsWith("nueva-") ||
+      respondidas < LECTURAS_IGUALES - 1
+    )
+      return false;
     if (!campos.some((c) => claseDe(c) === clase)) return false;
     const veces = emparejadas.filter((usados) => usados.has(r)).length;
     // Alguien de quien la primera lectura no distinguió nada es el que las demás sí vieron.

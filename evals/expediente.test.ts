@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { cargarCatalogo } from "#sdk/catalogo.ts";
 import { trae } from "#sdk/citas.ts";
 import { caso } from "#sdk/muestras.ts";
-import { unirHechos } from "#sdk/unirHechos.ts";
+import { LECTURAS_IGUALES, unirHechos } from "#sdk/unirHechos.ts";
 import { palabras } from "#sdk/valores.ts";
 import { Documento, ILEGIBLE } from "#shared/caso.ts";
 import { type Expediente, expediente } from "./expediente.ts";
@@ -56,10 +56,10 @@ test("leído sin errores, cada expediente se une sin conflictos y con los dueño
         `a${i}/1`,
         {
           ...verdad,
-          lecturas: { tipo: [verdad.tipo], fecha: Array(5).fill(verdad.fecha ?? null) },
+          lecturas: { tipo: [verdad.tipo], fecha: Array(LECTURAS_IGUALES).fill(verdad.fecha ?? null) },
           entidades: verdad.entidades.map((e) => ({
             ...e,
-            datos: e.datos.map((d) => ({ ...d, lecturas: Array(5).fill(d.valor) })),
+            datos: e.datos.map((d) => ({ ...d, lecturas: Array(LECTURAS_IGUALES).fill(d.valor) })),
           })),
         },
       ]),

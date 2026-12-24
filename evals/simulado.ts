@@ -29,7 +29,7 @@ export function iaSimulada(
   const llamadas: string[] = [];
   return {
     llamadas,
-    async pedir({ operacion, contenido, esquema }) {
+    async pedir({ operacion, sistema, contenido, esquema }) {
       llamadas.push(operacion);
       const rotulos = contenido.flatMap((b) => (b.type === "text" ? [b.text] : []));
       const propias = rotulos.flatMap((t) =>
@@ -54,7 +54,10 @@ export function iaSimulada(
       if (operacion === "ampliar") {
         const dato = documentos
           .flatMap((d) => d.entidades.flatMap((e) => e.datos))
-          .find((d) => catalogo.campos[d.campo]?.amplia && d.valor);
+          .find((d) => {
+            const def = catalogo.campos[d.campo];
+            return def?.amplia && d.valor && sistema.includes(def.pide ?? "¿?");
+          });
         return esquema.parse({ numero: dato?.valor ? falla(dato.valor, dato.campo) : null });
       }
       const mismos = documentos.filter((d) => d.paginas.map((p) => p.n).join() === propias.join());
