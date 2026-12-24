@@ -1,0 +1,8 @@
+---
+titulo: DURACIÓN
+fuente: "Código Civil, arts. 1973 y 2008; Ley 820 de 2003, arts. 5 y 6; Código de Comercio, arts. 518 y 524 (2026-12-23)"
+---
+El arrendamiento dura {{ negocio.meses | numero }} {% if negocio.meses == 1 %}mes{% else %}meses{% endif %}, contados desde el {{ negocio.fecha_inicio | fecha }}. {% case negocio.destino %}
+{% when 'Vivienda urbana' %}Se prorroga en las condiciones que fija la ley para el arrendamiento de vivienda urbana.
+{% when 'Comercio' %}LA PARTE ARRENDATARIA conserva el derecho de renovación que la ley comercial le reconoce.
+{% endcase %}

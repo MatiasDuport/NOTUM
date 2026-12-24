@@ -1,0 +1,9 @@
+---
+titulo: OBJETO Y DESTINO
+fuente: "Código Civil, arts. 1973 y 1982; Ley 820 de 2003, arts. 2 y 3 (2026-12-23)"
+---
+LA PARTE ARRENDADORA entrega en arrendamiento a LA PARTE ARRENDATARIA, que recibe al mismo título, {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}el inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}. {% case negocio.destino %}
+{% when 'Vivienda urbana' %}LA PARTE ARRENDATARIA {% if papeles.inmueble.size > 1 %}los{% else %}lo{% endif %} destina a vivienda.
+{% when 'Comercio' %}LA PARTE ARRENDATARIA {% if papeles.inmueble.size > 1 %}los{% else %}lo{% endif %} destina a un establecimiento de comercio.
+{% else %}El destino es: {{ negocio.destino }}.
+{% endcase %}

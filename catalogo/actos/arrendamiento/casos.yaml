@@ -1,0 +1,26 @@
+# Sin promesa, lo que no está en los documentos lo escribe una persona.
+simple:
+  actos: [arrendamiento]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    negocio: { otra_parte: "persona:cc-42177389", destino: Vivienda urbana, canon: "2000000", forma_pago_canon: "dentro de los primeros cinco días de cada mes, por transferencia bancaria", fecha_inicio: "2027-01-01", meses: "12", servicios: "LA PARTE ARRENDATARIA paga los servicios públicos, y se incluye el uso de las zonas comunes", valor_acto: "24000000" }
+    persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-42177389: { estado_civil: divorciado, domicilio: BOGOTÁ D.C. }
+comercio:
+  actos: [arrendamiento]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    negocio: { otra_parte: "persona:cc-42177389", destino: Comercio, canon: "2000000", forma_pago_canon: "dentro de los primeros cinco días de cada mes, por transferencia bancaria", fecha_inicio: "2027-01-01", meses: "36", servicios: "LA PARTE ARRENDATARIA paga los servicios públicos, y se incluye el uso de las zonas comunes", valor_acto: "72000000", otras_estipulaciones: LA PARTE ARRENDATARIA no podrá subarrendar más de la mitad del inmueble. }
+    persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-42177389: { estado_civil: divorciado, domicilio: BOGOTÁ D.C. }
+valor-que-no-cuadra:
+  actos: [arrendamiento]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    negocio: { otra_parte: "persona:cc-42177389", destino: Comercio, canon: "2000000", forma_pago_canon: "dentro de los primeros cinco días de cada mes, por transferencia bancaria", fecha_inicio: "2027-01-01", meses: "36", servicios: "LA PARTE ARRENDATARIA paga los servicios públicos, y se incluye el uso de las zonas comunes", valor_acto: "24000000" }
+    persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-42177389: { estado_civil: divorciado, domicilio: BOGOTÁ D.C. }
+faltan-datos: { actos: [arrendamiento], expediente: 36, sin: [promesa-compraventa] }

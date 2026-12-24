@@ -31,6 +31,7 @@ comodato: { nombre: Comodato, familia: "Leasing, comodato y fiducia", sinonimos:
 arrendamiento: { nombre: Arrendamiento, familia: "Leasing, comodato y fiducia" }
 fiducia-mercantil: { nombre: Fiducia mercantil, familia: "Leasing, comodato y fiducia" }
 restitucion-fiducia: { nombre: Restitución de fiducia mercantil, familia: "Leasing, comodato y fiducia" }
+cancelacion-usufructo-muerte: { nombre: Cancelación de usufructo por muerte, familia: "Usufructo, fideicomiso civil y servidumbres", sinonimos: [consolidación] } # falta confirmar en la SNR quién la pide, con qué prueba y con qué código
 constitucion-sociedad: { nombre: Constitución de sociedad, familia: Sociedades }
 reforma-sociedad: { nombre: Reforma de sociedad, familia: Sociedades, sinonimos: [estatutos] }
 cesion-cuotas: { nombre: Cesión de cuotas sociales, familia: Sociedades }
