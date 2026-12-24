@@ -95,7 +95,11 @@ export type RequisitoVista = {
   efecto: Pendiente["efecto"] | "apoya";
   aportado: boolean;
 };
-export type PendienteVista = Pendiente & { lugar?: Lugar };
+export type PendienteVista = Pendiente & {
+  lugar?: Lugar;
+  /** Lo que se va a confirmar de un documento. */
+  datos?: { entidad: string; campo: string; valores: string[] }[];
+};
 
 export type SolicitudVista = {
   id: string;
