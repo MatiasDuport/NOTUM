@@ -1,0 +1,36 @@
+nombre: Partición del patrimonio en vida
+familia: Sucesión y testamento
+sinonimos: [repartir los bienes en vida, herencia en vida, adjudicar a los hijos, licencia judicial]
+codigo: "01004"
+valor: negocio.sucesion_valor
+orden: 28.5
+admite: []
+incluye: [adjudicacion]
+requisitos:
+  - { documento: solicitud-notarial, efecto: advierte, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.11.1 (2026-12-24)" }
+  - { documento: inventario-particion, mensaje: Falta la partición o adjudicación que aprobó el juez, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.11.2, num. 2 (2026-12-24)" }
+  - { documento: consulta-redam, mensaje: "Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla", cada: adjudicante, si: "persona.tipo == 'natural'", inicial: true, efecto: constancia, clausula: constancia-redam, fuente: "Ley 2097 de 2021, art. 6, num. 3 (2026-12-24)" }
+  - { id: redam-vencido, mensaje: "La consulta del REDAM tiene más de tres meses. Pide una nueva", cada: adjudicante, si: ["persona.documentos contains 'consulta-redam'", "hoy | despues_de: persona.redam_consulta, 0, 3"], efecto: bloquea, fuente: "Ley 2097 de 2021, art. 4 (2026-12-24)" }
+  - { id: vida-un-adjudicante, mensaje: Esta minuta es de la partición de una sola persona. Haz una escritura por cada una, si: papeles.adjudicante.size > 1, efecto: bloquea, fuente: &vida "Código General del Proceso, art. 487, par. (2026-12-24)" }
+  - { id: vida-persona-juridica, mensaje: Solo una persona natural puede repartir en vida su patrimonio, cada: adjudicante, si: "persona.tipo == 'juridica'", efecto: bloquea, fuente: *vida }
+  - { id: vida-se-adjudica, mensaje: Reparte sus bienes y también los recibe. Corrige una de las dos partes, cada: adjudicante, si: papeles.adjudicatario contains persona, efecto: bloquea, fuente: *vida }
+  - { id: vida-licencia, mensaje: "Verifica que la sentencia tenga nota de ejecutoria y que la escritura reparta los bienes igual que la partición que aprobó el juez", si: papeles.adjudicante.size > 0, efecto: advierte, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.11.2 (2026-12-24)" }
+  - { id: vida-notario, mensaje: "Solo es competente el notario del domicilio de quien reparte sus bienes. Verifica que sea esta notaría", si: papeles.adjudicante.size > 0, efecto: advierte, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.11.3 (2026-12-24)" }
+  - { id: vida-sociedad-anterior, mensaje: "Estuvo casado antes. Verifica que esa sociedad conyugal esté liquidada: la partición debe respetar los gananciales", cada: adjudicante, si: "persona.estado_civil == 'divorciado' or persona.estado_civil == 'viudo'", efecto: advierte, fuente: *vida }
+  - { id: masa-ajena, mensaje: "Quien reparte no figura como propietario de alguno de los inmuebles, y solo puede repartir lo suyo", cada: adjudicante, si: "negocio.inmuebles_masa | reject_exp: 'i', 'i.propietarios contains persona' | size", efecto: bloquea, fuente: *vida }
+  - { id: masa-sin-adjudicar, mensaje: La partición no nombra la matrícula de alguno de los inmuebles, si: "negocio.inmuebles_masa | reject_exp: 'i', 'negocio.sucesion_particion contains i.matricula' | size", efecto: bloquea, fuente: "Ley 1579 de 2012, art. 16, par. 1 (2026-12-24)" }
+  - { id: vida-cargas, mensaje: "Un inmueble tiene embargo, usufructo, afectación a vivienda familiar o patrimonio de familia, y esta minuta no lo cubre. Cancélalos antes", si: "negocio.inmuebles_masa | where_exp: 'i', 'i.embargo or i.usufructo or i.afectacion_vivienda or i.patrimonio_familia' | size", efecto: bloquea, fuente: "Código Civil, art. 1521, num. 3; Ley 258 de 1996, art. 3; Ley 70 de 1931, art. 23 (2026-12-24)" }
+  - { id: vida-vivienda-familiar, mensaje: "Si alguien con cónyuge o compañero recibe completo un inmueble para habitarlo, verifica si queda afectado a vivienda familiar", si: negocio.inmuebles_masa.size > 0, efecto: advierte, fuente: "Ley 258 de 1996, arts. 1 (Ley 854 de 2003, art. 1), 2 y 6 (2026-12-24)" }
+papeles:
+  adjudicante: { etiqueta: Parte adjudicante, tipo: persona, origen: [negocio.adjudicante] }
+  adjudicatario: { etiqueta: Parte adjudicataria, tipo: persona, origen: [negocio.vida_adjudicatarios] }
+  conyuge: { etiqueta: Parte que consiente por sus gananciales, tipo: persona, origen: [adjudicante.conyuge], si: ["persona.tipo == 'natural'", "persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho'"] } # Código General del Proceso, art. 487, par.
+clausulas:
+  - vida-licencia
+  - { usar: masa-inmuebles, si: negocio.inmuebles_masa.size > 0 }
+  - vida-inventario
+  - vida-adjudicacion
+  - { usar: vida-reserva, si: "negocio.vida_reserva != 'Nada'" }
+  - vida-gananciales
+  - { usar: vida-libertad, si: negocio.inmuebles_masa.size > 0 }
+  - vida-efectos

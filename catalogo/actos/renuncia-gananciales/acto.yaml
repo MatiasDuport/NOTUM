@@ -1,0 +1,18 @@
+nombre: Renuncia a gananciales
+familia: Familia y estado civil
+sinonimos: [renunciar a los bienes de la sociedad, derechos gananciales, sociedad conyugal, sociedad patrimonial]
+orden: 61.8
+admite: []
+requisitos:
+  - { documento: registro-civil, si: "negocio.sociedad_clase == 'conyugal'", efecto: bloquea, fuente: "Código Civil, art. 1775; Decreto 1260 de 1970, art. 105 (2026-12-24)" }
+  - { id: renuncia-varios, mensaje: "La renuncia es de una sola persona. Si los dos renuncian, o renuncian los herederos de uno, esta minuta no lo cubre", si: papeles.renunciante.size > 1, efecto: bloquea, fuente: "Código Civil, arts. 1775, 1837 y 1841 (2026-12-24)" }
+  - { id: renuncia-misma-persona, mensaje: "Quien renuncia no puede ser también la otra persona de la pareja", cada: renunciante, si: persona.id == negocio.renuncia_pareja.id, efecto: bloquea, fuente: "Código Civil, art. 1775 (2026-12-24)" }
+  - { id: renuncia-tarde, mensaje: "Ya recibió bienes como gananciales, o la sociedad ya se liquidó, y así no puede renunciar", si: negocio.gananciales_recibidos, efecto: bloquea, fuente: "Código Civil, art. 1838 (2026-12-24)" }
+  - { id: renuncia-prueba, mensaje: "Verifica que la sociedad esté disuelta y que se protocolicen las copias de los documentos que lo prueban. Esta minuta no cubre la renuncia anticipada, que se pacta en capitulaciones", si: papeles.renunciante.size > 0, efecto: advierte, fuente: "Código Civil, arts. 1775, 1820 y 1838; Ley 54 de 1990, arts. 5 (Ley 979 de 2005, art. 3) y 7 (2026-12-24)" }
+  - { id: renuncia-terceros, mensaje: "La renuncia no puede perjudicar a terceros. Pregunta si tiene acreedores o hijos: un heredero puede pedir después que no lo afecte", si: papeles.renunciante.size > 0, efecto: advierte, fuente: "Código Civil, art. 1775; Corte Suprema de Justicia, Sentencia SC4528-2020 (2026-12-24)" }
+papeles:
+  renunciante: { etiqueta: Parte que renuncia a gananciales, tipo: persona, origen: [negocio.renunciante] }
+clausulas:
+  - renuncia-sociedad
+  - renuncia-declaracion
+  - renuncia-advertencia

@@ -1,0 +1,56 @@
+PENDIENTES
+- bloquea: Falta: estado civil (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: domicilio (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: la otra persona de la pareja, aunque haya muerto.
+- bloquea: Falta: sociedad que se liquida.
+- bloquea: Falta: escritura, acta de conciliación o sentencia que declaró la unión y la sociedad patrimonial.
+- bloquea: Falta: escritura, acta o sentencia con que se disolvió la sociedad.
+- bloquea: Falta: quien renuncia ya recibió bienes como gananciales, o la sociedad ya se liquidó.
+- advierte: Verifica que la sociedad esté disuelta y que se protocolicen las copias de los documentos que lo prueban. Esta minuta no cubre la renuncia anticipada, que se pacta en capitulaciones.
+- advierte: La renuncia no puede perjudicar a terceros. Pregunta si tiene acreedores o hijos: un heredero puede pedir después que no lo afecte.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** RENUNCIA A GANANCIALES. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE QUE RENUNCIA A GANANCIALES: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y obra en nombre propio. En este instrumento se denomina **LA PARTE QUE RENUNCIA A GANANCIALES**.
+
+**RENUNCIA A GANANCIALES**
+
+PRIMERA. **SOCIEDAD DISUELTA:** **ALBA RINCÓN MUESTRA** tuvo con **[PENDIENTE: La otra persona de la pareja, aunque haya muerto]**, quien se identifica o se identificaba con [PENDIENTE: La otra persona de la pareja, aunque haya muerto], sociedad [PENDIENTE: Sociedad que se liquida], que consta en este documento, cuya copia se protocoliza: [PENDIENTE: Escritura, acta de conciliación o sentencia que declaró la unión y la sociedad patrimonial]. Esa sociedad ya se disolvió, según este documento, cuya copia se protocoliza: [PENDIENTE: Escritura, acta o sentencia con que se disolvió la sociedad]. Todavía no se ha liquidado.
+
+SEGUNDA. **RENUNCIA:** LA PARTE QUE RENUNCIA A GANANCIALES renuncia a todos los gananciales que le corresponden en esa sociedad, sin perjuicio de terceros. Declara que no ha entrado en su poder ninguna parte del haber social a título de gananciales.
+
+TERCERA. **ADVERTENCIAS DEL NOTARIO:** El notario advirtió a LA PARTE QUE RENUNCIA A GANANCIALES que la renuncia no puede rescindirse, salvo que se pruebe que se le indujo a renunciar por engaño o por un error justificable acerca del verdadero estado de los negocios sociales, y que la acción para pedirlo prescribe en cuatro (4) años contados desde la disolución de la sociedad. También le advirtió que conserva sus derechos y obligaciones por recompensas e indemnizaciones.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad y los demás datos.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

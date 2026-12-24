@@ -473,3 +473,25 @@ negocio.capitulaciones_acuerdos: { nombre: "Acuerdos de los futuros contrayentes
 negocio.sucesion_anterior: { nombre: Escritura con que ya se liquidó la herencia, tipo: titulo }
 negocio.adicional_mismo_notario: { nombre: Esa escritura se otorgó en esta misma notaría, tipo: booleano } # Decreto 902 de 1988, art. 3, num. 8
 negocio.adicional_motivo: { nombre: Por qué hace falta otra partición, tipo: texto, opciones: [Aparecieron nuevos bienes del causante o de la sociedad conyugal, Se dejaron de incluir bienes que ya estaban inventariados] } # Decreto 902 de 1988, art. 3, num. 8
+# Compañeros permanentes, sociedad conyugal y patrimonio familiar
+negocio.union_sociedad: { nombre: Estado de la sociedad patrimonial de los compañeros, tipo: texto, opciones: [No tienen sociedad patrimonial, Ya estaba disuelta y liquidada, Ya estaba disuelta y se liquidará después, Se disuelve en esta escritura y se liquidará después, Se disuelve y se liquida en esta misma escritura] } # Decreto 1069 de 2015, art. 2.2.6.15.2.5.3, num. 3
+negocio.union_acuerdo: { nombre: "Acuerdo de los compañeros sobre los alimentos entre ellos y, con hijos menores, crianza, alimentos, custodia y visitas", tipo: literal } # Decreto 1069 de 2015, art. 2.2.6.15.2.5.3; lo redactan ellos o su apoderado
+negocio.union_defensor: { nombre: Respuesta del Defensor de Familia sobre el acuerdo de los compañeros, tipo: texto, opciones: [Dio concepto favorable, Hizo observaciones y los compañeros las incorporaron al acuerdo, No respondió dentro de los quince días, Hizo observaciones y los compañeros no las aceptaron] } # Decreto 1069 de 2015, art. 2.2.6.15.2.5.5
+negocio.union_sin_declarar: { nombre: La sociedad patrimonial no se ha declarado ni liquidado, tipo: booleano } # Decreto 1069 de 2015, art. 2.2.6.15.2.6.1
+negocio.union_bienes: { nombre: "Relación de todos los bienes habidos en la sociedad patrimonial, identificados uno por uno", tipo: literal } # Decreto 1069 de 2015, art. 2.2.6.15.2.6.1
+negocio.union_comenzada: { nombre: La unión marital de hecho ya comenzó, tipo: booleano } # Sentencia SC005-2021 de la Corte Suprema de Justicia
+persona.union_bienes_propios: { nombre: "Sus bienes, con su valor, y relación detallada de sus deudas, o que no tiene", tipo: literal } # Código Civil, art. 1780
+negocio.union_capitulaciones: { nombre: "Acuerdos de los compañeros sobre sus bienes, donaciones y concesiones", tipo: literal } # Código Civil, art. 1771; los redactan ellos o su abogado
+negocio.liquidacion_anterior: { nombre: Escritura con que ya se liquidó la sociedad, tipo: titulo }
+negocio.renunciante: { nombre: Persona que renuncia a sus gananciales, tipo: persona }
+negocio.renuncia_pareja: { nombre: "La otra persona de la pareja, aunque haya muerto", tipo: persona }
+negocio.gananciales_recibidos: { nombre: "Quien renuncia ya recibió bienes como gananciales, o la sociedad ya se liquidó", tipo: booleano } # Código Civil, art. 1838
+negocio.patrimonio_actual: { nombre: Inmueble que hoy tiene el patrimonio de familia, tipo: inmueble } # Decreto 19 de 2012, art. 85, lits. f y g
+negocio.patrimonio_nuevo: { nombre: Inmueble al que pasa el patrimonio de familia, tipo: inmueble }
+negocio.sustitucion_razon: { nombre: Razón para sustituir el patrimonio de familia, tipo: texto } # Decreto 19 de 2012, art. 88, lit. c
+negocio.sustitucion_defensor: { nombre: Respuesta del Defensor de Familia sobre la sustitución, tipo: texto, opciones: [Aceptó la sustitución, La condicionó y ya se cumplió lo que pidió, No se pronunció dentro del plazo, La negó] } # Decreto 19 de 2012, art. 87
+negocio.adjudicante: { nombre: Persona que reparte en vida sus bienes, tipo: persona }
+negocio.vida_adjudicatarios: { nombre: Personas que reciben los bienes, tipo: persona, multiple: true }
+negocio.vida_sentencia: { nombre: "Sentencia que dio la licencia: juzgado, fecha y radicado", tipo: texto } # Decreto 1069 de 2015, art. 2.2.6.15.2.11.2
+negocio.vida_reserva: { nombre: Qué se reserva quien reparte sus bienes, tipo: texto, opciones: [Nada, El usufructo, La administración, El usufructo y la administración] } # Código General del Proceso, art. 487, par.
+negocio.vida_reserva_terminos: { nombre: "Sobre qué bienes es la reserva y cuánto dura, según la partición aprobada", tipo: literal }

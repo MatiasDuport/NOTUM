@@ -1,0 +1,5 @@
+---
+titulo: EFECTOS Y REGISTRO
+fuente: "Código Civil, art. 1820, num. 5; Decreto 1260 de 1970, art. 22; Ley 1579 de 2012, art. 4 (2026-12-24)"
+---
+Esta adición completa la liquidación que consta en la escritura pública anterior, que en lo demás no cambia. No perjudica a los acreedores con título anterior al registro de esta escritura, ante quienes las dos personas responden solidariamente. Para que sea oponible a terceros, la escritura debe registrarse conforme a la ley.{% if negocio.sociedad_clase == "conyugal" %} El notario advirtió que también debe inscribirse en el registro civil de matrimonio y en el de nacimiento de cada cónyuge.{% endif %}{% if negocio.inmuebles_masa.size > 0 %} Se solicita al Registrador de Instrumentos Públicos inscribir la adjudicación en {% if negocio.inmuebles_masa.size > 1 %}los folios{% else %}el folio{% endif %} de matrícula {{ negocio.inmuebles_masa | map: "matricula" | lista }}.{% endif %}

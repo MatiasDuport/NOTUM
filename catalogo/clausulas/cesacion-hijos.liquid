@@ -1,0 +1,5 @@
+---
+titulo: HIJOS MENORES DE EDAD
+fuente: "Decreto 1069 de 2015, arts. 2.2.6.15.2.5.3, num. 4, y 2.2.6.15.2.5.5 (2026-12-24)"
+---
+{% if negocio.hijos_menores == false %}Los compañeros permanentes declaran que no tienen hijos en común menores de edad.{% elsif negocio.hijos_menores == true %}Los compañeros permanentes tienen en común estos hijos menores de edad: {{ negocio.hijos_menores_quienes }}. Se deja constancia de la respuesta del Defensor de Familia sobre el acuerdo: {{ negocio.union_defensor }}.{% else %}{{ negocio.hijos_menores }}{% endif %}
