@@ -26,7 +26,6 @@ englobe: { nombre: Englobe, familia: "Englobe, desenglobe y loteo" }
 desenglobe: { nombre: Desenglobe, familia: "Englobe, desenglobe y loteo" }
 division-material: { nombre: División material, familia: "Englobe, desenglobe y loteo" }
 loteo: { nombre: "Loteo, urbanización o parcelación", familia: "Englobe, desenglobe y loteo" }
-declaracion-construccion: { nombre: Declaración de construcción, familia: "Englobe, desenglobe y loteo", sinonimos: [mejoras] }
 usufructo: { nombre: Constitución de usufructo, familia: "Usufructo, fideicomiso civil y servidumbres" }
 cancelacion-usufructo: { nombre: Cancelación de usufructo, familia: "Usufructo, fideicomiso civil y servidumbres" }
 nuda-propiedad: { nombre: Venta de la nuda propiedad, familia: "Usufructo, fideicomiso civil y servidumbres" }
