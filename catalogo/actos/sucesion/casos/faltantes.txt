@@ -16,7 +16,7 @@ PENDIENTES
 - bloquea: Falta: documento de identidad (BRUNO RINCÓN MUESTRA).
 - bloquea: Falta: poder (ALBA RINCÓN MUESTRA).
 - bloquea: Falta: poder (BRUNO RINCÓN MUESTRA).
-- bloquea: Falta: edicto y su publicación.
+- bloquea: Falta: edicto.
 - bloquea: Falta: registro civil (ALBA RINCÓN MUESTRA).
 - bloquea: Falta: registro civil (BRUNO RINCÓN MUESTRA).
 - bloquea: Falta el registro civil de defunción del causante.

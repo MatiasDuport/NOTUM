@@ -389,3 +389,7 @@ negocio.sociedad_sin_bienes: { nombre: La sociedad no tiene bienes ni deudas, ti
 negocio.sociedad_valor: { nombre: "Valor líquido de la sociedad que se liquida (bienes menos deudas)", tipo: dinero, si_falta: null } # sin bienes, el acto no tiene cuantía
 negocio.sociedad_inventario: { nombre: Inventario de los bienes y deudas de la sociedad, tipo: literal } # lo redactan las partes
 negocio.sociedad_adjudicacion: { nombre: "Liquidación y adjudicación a cada uno, con el número de matrícula de cada inmueble", tipo: literal } # la redactan las partes
+persona.nacionalidad: { nombre: Nacionalidad, tipo: texto } # Decreto 2668 de 1988, art. 6
+negocio.matrimonio_edicto: { nombre: Fechas en que se fijó y se desfijó el edicto del matrimonio, tipo: texto } # Decreto 2668 de 1988, art. 4
+negocio.matrimonio_tramite: { nombre: "El edicto estuvo fijado cinco días hábiles, nadie se opuso y la solicitud tiene menos de seis meses", tipo: booleano } # Decreto 2668 de 1988, arts. 4, 8 y 9
+negocio.matrimonio_legitimados: { nombre: Hijos en común que se legitiman con el matrimonio, tipo: texto, si_falta: null } # Decreto 2668 de 1988, arts. 2 y 6

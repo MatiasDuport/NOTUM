@@ -93,7 +93,7 @@ inventario-particion:
   ancla: "^(?!.*(SOLEMNE|HIJOS|MENORES)).*(INVENTARIO|PARTICI[OÓ]N|ADJUDICACI[OÓ]N)"
   campos: [negocio.causante, negocio.herederos]
 edicto:
-  nombre: Edicto y su publicación
+  nombre: Edicto
   ancla: "EDICTO"
   campos: [negocio.sucesion_edicto]
 acuerdo-conyuges:

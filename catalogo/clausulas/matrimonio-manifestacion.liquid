@@ -1,0 +1,5 @@
+---
+titulo: CELEBRACIÓN DEL MATRIMONIO
+fuente: "Decreto 2668 de 1988, arts. 5 y 6; Código Civil, art. 113; Sentencias C-577 de 2011 y SU-214 de 2016 (2026-12-23)"
+---
+Interrogados por el notario, **{{ papeles.pareja | map: "nombre" | lista | mayusculas }}** manifiestan de viva voz que, mediante este contrato, libre y espontáneamente se unen en matrimonio civil con el fin de vivir juntos, procrear y auxiliarse mutuamente, y que no existe impedimento legal para celebrarlo. {% for persona in papeles.pareja %}{% if persona.apoderado %}**{{ persona.nombre | mayusculas }}** lo manifiesta por medio de su apoderado(a). {% endif %}{% endfor %} Con el otorgamiento y la autorización de esta escritura queda perfeccionado el matrimonio.
