@@ -19,7 +19,8 @@ export const entidadLeida = (campos: string[]) =>
 export type EntidadLeida = z.infer<ReturnType<typeof entidadLeida>>;
 
 const FORMAS: Partial<Record<TipoCampo, string>> = {
-  documento: 'clase y número, como "CC 12.345.678" o "NIT 900.123.456-8"',
+  documento:
+    'clase y número, como "CC 12.345.678" o "NIT 900.123.456-8"; el NUIP de una cédula de ciudadanía es CC, y el de una tarjeta de identidad, TI',
   dinero: "solo la cifra, como 180.000.000",
   fecha: "AAAA-MM-DD",
   entero: "solo el número",
@@ -67,7 +68,10 @@ const PARTES = ["negocio.vendedores", "negocio.compradores", "persona.apoderado"
 export const conPartes = (campos: string[]): string[] =>
   PARTES.slice(0, 2).some((c) => campos.includes(c)) ? PARTES : [];
 
-/** En una promesa todos venden, compran o representan a alguien. Claude a veces olvida a uno de varios. */
+/**
+ * En una promesa todos venden, compran o representan a alguien, y Claude a veces olvida a uno de varios.
+ * A un tercero que solo se menciona, como el banco del crédito, no se lo identifica con número.
+ */
 function alguienPorFuera(entidades: Entidad[], catalogo: Catalogo): boolean {
   const nombrados = new Set(
     entidades.flatMap((e) =>
@@ -76,16 +80,33 @@ function alguienPorFuera(entidades: Entidad[], catalogo: Catalogo): boolean {
       ),
     ),
   );
-  return entidades.some((e) => e.clase === "persona" && !nombrados.has(e.ref));
+  return entidades.some(
+    (e) =>
+      e.clase === "persona" &&
+      !nombrados.has(e.ref) &&
+      !e.datos.some((d) => d.campo === "persona.numero" && d.valor === null),
+  );
 }
 
 /** Claude suele callar lo que no aplica: el estado civil de una empresa o el representante legal de una persona. */
 const SOLO_EMPRESA = ["persona.representante", "persona.naturaleza"];
 const SOLO_NATURAL = ["persona.apoderado", "persona.estado_civil", "persona.sociedad_conyugal"];
-const noAplica = (campo: string, numero: string | null | undefined): boolean =>
+export const noAplica = (campo: string, numero: string | null | undefined): boolean =>
   !!numero &&
   numero !== ILEGIBLE &&
   (numero.startsWith("nit-") ? SOLO_NATURAL : SOLO_EMPRESA).includes(campo);
+
+/** De quien solo firma por otro, la minuta no pide su estado civil ni su apoderado. Quienes representan a alguien y no son parte de nada, según lo que se dice de cada quien. */
+export function soloFirman(
+  dichos: { campo: string; valores: string[] }[],
+  catalogo: Catalogo,
+): (campo: string, quien: string) => boolean {
+  const [firman, son] = [new Set<string>(), new Set<string>()];
+  for (const { campo, valores } of dichos)
+    if (catalogo.campos[campo]?.tipo === "persona")
+      for (const v of valores) (/\.(representante|apoderado)$/.test(campo) ? firman : son).add(v);
+  return (campo, quien) => SOLO_NATURAL.includes(campo) && firman.has(quien) && !son.has(quien);
+}
 
 /** A veces lo escribe en vez de responder null. */
 const noConsta = (valor: string, tipo?: TipoCampo) =>
@@ -124,7 +145,11 @@ export function revisar(
   paginas: Map<number, Pagina>,
   catalogo: Catalogo,
 ): Entidad[] {
-  const entidades = sinRepetir(leidas);
+  const entidades = sinRepetir(leidas).map((e) => ({
+    ...e,
+    // Un dato colgado de otra clase, como la cédula del dueño en el inmueble, no se sabe de quién es.
+    datos: e.datos.filter((d) => claseDe(d.campo) === e.clase),
+  }));
   for (const d of entidades.flatMap((e) => e.datos))
     if (d.valor !== null && noConsta(d.valor, catalogo.campos[d.campo]?.tipo)) d.valor = null;
   for (const clase of ["negocio", "inmueble"] as const)
@@ -160,6 +185,12 @@ export function revisar(
     return trae(largo ? impreso : desdeLaCita(cita, impreso), campo, visto, normales, catalogo);
   };
 
+  const soloFirma = soloFirman(
+    entidades.flatMap((e) =>
+      e.datos.map((d) => ({ campo: d.campo, valores: d.valor ? partir(d.valor) : [] })),
+    ),
+    catalogo,
+  );
   const revisadas = entidades.map((e) => {
     const datos: Dato[] = e.datos.map((d) => {
       const valor = consta(d) ? d.valor : ILEGIBLE;
@@ -175,7 +206,7 @@ export function revisar(
     const numero = normal("persona.numero", datos.find((d) => d.campo === "persona.numero")?.valor ?? null);
     for (const campo of exigidos)
       if (claseDe(campo) === e.clase && !dichos.has(campo)) {
-        const valor = noAplica(campo, numero) ? null : ILEGIBLE;
+        const valor = noAplica(campo, numero) || soloFirma(campo, e.ref) ? null : ILEGIBLE;
         datos.push({ campo, valor, lecturas: [valor] });
       }
     return { ref: e.ref, clase: e.clase, datos };

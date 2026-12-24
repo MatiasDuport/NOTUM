@@ -464,7 +464,10 @@ function respaldoPropio(a: Aporte, def: Def, catalogo: Catalogo): Respaldo {
 
 function firme(dato: Dato, def: Def): boolean {
   if (!dato.lecturas) return dato.valor !== ILEGIBLE;
-  return (recuento(def, dato.lecturas)[0]?.veces ?? 0) >= LECTURAS_IGUALES;
+  const grupos = recuento(def, dato.lecturas);
+  // Si una sola lectura vio algo, las que dicen que no consta pudieron pasarlo por alto.
+  if (!grupos[0]?.valor && grupos.length > 1) return false;
+  return (grupos[0]?.veces ?? 0) >= LECTURAS_IGUALES;
 }
 
 /** Lo calculado vale lo que valga la más débil de las lecturas de que sale. */

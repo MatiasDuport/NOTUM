@@ -109,6 +109,12 @@ describe("respaldo", () => {
       respaldo: "relectura",
     });
   });
+  test("un «no consta» no se impone si alguna lectura vio un valor", () => {
+    const doc = promesa({ precio: null }, PERSONAS, 7);
+    const precio = doc.entidades.flatMap((e) => e.datos).find((d) => d.campo === "negocio.precio");
+    if (precio?.lecturas) precio.lecturas[0] = "85000000";
+    expect(unir({ "b/1": doc })("negocio", "negocio.precio")?.respaldo).toBeNull();
+  });
   test("lo calculado vale solo si todas las anotaciones tienen respaldo", () => {
     const anotaciones = [{ ...VENTA, a: ["p1"] }];
     const bien = unir({ "c/1": certificado(PERSONAS, anotaciones) })(

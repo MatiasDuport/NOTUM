@@ -11,13 +11,15 @@ import {
   entidadLeida,
   identificadores,
   imagen,
+  noAplica,
   REFS,
   REGLAS,
   revisar,
+  soloFirman,
   texto,
 } from "./lectura.ts";
 import type { Abierto, Pagina, Recuadro } from "./paginas.ts";
-import { LECTURAS_IGUALES, unirHechos } from "./unirHechos.ts";
+import { documentosListos, LECTURAS_IGUALES, unirHechos } from "./unirHechos.ts";
 import { clave, juntar, normalizar, partir } from "./valores.ts";
 
 /** Primera lectura, cuatro relecturas y, si no bastan, dos más. Después se pregunta: no hay bucles. */
@@ -317,8 +319,18 @@ export function porReleer(caso: Caso, catalogo: Catalogo): Record<string, string
     doc.entidades.some((e) => e.datos.some((d) => d.campo === campo));
   const calculados = new Set(Object.values(catalogo.documentos).flatMap((d) => d.calcula));
 
-  for (const h of unirHechos(caso, catalogo)) {
+  const hechos = unirHechos(caso, catalogo);
+  const soloFirma = soloFirman(hechos, catalogo);
+  const listos = documentosListos(caso, catalogo);
+  for (const h of hechos) {
+    const numero = /^persona:(.+)$/.exec(h.entidad)?.[1];
+    // Un número que no se entiende se relee aunque otro documento ya lo respalde: ese podría ser de otra persona.
+    if (h.campo === "persona.numero")
+      for (const [id, doc] of listos)
+        if (doc.entidades.some((e) => e.datos.some((d) => d.campo === h.campo && d.valor === ILEGIBLE)))
+          pedir(id, h.campo);
     if (h.respaldo !== null || calculados.has(h.campo)) continue;
+    if (!h.valores.length && (noAplica(h.campo, numero) || soloFirma(h.campo, h.entidad))) continue;
     if (h.campo.startsWith("documento.")) {
       for (const id of h.documentos) pedir(id);
       continue;
@@ -327,7 +339,9 @@ export function porReleer(caso: Caso, catalogo: Catalogo): Record<string, string
     for (const [id, doc] of Object.entries(caso.documentos)) {
       const suyo =
         h.documentos.includes(id) ||
-        doc.entidades.some((e) => e.datos.some((d) => d.campo === h.campo && d.valor === ILEGIBLE));
+        listos
+          .get(id)
+          ?.entidades.some((e) => e.datos.some((d) => d.campo === h.campo && d.valor === ILEGIBLE));
       if (suyo && tiene(doc, h.campo)) pedir(id, h.campo);
       // La duda puede venir de un documento que solo trae el nombre o la dirección.
       const debil = DEBIL[h.campo];

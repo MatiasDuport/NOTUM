@@ -1,10 +1,11 @@
-import { expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import type { Documento } from "#shared/caso.ts";
 import { cargarCatalogo } from "./catalogo.ts";
 import type { ClienteIA, Peticion } from "./claude.ts";
 import { esquemaLectura, extractDocuments, instrucciones, LecturaImposible } from "./extractDocuments.ts";
+import { caso, documento, leido as visto } from "./muestras.ts";
 import type { Abierto, Pagina } from "./paginas.ts";
-import { combinar, releer } from "./releer.ts";
+import { combinar, porReleer, releer } from "./releer.ts";
 
 const catalogo = cargarCatalogo();
 const imagen = Buffer.from("x");
@@ -336,4 +337,37 @@ test("una relectura sin respuesta cuenta como ilegible", async () => {
     ia,
   );
   expect(doc.entidades[0]?.datos[1]?.lecturas).toEqual(["CC 1234561", "?", "?", "?", "?"]);
+});
+
+describe("qué se relee", () => {
+  const una = (numero: string, campo: string, valor: string | null) =>
+    documento("promesa-compraventa", [
+      {
+        ref: "p1",
+        clase: "persona",
+        datos: [
+          visto("persona.numero", numero, 5),
+          visto("persona.nombre", "ANA UNO", 5),
+          visto(campo, valor, 1),
+        ],
+      },
+    ]);
+  const pide = (d: Documento) => porReleer(caso({ "a/1": d }), catalogo)["a/1"] ?? [];
+
+  test("un número que no se entiende, aunque otro documento ya lo respalde", () => {
+    const cedula = documento("identidad", [
+      {
+        ref: "p1",
+        clase: "persona",
+        datos: [visto("persona.numero", "NUIP 1.234.567", 1), visto("persona.nombre", "ANA UNO", 1)],
+      },
+    ]);
+    const c = caso({ "a/1": una("cc-1234567", "persona.domicilio", "CALI"), "b/1": cedula });
+    expect(porReleer(c, catalogo)["b/1"]).toContain("persona.numero");
+  });
+  test("no lo que no aplica a una empresa o a una persona natural", () => {
+    expect(pide(una("nit-899999090", "persona.estado_civil", null))).not.toContain("persona.estado_civil");
+    expect(pide(una("cc-1234567", "persona.estado_civil", null))).toContain("persona.estado_civil");
+    expect(pide(una("cc-1234567", "persona.representante", null))).not.toContain("persona.representante");
+  });
 });

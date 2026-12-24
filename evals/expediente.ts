@@ -318,6 +318,10 @@ function promesa(m: Modelo, maliciosa: boolean): Pieza {
   };
   const vendedores = m.vendedores.map((v) => compareciente(v, true)).join("; y ");
   const compradores = m.compradores.map((c) => compareciente(c, false)).join("; y ");
+  const llamados = (quienes: unknown[], parte: string) =>
+    quienes.length > 1
+      ? `quienes en adelante se llamarán LOS PROMITENTES ${parte}ES`
+      : `quien en adelante se llamará EL PROMITENTE ${parte}`;
   const saldo = m.precio - (m.arras ?? 0) - (m.credito?.valor ?? 0);
   const pago = [
     ...(m.arras ? [`la suma de ${pesos(m.arras)} como arras, a la firma de esta promesa`] : []),
@@ -330,7 +334,7 @@ function promesa(m: Modelo, maliciosa: boolean): Pieza {
     html:
       titulo("PROMESA DE COMPRAVENTA DE INMUEBLE") +
       p(
-        `Entre los suscritos: ${vendedores}, quien en adelante se llamará EL PROMITENTE VENDEDOR; y ${compradores}, quien en adelante se llamará EL PROMITENTE COMPRADOR, se celebra esta promesa de compraventa:`,
+        `Entre los suscritos: ${vendedores}, ${llamados(m.vendedores, "VENDEDOR")}; y ${compradores}, ${llamados(m.compradores, "COMPRADOR")}, se celebra esta promesa de compraventa:`,
       ) +
       p(
         `<b>PRIMERA. OBJETO.</b> El promitente vendedor se obliga a vender el inmueble ubicado en la ${direccionLarga(m)} de ${m.ciudad.municipio}, con matrícula inmobiliaria ${m.matricula}.`,

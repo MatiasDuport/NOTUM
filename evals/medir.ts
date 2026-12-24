@@ -5,6 +5,7 @@ import type { ClienteIA } from "#sdk/claude.ts";
 import { claveDe } from "#sdk/comprobar.ts";
 import { extractDocuments, LecturaImposible } from "#sdk/extractDocuments.ts";
 import { generateMinute } from "#sdk/generateMinute.ts";
+import { noAplica, soloFirman } from "#sdk/lectura.ts";
 import { caso } from "#sdk/muestras.ts";
 import type { Abierto } from "#sdk/paginas.ts";
 import { porReleer, releer } from "#sdk/releer.ts";
@@ -163,7 +164,11 @@ function actosDe(verdadero: Caso, catalogo: Catalogo): Caso["actos"] {
   ];
 }
 
-export type EnMinuta = { preguntas: string[]; avisosPerdidos: string[]; distinta: string[] };
+export type EnMinuta = {
+  preguntas: string[];
+  avisosPerdidos: string[];
+  distinta: { bloque: string; dice?: string; era?: string }[];
+};
 
 /**
  * Lo que ve la notaría: qué se le pregunta de más por no haber leído bien y, si no se le pregunta nada, en qué
@@ -192,7 +197,11 @@ export function enMinuta(
   return {
     preguntas,
     avisosPerdidos: [...suyo.pendientes].filter((p) => !mio.pendientes.has(p)),
-    distinta: preguntas.length ? [] : [...ids].filter((id) => mio.bloques.get(id) !== suyo.bloques.get(id)),
+    distinta: preguntas.length
+      ? []
+      : [...ids]
+          .map((id) => ({ bloque: id, dice: mio.bloques.get(id), era: suyo.bloques.get(id) }))
+          .filter((b) => b.dice !== b.era),
   };
 }
 
@@ -207,7 +216,10 @@ export function comparar(leido: Caso, entregados: Entregado[], catalogo: Catalog
   const entradaDe = (id: string) => entregados[Number(id.slice(1, id.indexOf("/"))) - 1]?.entrada ?? "";
   const medida: Medida = { errores: [], dudas: [], aceptados: [], lecturas: [], imposibles: 0 };
   const deduce = new Set(["persona.tipo", "persona.mayor_edad"]);
+  const soloFirma = soloFirman(hechos, catalogo);
   for (const h of hechos) {
+    if (!h.valores.length && (noAplica(h.campo, h.entidad.split(":")[1]) || soloFirma(h.campo, h.entidad)))
+      continue;
     if (deduce.has(h.campo)) continue;
     if (!seUsa(h)) {
       medida.dudas.push({

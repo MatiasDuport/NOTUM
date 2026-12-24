@@ -102,6 +102,12 @@ async function medir(semilla: number): Promise<Resultado> {
     const { caso, imposibles } = await procesar(entregados, catalogo, (x) =>
       values.simulado ? iaSimulada(x.documentos) : real,
     );
+    // Para mirar por qué se preguntó algo; no va a Git.
+    if (!values.simulado)
+      await writeFile(
+        join(import.meta.dirname, "memoria", `caso-${semilla}.json`),
+        JSON.stringify(caso, null, 1),
+      );
     return {
       ...comparar(caso, entregados, catalogo),
       minuta: enMinuta(caso, entregados, automatico(), NOTARIA),
@@ -257,9 +263,11 @@ const resumen = {
       .map((h) => ({ semilla: h.semilla, casos: h.casos, ...h.minuta })),
   },
   preguntas: hechos.flatMap((h) => h.dudas.map((d) => ({ semilla: h.semilla, ...d }))),
-  equivocadas: lecturas
+  equivocadas: hechos
+    .flatMap((h) => h.lecturas.map((l) => ({ semilla: h.semilla, ...l })))
     .filter((l) => l.malas)
-    .map(({ tipo, entrada, campo, lecturas: n, malas, era }) => ({
+    .map(({ semilla, tipo, entrada, campo, lecturas: n, malas, era }) => ({
+      semilla,
       tipo,
       entrada,
       campo,

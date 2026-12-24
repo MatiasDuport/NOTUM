@@ -6,7 +6,7 @@
 #   manda: qué documento vale si dos se contradicen; sin él, se pregunta · si_falta: null = si nadie lo trae, no existe; sin él, se pregunta
 
 persona.numero: { nombre: Documento de identidad, tipo: documento, identifica: true, pide: "clase y número del documento: CC, CE, TI, PA (pasaporte) o NIT, y el número; en un NIT, también su dígito de verificación" } # clase y número: cc-123, ce-123, ti-123, pa-AB123, nit-900123456
-persona.nombre: { nombre: Nombre, tipo: nombre, identifica: true, manda: [identidad, registro-civil, existencia-representacion], pide: "nombres y apellidos completos, o razón social con su sigla (S.A., S.A.S.)" }
+persona.nombre: { nombre: Nombre, tipo: nombre, identifica: true, manda: [identidad, registro-civil, existencia-representacion], pide: "primero los nombres y luego los apellidos, completos, aunque el documento imprima antes los apellidos; o la razón social con su sigla (S.A., S.A.S.)" }
 persona.tipo: { nombre: Persona natural o jurídica, tipo: texto } # natural o jurídica: lo deduce el código por la clase de número
 persona.mayor_edad: { nombre: Mayor de edad, tipo: booleano } # lo deduce el código de una cédula de ciudadanía; con otro documento, se pregunta
 persona.estado_civil: { nombre: Estado civil, tipo: texto, opciones: [soltero, casado, divorciado, viudo, unión marital de hecho], pide: "soltero, casado, divorciado, viudo o unión marital de hecho; siempre en masculino" } # soltero, casado, divorciado, viudo o unión marital de hecho, siempre en masculino para poder cruzarlo; Decreto 960 de 1970, art. 25; nadie manda: un registro civil puede ser anterior
@@ -17,7 +17,7 @@ persona.curador: { nombre: Curador(a) de los hijos menores, tipo: persona } # lo
 persona.defuncion_conyuge: { nombre: "Cónyuge o compañero(a) que murió: nombre completo y datos del registro civil de defunción", tipo: texto } # Ley 258 de 1996, art. 4, par. 2
 persona.domicilio: { nombre: Domicilio, tipo: texto, manda: [existencia-representacion], pide: "municipio donde está domiciliada; no el de expedición ni el de nacimiento" }
 persona.naturaleza: { nombre: Clase de persona jurídica, tipo: texto, pide: "clase de persona jurídica, como sociedad por acciones simplificada" } # de una persona jurídica (Decreto 960, art. 25)
-persona.poder: { nombre: Datos del poder, tipo: texto, pide: "en quien otorga el poder: ante quién y cuándo se autenticó o se otorgó" } # número, fecha y notaría, o quién lo autenticó; texto, porque uno privado no tiene número
+persona.poder: { nombre: Datos del poder, tipo: texto, pide: "en quien otorga el poder: qué poder es, ante quién y cuándo se autenticó o se otorgó, como en: Poder especial autenticado en la Notaría 2 de Cali el 5 de mayo de 2026" } # número, fecha y notaría, o quién lo autenticó; texto, porque uno privado no tiene número
 persona.poder_vivienda_familiar: { nombre: El poder declara sobre la afectación a vivienda familiar, tipo: booleano } # Instrucción SNR 01-46 de 2001: sin eso el notario no autoriza
 persona.apoderado: { nombre: Apoderado, tipo: persona, si_falta: null, manda: [poder], pide: "a quién le dio poder esta persona natural" } # de una persona natural: si no aparece, no hay
 persona.representante: { nombre: Representante, tipo: persona, manda: [poder, existencia-representacion], pide: "quién firma o representa a esta persona jurídica" } # quien firma por una persona jurídica
