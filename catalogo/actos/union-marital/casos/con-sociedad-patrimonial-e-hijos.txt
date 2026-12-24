@@ -1,4 +1,5 @@
 PENDIENTES
+- advierte: Verifica que el inventario o la declaración sobre los bienes de sus hijos tenga menos de seis meses (BRUNO SALAS EJEMPLO).
 - advierte: Verifica la prueba de que su sociedad conyugal anterior se disolvió antes de comenzar la unión (BRUNO SALAS EJEMPLO).
 
 MINUTA

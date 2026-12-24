@@ -1,6 +1,7 @@
 PENDIENTES
 - bloquea: Las capitulaciones las otorgan las dos personas que se van a casar.
 - bloquea: Figura como casado. Las capitulaciones se otorgan antes del matrimonio (ALBA RINCÓN MUESTRA).
+- advierte: Si aportan bienes, escribe su valor total en los datos del negocio. Sin él, la escritura dice que no tiene cuantía.
 
 MINUTA
 
@@ -32,7 +33,7 @@ TERCERA. **ACUERDOS:** LA PARTE QUE PACTA CAPITULACIONES acuerda lo siguiente:
 
 No habrá sociedad conyugal entre ellos.
 
-CUARTA. **ADVERTENCIAS DEL NOTARIO:** El notario hizo saber a LA PARTE QUE PACTA CAPITULACIONES que la ley manda designar en ellas los bienes que cada uno aporta al matrimonio, con su valor, y relacionar en detalle las deudas de cada uno, y que las omisiones o inexactitudes no las anulan. También le advirtió que los acuerdos no pueden ir contra la ley ni las buenas costumbres, que todo cambio debe hacerse antes del matrimonio y con las mismas solemnidades, y que desde su celebración las capitulaciones son irrevocables.
+CUARTA. **ADVERTENCIAS DEL NOTARIO:** El notario hizo saber a LA PARTE QUE PACTA CAPITULACIONES que la ley manda designar en ellas los bienes que cada uno aporta al matrimonio, con su valor, y relacionar en detalle las deudas de cada uno, y que las omisiones o inexactitudes no las anulan. También le advirtió que los acuerdos no pueden ir contra la ley ni las buenas costumbres, que todo cambio debe hacerse antes del matrimonio y con las mismas solemnidades, y que desde su celebración las capitulaciones son irrevocables y deben inscribirse en el registro civil de matrimonio y en el de nacimiento de cada cónyuge.
 
 **OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad y los demás datos.
 

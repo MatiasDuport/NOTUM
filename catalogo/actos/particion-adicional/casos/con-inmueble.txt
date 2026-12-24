@@ -1,4 +1,5 @@
 PENDIENTES
+- advierte: Un inmueble que se adjudica tiene afectación a vivienda familiar o patrimonio de familia. Verifica si sigue vigente y si debe cancelarse antes.
 - advierte: Verifica que comparezcan todos los que recibieron en la primera liquidación, o quienes los reemplacen.
 - advierte: IRENE BARRERA CORREDOR tiene documento de identidad y no interviene en la minuta.
 - advierte: NATALIA CAMILA IBÁÑEZ ARDILA tiene documento de identidad y no interviene en la minuta.

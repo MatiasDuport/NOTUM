@@ -9,6 +9,7 @@ simple:
     persona:cc-51234567: { capitulaciones_bienes: "Automóvil de placas AAA000, por $40.000.000. No tiene deudas." }
     persona:cc-79234568: { capitulaciones_bienes: "Cuenta de ahorros en el Banco Ejemplo, por $15.000.000. Debe $5.000.000 al mismo banco por una tarjeta de crédito." }
     negocio:
+      capitulaciones_valor: "55000000"
       capitulaciones_acuerdos: |-
         1. Los bienes que cada uno aporta, y los que los reemplacen, no entran a la sociedad conyugal.
         2. Cada uno paga con sus propios bienes las deudas que tenía antes del matrimonio.
@@ -22,7 +23,7 @@ divorciada-y-por-apoderado:
   datos:
     persona:cc-51234567: { estado_civil: divorciado, domicilio: CALI, capitulaciones_bienes: No aporta bienes ni tiene deudas. }
     persona:cc-79234568: { estado_civil: soltero, domicilio: PASTO, capitulaciones_bienes: "Acciones de la sociedad Muestra S.A.S., por $100.000.000. No tiene deudas." }
-    negocio: { capitulaciones_acuerdos: No habrá sociedad conyugal entre ellos. }
+    negocio: { capitulaciones_valor: "100000000", capitulaciones_acuerdos: No habrá sociedad conyugal entre ellos. }
 faltantes: { actos: [capitulaciones], documentos: [*cedula1], papeles: *pareja }
 contradicciones:
   actos: [capitulaciones]

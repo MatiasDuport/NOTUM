@@ -7,7 +7,7 @@ PENDIENTES
 - bloquea: Se necesitan tres testigos.
 - bloquea: Quien otorga el testamento no puede ser su testigo (ALBA RINCÓN MUESTRA).
 - bloquea: Las disposiciones nombran a un testigo. Quien recibe un provecho del testamento no puede ser su testigo (BRUNO SALAS EJEMPLO).
-- advierte: Verifica que ningún testigo esté inhabilitado: parientes cercanos, cónyuge o empleados del testador o del notario, herederos o legatarios, ni parientes entre sí. Dos deben vivir en este municipio y uno debe saber leer y escribir.
+- advierte: Verifica que ningún testigo esté inhabilitado: menores de edad, extranjeros sin domicilio en Colombia, quienes no entienden el idioma del testador, su confesor, parientes cercanos, cónyuge o empleados del testador o del notario, herederos o legatarios, ni parientes entre sí. Dos deben vivir en este municipio y uno debe saber leer y escribir.
 - advierte: Si el testador tiene descendientes o ascendientes, verifica que las disposiciones respeten la mitad legitimaria.
 - bloquea: La edad no corresponde a la fecha de nacimiento (ALBA RINCÓN MUESTRA).
 - bloquea: La edad no corresponde a la fecha de nacimiento (CLARA PINO SUPUESTO).

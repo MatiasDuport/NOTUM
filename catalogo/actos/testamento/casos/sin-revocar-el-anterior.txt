@@ -1,5 +1,5 @@
 PENDIENTES
-- advierte: Verifica que ningún testigo esté inhabilitado: parientes cercanos, cónyuge o empleados del testador o del notario, herederos o legatarios, ni parientes entre sí. Dos deben vivir en este municipio y uno debe saber leer y escribir.
+- advierte: Verifica que ningún testigo esté inhabilitado: menores de edad, extranjeros sin domicilio en Colombia, quienes no entienden el idioma del testador, su confesor, parientes cercanos, cónyuge o empleados del testador o del notario, herederos o legatarios, ni parientes entre sí. Dos deben vivir en este municipio y uno debe saber leer y escribir.
 - advierte: Si el testador tiene descendientes o ascendientes, verifica que las disposiciones respeten la mitad legitimaria.
 
 MINUTA

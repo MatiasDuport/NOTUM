@@ -378,7 +378,7 @@ negocio.testamento: { nombre: Escritura del testamento del causante, tipo: titul
 negocio.hay_testamento: { nombre: El causante dejó testamento, tipo: booleano }
 negocio.sucesion_acta: { nombre: Número y fecha del acta que aceptó la solicitud, tipo: texto }
 negocio.sucesion_edicto: { nombre: Periódico y fecha en que se publicó el edicto, tipo: texto, pide: "periódico de circulación nacional que publicó el edicto y fecha de la publicación" }
-negocio.sucesion_sin_oposicion: { nombre: Pasaron diez días desde la publicación del edicto sin oposición, tipo: booleano } # Decreto 902 de 1988, art. 3, num. 3
+negocio.sucesion_sin_oposicion: { nombre: Pasaron diez días hábiles desde la publicación del edicto sin oposición, tipo: booleano } # Decreto 902 de 1988, art. 3, num. 3; Ley 4 de 1913, art. 62
 negocio.sucesion_dian: { nombre: Respuesta de la DIAN sobre los impuestos del causante, tipo: texto, opciones: [No hay impuestos pendientes, Hay acuerdo de pago, La DIAN no se hizo parte dentro del plazo, "Los bienes no superan 700 UVT, así que no hubo que informar a la DIAN", Hay impuestos sin pagar y sin acuerdo] } # Estatuto Tributario, art. 844
 negocio.sucesion_valor: { nombre: "Valor líquido de lo que se adjudica (bienes menos deudas)", tipo: dinero } # Decreto 902 de 1988, art. 12
 negocio.sucesion_inventario: { nombre: Inventario y avalúo de los bienes y relación de las deudas, tipo: literal } # lo redacta el abogado
@@ -424,6 +424,7 @@ negocio.testamento_revoca: { nombre: Revoca los testamentos anteriores, tipo: bo
 negocio.testador: { nombre: Persona que otorga el testamento, tipo: persona }
 negocio.testigos: { nombre: Testigos del testamento, tipo: persona, multiple: true }
 persona.capitulaciones_bienes: { nombre: "Bienes que aporta al matrimonio, con su valor, y relación detallada de sus deudas, o que no tiene", tipo: literal } # Código Civil, art. 1780
+negocio.capitulaciones_valor: { nombre: "Valor total de los bienes que se incluyen en las capitulaciones, no menor que el avalúo catastral", tipo: dinero, si_falta: null } # Decreto 1069 de 2015, art. 2.2.6.13.2.2.2; sin bienes, el acto no tiene cuantía
 negocio.capitulaciones_acuerdos: { nombre: "Acuerdos de los futuros contrayentes sobre sus bienes, donaciones y concesiones", tipo: literal } # Código Civil, art. 1771; los redactan ellos o su abogado
 negocio.sucesion_anterior: { nombre: Escritura con que ya se liquidó la herencia, tipo: titulo }
 negocio.adicional_mismo_notario: { nombre: Esa escritura se otorgó en esta misma notaría, tipo: booleano } # Decreto 902 de 1988, art. 3, num. 8

@@ -31,6 +31,13 @@ con-sociedad-patrimonial-e-hijos:
       sociedad_patrimonial_bienes: |-
         1. Automóvil de placas AAA000, avaluado en $40.000.000.
         2. No hay deudas.
+# Cumple los dos años el 30 de diciembre de 2026, siete días después de la fecha de la minuta.
+sin-completar-dos-anos:
+  actos: [union-marital]
+  documentos: [*solicitud, *cedula1, *cedula2, *registro1, *registro2]
+  datos:
+    union-marital.pareja: { hijos_otra_pareja: "false", impedimento: No tiene impedimento para casarse }
+    negocio: { union_desde: "2024-12-30", pareja_residencia: KR 1 2 34 CA 5, sociedad_patrimonial: "true", sociedad_patrimonial_bienes: No hay bienes ni deudas. }
 faltantes: { actos: [union-marital], documentos: [*solicitud, *cedula1] }
 contradicciones:
   actos: [union-marital]

@@ -1,8 +1,10 @@
 PENDIENTES
+- advierte: Verifica que el inventario o la declaración sobre los bienes de sus hijos tenga menos de seis meses (ALBA RINCÓN MUESTRA).
 - advierte: Verifica el registro civil de defunción del cónyuge anterior, o el que muestra el divorcio o la nulidad (ALBA RINCÓN MUESTRA).
 - advierte: Verifica que los registros civiles de nacimiento se hayan expedido a lo sumo un mes antes de la solicitud, y que alguno de los dos tenga su domicilio en este círculo.
+- advierte: Si alguno de los dos vive en otro círculo notarial, o lleva menos de seis meses en este, verifica que también se haya fijado el edicto en ese otro lugar.
 - advierte: Si no tiene domicilio en Colombia, verifica su registro de nacimiento y su certificado de soltería, expedidos hace menos de tres meses (HUGO PRUEBA MODELO).
-- advierte: Se casa por medio de apoderado. Verifica que el poder sea para casarse con la otra persona (HUGO PRUEBA MODELO).
+- advierte: Se casa por medio de apoderado. Verifica que el poder sea especial, se haya otorgado ante notario y nombre a la otra persona (HUGO PRUEBA MODELO).
 
 MINUTA
 

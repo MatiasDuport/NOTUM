@@ -7,7 +7,7 @@ requisitos:
   - { documento: solicitud-notarial, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.9.2 (2026-12-23)" }
   - { documento: registro-civil, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.9.3, num. 1 (2026-12-23)" }
   - { id: correccion-sin-escritura, mensaje: "Ese error lo corrige el funcionario del registro civil con una solicitud escrita, sin escritura", si: "negocio.correccion_clase contains 'ortografía'", efecto: bloquea, fuente: "Decreto 1260 de 1970, art. 91 (Decreto 999 de 1988, art. 4) (2026-12-23)" }
-  - { id: correccion-sexo, mensaje: "Corregir el sexo tiene un trámite propio, que esta minuta aún no cubre", si: "negocio.correccion_clase contains 'sexo'", efecto: bloquea, fuente: "Decreto 1069 de 2015, arts. 2.2.6.12.4.1 a 2.2.6.12.4.8 (2026-12-23)" }
+  - { id: correccion-sexo, mensaje: "Corregir el sexo tiene un trámite propio, que esta minuta aún no cubre", si: "negocio.correccion_clase contains 'sexo'", efecto: bloquea, fuente: "Decreto 1069 de 2015, arts. 2.2.6.12.4.1 a 2.2.6.12.4.9 (Decreto 732 de 2026, art. 1) (2026-12-23)" }
   - { id: correccion-estado-civil, mensaje: "Con esta escritura no se puede alterar el estado civil", si: "negocio.correccion_clase contains 'estado civil'", efecto: bloquea, fuente: "Decreto 1260 de 1970, arts. 91 y 95 (Decreto 999 de 1988, art. 4) (2026-12-23)" }
   - { id: correccion-calidad, mensaje: "Verifica la prueba de que es representante legal o heredero de la persona inscrita", si: "negocio.correccion_calidad != 'la persona inscrita'", efecto: advierte, fuente: "Decreto 1260 de 1970, art. 90 (Decreto 999 de 1988, art. 3) (2026-12-23)" }
 papeles:

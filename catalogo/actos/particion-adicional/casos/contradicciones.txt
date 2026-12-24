@@ -1,6 +1,7 @@
 PENDIENTES
 - advierte: El causante no figura como propietario de alguno de los inmuebles. Verifica si es un bien social o si sobra.
 - bloquea: La partición no nombra la matrícula de alguno de los inmuebles.
+- advierte: Un inmueble que se adjudica tiene afectación a vivienda familiar o patrimonio de familia. Verifica si sigue vigente y si debe cancelarse antes.
 - bloquea: La partición adicional se pide al notario que hizo la liquidación. Si esta fue judicial, usa Liquidación de herencia, con el trámite completo.
 - advierte: Verifica que comparezcan todos los que recibieron en la primera liquidación, o quienes los reemplacen.
 - advierte: EDUARDO DARÍO URIBE NARANJO tiene documento de identidad y no interviene en la minuta.

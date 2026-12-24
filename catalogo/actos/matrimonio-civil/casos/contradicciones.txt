@@ -8,9 +8,10 @@ PENDIENTES
 - bloquea: Figura con un matrimonio vigente (BRUNO SALAS EJEMPLO).
 - bloquea: Sin el edicto completo, con oposición o pasados seis meses de la solicitud no se puede celebrar el matrimonio.
 - advierte: Verifica que los registros civiles de nacimiento se hayan expedido a lo sumo un mes antes de la solicitud, y que alguno de los dos tenga su domicilio en este círculo.
+- advierte: Si alguno de los dos vive en otro círculo notarial, o lleva menos de seis meses en este, verifica que también se haya fijado el edicto en ese otro lugar.
 - bloquea: Al menos una de las dos personas debe estar presente, sin apoderado.
-- advierte: Se casa por medio de apoderado. Verifica que el poder sea para casarse con la otra persona (ALBA RINCÓN MUESTRA).
-- advierte: Se casa por medio de apoderado. Verifica que el poder sea para casarse con la otra persona (BRUNO SALAS EJEMPLO).
+- advierte: Se casa por medio de apoderado. Verifica que el poder sea especial, se haya otorgado ante notario y nombre a la otra persona (ALBA RINCÓN MUESTRA).
+- advierte: Se casa por medio de apoderado. Verifica que el poder sea especial, se haya otorgado ante notario y nombre a la otra persona (BRUNO SALAS EJEMPLO).
 
 MINUTA
 

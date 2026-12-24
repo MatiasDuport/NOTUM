@@ -55,22 +55,24 @@ con-conyuge-e-inmueble:
   expediente: 61
   sin: &sobra [promesa-compraventa, consentimiento-patrimonio, consulta-redam]
   documentos:
-    - tipo: solicitud-notarial
+    - &solicitud2
+      tipo: solicitud-notarial
       entidades:
         persona p1: { numero: cc-51234567, nombre: ALBA URIBE MUESTRA, estado_civil: soltero, domicilio: CALI, apoderado: p3 }
         persona p2: { numero: cc-1053117132, nombre: CAMILA PATRICIA PINZÓN LONDOÑO, estado_civil: viudo, domicilio: CALI }
         persona p3: { numero: cc-52345678, nombre: CLARA PINO SUPUESTO }
-    - tipo: poder
+    - &poder2
+      tipo: poder
       entidades:
         persona p1: { numero: cc-51234567, nombre: ALBA URIBE MUESTRA, apoderado: p3, poder: autenticado en la Notaría Segunda de Muestra el 2 de octubre de 2026 }
         persona p2: { numero: cc-1053117132, nombre: CAMILA PATRICIA PINZÓN LONDOÑO }
         persona p3: { numero: cc-52345678, nombre: CLARA PINO SUPUESTO }
-    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA URIBE MUESTRA } } }
-    - { tipo: registro-civil, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA URIBE MUESTRA } } }
+    - &cedula3 { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA URIBE MUESTRA } } }
+    - &registro3 { tipo: registro-civil, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA URIBE MUESTRA } } }
     - { tipo: registro-civil, entidades: { persona p1: { numero: cc-1053117132, nombre: CAMILA PATRICIA PINZÓN LONDOÑO } } }
-    - { tipo: registro-civil, entidades: { persona p1: { numero: cc-1044007070, nombre: EDUARDO DARÍO URIBE NARANJO } } }
+    - &defuncion2 { tipo: registro-civil, entidades: { persona p1: { numero: cc-1044007070, nombre: EDUARDO DARÍO URIBE NARANJO } } }
     - { tipo: escritura-anterior, entidades: { titulo t1: { numero: "321", fecha: "2020-05-04", despacho: NOTARIA 1 DE CALI } } }
-    - { tipo: inventario-particion, entidades: { negocio n1: { causante: p1, herederos: p2 | p3 }, persona p1: { numero: cc-1044007070, nombre: EDUARDO DARÍO URIBE NARANJO }, persona p2: { numero: cc-51234567, nombre: ALBA URIBE MUESTRA }, persona p3: { numero: cc-1053117132, nombre: CAMILA PATRICIA PINZÓN LONDOÑO } } }
+    - &particion2 { tipo: inventario-particion, entidades: { negocio n1: { causante: p1, herederos: p2 | p3 }, persona p1: { numero: cc-1044007070, nombre: EDUARDO DARÍO URIBE NARANJO }, persona p2: { numero: cc-51234567, nombre: ALBA URIBE MUESTRA }, persona p3: { numero: cc-1053117132, nombre: CAMILA PATRICIA PINZÓN LONDOÑO } } }
     - *edicto
   datos:
     persona:cc-51234567: { interes_sucesion: heredero(a) por testamento, aceptacion_herencia: con beneficio de inventario }
@@ -88,6 +90,32 @@ con-conyuge-e-inmueble:
       causante_pareja: Comparece en esta escritura
       hay_testamento: "true"
       testamento: "titulo:321-2020-05-04"
+      inmuebles_masa: inmueble:300-5287387
+      sucesion_inventario: El inmueble con matrícula 300-5287387, avaluado en $60.000.000. No hay deudas.
+      sucesion_particion: |-
+        A Camila Patricia Pinzón Londoño, por gananciales, la mitad del inmueble con matrícula 300-5287387, por $30.000.000.
+        A Alba Uribe Muestra, por herencia, la otra mitad del mismo inmueble, por $30.000.000.
+# Con compañera permanente, que no tiene registro civil de la unión, y sin el paz y salvo de la administración.
+con-companera-permanente:
+  actos: [sucesion]
+  expediente: 61
+  sin: [promesa-compraventa, consentimiento-patrimonio, consulta-redam, paz-y-salvo-administracion]
+  documentos: [*solicitud2, *poder2, *cedula3, *registro3, *defuncion2, *particion2, *edicto]
+  datos:
+    persona:cc-51234567: { interes_sucesion: hijo(a), aceptacion_herencia: con beneficio de inventario }
+    persona:cc-1053117132: { interes_sucesion: compañero(a) permanente sobreviviente }
+    persona:cc-52345678: { tarjeta_profesional: "000000" }
+    negocio:
+      abogados: "persona:cc-52345678"
+      causante_fecha: "2026-01-15"
+      causante_lugar: Cali
+      causante_domicilio: Cali
+      sucesion_acta: 12 del 3 de noviembre de 2026
+      sucesion_valor: "60000000"
+      sucesion_sin_oposicion: "true"
+      sucesion_dian: No hay impuestos pendientes
+      causante_pareja: Comparece en esta escritura
+      hay_testamento: "false"
       inmuebles_masa: inmueble:300-5287387
       sucesion_inventario: El inmueble con matrícula 300-5287387, avaluado en $60.000.000. No hay deudas.
       sucesion_particion: |-

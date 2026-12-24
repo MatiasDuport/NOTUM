@@ -10,6 +10,7 @@ PENDIENTES
 - bloquea: Falta: registro civil (BRUNO SALAS EJEMPLO).
 - bloquea: Falta: edicto.
 - advierte: Verifica que los registros civiles de nacimiento se hayan expedido a lo sumo un mes antes de la solicitud, y que alguno de los dos tenga su domicilio en este círculo.
+- advierte: Si alguno de los dos vive en otro círculo notarial, o lleva menos de seis meses en este, verifica que también se haya fijado el edicto en ese otro lugar.
 
 MINUTA
 
