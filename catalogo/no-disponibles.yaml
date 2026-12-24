@@ -9,6 +9,11 @@ patrimonio-voluntario: { nombre: Patrimonio de familia voluntario, familia: Vivi
 sustitucion-patrimonio: { nombre: Sustitución de patrimonio de familia, familia: Vivienda familiar y patrimonio de familia }
 actualizacion-inmueble: { nombre: "Actualización de área, linderos o nomenclatura", familia: "Aclaración, resciliación y ratificación" }
 ratificacion: { nombre: Ratificación, familia: "Aclaración, resciliación y ratificación" }
+poder-general: { nombre: Poder general, familia: Poderes }
+poder-especial: { nombre: Poder especial, familia: Poderes }
+revocatoria-poder: { nombre: Revocatoria de poder, familia: Poderes }
+acuerdo-apoyo: { nombre: Acuerdo de apoyo, familia: Poderes, sinonimos: [discapacidad] }
+directiva-anticipada: { nombre: Directiva anticipada, familia: Poderes }
 donacion: { nombre: Donación, familia: "Donación, permuta y dación", sinonimos: [insinuación] }
 permuta: { nombre: Permuta, familia: "Donación, permuta y dación" }
 dacion-pago: { nombre: Dación en pago, familia: "Donación, permuta y dación" }

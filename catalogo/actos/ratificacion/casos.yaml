@@ -1,0 +1,39 @@
+simple: # quien compró no había dado poder
+  actos: [ratificacion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    "persona:cc-28553605": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio:
+      ratificacion_escritura: "titulo:366-2011-09-15"
+      ratificacion_otorgantes: "persona:cc-28553605"
+      ratificacion_contrato: la compraventa que ALBA RINCÓN MUESTRA hizo a favor de BERNARDO IVÁN CIFUENTES QUINTERO, en cuyo nombre obró CARLOS MUESTRA EJEMPLO
+      ratificacion_motivo: Alguien obró en su nombre sin poder o más allá del poder
+venta-de-cosa-ajena:
+  actos: [ratificacion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos:
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+  datos:
+    "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio:
+      ratificacion_escritura: "titulo:366-2011-09-15"
+      ratificacion_otorgantes: "persona:cc-51234567"
+      ratificacion_contrato: la compraventa que CARLOS MUESTRA EJEMPLO hizo a favor de BERNARDO IVÁN CIFUENTES QUINTERO
+      ratificacion_motivo: Se vendió un inmueble suyo sin que interviniera
+con-vicio-saneable:
+  actos: [ratificacion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    "persona:cc-28553605": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio:
+      ratificacion_escritura: "titulo:366-2011-09-15"
+      ratificacion_otorgantes: "persona:cc-28553605"
+      ratificacion_contrato: la compraventa que ALBA RINCÓN MUESTRA hizo a favor de BERNARDO IVÁN CIFUENTES QUINTERO
+      ratificacion_motivo: El contrato tiene un vicio que se puede sanear
+      ratificacion_vicio: quien compró era menor de edad cuando se otorgó la escritura, y hoy es mayor
+objeto-ilicito: { actos: [ratificacion], expediente: 36, sin: [promesa-compraventa], datos: { negocio: { ratificacion_motivo: El objeto o la causa del contrato son ilícitos } } }
+faltan-datos: { actos: [ratificacion], expediente: 36, sin: [promesa-compraventa, certificado-tradicion] }

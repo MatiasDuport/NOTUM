@@ -1,0 +1,10 @@
+---
+titulo: RATIFICACIÓN
+fuente: "Código Civil, arts. 1505, 1507, 1742, 1743, 1752 a 1756, 1874 y 2186 (2026-12-23)"
+---
+LA PARTE QUE RATIFICA conoce el contenido de esa escritura y ratifica expresamente el contrato en todas sus partes. {% case negocio.ratificacion_motivo %}
+{% when 'Alguien obró en su nombre sin poder o más allá del poder' %}Lo hace porque en él se obró en su nombre sin poder o más allá del que se había dado. En consecuencia, asume como propias las obligaciones que se contrajeron en su nombre y recibe los derechos que el contrato le da.
+{% when 'Se vendió un inmueble suyo sin que interviniera' %}Lo hace como dueña del inmueble, que se vendió sin su intervención. En consecuencia, quien compró tiene los derechos de comprador desde la fecha de la venta.
+{% when 'El contrato tiene un vicio que se puede sanear' %}Lo hace para sanear este vicio: {{ negocio.ratificacion_vicio }}. En consecuencia, renuncia a pedir por esa causa la nulidad del contrato.
+{% else %}{{ negocio.ratificacion_motivo }}
+{% endcase %}

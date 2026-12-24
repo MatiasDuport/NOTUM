@@ -174,6 +174,13 @@ negocio.resciliacion_vendedores: { nombre: Quienes vendieron en la escritura que
 negocio.resciliacion_precio: { nombre: Precio de la compraventa que se deja sin efecto, tipo: dinero }
 negocio.resciliacion_restituciones: { nombre: Cómo se devuelven el precio y el inmueble, tipo: literal }
 
+# Ratificación: Código Civil, arts. 1742, 1752 a 1756, 1874 y 2186
+negocio.ratificacion_escritura: { nombre: Escritura que contiene el contrato que se ratifica, tipo: titulo }
+negocio.ratificacion_otorgantes: { nombre: Quienes ratifican, tipo: persona, multiple: true }
+negocio.ratificacion_contrato: { nombre: Qué contrato se ratifica y entre quiénes se hizo, tipo: texto } # la compraventa de… a…
+negocio.ratificacion_motivo: { nombre: Por qué se ratifica, tipo: texto, opciones: [Alguien obró en su nombre sin poder o más allá del poder, Se vendió un inmueble suyo sin que interviniera, El contrato tiene un vicio que se puede sanear, El objeto o la causa del contrato son ilícitos] }
+negocio.ratificacion_vicio: { nombre: Vicio que se sanea, tipo: texto }
+
 # Comprobantes fiscales: Decreto 960 de 1970, art. 44
 inmueble.predial_numero: { nombre: Número del recibo predial, tipo: texto, pide: "número del recibo, factura o declaración del impuesto predial" }
 inmueble.predial_fecha: { nombre: Fecha de pago del predial, tipo: fecha, pide: "fecha en que se pagó el impuesto" }

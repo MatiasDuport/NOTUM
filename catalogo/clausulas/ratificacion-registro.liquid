@@ -1,0 +1,5 @@
+---
+titulo: NOTA DE REFERENCIA Y REGISTRO
+fuente: "Decreto 1069 de 2015, art. 2.2.6.1.2.8.1; Ley 1579 de 2012, art. 4 (2026-12-23)"
+---
+De esta ratificación se pondrá nota en la escritura que contiene el contrato; si está en otra notaría, el notario expedirá con ese fin el certificado dirigido a ella. Se solicita al Registrador de Instrumentos Públicos inscribir la ratificación en {% if papeles.inmueble.size > 1 %}los folios{% else %}el folio{% endif %} de matrícula {{ papeles.inmueble | map: "matricula" | lista }}.
