@@ -51,6 +51,20 @@ describe("respaldo", () => {
     });
     expect(h("persona:cc-1001", "persona.numero")?.respaldo).toBe("cruce");
   });
+  test("un código catastral leído igual en dos imágenes no basta: el mismo error se repite", () => {
+    const con = (texto: boolean, veces = 1) => {
+      const doc = (tipo: string, n = 1) =>
+        documento(tipo, [
+          entidad("inmueble", "i1", { matricula: "50C-1", codigo_catastral: "9".repeat(30) }, n),
+        ]);
+      const predial = { ...doc("predial"), paginas: [{ n: 1, texto }] };
+      const h = unir({ "a/1": doc("certificado-tradicion", veces), "b/1": predial });
+      return h("inmueble:50C-1", "inmueble.codigo_catastral")?.respaldo;
+    };
+    expect(con(false)).toBeNull();
+    expect(con(true)).toBe("cruce");
+    expect(con(false, 4)).toBe("relectura");
+  });
   test("dos del mismo tipo o del mismo archivo, con una lectura, no", () => {
     expect(
       unir({ "a/1": cedula("cc-1001", "ANA UNO"), "b/1": cedula("cc-1001", "ANA UNO") })(

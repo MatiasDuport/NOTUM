@@ -543,9 +543,11 @@ function resolver(
   const propios = (contradicho ? candidatos : iguales).map((a) => respaldoPropio(a, def, catalogo));
   // Lo calculado debe ser firme en todos: uno solo podría ser el certificado anterior.
   const calculado = propios.every((r) => r === "calculo");
+  // Un número largo se lee igual de mal en dos imágenes si repite cifras: ahí solo cuenta el cruce con un texto.
+  const cuenta = !def.amplia || iguales.some((a) => escrito(a) || a.origen.doc.paginas.every((p) => p.texto));
   const respaldo =
     (propios.includes("persona") ? "persona" : calculado ? "calculo" : null) ??
-    (!contradicho && seCruzan(iguales, campo, def)
+    (cuenta && !contradicho && seCruzan(iguales, campo, def)
       ? "cruce"
       : propios.includes("relectura")
         ? "relectura"

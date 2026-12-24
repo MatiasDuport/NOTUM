@@ -388,8 +388,16 @@ export function porReleer(caso: Caso, catalogo: Catalogo): Record<string, string
       for (const id of h.documentos) pedir(id);
       continue;
     }
-    if (!catalogo.campos[h.campo]?.pide) continue;
+    const def = catalogo.campos[h.campo];
+    if (!def?.pide) continue;
+    // Un número largo que coincide en varias imágenes se confirma en una: en la del documento que manda.
+    const manda = def.amplia && !h.enConflicto && h.documentos.length > 1 ? def.manda[0] : undefined;
+    const solo = h.documentos.find((id) => {
+      const doc = caso.documentos[id];
+      return manda && doc?.tipo === manda && (doc.lecturas?.tipo.length ?? 1) === 1;
+    });
     for (const [id, doc] of Object.entries(caso.documentos)) {
+      if (solo && id !== solo) continue;
       const suyo =
         h.documentos.includes(id) ||
         listos
