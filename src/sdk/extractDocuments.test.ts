@@ -268,7 +268,7 @@ const relectura = (nombre: string, numero: string | null, ref = "x9") => ({
   ],
 });
 
-test("relee cuatro veces, cada una con otra versión, y no dice qué se había leído", async () => {
+test("relee tres veces, cada una con otra versión, y no dice qué se había leído", async () => {
   const pedidas: unknown[] = [];
   const archivo = abierto(
     pagina(1, null, pedidas),
@@ -278,16 +278,33 @@ test("relee cuatro veces, cada una con otra versión, y no dice qué se había l
   );
   const { ia, pedidos } = responde(relectura("ANA PEREZ", "CC 1.234.567"));
   const doc = await releer(archivo, leido("ANA PEREZ", "CC 1.234.567"), ["persona.numero"], catalogo, ia);
-  expect(pedidos).toHaveLength(4);
-  expect(doc.entidades[0]?.datos[1]?.lecturas).toHaveLength(5);
+  expect(pedidos).toHaveLength(3);
+  expect(doc.entidades[0]?.datos[1]?.lecturas).toHaveLength(4);
   expect(pedidos.map((p) => p.sistema + textos(p)).join()).not.toMatch(/PEREZ|1\.234\.567/);
   // La página propia va recortada; las vecinas, enteras; la que no toca, no va.
-  expect(pedidas.filter((p) => (p as unknown[])[1])).toEqual([0, 1, 2, 3].map((v) => [v, [0, 0, 0.5, 0.5]]));
+  expect(pedidas.filter((p) => (p as unknown[])[1])).toEqual([0, 1, 2].map((v) => [v, [0, 0, 0.5, 0.5]]));
   expect(textos(pedidos[0])).toMatch(/Página 1, vecina.*Página 2, propia.*Página 3, vecina/s);
   expect(textos(pedidos[0])).not.toContain("Página 4");
 });
 
-test("relee dos veces más solo si pueden completar cinco iguales", async () => {
+test("pide el renglón de donde sale el valor solo si hay texto con qué comprobarlo", async () => {
+  const con = async (impreso: string | null) => {
+    const { ia, pedidos } = responde(relectura("ANA PEREZ", "CC 1.234.567"));
+    await releer(
+      abierto(pagina(2, impreso)),
+      leido("ANA PEREZ", "CC 1.234.567"),
+      ["persona.numero"],
+      catalogo,
+      ia,
+    );
+    return pedidos.map((p) => /"cita" es el renglón/.test(p.sistema));
+  };
+  expect(await con(null)).toEqual([false, false, false]);
+  // En un PDF con texto se alternan el texto y la imagen de la página.
+  expect([...new Set(await con("ANA PEREZ CC 1.234.567"))].sort()).toEqual([false, true]);
+});
+
+test("relee dos veces más solo si pueden completar cuatro iguales", async () => {
   const bien = relectura("ANA PEREZ", "CC 1234561");
   const mal = (n: number) => relectura("ANA PEREZ", `CC 98765${n}`);
   const contar = async (...r: unknown[]) => {
@@ -301,8 +318,8 @@ test("relee dos veces más solo si pueden completar cinco iguales", async () => 
     );
     return pedidos.length;
   };
-  expect(await contar(bien, bien, mal(1), bien)).toBe(6);
-  expect(await contar(mal(1), mal(2), mal(3), mal(4))).toBe(4);
+  expect(await contar(bien, mal(1), bien)).toBe(5);
+  expect(await contar(mal(1), mal(2), mal(3))).toBe(3);
 });
 
 test("reconoce a la persona por su nombre aunque su número se lea distinto", () => {
@@ -358,7 +375,7 @@ test("un tercero sin número que la mayoría de las relecturas no ve se quita; c
   expect([con(null), con(null, { ven: 1 })]).toEqual([false, false]);
   expect([con("NIT 900123456-8"), con(ILEGIBLE), con(null, { nombrado: true })]).toEqual([true, true, true]);
   // Una relectura sin respuesta no dice que no esté.
-  expect([con(null, { ven: 3 }), con(null, { respondidas: 3 })]).toEqual([true, true]);
+  expect([con(null, { ven: 3 }), con(null, { respondidas: 2 })]).toEqual([true, true]);
 });
 
 test("alguien de quien la primera lectura no distinguió nada es el que sí ven las relecturas", () => {
@@ -390,7 +407,7 @@ test("una relectura sin respuesta cuenta como ilegible", async () => {
     catalogo,
     ia,
   );
-  expect(doc.entidades[0]?.datos[1]?.lecturas).toEqual(["CC 1234561", "?", "?", "?", "?"]);
+  expect(doc.entidades[0]?.datos[1]?.lecturas).toEqual(["CC 1234561", "?", "?", "?"]);
 });
 
 describe("un número sin otro documento que lo respalde se confirma en un recorte ampliado", () => {
@@ -442,7 +459,7 @@ describe("un número sin otro documento que lo respalde se confirma en un recort
 
   test("dos de tres lecturas iguales lo confirman, y queda como estaba", async () => {
     const { numero, respaldo, llamadas, pedidas } = await leer([junto, tapado, junto]);
-    expect(numero?.lecturas).toEqual(Array(5).fill(N));
+    expect(numero?.lecturas).toEqual(Array(4).fill(N));
     expect(respaldo).toBe("relectura");
     expect(llamadas).toEqual(["ubicar", "ampliar", "ampliar", "ampliar"]);
     // Con margen alrededor, y cada vez con otro tono.
@@ -451,7 +468,7 @@ describe("un número sin otro documento que lo respalde se confirma en un recort
   test("si en el recorte no se distingue, se pregunta", async () => {
     const { numero, respaldo, llamadas } = await leer([tapado, tapado, junto]);
     expect(respaldo).toBeNull();
-    expect(numero?.lecturas).toHaveLength(7);
+    expect(numero?.lecturas).toHaveLength(6);
     expect(llamadas).toHaveLength(4);
   });
   test("si dice otra cosa, se pregunta y ese valor queda entre las opciones", async () => {

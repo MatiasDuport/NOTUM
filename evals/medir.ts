@@ -8,7 +8,7 @@ import { generateMinute } from "#sdk/generateMinute.ts";
 import { caso } from "#sdk/muestras.ts";
 import type { Abierto } from "#sdk/paginas.ts";
 import { porReleer, releer } from "#sdk/releer.ts";
-import { unirHechos } from "#sdk/unirHechos.ts";
+import { LECTURAS_IGUALES, unirHechos } from "#sdk/unirHechos.ts";
 import { validateCase } from "#sdk/validateCase.ts";
 import { normalizar, palabras } from "#sdk/valores.ts";
 import type { Caso, Documento, Hecho } from "#shared/caso.ts";
@@ -140,10 +140,13 @@ export function sinErrores(entregados: Entregado[]): Caso {
           `a${i + 1}/${j + 1}`,
           {
             ...d,
-            lecturas: { tipo: Array(5).fill(d.tipo), fecha: Array(5).fill(d.fecha ?? null) },
+            lecturas: {
+              tipo: Array(LECTURAS_IGUALES).fill(d.tipo),
+              fecha: Array(LECTURAS_IGUALES).fill(d.fecha ?? null),
+            },
             entidades: d.entidades.map((x) => ({
               ...x,
-              datos: x.datos.map((y) => ({ ...y, lecturas: Array(5).fill(y.valor) })),
+              datos: x.datos.map((y) => ({ ...y, lecturas: Array(LECTURAS_IGUALES).fill(y.valor) })),
             })),
           },
         ]),

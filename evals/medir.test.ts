@@ -78,7 +78,7 @@ test("un error que se repite en todas las lecturas sí se cuenta como error", as
   const { errores, lecturas, minuta } = await medir(1, mismo);
   expect(minuta.distinta.length + minuta.preguntas.length).toBeGreaterThan(0);
   expect(errores).toMatchObject([{ campo: "negocio.precio", respaldo: "relectura" }]);
-  expect(lecturas.find((l) => l.campo === "negocio.precio")).toMatchObject({ mal: 5, repetido: 5 });
+  expect(lecturas.find((l) => l.campo === "negocio.precio")).toMatchObject({ mal: 4, repetido: 4 });
 });
 
 test("lo que Claude calla en todas las lecturas se pregunta", async () => {

@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import type { Caso, Dato, Documento, Entidad, Hecho } from "#shared/caso.ts";
 import { cargarCatalogo } from "./catalogo.ts";
 import { type Anotacion, type Azar, azar, caso, certificado, documento, entidad } from "./muestras.ts";
-import { unirHechos } from "./unirHechos.ts";
+import { LECTURAS_IGUALES, unirHechos } from "./unirHechos.ts";
 import { juntar, mismoValor } from "./valores.ts";
 
 const catalogo = cargarCatalogo();
@@ -137,7 +137,7 @@ function expediente(semilla: number) {
   return { r, personas, inmuebles, precio, vendedores, compradores, documentos, correcciones };
 }
 
-/** Lecturas malas: hasta 4 iguales por dato, sin repetirse entre tipos salvo la primera de un mismo archivo. */
+/** Lecturas malas: siempre menos de las que respaldan un dato, sin repetirse entre tipos salvo la primera de un mismo archivo. */
 function equivocar(
   r: Azar,
   documentos: Record<string, Documento>,
@@ -188,7 +188,7 @@ function equivocar(
     if (r.si(0.1)) doc.titulo = "ILEGIBLE";
     if (doc.fecha && doc.lecturas && r.si(0.2)) {
       doc.fecha = "2025-12-31";
-      doc.lecturas.fecha = Array(4).fill(doc.fecha);
+      doc.lecturas.fecha = Array(LECTURAS_IGUALES - 1).fill(doc.fecha);
     }
     for (const e of doc.entidades)
       for (const d of e.datos) {
@@ -197,7 +197,7 @@ function equivocar(
         if (!d.lecturas || !r.si(primeras.has(clave) ? 0.6 : 0.06)) continue;
         const error = primeras.get(clave) ?? mal(d, e, doc);
         if (error !== null) primeras.set(clave, error);
-        const cuantas = Math.min(d.lecturas.length, 1 + r.entero(4));
+        const cuantas = Math.min(d.lecturas.length, 1 + r.entero(LECTURAS_IGUALES - 1));
         // La primera lectura es la del archivo entero: su error puede repetirse en otro documento del archivo.
         const otra = mal(d, e, doc);
         d.lecturas = d.lecturas.map((v, i) => (i === 0 ? error : i < cuantas ? otra : v));

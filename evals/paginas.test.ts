@@ -55,6 +55,16 @@ test.concurrent("cada imagen cabe en lo que Claude admite, y cada versión es di
     expect(tokensDe(width, height)).toBeLessThanOrEqual(4784);
   }
   expect(versiones.map((v) => v.length)).toEqual([1, 2, 1, 2, 2, 1]);
+  // Las dos mitades cuestan casi lo mismo que la página entera.
+  for (const v of versiones) {
+    const tokens = await Promise.all(
+      v.map(async (jpeg) => {
+        const { width, height } = await sharp(jpeg).metadata();
+        return tokensDe(width, height);
+      }),
+    );
+    expect(tokens.reduce((a, b) => a + b)).toBeLessThanOrEqual(4784 * 1.1);
+  }
   expect(new Set(todas.map((v) => Buffer.concat(v).toString("base64"))).size).toBe(7);
   const { width, height } = await sharp((await pagina.imagen(600)).jpeg).metadata();
   expect(tokensDe(width, height)).toBeLessThanOrEqual(600);
