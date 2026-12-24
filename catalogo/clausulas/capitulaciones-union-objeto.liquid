@@ -1,0 +1,5 @@
+---
+titulo: OBJETO
+fuente: "Ley 54 de 1990, art. 7; Decreto 1069 de 2015, art. 2.2.6.10.6; Código Civil, art. 1771; Corte Suprema de Justicia, Sentencia SC005-2021 (2026-12-24)"
+---
+**{{ papeles.pareja | map: "nombre" | lista | mayusculas }}** {% if negocio.union_comenzada == true %}forman una unión marital de hecho desde el {{ negocio.union_desde | fecha }}, que no completa dos años. Otorgan estas capitulaciones antes de que surja entre ellos la sociedad patrimonial{% elsif negocio.union_comenzada == false %}se proponen formar una unión marital de hecho y otorgan estas capitulaciones antes de iniciarla{% else %}{{ negocio.union_comenzada }}{% endif %}.

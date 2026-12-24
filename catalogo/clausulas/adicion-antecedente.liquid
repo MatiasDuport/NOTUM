@@ -1,0 +1,5 @@
+---
+titulo: LIQUIDACIÓN ANTERIOR
+fuente: "Código General del Proceso, art. 518; Código Civil, art. 1820, num. 5; Corte Suprema de Justicia, Sentencia SC4528-2020 (2026-12-24)"
+---
+La sociedad {{ negocio.sociedad_clase }} de **{{ papeles.pareja | map: "nombre" | lista | mayusculas }}** se disolvió y se liquidó, según la escritura pública número {{ negocio.liquidacion_anterior.numero | numero }} del {{ negocio.liquidacion_anterior.fecha | fecha }}, de {{ negocio.liquidacion_anterior.despacho }}. {% if negocio.adicional_motivo contains "Aparecieron" %}Después aparecieron nuevos bienes de la sociedad{% elsif negocio.adicional_motivo contains "dejaron" %}En esa liquidación se dejaron de adjudicar bienes que ya estaban inventariados{% else %}{{ negocio.adicional_motivo }}{% endif %}, y por eso se hace esta adición.

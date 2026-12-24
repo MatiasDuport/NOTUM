@@ -1,0 +1,7 @@
+---
+titulo: SUSTITUCIÓN
+fuente: "Decreto 19 de 2012, arts. 84 y 88; Decreto 1069 de 2015, art. 2.2.6.15.2.10.1; Ley 70 de 1931, art. 23 (2026-12-24)"
+---
+LA PARTE CONSTITUYENTE sustituye ese patrimonio de familia. En consecuencia, lo cancela sobre el inmueble con matrícula inmobiliaria {{ papeles.inmueble_actual | map: "matricula" | lista }} y lo constituye, en su reemplazo, sobre el inmueble con matrícula inmobiliaria {{ papeles.inmueble_nuevo | map: "matricula" | lista }}, que se identifica en este instrumento. Lo hace por esta razón: {{ negocio.sustitucion_razon }}.
+
+{% if papeles.conyuge.size > 0 %}LA PARTE QUE CONSIENTE LA SUSTITUCIÓN, cónyuge o compañero(a) permanente de quien sustituye, la acepta con su firma.{% endif %}

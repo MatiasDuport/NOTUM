@@ -1,0 +1,5 @@
+---
+titulo: DECLARACIÓN
+fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.5.3; Ley 54 de 1990, art. 5 (Ley 979 de 2005, art. 3) (2026-12-24)"
+---
+Por mutuo acuerdo de los compañeros permanentes, cesan los efectos civiles de su unión marital de hecho. {% case negocio.union_sociedad %}{% when "No tienen sociedad patrimonial" %}Declaran que no tienen sociedad patrimonial.{% when "Ya estaba disuelta y liquidada" %}Su sociedad patrimonial ya estaba disuelta y liquidada.{% when "Ya estaba disuelta y se liquidará después" %}Su sociedad patrimonial ya estaba disuelta y se liquidará después.{% when "Se disuelve en esta escritura y se liquidará después" %}También disuelven, por mutuo consentimiento, su sociedad patrimonial, que se liquidará después.{% when "Se disuelve y se liquida en esta misma escritura" %}También disuelven, por mutuo consentimiento, su sociedad patrimonial, que se liquida en esta misma escritura.{% else %}{{ negocio.union_sociedad }}{% endcase %}

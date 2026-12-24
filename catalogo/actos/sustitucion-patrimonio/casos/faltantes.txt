@@ -1,0 +1,53 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble que se libera (sustitución de patrimonio de familia).
+- bloquea: Falta decir quién o qué es: inmueble que queda protegido (sustitución de patrimonio de familia).
+- bloquea: Falta decir quién o qué es: parte constituyente (sustitución de patrimonio de familia).
+- bloquea: Falta: razón para sustituir el patrimonio de familia.
+- bloquea: Falta: beneficiarios: nombre, documento, domicilio, estado civil y parentesco con quien constituye.
+- bloquea: Falta: respuesta del Defensor de Familia sobre la sustitución.
+- bloquea: Falta: solicitud al notario.
+- bloquea: Falta: impuesto predial.
+- advierte: Verifica en la escritura de constitución que sea el patrimonio voluntario de la Ley 70 de 1931. El que la ley ordena al comprar vivienda no se sustituye con esta minuta.
+- advierte: Verifica en la escritura de constitución que los beneficiarios sean los mismos y que la solicitud diga quiénes son los padres del menor.
+- advierte: Se protocolizan la solicitud, el registro civil del menor beneficiario, la escritura que constituyó el patrimonio, los certificados de tradición, el avalúo catastral y la actuación. Verifica que estén.
+- advierte: ALBA RINCÓN MUESTRA tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO OCHO CUATRO TRES (0843) SUSTITUCIÓN DE PATRIMONIO DE FAMILIA. **VALOR:** SIN CUANTÍA
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO TRES UNO CINCO (0315) CONSTITUCIÓN PATRIMONIO DE FAMILIA. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**SUSTITUCIÓN DE PATRIMONIO DE FAMILIA**
+
+PRIMERA. **SUSTITUCIÓN:** LA PARTE CONSTITUYENTE sustituye ese patrimonio de familia. En consecuencia, lo cancela sobre el inmueble con matrícula inmobiliaria [PENDIENTE: Inmueble que se libera] y lo constituye, en su reemplazo, sobre el inmueble con matrícula inmobiliaria [PENDIENTE: Inmueble que queda protegido], que se identifica en este instrumento. Lo hace por esta razón: [PENDIENTE: Razón para sustituir el patrimonio de familia].
+
+SEGUNDA. **BENEFICIARIOS:** El patrimonio de familia se constituye a favor de: [PENDIENTE: Beneficiarios: nombre, documento, domicilio, estado civil y parentesco con quien constituye]
+
+Se protocolizan los registros civiles del nacimiento de los beneficiarios.
+
+TERCERA. **INTERVENCIÓN DEL DEFENSOR DE FAMILIA:** El notario comunicó la solicitud al Defensor de Familia. Su respuesta: [PENDIENTE: Respuesta del Defensor de Familia sobre la sustitución]. Se protocolizan la solicitud, sus anexos y toda la actuación.
+
+CUARTA. **EFECTOS Y REGISTRO:** El inmueble con matrícula [PENDIENTE: Inmueble que queda protegido] queda inembargable y, mientras el patrimonio de familia esté vigente, no puede hipotecarse. Para enajenarlo o cancelar el patrimonio se requieren los consentimientos que exige la ley.
+
+Se solicita al Registrador de Instrumentos Públicos cancelar la inscripción del patrimonio de familia en el folio de matrícula [PENDIENTE: Inmueble que se libera] e inscribirlo en el folio [PENDIENTE: Inmueble que queda protegido]. La constitución debe inscribirse dentro de los noventa (90) días hábiles siguientes a la fecha de esta escritura.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

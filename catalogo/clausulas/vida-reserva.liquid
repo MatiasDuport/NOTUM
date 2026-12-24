@@ -1,0 +1,7 @@
+---
+titulo: RESERVA
+fuente: "Código General del Proceso, art. 487, par.; Decreto 1069 de 2015, art. 2.2.6.15.2.11.1; Código Civil, arts. 823, 824 y 829 (2026-12-24)"
+---
+LA PARTE ADJUDICANTE se reserva {% case negocio.vida_reserva %}{% when "El usufructo" %}el usufructo{% when "La administración" %}la administración{% when "El usufructo y la administración" %}el usufructo y la administración{% else %}{{ negocio.vida_reserva }}{% endcase %} de lo que adjudica, en estos términos:
+
+{{ negocio.vida_reserva_terminos | parrafos }}

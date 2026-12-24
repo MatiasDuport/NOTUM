@@ -1,0 +1,61 @@
+simple: # sin inmuebles ni reserva
+  actos: [particion-vida]
+  documentos:
+    - &solicitud { tipo: solicitud-notarial, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: soltero, domicilio: CALI } } }
+    - &particion { tipo: inventario-particion, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }, persona p2: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }
+    - &cedula1 { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &cedula2 { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }
+    - &redam { tipo: consulta-redam, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, redam_consulta: "2026-12-02" } } }
+  datos:
+    persona:cc-79234568: { estado_civil: soltero, domicilio: CALI }
+    negocio:
+      adjudicante: "persona:cc-51234567"
+      vida_adjudicatarios: "persona:cc-79234568"
+      inmuebles_masa: null
+      vida_sentencia: "Juzgado Primero de Familia de Cali, 5 de octubre de 2026, radicado 76001-00-00-000-2026-00001-00"
+      vida_reserva: Nada
+      sucesion_valor: "20000000"
+      sucesion_inventario: "Automóvil de placas AAA000, avaluado en $20.000.000. No hay deudas."
+      sucesion_particion: "A Bruno Salas Ejemplo, el automóvil de placas AAA000, por $20.000.000."
+# La dueña del inmueble del expediente 36, casada, se lo adjudica a dos personas y se reserva el usufructo.
+con-inmueble-usufructo-y-conyuge:
+  actos: [particion-vida]
+  expediente: 36
+  sin: &sobra [promesa-compraventa]
+  documentos: [*solicitud, *particion, *cedula1, *cedula2, { tipo: identidad, entidades: { persona p1: { numero: cc-52345678, nombre: CLARA PINO SUPUESTO } } }]
+  datos:
+    persona:cc-28553605: { estado_civil: casado, domicilio: CALI, conyuge: "persona:cc-52345678" }
+    persona:cc-52345678: { estado_civil: casado, domicilio: CALI }
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-79234568: { estado_civil: soltero, domicilio: CALI }
+    negocio:
+      adjudicante: "persona:cc-28553605"
+      vida_adjudicatarios: "persona:cc-51234567 | persona:cc-79234568"
+      inmuebles_masa: "inmueble:300-3174379"
+      vida_sentencia: "Juzgado Primero de Familia de Cali, 5 de octubre de 2026, radicado 76001-00-00-000-2026-00002-00"
+      vida_reserva: El usufructo
+      vida_reserva_terminos: La reserva es sobre el inmueble con matrícula 300-3174379 y dura toda la vida de quien reparte sus bienes.
+      sucesion_valor: "390000000"
+      sucesion_inventario: "El inmueble con matrícula 300-3174379, avaluado en $390.000.000. No hay deudas."
+      sucesion_particion: |-
+        A Alba Rincón Muestra, la mitad de la nuda propiedad del inmueble con matrícula 300-3174379, por $195.000.000.
+        A Bruno Salas Ejemplo, la otra mitad, por $195.000.000.
+faltantes: { actos: [particion-vida], documentos: [*cedula1], datos: { negocio: { adjudicante: "persona:cc-51234567" } } }
+contradicciones: # el inmueble es de otros y tiene patrimonio de familia; quien reparte también recibe
+  actos: [particion-vida]
+  expediente: 61
+  sin: [promesa-compraventa, consentimiento-patrimonio, consulta-redam]
+  documentos:
+    - { tipo: solicitud-notarial, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: viudo, domicilio: CALI } } }
+    - *particion
+    - *cedula1
+  datos:
+    negocio:
+      adjudicante: "persona:cc-51234567"
+      vida_adjudicatarios: "persona:cc-51234567"
+      inmuebles_masa: "inmueble:300-5287387"
+      vida_sentencia: "Juzgado Primero de Familia de Cali, 5 de octubre de 2026, radicado 76001-00-00-000-2026-00001-00"
+      vida_reserva: Nada
+      sucesion_valor: "60000000"
+      sucesion_inventario: Un apartamento.
+      sucesion_particion: El apartamento es de ambos.

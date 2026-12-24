@@ -1,0 +1,66 @@
+simple: # una persona soltera, dueña de los dos inmuebles
+  actos: [sustitucion-patrimonio]
+  documentos:
+    - &solicitud { tipo: solicitud-notarial, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: soltero, domicilio: CALI } } }
+    - &concepto { tipo: concepto-defensor, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &cedula1 { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &actual
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 CASA 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 200 M2, total_anotaciones: "2" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        titulo t2: { numero: "900", fecha: "2015-02-10", despacho: NOTARIA 3 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: p1, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0315", nombre: CONSTITUCION PATRIMONIO DE FAMILIA, titulo: t2, valor: null, de: p1, a: p1, cancela: "" }
+    - &nuevo
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555222, direccion: KR 5 6 70 CASA 9, municipio: CALI, codigo_catastral: "760010009", linderos: "POR EL NORTE, EN 8 METROS, CON EL LOTE 3; POR EL SUR, EN 8 METROS, CON LA CARRERA 5", area: 160 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "455", fecha: "2025-09-12", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "300000000", de: p3, a: p1, cancela: "" }
+    - &predial { tipo: predial, entidades: { inmueble i1: { matricula: 370-555222, predial_numero: "555009", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA DE CALI, predial_titular: ALBA RINCÓN MUESTRA, predial_vigencia: "2026", predial_avaluo: "245000000" } } }
+  datos:
+    negocio:
+      patrimonio_actual: "inmueble:370-555111"
+      patrimonio_nuevo: "inmueble:370-555222"
+      salario_minimo: "1750905"
+      sustitucion_razon: la familia se mudó a la casa nueva y quiere vender la anterior
+      sustitucion_defensor: Aceptó la sustitución
+      patrimonio_beneficiarios: "Diana Rincón Muestra, con tarjeta de identidad 1000000001, domiciliada en Cali, soltera, hija de quien constituye."
+con-conyuge-y-sin-respuesta-del-defensor:
+  actos: [sustitucion-patrimonio]
+  documentos:
+    - { tipo: solicitud-notarial, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: casado, domicilio: CALI } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }
+    - *cedula1
+    - *actual
+    - *nuevo
+    - *predial
+  datos:
+    persona:cc-51234567: { conyuge: "persona:cc-79234568" }
+    persona:cc-79234568: { estado_civil: casado, domicilio: CALI }
+    negocio:
+      patrimonio_actual: "inmueble:370-555111"
+      patrimonio_nuevo: "inmueble:370-555222"
+      salario_minimo: "1750905"
+      sustitucion_razon: la familia se mudó a la casa nueva y quiere vender la anterior
+      sustitucion_defensor: No se pronunció dentro del plazo
+      patrimonio_beneficiarios: "Diana Rincón Muestra, con tarjeta de identidad 1000000001, domiciliada en Cali, soltera, hija de quien constituye."
+faltantes: { actos: [sustitucion-patrimonio], documentos: [*cedula1, *actual] }
+contradicciones: # al revés: el que se libera no tiene patrimonio y el nuevo ya lo tiene; el avalúo pasa del tope y el Defensor la negó
+  actos: [sustitucion-patrimonio]
+  documentos: [*solicitud, *concepto, *cedula1, *actual, *nuevo, { tipo: predial, entidades: { inmueble i1: { matricula: 370-555111, predial_numero: "555001", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA DE CALI, predial_titular: ALBA RINCÓN MUESTRA, predial_vigencia: "2026", predial_avaluo: "990000000" } } }]
+  datos:
+    negocio:
+      patrimonio_actual: "inmueble:370-555222"
+      patrimonio_nuevo: "inmueble:370-555111"
+      salario_minimo: "1750905"
+      sustitucion_razon: la familia se mudó a la casa nueva y quiere vender la anterior
+      sustitucion_defensor: La negó
+      patrimonio_beneficiarios: "Diana Rincón Muestra, con tarjeta de identidad 1000000001, domiciliada en Cali, soltera, hija de quien constituye."

@@ -1,0 +1,33 @@
+simple: # antes de comenzar la unión
+  actos: [capitulaciones-union]
+  documentos:
+    - &cedula1 { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &cedula2 { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }
+  papeles: &pareja { capitulaciones-union: { pareja: ["persona:cc-51234567", "persona:cc-79234568"] } }
+  datos:
+    capitulaciones-union.pareja: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-51234567: { union_bienes_propios: "Automóvil de placas AAA000, por $40.000.000. No tiene deudas." }
+    persona:cc-79234568: { union_bienes_propios: "Cuenta de ahorros en el Banco Ejemplo, por $15.000.000. Debe $5.000.000 al mismo banco por una tarjeta de crédito." }
+    negocio:
+      union_comenzada: "false"
+      capitulaciones_valor: "55000000"
+      union_capitulaciones: |-
+        1. Los bienes que cada uno tiene hoy, y los que los reemplacen, no entran a la sociedad patrimonial.
+        2. Cada uno paga con sus propios bienes las deudas que tiene hoy.
+union-de-menos-de-dos-anos:
+  actos: [capitulaciones-union]
+  documentos: [*cedula1, *cedula2]
+  papeles: *pareja
+  datos:
+    persona:cc-51234567: { estado_civil: unión marital de hecho, domicilio: CALI, union_bienes_propios: No tiene bienes ni deudas. }
+    persona:cc-79234568: { estado_civil: unión marital de hecho, domicilio: CALI, union_bienes_propios: No tiene bienes ni deudas. }
+    negocio: { union_comenzada: "true", union_desde: "2025-12-01", union_capitulaciones: No habrá sociedad patrimonial entre ellos. }
+faltantes: { actos: [capitulaciones-union], documentos: [*cedula1], papeles: *pareja }
+contradicciones: # la unión ya completó dos años y uno está casado
+  actos: [capitulaciones-union]
+  documentos: [*cedula1, *cedula2]
+  papeles: *pareja
+  datos:
+    persona:cc-51234567: { union_bienes_propios: No tiene bienes ni deudas., estado_civil: casado, domicilio: CALI }
+    persona:cc-79234568: { union_bienes_propios: No tiene bienes ni deudas., estado_civil: soltero, domicilio: CALI }
+    negocio: { union_comenzada: "true", union_desde: "2024-12-23", capitulaciones_valor: "55000000", union_capitulaciones: No habrá sociedad patrimonial entre ellos. }

@@ -1,0 +1,52 @@
+simple: # conyugal, con un bien que no es inmueble
+  actos: [adicion-conyugal]
+  documentos:
+    - &cedula1 { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &cedula2 { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }
+    - &anterior { tipo: escritura-anterior, fecha: "2024-05-10", entidades: { titulo t1: { numero: "321", fecha: "2024-05-10", despacho: NOTARIA 2 DE CALI } } }
+  papeles: &pareja { adicion-conyugal: { pareja: ["persona:cc-51234567", "persona:cc-79234568"] } }
+  datos:
+    adicion-conyugal.pareja: { estado_civil: divorciado, domicilio: CALI }
+    negocio:
+      sociedad_clase: conyugal
+      liquidacion_anterior: "titulo:321/2024-05-10"
+      adicional_motivo: Aparecieron nuevos bienes del causante o de la sociedad conyugal
+      inmuebles_masa: null
+      sucesion_valor: "20000000"
+      sociedad_inventario: "Automóvil de placas AAA000, avaluado en $20.000.000. No hay deudas."
+      sociedad_adjudicacion: "El automóvil se adjudica por mitades, cada una por $10.000.000."
+# Los dos dueños del apartamento del expediente 61.
+patrimonial-con-inmueble:
+  actos: [adicion-conyugal]
+  expediente: 61
+  sin: &sobra [promesa-compraventa, consentimiento-patrimonio, consulta-redam]
+  documentos: [*anterior]
+  papeles: { adicion-conyugal: { pareja: ["persona:cc-1044007070", "persona:cc-1053117132"] } }
+  datos:
+    adicion-conyugal.pareja: { domicilio: CALI, estado_civil: soltero }
+    negocio:
+      sociedad_clase: patrimonial entre compañeros permanentes
+      liquidacion_anterior: "titulo:321/2024-05-10"
+      adicional_motivo: Se dejaron de incluir bienes que ya estaban inventariados
+      inmuebles_masa: inmueble:300-5287387
+      sucesion_valor: "60000000"
+      sociedad_inventario: "El inmueble con matrícula 300-5287387, avaluado en $60.000.000. No hay deudas."
+      sociedad_adjudicacion: |-
+        A Eduardo Darío Uribe Naranjo, la mitad del inmueble con matrícula 300-5287387, por $30.000.000.
+        A Camila Patricia Pinzón Londoño, la otra mitad, por $30.000.000.
+faltantes: { actos: [adicion-conyugal], documentos: [*cedula1], papeles: *pareja }
+contradicciones: # el inmueble es de otros, la adjudicación no lo nombra y falta la escritura anterior
+  actos: [adicion-conyugal]
+  expediente: 61
+  sin: *sobra
+  documentos: [*cedula1, *cedula2]
+  papeles: *pareja
+  datos:
+    adicion-conyugal.pareja: { estado_civil: divorciado, domicilio: CALI }
+    negocio:
+      sociedad_clase: conyugal
+      adicional_motivo: Aparecieron nuevos bienes del causante o de la sociedad conyugal
+      inmuebles_masa: inmueble:300-5287387
+      sucesion_valor: "60000000"
+      sociedad_inventario: Un apartamento.
+      sociedad_adjudicacion: El apartamento es de ambos.
