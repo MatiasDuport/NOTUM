@@ -1,0 +1,76 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: parte locataria (leasing inmobiliario o habitacional).
+- bloquea: Falta: valor que las partes dan al acto.
+- bloquea: Falta: destino del inmueble en leasing.
+- bloquea: Falta: cánones: valor, periodos, forma de pago y cómo se ajustan.
+- bloquea: Falta: meses que dura el arrendamiento.
+- bloquea: Falta: fecha en que empieza.
+- bloquea: Falta: valor de la opción de adquisición.
+- advierte: Verifica que quien entrega en leasing sea un banco o una compañía de financiamiento (CONSTRUCTORA FORERO FICTICIA S.A.S.).
+- advierte: INÉS LAURA ARDILA SALDARRIAGA tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453)
+
+**CÓDIGO CATASTRAL:** DOS UNO DOS UNO DOS OCHO NUEVE NUEVE UNO SEIS NUEVE CERO NUEVE TRES OCHO UNO NUEVE CUATRO DOS SIETE CUATRO OCHO UNO SEIS SIETE NUEVE CERO TRES SEIS SIETE (212128991690938194274816790367)
+
+**UBICACIÓN DEL INMUEBLE:** DG OCHENTA Y CUATRO (84) # SESENTA Y CUATRO (64) - SESENTA Y DOS (62) TO SEIS (6) AP MIL CIENTO CUATRO (1104), CALI
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO CINCO CERO CINCO (0505) LEASING INMOBILIARIO O HABITACIONAL. **VALOR:** [PENDIENTE: Valor que las partes dan al acto]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE ARRENDADORA: **CONSTRUCTORA FORERO FICTICIA S.A.S.**, NIT OCHOCIENTOS VEINTISÉIS MILLONES SEISCIENTOS OCHENTA Y SIETE MIL QUINIENTOS OCHENTA Y SEIS GUION NUEVE (826.687.586-9)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **OLGA YEPES CORREDOR**, mayor de edad, de estado civil ________, con domicilio en ________, quien se identifica con cédula de ciudadanía número MIL NOVENTA MILLONES QUINIENTOS DIEZ MIL SETECIENTOS DIECIOCHO (1.090.510.718), y obra como representante legal de **CONSTRUCTORA FORERO FICTICIA S.A.S.**, sociedad por acciones simplificada, NIT OCHOCIENTOS VEINTISÉIS MILLONES SEISCIENTOS OCHENTA Y SIETE MIL QUINIENTOS OCHENTA Y SEIS GUION NUEVE (826.687.586-9), con domicilio en MEDELLÍN, según certificado de existencia y representación legal que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE ARRENDADORA**.
+
+**LEASING INMOBILIARIO O HABITACIONAL**
+
+PRIMERA. **OBJETO Y DESTINO:** LA PARTE ARRENDADORA entrega en tenencia a LA PARTE LOCATARIA, a título de leasing con este destino: [PENDIENTE: Destino del inmueble en leasing], el inmueble que se identifica en este instrumento con la matrícula inmobiliaria TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453), a cambio de los cánones pactados y con una opción de adquisición a su favor. LA PARTE ARRENDADORA conserva el dominio hasta que se ejerza la opción, se pague su valor y se haga la transferencia.
+
+SEGUNDA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en DG OCHENTA Y CUATRO (84) # SESENTA Y CUATRO (64) - SESENTA Y DOS (62) TO SEIS (6) AP MIL CIENTO CUATRO (1104), municipio de CALI, identificado con la matrícula inmobiliaria TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453) y con el código catastral DOS UNO DOS UNO DOS OCHO NUEVE NUEVE UNO SEIS NUEVE CERO NUEVE TRES OCHO UNO NUEVE CUATRO DOS SIETE CUATRO OCHO UNO SEIS SIETE NUEVE CERO TRES SEIS SIETE (212128991690938194274816790367), con un área de CIENTO DIECIOCHO PUNTO CINCUENTA Y CUATRO METROS CUADRADOS (118,54 M2). Sus linderos son: Por el norte, en DIECISÉIS PUNTO CUARENTA Y UNO (16.41) metros, con zona común; por el sur, en ONCE PUNTO SESENTA Y NUEVE (11.69) metros, con predio vecino; por el oriente, en TRES PUNTO SESENTA (3.60) metros, con vía pública; por el occidente, en TRES PUNTO NOVENTA Y DOS (3.92) metros, con muro medianero.
+
+TERCERA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453) está sometido al régimen de propiedad horizontal, según la escritura pública número SEIS MIL NOVECIENTOS TRECE (6.913) del veintiséis (26) de diciembre de mil novecientos noventa y siete (1997), de NOTARIA SEIS (6) DE MEDELLIN. Comprende, además del bien privado, el derecho sobre los bienes comunes en la proporción que señala el reglamento.
+
+CUARTA. **CÁNONES:** LA PARTE LOCATARIA paga a LA PARTE ARRENDADORA los cánones así:
+
+[PENDIENTE: Cánones: valor, periodos, forma de pago y cómo se ajustan].
+
+QUINTA. **PLAZO:** El contrato dura [PENDIENTE: Meses que dura el arrendamiento] meses, contados desde el [PENDIENTE: Fecha en que empieza].
+
+SEXTA. **OPCIÓN DE ADQUISICIÓN Y RESTITUCIÓN:** Al vencer el plazo, LA PARTE LOCATARIA puede adquirir lo que recibe en leasing si ejerce la opción y paga su valor: [PENDIENTE: Valor de la opción de adquisición]. Si no la ejerce, lo restituye a LA PARTE ARRENDADORA.
+
+SÉPTIMA. **VALOR DEL ACTO:** Las partes fijan el valor de este acto en [PENDIENTE: Valor que las partes dan al acto].
+
+OCTAVA. **CONSERVACIÓN Y SEGUROS:** LA PARTE LOCATARIA usa lo que recibe según lo pactado, lo conserva con el cuidado que exige la ley y responde de los deterioros que provengan de su culpa. El inmueble debe estar amparado por un seguro contra incendio y terremoto, que LA PARTE LOCATARIA puede tomar con la compañía de su elección.
+
+NOVENA. **ACEPTACIÓN:** Las partes aceptan esta escritura y los derechos y obligaciones que contiene para cada una.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**OLGA YEPES CORREDOR**
+
+cédula de ciudadanía número MIL NOVENTA MILLONES QUINIENTOS DIEZ MIL SETECIENTOS DIECIOCHO (1.090.510.718)
+
+En representación de CONSTRUCTORA FORERO FICTICIA S.A.S.
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

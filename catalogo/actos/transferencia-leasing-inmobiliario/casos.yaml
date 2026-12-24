@@ -1,0 +1,28 @@
+# El dueño inscrito es la entidad de leasing; sin promesa, lo demás lo escribe una persona.
+simple:
+  actos: [transferencia-leasing-inmobiliario]
+  expediente: 10
+  sin: [promesa-compraventa, existencia-representacion]
+  documentos: &banco
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-950745037, nombre: BANCO MUESTRA NACIONAL S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+  papeles: { transferencia-leasing-inmobiliario: { transferente: ["persona:nit-950745037"] } }
+  datos:
+    negocio: { otra_parte: "persona:cc-1056422013", contrato_leasing: "número 1234 del 5 de marzo de 2015", calidad_adquirente: Como locataria del contrato, precio: "194000000", forma_pago: "la suma de $190.000.000 con los cánones pagados en desarrollo del contrato; la suma de $4.000.000 con la opción de adquisición, ya pagada" }
+    persona:cc-1056422013: { estado_civil: soltero, domicilio: BOGOTÁ D.C. }
+cesionaria-casada-sin-vivienda:
+  actos: [transferencia-leasing-inmobiliario]
+  expediente: 10
+  sin: [promesa-compraventa, existencia-representacion]
+  documentos: *banco
+  papeles: { transferencia-leasing-inmobiliario: { transferente: ["persona:nit-950745037"] } }
+  datos:
+    negocio: { otra_parte: "persona:cc-1056422013", contrato_leasing: "número 1234 del 5 de marzo de 2015", calidad_adquirente: "Como cesionaria de la opción, aceptada por la entidad", precio: "194000000", forma_pago: "la suma de $190.000.000 con los cánones pagados en desarrollo del contrato; la suma de $4.000.000 con la opción de adquisición, ya pagada", vivienda_familiar: No se destina a la vivienda de la familia, otro_inmueble_afectado: "false" }
+    persona:cc-1056422013: { estado_civil: casado, domicilio: BOGOTÁ D.C. }
+transfiere-una-persona-natural: { actos: [transferencia-leasing-inmobiliario], expediente: 36 }
+faltan-datos: { actos: [transferencia-leasing-inmobiliario], expediente: 10, sin: [promesa-compraventa] }

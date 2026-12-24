@@ -1,0 +1,30 @@
+simple:
+  actos: [cancelacion-arrendamiento]
+  documentos: &todos
+    - &certificado
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: LOTE 2 VEREDA EL EJEMPLO, municipio: CALI, total_anotaciones: "2" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234568, nombre: BRUNO EJEMPLO FICTICIO }
+        persona p3: { numero: cc-2345678, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        titulo t2: { numero: "915", fecha: "2013-06-07", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: p1, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0502", nombre: ARRENDAMIENTO, titulo: t2, valor: null, de: p1, a: p2, cancela: "" }
+    - &alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &bruno { tipo: identidad, entidades: { persona p1: { numero: cc-51234568, nombre: BRUNO EJEMPLO FICTICIO } } }
+  datos:
+    negocio: { titulares_derecho: "persona:cc-51234568", titulo_derecho: "titulo:915-2013-06-07", tenencia_restituida: Ya se restituyó }
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-51234568: { estado_civil: casado, domicilio: CALI }
+conserva-por-otro-titulo:
+  actos: [cancelacion-arrendamiento]
+  documentos: *todos
+  datos:
+    negocio: { titulares_derecho: "persona:cc-51234568", titulo_derecho: "titulo:915-2013-06-07", tenencia_restituida: Quien lo tiene lo conserva por otro título }
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-51234568: { estado_civil: casado, domicilio: CALI }
+sin-contrato-vigente: { actos: [cancelacion-arrendamiento], expediente: 36, sin: [promesa-compraventa, consulta-redam] }
+faltan-datos: { actos: [cancelacion-arrendamiento], documentos: [*certificado] }

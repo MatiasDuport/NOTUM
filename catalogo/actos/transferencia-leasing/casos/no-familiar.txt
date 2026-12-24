@@ -1,12 +1,7 @@
 PENDIENTES
-- bloquea: Falta decir quién o qué es: parte adquirente (transferencia por leasing habitacional).
-- bloquea: Falta: precio.
-- bloquea: Falta: número y fecha del contrato de leasing.
-- bloquea: Falta: en qué calidad adquiere.
-- bloquea: Falta: forma de pago.
-- bloquea: El leasing de vivienda no familiar lleva otro código de registro y esta minuta aún no lo cubre.
-- advierte: Verifica que quien transfiere sea un banco o una compañía de financiamiento, o la titularizadora o fiduciaria a la que se le pasó el inmueble (CONSTRUCTORA FORERO FICTICIA S.A.S.).
-- advierte: INÉS LAURA ARDILA SALDARRIAGA tiene documento de identidad y no interviene en la minuta.
+- advierte: Parte que transfiere: BANCO MUESTRA NACIONAL S.A.. Pero los documentos dicen CONSTRUCTORA FORERO FICTICIA S.A.S..
+- advierte: Verifica que quien transfiere sea un banco o una compañía de financiamiento, o la titularizadora o fiduciaria a la que se le pasó el inmueble (BANCO MUESTRA NACIONAL S.A.).
+- advierte: OLGA YEPES CORREDOR tiene documento de identidad y no interviene en la minuta.
 
 MINUTA
 
@@ -22,35 +17,39 @@ MINUTA
 
 **UBICACIÓN DEL INMUEBLE:** DG OCHENTA Y CUATRO (84) # SESENTA Y CUATRO (64) - SESENTA Y DOS (62) TO SEIS (6) AP MIL CIENTO CUATRO (1104), CALI
 
-**NATURALEZA JURÍDICA DEL ACTO:** CERO UNO SEIS OCHO (0168) TRANSFERENCIA POR LEASING HABITACIONAL. **VALOR:** [PENDIENTE: Precio]
+**NATURALEZA JURÍDICA DEL ACTO:** CERO UNO SEIS NUEVE (0169) TRANSFERENCIA POR LEASING HABITACIONAL. **VALOR:** CIENTO NOVENTA Y CUATRO MILLONES DE PESOS ($194.000.000) MONEDA CORRIENTE
 
 **PERSONAS QUE INTERVIENEN EN EL ACTO:**
 
-PARTE QUE TRANSFIERE: **CONSTRUCTORA FORERO FICTICIA S.A.S.**, NIT OCHOCIENTOS VEINTISÉIS MILLONES SEISCIENTOS OCHENTA Y SIETE MIL QUINIENTOS OCHENTA Y SEIS GUION NUEVE (826.687.586-9)
+PARTE QUE TRANSFIERE: **BANCO MUESTRA NACIONAL S.A.**, NIT NOVECIENTOS CINCUENTA MILLONES SETECIENTOS CUARENTA Y CINCO MIL TREINTA Y SIETE GUION SEIS (950.745.037-6)
+
+PARTE ADQUIRENTE: **INÉS LAURA ARDILA SALDARRIAGA**, cédula de ciudadanía número MIL CINCUENTA Y SEIS MILLONES CUATROCIENTOS VEINTIDÓS MIL TRECE (1.056.422.013)
 
 En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
 
-Comparece **OLGA YEPES CORREDOR**, mayor de edad, de estado civil ________, con domicilio en ________, quien se identifica con cédula de ciudadanía número MIL NOVENTA MILLONES QUINIENTOS DIEZ MIL SETECIENTOS DIECIOCHO (1.090.510.718), y obra como representante legal de **CONSTRUCTORA FORERO FICTICIA S.A.S.**, sociedad por acciones simplificada, NIT OCHOCIENTOS VEINTISÉIS MILLONES SEISCIENTOS OCHENTA Y SIETE MIL QUINIENTOS OCHENTA Y SEIS GUION NUEVE (826.687.586-9), con domicilio en MEDELLÍN, según certificado de existencia y representación legal que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE QUE TRANSFIERE**.
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil ________, con domicilio en ________, quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567), y obra como representante legal de **BANCO MUESTRA NACIONAL S.A.**, sociedad anónima, NIT NOVECIENTOS CINCUENTA MILLONES SETECIENTOS CUARENTA Y CINCO MIL TREINTA Y SIETE GUION SEIS (950.745.037-6), con domicilio en BOGOTÁ D.C., según certificado de existencia y representación legal que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE QUE TRANSFIERE**.
+
+Comparece **INÉS LAURA ARDILA SALDARRIAGA**, mayor de edad, de estado civil soltero(a), con domicilio en BOGOTÁ D.C., quien se identifica con cédula de ciudadanía número MIL CINCUENTA Y SEIS MILLONES CUATROCIENTOS VEINTIDÓS MIL TRECE (1.056.422.013) y obra en nombre propio. En este instrumento se denomina **LA PARTE ADQUIRENTE**.
 
 **TRANSFERENCIA POR LEASING HABITACIONAL**
 
-PRIMERA. **OBJETO:** LA PARTE QUE TRANSFIERE transfiere a título de leasing habitacional destinado a la adquisición de vivienda familiar, por el ejercicio de la opción de adquisición, a favor de LA PARTE ADQUIRENTE, que adquiere al mismo título, el derecho de dominio que tiene sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453). La transferencia se hace en desarrollo del contrato de leasing habitacional [PENDIENTE: Número y fecha del contrato de leasing]. LA PARTE ADQUIRENTE adquiere así: [PENDIENTE: En qué calidad adquiere].
+PRIMERA. **OBJETO:** LA PARTE QUE TRANSFIERE transfiere a título de leasing habitacional destinado a la adquisición de vivienda no familiar, por el ejercicio de la opción de adquisición, a favor de LA PARTE ADQUIRENTE, que adquiere al mismo título, el derecho de dominio que tiene sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453). La transferencia se hace en desarrollo del contrato de leasing habitacional número MIL DOSCIENTOS TREINTA Y CUATRO (1234) del CINCO (5) de marzo de DOS MIL QUINCE (2015). LA PARTE ADQUIRENTE ejerce la opción como locataria de ese contrato.
 
 SEGUNDA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en DG OCHENTA Y CUATRO (84) # SESENTA Y CUATRO (64) - SESENTA Y DOS (62) TO SEIS (6) AP MIL CIENTO CUATRO (1104), municipio de CALI, identificado con la matrícula inmobiliaria TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453) y con el código catastral DOS UNO DOS UNO DOS OCHO NUEVE NUEVE UNO SEIS NUEVE CERO NUEVE TRES OCHO UNO NUEVE CUATRO DOS SIETE CUATRO OCHO UNO SEIS SIETE NUEVE CERO TRES SEIS SIETE (212128991690938194274816790367), con un área de CIENTO DIECIOCHO PUNTO CINCUENTA Y CUATRO METROS CUADRADOS (118,54 M2). Sus linderos son: Por el norte, en DIECISÉIS PUNTO CUARENTA Y UNO (16.41) metros, con zona común; por el sur, en ONCE PUNTO SESENTA Y NUEVE (11.69) metros, con predio vecino; por el oriente, en TRES PUNTO SESENTA (3.60) metros, con vía pública; por el occidente, en TRES PUNTO NOVENTA Y DOS (3.92) metros, con muro medianero.
 
 TERCERA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453) está sometido al régimen de propiedad horizontal, según la escritura pública número SEIS MIL NOVECIENTOS TRECE (6.913) del veintiséis (26) de diciembre de mil novecientos noventa y siete (1997), de NOTARIA SEIS (6) DE MEDELLIN. Comprende, además del bien privado, el derecho sobre los bienes comunes en la proporción que señala el reglamento.
 
-CUARTA. **TRADICIÓN:** **CONSTRUCTORA FORERO FICTICIA S.A.S.** adquirió el inmueble con matrícula TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453) por el título número SIETE MIL TRESCIENTOS CUARENTA Y TRES (7.343) del diecinueve (19) de junio de dos mil (2000), de NOTARIA VEINTISÉIS (26) DE BOGOTA D.C., inscrito en ese folio de matrícula inmobiliaria.
+CUARTA. **TRADICIÓN:** **BANCO MUESTRA NACIONAL S.A.** adquirió el inmueble con matrícula TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453) por el título número SIETE MIL TRESCIENTOS CUARENTA Y TRES (7.343) del diecinueve (19) de junio de dos mil (2000), de NOTARIA VEINTISÉIS (26) DE BOGOTA D.C., inscrito en ese folio de matrícula inmobiliaria.
 
-QUINTA. **LIBERTAD Y GRAVÁMENES:** **CONSTRUCTORA FORERO FICTICIA S.A.S.** declara que el inmueble con matrícula TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453) está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que no lo ha enajenado antes y que no tiene su tenencia material, que se entregó en desarrollo del contrato de leasing.
+QUINTA. **LIBERTAD Y GRAVÁMENES:** **BANCO MUESTRA NACIONAL S.A.** declara que el inmueble con matrícula TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453) está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que no lo ha enajenado antes y que no tiene su tenencia material, que se entregó en desarrollo del contrato de leasing.
 
-SEXTA. **PRECIO Y FORMA DE PAGO:** El precio de esta adquisición es [PENDIENTE: Precio], que LA PARTE ADQUIRENTE paga a LA PARTE QUE TRANSFIERE así: [PENDIENTE: Forma de pago].
+SEXTA. **PRECIO Y FORMA DE PAGO:** El precio de esta adquisición es CIENTO NOVENTA Y CUATRO MILLONES DE PESOS ($194.000.000) MONEDA CORRIENTE, que LA PARTE ADQUIRENTE paga a LA PARTE QUE TRANSFIERE así: la suma de CIENTO NOVENTA MILLONES DE PESOS ($190.000.000) MONEDA CORRIENTE con los cánones pagados en desarrollo del contrato; la suma de CUATRO MILLONES DE PESOS ($4.000.000) MONEDA CORRIENTE con la opción de adquisición, ya pagada.
 
 SÉPTIMA. **DECLARACIÓN SOBRE EL PRECIO:** Las partes declaran, bajo la gravedad de juramento, que el precio incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale un valor diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
 
 OCTAVA. **ENTREGA:** LA PARTE ADQUIRENTE recibe el dominio del inmueble, cuya tenencia ya se entregó en desarrollo del contrato de leasing.
 
-NOVENA. **AFECTACIÓN A VIVIENDA FAMILIAR:** Lo que adquiere una persona jurídica no queda afectado a vivienda familiar.
+NOVENA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE ADQUIRENTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento su estado civil: INÉS LAURA ARDILA SALDARRIAGA, soltero(a); y que no tiene sociedad conyugal, matrimonio ni unión marital de hecho vigentes, ni otro inmueble afectado a vivienda familiar, por lo que lo adquirido no queda afectado.
 
 DÉCIMA. **ACEPTACIÓN:** Las partes aceptan esta escritura y los derechos y obligaciones que contiene para cada una.
 
@@ -64,11 +63,21 @@ Esta escritura se otorgó en las hojas de papel notarial números ________.
 
 **DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
 
-**OLGA YEPES CORREDOR**
+**ALBA RINCÓN MUESTRA**
 
-cédula de ciudadanía número MIL NOVENTA MILLONES QUINIENTOS DIEZ MIL SETECIENTOS DIECIOCHO (1.090.510.718)
+cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
 
-En representación de CONSTRUCTORA FORERO FICTICIA S.A.S.
+En representación de BANCO MUESTRA NACIONAL S.A.
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**INÉS LAURA ARDILA SALDARRIAGA**
+
+cédula de ciudadanía número MIL CINCUENTA Y SEIS MILLONES CUATROCIENTOS VEINTIDÓS MIL TRECE (1.056.422.013)
+
+En nombre propio
 
 Dirección: ________ Teléfono: ________
 

@@ -1,0 +1,30 @@
+nombre: Leasing inmobiliario o habitacional
+familia: Leasing, comodato y fiducia
+sinonimos: [contrato de leasing, arrendamiento financiero, locatario, opción de adquisición]
+codigo: "0505"
+valor: negocio.valor_acto
+orden: 51
+requisitos:
+  - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 4, 8 y 16 (2026-12-24)" }
+  - { id: leasing-de-persona-natural, mensaje: "Solo un banco o una compañía de financiamiento puede entregar en leasing, y quien aparece como dueño es una persona natural", cada: transferente, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: "Decreto 2555 de 2010, arts. 2.2.1.1.1, 2.2.1.1.2 y 2.28.1.1.1 (2026-12-24)" }
+  - { id: leasing-entidad-autorizada, mensaje: Verifica que quien entrega en leasing sea un banco o una compañía de financiamiento, cada: transferente, si: "persona.tipo == 'juridica'", efecto: advierte, fuente: "Decreto 2555 de 2010, arts. 2.2.1.1.2 y 2.28.1.1.1 (2026-12-24)" }
+  - { id: leasing-familiar-juridica, mensaje: "El leasing de vivienda familiar es para el núcleo familiar de quien lo recibe, y aquí lo recibe una persona jurídica", cada: locatario, si: ["persona.tipo == 'juridica'", "negocio.leasing_destino == 'Vivienda familiar'"], efecto: bloquea, fuente: "Decreto 2555 de 2010, arts. 2.28.1.1.2 y 2.28.1.2.1 (2026-12-24)" }
+  - { id: leasing-opcion-maxima, mensaje: "Verifica que el valor de la opción no pase del treinta por ciento del valor comercial del inmueble, salvo un acuerdo de cartera", si: "negocio.leasing_destino == 'Vivienda familiar'", efecto: advierte, fuente: "Decreto 2555 de 2010, art. 2.28.1.2.1, lit. d (2026-12-24)" }
+  - { id: leasing-con-gravamenes, mensaje: "La vivienda familiar se entrega en leasing libre de gravámenes, y el certificado trae alguno", cada: inmueble, si: ["negocio.leasing_destino == 'Vivienda familiar'", "inmueble.hipotecas.size > 0 or inmueble.embargo or inmueble.usufructo or inmueble.otras_cargas.size > 0"], efecto: bloquea, fuente: "Decreto 2555 de 2010, art. 2.28.1.2.1, lit. k (2026-12-24)" }
+  - { id: leasing-cargas, mensaje: El inmueble tiene un embargo o un usufructo inscrito. Verifica quién puede entregar su tenencia, cada: inmueble, si: ["negocio.leasing_destino != 'Vivienda familiar'", inmueble.embargo or inmueble.usufructo], efecto: advierte, fuente: "Decreto 960 de 1970, art. 33 (2026-12-23)" }
+  - { id: leasing-valor, mensaje: Verifica que el valor del acto sea la suma de los cánones de todo el plazo, si: negocio.valor_acto, efecto: advierte, fuente: "Decreto 1069 de 2015, art. 2.2.6.13.2.5.1 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble en leasing, tipo: inmueble, origen: [certificado-tradicion] }
+  transferente: { etiqueta: Parte arrendadora, tipo: persona, origen: [inmueble.propietarios] }
+  locatario: { etiqueta: Parte locataria, tipo: persona, origen: [negocio.otra_parte] }
+clausulas:
+  - leasing-contrato-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - leasing-canones
+  - leasing-plazo
+  - leasing-opcion
+  - valor-acto
+  - leasing-obligaciones
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - aceptacion

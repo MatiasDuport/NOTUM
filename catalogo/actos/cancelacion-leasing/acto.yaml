@@ -1,0 +1,17 @@
+nombre: Cancelación de leasing inmobiliario
+familia: Leasing, comodato y fiducia
+sinonimos: [terminar leasing, cancelar leasing habitacional, locatario]
+codigo: "0843" # sin cuantía: Resolución SNR RES-2026-001726-6, art. 11
+orden: 13
+requisitos:
+  - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62 (2026-12-24)" }
+  - { id: sin-contrato, mensaje: "El certificado no muestra un leasing vigente. Carga un certificado reciente o cambia el tipo de minuta", cada: inmueble, si: inmueble.otras_cargas.size == 0, efecto: bloquea, fuente: "Ley 1579 de 2012, art. 62 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se libera, tipo: inmueble, origen: [certificado-tradicion] }
+  derecho: { etiqueta: Título que contiene el contrato, tipo: titulo, origen: [negocio.titulo_derecho] }
+  transferente: { etiqueta: Parte arrendadora, tipo: persona, origen: [inmueble.propietarios] }
+  tenedor: { etiqueta: Parte locataria, tipo: persona, origen: [negocio.titulares_derecho] }
+clausulas:
+  - { usar: contrato-antecedente, cada: derecho }
+  - contrato-cancelacion
+  - cancelacion-inscripcion

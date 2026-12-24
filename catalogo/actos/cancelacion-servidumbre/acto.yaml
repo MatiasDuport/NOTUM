@@ -1,0 +1,19 @@
+nombre: Cancelación de servidumbre por renuncia
+familia: Usufructo, fideicomiso civil y servidumbres
+sinonimos: [levantar servidumbre, renuncia a la servidumbre, extinción de servidumbre]
+codigo: "0843" # sin cuantía: Resolución SNR RES-2026-001726-6, art. 11
+orden: 13
+requisitos:
+  - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62 (2026-12-24)" }
+  - { documento: certificado-tradicion, cada: dominante, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62 (2026-12-24)" }
+  - { id: sin-servidumbre, mensaje: "El certificado no muestra una servidumbre vigente. Carga un certificado reciente o cambia el tipo de minuta", cada: inmueble, si: inmueble.otras_cargas.size == 0, efecto: bloquea, fuente: "Ley 1579 de 2012, art. 62 (2026-12-24)" }
+  - { id: mismo-predio, mensaje: El predio que soporta la servidumbre y el que se beneficia deben ser distintos, si: ["papeles.dominante.size > 0", "papeles.inmueble[0].matricula == papeles.dominante[0].matricula"], efecto: bloquea, fuente: "Código Civil, art. 879 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Predio sirviente que se libera, tipo: inmueble, origen: [negocio.predio_sirviente] }
+  dominante: { etiqueta: Predio dominante, tipo: inmueble, origen: [inmueble.predio_dominante], si: "negocio.servidumbre_favor == 'Otro predio'" }
+  derecho: { etiqueta: Título que constituyó la servidumbre, tipo: titulo, origen: [negocio.titulo_derecho] }
+  titular: { etiqueta: Parte titular de la servidumbre, tipo: persona, origen: [dominante.propietarios, negocio.titulares_derecho] }
+clausulas:
+  - { usar: servidumbre-antecedente, cada: derecho }
+  - servidumbre-renuncia
+  - cancelacion-inscripcion

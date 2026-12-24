@@ -1,0 +1,49 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: título que constituyó la servidumbre (cesión de servidumbre).
+- bloquea: Falta decir quién o qué es: parte titular de la servidumbre (cesión de servidumbre).
+- bloquea: Falta decir quién o qué es: parte cesionaria (cesión de servidumbre).
+- bloquea: Falta: valor que las partes dan al acto.
+- bloquea: Falta: qué se paga por el derecho.
+- bloquea: Falta: a favor de quién está la servidumbre.
+- bloquea: Falta: documento de identidad.
+- advierte: Verifica que el contrato no prohíba ni limite cederlo. Sin eso no hace falta que acepte quien es dueño del predio, pero ante él la cesión solo produce efectos desde que se le notifica o la acepta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111)
+
+**UBICACIÓN DEL INMUEBLE:** LOTE DOS (2) VEREDA EL EJEMPLO, CALI
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO NUEVE SEIS SEIS (0966) CESIÓN DE SERVIDUMBRE. **VALOR:** [PENDIENTE: Valor que las partes dan al acto]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**CESIÓN DE SERVIDUMBRE**
+
+PRIMERA. **CESIÓN:** LA PARTE TITULAR DE LA SERVIDUMBRE cede a LA PARTE CESIONARIA, que la sustituye en su totalidad, su posición en el contrato de servidumbre mencionado, con los derechos, las acciones y las obligaciones que de él resultan.
+
+SEGUNDA. **CONTRAPRESTACIÓN:** La contraprestación es: [PENDIENTE: Qué se paga por el derecho].
+
+TERCERA. **VALOR DEL ACTO:** Las partes fijan el valor de este acto en [PENDIENTE: Valor que las partes dan al acto].
+
+CUARTA. **EFECTOS Y REGISTRO:** LA PARTE TITULAR DE LA SERVIDUMBRE responde de la existencia y validez del contrato que cede. Ante quien es dueño del predio sirviente, la cesión produce efectos desde que se le notifique o la acepte. Se solicita al Registrador de Instrumentos Públicos inscribir la cesión en el folio de matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111).
+
+QUINTA. **ACEPTACIÓN:** Las partes aceptan esta escritura y los derechos y obligaciones que contiene para cada una.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

@@ -1,0 +1,37 @@
+nombre: Restitución de fideicomiso civil por muerte
+familia: Usufructo, fideicomiso civil y servidumbres
+sinonimos: [murió el fiduciario, murió el constituyente, traslado al fideicomisario, propiedad fiduciaria]
+# Sin código: la tabla registral no trae uno para este acto. El 0155 es de la fiducia mercantil.
+valor: inmueble.predial_avaluo # Resolución SNR RES-2026-001726-6, art. 5
+orden: 23
+incluye: [disposicion, enajenacion-inmuebles, dominio]
+requisitos:
+  - { documento: registro-civil, mensaje: Falta el registro civil de defunción de quien tenía la propiedad fiduciaria, inicial: true, efecto: bloquea, fuente: &defuncion "Código Civil, arts. 794 y 810; Decreto 1260 de 1970, art. 105 (2026-12-24)" }
+  - { id: fiduciario-sin-registro, mensaje: Falta el registro civil de defunción de quien tenía la propiedad fiduciaria, cada: inmueble, si: ["documentos contains 'registro-civil'", "inmueble.propietarios | reject_exp: 'p', \"p.documentos contains 'registro-civil'\" | size"], efecto: bloquea, fuente: *defuncion }
+  - { id: fiduciario-otorga, mensaje: "Figura como dueño(a) de la propiedad fiduciaria y como quien la recibe. Corrige una de las dos", cada: adquirente, si: "papeles.inmueble | where_exp: 'i', 'i.propietarios contains persona' | size", efecto: bloquea, fuente: "Código Civil, art. 822, num. 6 (2026-12-24)" }
+  - { id: defuncion-futura, mensaje: La fecha de la muerte es posterior a hoy. Corrígela, cada: inmueble, si: "inmueble.propietarios | where_exp: 'p', 'p.defuncion_fecha > hoy' | size", efecto: bloquea, fuente: *defuncion }
+  - { id: restitucion-sin-fiduciario, mensaje: "Otorgan solo los fideicomisarios, porque quien debía restituir murió. Ninguna ley lo dice de forma expresa; lo apoyan un concepto de la Superintendencia de Notariado y un auto del Tribunal de Bogotá. Solo sirve si la condición incluía esa muerte: decide el notario", si: papeles.inmueble.size > 0, efecto: advierte, fuente: "Código Civil, art. 810; Consulta SNR 2842 de 2013; Tribunal Superior de Bogotá, Sala de Familia, auto del 19 de marzo de 2024, rad. 2022-00314-01 (2026-12-24)" }
+  - { id: restitucion-sola-muerte, mensaje: "La sola muerte de una persona es un plazo, no una condición, y para la Corte Suprema ese fideicomiso es inexistente. Esta minuta no lo cubre: defínelo con el notario", si: negocio.condicion_incierta == false, efecto: bloquea, fuente: "Código Civil, arts. 794 y 801; CSJ, SC2119-2025 (2026-12-24)" }
+  - { id: restitucion-fideicomisarios, mensaje: "Verifica en el título que reciben todos los fideicomisarios y que viven. El derecho de quien murió antes no pasa a sus herederos, sino al sustituto si lo hay", si: negocio.condicion, efecto: advierte, fuente: "Código Civil, arts. 799, 804 y 821 (2026-12-24)" }
+  - { id: restitucion-treinta-anos, mensaje: "La condición que tardó más de treinta años en cumplirse se tiene por fallida, salvo que sea la muerte de quien tiene la propiedad fiduciaria. Verifícala", si: negocio.condicion, efecto: advierte, fuente: "Código Civil, art. 800 (2026-12-24)" }
+  - { id: restitucion-con-insinuacion, mensaje: "Si el fideicomiso fue gratuito y el inmueble valía más de 50 salarios mínimos mensuales, verifica si se insinuó. La ley lo pide en las donaciones fideicomisarias", si: negocio.condicion, efecto: advierte, fuente: "Código Civil, arts. 1458, 1460 y 1467 (2026-12-24)" }
+  - { id: restitucion-vivienda-familiar, mensaje: El inmueble está afectado a vivienda familiar o tiene patrimonio de familia. Cancélalo antes en otra escritura, cada: inmueble, si: inmueble.afectacion_vivienda or inmueble.patrimonio_familia, efecto: bloquea, fuente: "Ley 258 de 1996, art. 3; Ley 70 de 1931, art. 23 (2026-12-23)" }
+  - { id: restitucion-sin-codigo, mensaje: "La tabla de códigos registrales no trae uno para restituir el fideicomiso civil. Confirma con la oficina de registro con cuál lo inscribe", si: papeles.inmueble.size > 0, efecto: advierte, fuente: "Resolución SNR 07448 de 2021, art. 6 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se restituye, tipo: inmueble, origen: [certificado-tradicion] }
+  derecho: { etiqueta: Título que constituyó el fideicomiso, tipo: titulo, origen: [negocio.titulo_derecho] }
+  adquirente: { etiqueta: Parte adquirente, tipo: persona, origen: [negocio.beneficiarios] }
+  conyuge: { etiqueta: Parte que consiente, tipo: persona, origen: [adquirente.conyuge], si: ["persona.tipo == 'natural'", "persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho'", "negocio.vivienda_familiar == 'Los cónyuges o compañeros acuerdan no afectarlo'"] } # Ley 258 de 1996, art. 6
+clausulas:
+  - { usar: fideicomiso-antecedente, cada: derecho }
+  - restitucion-muerte
+  - restitucion-condicion
+  - restitucion-civil-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: transferencia-tradicion, cada: inmueble }
+  - { usar: restitucion-muerte-libertad, cada: inmueble }
+  - leasing-vivienda-familiar
+  - restitucion-civil-registro
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - restitucion-muerte-aceptacion

@@ -1,0 +1,57 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: título que constituyó el derecho (cancelación de uso o habitación por muerte).
+- bloquea: Falta: domicilio (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: quienes tienen o tenían el derecho.
+- bloquea: Falta: derecho que se cancela.
+- bloquea: Falta: alguna de las personas que tenían el derecho está viva.
+- bloquea: Falta: documento de identidad (ALBA RINCÓN MUESTRA).
+- bloquea: Falta el registro civil de defunción de quien tenía el derecho.
+- advierte: Confirma el código con la oficina de registro: la minuta usa el 0857, cancelación por mandato legal, y podría ir con el 0843, por voluntad de las partes.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111)
+
+**UBICACIÓN DEL INMUEBLE:** LOTE DOS (2) VEREDA EL EJEMPLO, CALI
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO OCHO CINCO SIETE (0857) CANCELACIÓN DE USO O HABITACIÓN POR MUERTE. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE PROPIETARIA: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y obra en nombre propio. En este instrumento se denomina **LA PARTE PROPIETARIA**.
+
+**CANCELACIÓN DE USO O HABITACIÓN POR MUERTE**
+
+PRIMERA. **MUERTE Y EXTINCIÓN:** **[PENDIENTE: Quienes tienen o tenían el derecho]**, quien se identificaba con [PENDIENTE: Quienes tienen o tenían el derecho], falleció el [PENDIENTE: Quienes tienen o tenían el derecho], según su registro civil de defunción ([PENDIENTE: Quienes tienen o tenían el derecho]), que se protocoliza con este instrumento. LA PARTE PROPIETARIA declara que con esa muerte el derecho de [PENDIENTE: Derecho que se cancela] se extinguió en su totalidad, y que la propiedad queda libre de él.
+
+SEGUNDA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos cancelar la inscripción del derecho de [PENDIENTE: Derecho que se cancela] en el folio de matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111).
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

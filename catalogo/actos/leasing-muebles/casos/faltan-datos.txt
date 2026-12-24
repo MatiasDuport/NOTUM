@@ -1,0 +1,54 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: parte arrendadora (leasing de bienes muebles).
+- bloquea: Falta decir quién o qué es: parte locataria (leasing de bienes muebles).
+- bloquea: Falta: valor que las partes dan al acto.
+- bloquea: Falta: bienes muebles en leasing: clase, marca, modelo, serie y valor.
+- bloquea: Falta: cánones: valor, periodos, forma de pago y cómo se ajustan.
+- bloquea: Falta: meses que dura el arrendamiento.
+- bloquea: Falta: fecha en que empieza.
+- bloquea: Falta: valor de la opción de adquisición.
+- bloquea: Falta: documento de identidad.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** LEASING DE BIENES MUEBLES. **VALOR:** [PENDIENTE: Valor que las partes dan al acto]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**LEASING DE BIENES MUEBLES**
+
+PRIMERA. **OBJETO:** LA PARTE ARRENDADORA declara que es dueña de los bienes que se describen en esta cláusula y los entrega a LA PARTE LOCATARIA a título de leasing financiero, a cambio de los cánones pactados y con una opción de adquisición a su favor. Conserva el dominio hasta que se ejerza la opción y se pague su valor. Los bienes son:
+
+[PENDIENTE: Bienes muebles en leasing: clase, marca, modelo, serie y valor].
+
+SEGUNDA. **CÁNONES:** LA PARTE LOCATARIA paga a LA PARTE ARRENDADORA los cánones así:
+
+[PENDIENTE: Cánones: valor, periodos, forma de pago y cómo se ajustan].
+
+TERCERA. **PLAZO:** El contrato dura [PENDIENTE: Meses que dura el arrendamiento] meses, contados desde el [PENDIENTE: Fecha en que empieza].
+
+CUARTA. **OPCIÓN DE ADQUISICIÓN Y RESTITUCIÓN:** Al vencer el plazo, LA PARTE LOCATARIA puede adquirir lo que recibe en leasing si ejerce la opción y paga su valor: [PENDIENTE: Valor de la opción de adquisición]. Si no la ejerce, lo restituye a LA PARTE ARRENDADORA.
+
+QUINTA. **VALOR DEL ACTO:** Las partes fijan el valor de este acto en [PENDIENTE: Valor que las partes dan al acto].
+
+SEXTA. **CONSERVACIÓN Y SEGUROS:** LA PARTE LOCATARIA usa lo que recibe según lo pactado, lo conserva con el cuidado que exige la ley y responde de los deterioros que provengan de su culpa. LA PARTE ARRENDADORA no asume su mantenimiento.
+
+SÉPTIMA. **ACEPTACIÓN:** Las partes aceptan esta escritura y los derechos y obligaciones que contiene para cada una.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad y los demás datos.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

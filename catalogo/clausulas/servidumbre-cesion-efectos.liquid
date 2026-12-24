@@ -1,0 +1,5 @@
+---
+titulo: EFECTOS Y REGISTRO
+fuente: "Código de Comercio, arts. 888, 890 y 894; Ley 1579 de 2012, art. 4 (2026-12-24)"
+---
+LA PARTE TITULAR DE LA SERVIDUMBRE responde de la existencia y validez del contrato que cede. Ante quien es dueño del predio sirviente, la cesión produce efectos desde que se le notifique o la acepte. Se solicita al Registrador de Instrumentos Públicos inscribir la cesión en {% if papeles.inmueble.size > 1 %}los folios{% else %}el folio{% endif %} de matrícula {{ papeles.inmueble | map: "matricula" | lista }}.
