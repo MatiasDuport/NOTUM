@@ -1,6 +1,6 @@
 PENDIENTES
 - advierte: Falta: escritura anterior (300-3174379).
-- advierte: El registro tiene códigos propios para ratificar una hipoteca (0218) o su ampliación (0217). Cambia el 0146 que trae la minuta.
+- advierte: El registro tiene códigos propios para ratificar una hipoteca (0218) o su ampliación (0217). Verifica que el encabezado traiga el que corresponde.
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
 MINUTA
@@ -17,7 +17,7 @@ MINUTA
 
 **UBICACIÓN DEL INMUEBLE:** DG CIENTO VEINTICINCO (125) # SETENTA Y UNO (71) - CINCUENTA Y TRES (53) TO SEIS (6) AP CUATROCIENTOS CUATRO (404), BUCARAMANGA
 
-**NATURALEZA JURÍDICA DEL ACTO:** CERO UNO CUATRO SEIS (0146) RATIFICACIÓN DE CONTRATO. **VALOR:** SIN CUANTÍA
+**NATURALEZA JURÍDICA DEL ACTO:** CERO DOS UNO OCHO (0218) RATIFICACIÓN DE CONTRATO. **VALOR:** SIN CUANTÍA
 
 **PERSONAS QUE INTERVIENEN EN EL ACTO:**
 
