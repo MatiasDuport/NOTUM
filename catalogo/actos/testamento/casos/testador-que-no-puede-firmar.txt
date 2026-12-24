@@ -31,23 +31,23 @@ MINUTA
 
 **PERSONAS QUE INTERVIENEN EN EL ACTO:**
 
-PARTE TESTADORA: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número 51.234.567
+PARTE TESTADORA: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
 
-PARTE TESTIGO: **BRUNO SALAS EJEMPLO**, cédula de ciudadanía número 79.234.568
+PARTE TESTIGO: **BRUNO SALAS EJEMPLO**, cédula de ciudadanía número SETENTA Y NUEVE MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (79.234.568)
 
-PARTE TESTIGO: **CLARA PINO SUPUESTO**, cédula de ciudadanía número 52.345.678
+PARTE TESTIGO: **CLARA PINO SUPUESTO**, cédula de ciudadanía número CINCUENTA Y DOS MILLONES TRESCIENTOS CUARENTA Y CINCO MIL SEISCIENTOS SETENTA Y OCHO (52.345.678)
 
-PARTE TESTIGO: **HUGO PRUEBA MODELO**, cédula de ciudadanía número 80.345.679
+PARTE TESTIGO: **HUGO PRUEBA MODELO**, cédula de ciudadanía número OCHENTA MILLONES TRESCIENTOS CUARENTA Y CINCO MIL SEISCIENTOS SETENTA Y NUEVE (80.345.679)
 
 En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
 
-Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 51.234.567 y obra en nombre propio. En este instrumento se denomina **LA PARTE TESTADORA**.
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y obra en nombre propio. En este instrumento se denomina **LA PARTE TESTADORA**.
 
-Comparece **BRUNO SALAS EJEMPLO**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 79.234.568 y obra en nombre propio. En este instrumento se denomina **LA PARTE TESTIGO**.
+Comparece **BRUNO SALAS EJEMPLO**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número SETENTA Y NUEVE MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (79.234.568) y obra en nombre propio. En este instrumento se denomina **LA PARTE TESTIGO**.
 
-Comparece **CLARA PINO SUPUESTO**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 52.345.678 y obra en nombre propio. En este instrumento se denomina **LA PARTE TESTIGO**.
+Comparece **CLARA PINO SUPUESTO**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número CINCUENTA Y DOS MILLONES TRESCIENTOS CUARENTA Y CINCO MIL SEISCIENTOS SETENTA Y OCHO (52.345.678) y obra en nombre propio. En este instrumento se denomina **LA PARTE TESTIGO**.
 
-Comparece **HUGO PRUEBA MODELO**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 80.345.679 y obra en nombre propio. En este instrumento se denomina **LA PARTE TESTIGO**.
+Comparece **HUGO PRUEBA MODELO**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número OCHENTA MILLONES TRESCIENTOS CUARENTA Y CINCO MIL SEISCIENTOS SETENTA Y NUEVE (80.345.679) y obra en nombre propio. En este instrumento se denomina **LA PARTE TESTIGO**.
 
 **TESTAMENTO ABIERTO**
 
@@ -77,7 +77,7 @@ Esta escritura se otorgó en las hojas de papel notarial números ________.
 
 **ALBA RINCÓN MUESTRA**
 
-cédula de ciudadanía número 51.234.567
+cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
 
 En nombre propio
 
@@ -87,7 +87,7 @@ Correo: ________ Ocupación: ________
 
 **BRUNO SALAS EJEMPLO**
 
-cédula de ciudadanía número 79.234.568
+cédula de ciudadanía número SETENTA Y NUEVE MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (79.234.568)
 
 En nombre propio
 
@@ -97,7 +97,7 @@ Correo: ________ Ocupación: ________
 
 **CLARA PINO SUPUESTO**
 
-cédula de ciudadanía número 52.345.678
+cédula de ciudadanía número CINCUENTA Y DOS MILLONES TRESCIENTOS CUARENTA Y CINCO MIL SEISCIENTOS SETENTA Y OCHO (52.345.678)
 
 En nombre propio
 
@@ -107,7 +107,7 @@ Correo: ________ Ocupación: ________
 
 **HUGO PRUEBA MODELO**
 
-cédula de ciudadanía número 80.345.679
+cédula de ciudadanía número OCHENTA MILLONES TRESCIENTOS CUARENTA Y CINCO MIL SEISCIENTOS SETENTA Y NUEVE (80.345.679)
 
 En nombre propio
 
