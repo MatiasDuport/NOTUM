@@ -1,962 +1,933 @@
 {
- "fecha": "2026-12-24",
- "modelo": "claude-haiku-5-5",
- "esfuerzo": "medium",
- "semillas": [
-  1250,
-  1257
- ],
- "expedientes": 8,
- "fallas": [],
- "conErrorSinAviso": 0,
- "sinPreguntas": {
-  "de": 8,
-  "son": 8
- },
- "archivosImposibles": 0,
- "costo": {
-  "total": 0.9177784000000001,
-  "pagado": 0.9177784000000005,
-  "mediana": 0.10336689,
-  "p90": 0.13691105999999997
- },
- "segundos": {
-  "mediana": 344.38,
-  "p90": 358.846
- },
- "caidas": {},
- "llamadas": {
-  "leer": {
-   "total": 67,
-   "fallidas": [],
-   "costo": 0.19729919000000007,
-   "entrada": 12606,
-   "salida": 1709,
-   "salidaP90": 5381,
-   "segundos": 7.78,
-   "segundosP90": 19
-  },
-  "releer": {
-   "total": 264,
-   "fallidas": [],
-   "costo": 0.6928603000000004,
-   "entrada": 10748,
-   "salida": 1293,
-   "salidaP90": 5766,
-   "segundos": 8.399,
-   "segundosP90": 22.783
-  },
-  "ubicar": {
-   "total": 7,
-   "fallidas": [],
-   "costo": 0.00433367,
-   "entrada": 5133,
-   "salida": 105,
-   "salidaP90": 124,
-   "segundos": 2.802,
-   "segundosP90": 3.242
-  },
-  "ampliar": {
-   "total": 21,
-   "fallidas": [],
-   "costo": 0.0025881900000000006,
-   "entrada": 1010,
-   "salida": 31,
-   "salidaP90": 31,
-   "segundos": 0.85,
-   "segundosP90": 0.964
-  },
-  "revisar": {
-   "total": 8,
-   "fallidas": [],
-   "costo": 0.020697050000000005,
-   "entrada": 9576,
-   "salida": 2184,
-   "salidaP90": 3211,
-   "segundos": 9.799,
-   "segundosP90": 13.592
-  }
- },
- "porRespaldo": {
-  "calculo · cancelacion-banco": {
-   "total": 2,
-   "mal": 0
-  },
-  "calculo · carta-banco": {
-   "total": 7,
-   "mal": 0
-  },
-  "calculo · certificado-tradicion": {
-   "total": 102,
-   "mal": 0
-  },
-  "calculo · existencia-representacion": {
-   "total": 2,
-   "mal": 0
-  },
-  "calculo · paz-y-salvo-municipal": {
-   "total": 14,
-   "mal": 0
-  },
-  "calculo · predial": {
-   "total": 14,
-   "mal": 0
-  },
-  "calculo · promesa-compraventa": {
-   "total": 22,
-   "mal": 0
-  },
-  "cruce · autorizacion-embargo": {
-   "total": 1,
-   "mal": 0
-  },
-  "cruce · cancelacion-banco": {
-   "total": 12,
-   "mal": 0
-  },
-  "cruce · carta-banco": {
-   "total": 12,
-   "mal": 0
-  },
-  "cruce · certificado-tradicion": {
-   "total": 77,
-   "mal": 0
-  },
-  "cruce · consentimiento-patrimonio": {
-   "total": 1,
-   "mal": 0
-  },
-  "cruce · consulta-redam": {
-   "total": 20,
-   "mal": 0
-  },
-  "cruce · escritura-anterior": {
-   "total": 10,
-   "mal": 0
-  },
-  "cruce · existencia-representacion": {
-   "total": 6,
-   "mal": 0
-  },
-  "cruce · identidad": {
-   "total": 38,
-   "mal": 0
-  },
-  "cruce · paz-y-salvo-administracion": {
-   "total": 5,
-   "mal": 0
-  },
-  "cruce · paz-y-salvo-municipal": {
-   "total": 40,
-   "mal": 0
-  },
-  "cruce · predial": {
-   "total": 39,
-   "mal": 0
-  },
-  "cruce · promesa-compraventa": {
-   "total": 88,
-   "mal": 0
-  },
-  "cruce · registro-civil": {
-   "total": 8,
-   "mal": 0
-  },
-  "cruce · rut": {
-   "total": 2,
-   "mal": 0
-  },
-  "relectura · autorizacion-embargo": {
-   "total": 1,
-   "mal": 0
-  },
-  "relectura · cancelacion-banco": {
-   "total": 6,
-   "mal": 0
-  },
-  "relectura · carta-banco": {
-   "total": 24,
-   "mal": 0
-  },
-  "relectura · certificado-tradicion": {
-   "total": 480,
-   "mal": 0
-  },
-  "relectura · consulta-redam": {
-   "total": 10,
-   "mal": 0
-  },
-  "relectura · escritura-anterior": {
-   "total": 1,
-   "mal": 0
-  },
-  "relectura · existencia-representacion": {
-   "total": 2,
-   "mal": 0
-  },
-  "relectura · paz-y-salvo-administracion": {
-   "total": 5,
-   "mal": 0
-  },
-  "relectura · paz-y-salvo-municipal": {
-   "total": 34,
-   "mal": 0
-  },
-  "relectura · predial": {
-   "total": 50,
-   "mal": 0
-  },
-  "relectura · promesa-compraventa": {
-   "total": 113,
-   "mal": 0
-  },
-  "relectura · registro-civil": {
-   "total": 6,
-   "mal": 0
-  }
- },
- "porEntrada": {
-  "escaneo": {
-   "total": 390,
-   "lecturas": 1774,
-   "mal": 0,
-   "ilegibles": 6,
-   "errorRepetido": 0
-  },
-  "foto": {
-   "total": 154,
-   "lecturas": 754,
-   "mal": 6,
-   "ilegibles": 3,
-   "errorRepetido": 1
-  },
-  "fotocopia": {
-   "total": 54,
-   "lecturas": 240,
-   "mal": 0,
-   "ilegibles": 1,
-   "errorRepetido": 0
-  },
-  "mixto": {
-   "total": 70,
-   "lecturas": 314,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "pdf": {
-   "total": 234,
-   "lecturas": 1170,
-   "mal": 0,
-   "ilegibles": 1,
-   "errorRepetido": 0
-  }
- },
- "porDocumento": {
-  "autorizacion-embargo · escaneo": {
-   "total": 2,
-   "lecturas": 10,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "cancelacion-banco · foto": {
-   "total": 8,
-   "lecturas": 40,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "cancelacion-banco · fotocopia": {
-   "total": 8,
-   "lecturas": 40,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "carta-banco · escaneo": {
-   "total": 14,
-   "lecturas": 70,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "carta-banco · foto": {
-   "total": 7,
-   "lecturas": 35,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "carta-banco · fotocopia": {
-   "total": 7,
-   "lecturas": 49,
-   "mal": 0,
-   "ilegibles": 1,
-   "errorRepetido": 0
-  },
-  "certificado-tradicion · escaneo": {
-   "total": 182,
-   "lecturas": 902,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "certificado-tradicion · mixto": {
-   "total": 42,
-   "lecturas": 198,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "certificado-tradicion · pdf": {
-   "total": 211,
-   "lecturas": 1039,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "consentimiento-patrimonio · fotocopia": {
-   "total": 1,
-   "lecturas": 5,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "consulta-redam · escaneo": {
-   "total": 15,
-   "lecturas": 75,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "consulta-redam · pdf": {
-   "total": 15,
-   "lecturas": 75,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "escritura-anterior · escaneo": {
-   "total": 11,
-   "lecturas": 23,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "existencia-representacion · pdf": {
-   "total": 8,
-   "lecturas": 56,
-   "mal": 0,
-   "ilegibles": 1,
-   "errorRepetido": 0
-  },
-  "identidad · escaneo": {
-   "total": 10,
-   "lecturas": 34,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "identidad · foto": {
-   "total": 16,
-   "lecturas": 16,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "identidad · fotocopia": {
-   "total": 12,
-   "lecturas": 12,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "paz-y-salvo-municipal · escaneo": {
-   "total": 45,
-   "lecturas": 177,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "paz-y-salvo-municipal · foto": {
-   "total": 18,
-   "lecturas": 66,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "paz-y-salvo-municipal · fotocopia": {
-   "total": 9,
-   "lecturas": 33,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "predial · escaneo": {
-   "total": 55,
-   "lecturas": 227,
-   "mal": 0,
-   "ilegibles": 1,
-   "errorRepetido": 0
-  },
-  "predial · foto": {
-   "total": 22,
-   "lecturas": 86,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "predial · mixto": {
-   "total": 11,
-   "lecturas": 43,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "promesa-compraventa · escaneo": {
-   "total": 39,
-   "lecturas": 183,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "promesa-compraventa · foto": {
-   "total": 83,
-   "lecturas": 511,
-   "mal": 6,
-   "ilegibles": 3,
-   "errorRepetido": 1
-  },
-  "promesa-compraventa · fotocopia": {
-   "total": 17,
-   "lecturas": 101,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "promesa-compraventa · mixto": {
-   "total": 17,
-   "lecturas": 73,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "registro-civil · escaneo": {
-   "total": 15,
-   "lecturas": 71,
-   "mal": 0,
-   "ilegibles": 5,
-   "errorRepetido": 0
-  },
-  "rut · escaneo": {
-   "total": 2,
-   "lecturas": 2,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  }
- },
- "porCampo": {
-  "anotacion.cancela": {
-   "total": 41,
-   "lecturas": 205,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "anotacion.codigo": {
-   "total": 41,
-   "lecturas": 205,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "anotacion.nombre": {
-   "total": 41,
-   "lecturas": 205,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "anotacion.numero": {
-   "total": 41,
-   "lecturas": 205,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "anotacion.valor": {
-   "total": 41,
-   "lecturas": 205,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.area": {
-   "total": 9,
-   "lecturas": 37,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.autorizacion_embargo": {
-   "total": 1,
-   "lecturas": 5,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.codigo_catastral": {
-   "total": 24,
-   "lecturas": 36,
-   "mal": 0,
-   "ilegibles": 1,
-   "errorRepetido": 0
-  },
-  "inmueble.direccion": {
-   "total": 33,
-   "lecturas": 173,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.linderos": {
-   "total": 9,
-   "lecturas": 41,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.matricula": {
-   "total": 37,
-   "lecturas": 193,
-   "mal": 1,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.municipal_fecha": {
-   "total": 8,
-   "lecturas": 40,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.municipal_identificacion": {
-   "total": 8,
-   "lecturas": 12,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.municipal_numero": {
-   "total": 8,
-   "lecturas": 40,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.municipal_oficina": {
-   "total": 8,
-   "lecturas": 40,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.municipal_titular": {
-   "total": 8,
-   "lecturas": 12,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.municipal_vence": {
-   "total": 8,
-   "lecturas": 40,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.municipio": {
-   "total": 8,
-   "lecturas": 40,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.predial_avaluo": {
-   "total": 8,
-   "lecturas": 40,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.predial_fecha": {
-   "total": 8,
-   "lecturas": 40,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.predial_identificacion": {
-   "total": 8,
-   "lecturas": 12,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.predial_numero": {
-   "total": 8,
-   "lecturas": 40,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.predial_oficina": {
-   "total": 8,
-   "lecturas": 40,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.predial_titular": {
-   "total": 8,
-   "lecturas": 12,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.predial_valor": {
-   "total": 8,
-   "lecturas": 40,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.predial_vigencia": {
-   "total": 8,
-   "lecturas": 40,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "inmueble.total_anotaciones": {
-   "total": 8,
-   "lecturas": 40,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "negocio.credito_valor": {
-   "total": 4,
-   "lecturas": 22,
-   "mal": 0,
-   "ilegibles": 1,
-   "errorRepetido": 0
-  },
-  "negocio.forma_pago": {
-   "total": 8,
-   "lecturas": 48,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "negocio.precio": {
-   "total": 8,
-   "lecturas": 48,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "persona.domicilio": {
-   "total": 22,
-   "lecturas": 136,
-   "mal": 0,
-   "ilegibles": 2,
-   "errorRepetido": 0
-  },
-  "persona.estado_civil": {
-   "total": 23,
-   "lecturas": 133,
-   "mal": 2,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "persona.nacimiento_fecha": {
-   "total": 3,
-   "lecturas": 15,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "persona.nacimiento_lugar": {
-   "total": 3,
-   "lecturas": 15,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "persona.naturaleza": {
-   "total": 2,
-   "lecturas": 14,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "persona.nombre": {
-   "total": 112,
-   "lecturas": 516,
-   "mal": 0,
-   "ilegibles": 5,
-   "errorRepetido": 0
-  },
-  "persona.numero": {
-   "total": 112,
-   "lecturas": 516,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "persona.redam_consulta": {
-   "total": 10,
-   "lecturas": 50,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "persona.sociedad_conyugal": {
-   "total": 20,
-   "lecturas": 122,
-   "mal": 3,
-   "ilegibles": 2,
-   "errorRepetido": 1
-  },
-  "titulo.despacho": {
-   "total": 43,
-   "lecturas": 193,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "titulo.fecha": {
-   "total": 43,
-   "lecturas": 193,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  },
-  "titulo.numero": {
-   "total": 43,
-   "lecturas": 193,
-   "mal": 0,
-   "ilegibles": 0,
-   "errorRepetido": 0
-  }
- },
- "porNitidez": {
-  "000.5": {
-   "total": 4,
-   "lecturas": 4,
-   "mal": 0,
-   "ilegibles": 0
-  },
-  "001.0": {
-   "total": 30,
-   "lecturas": 144,
-   "mal": 1,
-   "ilegibles": 1
-  },
-  "001.5": {
-   "total": 4,
-   "lecturas": 4,
-   "mal": 0,
-   "ilegibles": 0
-  },
-  "002.0": {
-   "total": 8,
-   "lecturas": 40,
-   "mal": 0,
-   "ilegibles": 0
-  },
-  "002.5": {
-   "total": 25,
-   "lecturas": 101,
-   "mal": 0,
-   "ilegibles": 0
-  },
-  "003.5": {
-   "total": 11,
-   "lecturas": 43,
-   "mal": 0,
-   "ilegibles": 0
-  },
-  "004.0": {
-   "total": 28,
-   "lecturas": 128,
-   "mal": 0,
-   "ilegibles": 0
-  },
-  "004.5": {
-   "total": 22,
-   "lecturas": 154,
-   "mal": 1,
-   "ilegibles": 2
-  },
-  "005.0": {
-   "total": 22,
-   "lecturas": 136,
-   "mal": 4,
-   "ilegibles": 0
-  }
- },
- "errores": [],
- "enMinuta": {
-  "sinPreguntas": 8,
-  "revisados": 8,
-  "conHallazgos": 0,
-  "hallazgos": [],
-  "distintasSinAviso": 0,
-  "detalle": []
- },
- "preguntas": [],
- "equivocadas": [
-  {
-   "semilla": 1253,
-   "tipo": "promesa-compraventa",
-   "entrada": "foto",
-   "campo": "persona.estado_civil",
-   "de": 7,
-   "malas": [
-    "CASADA"
-   ],
-   "era": "CASADO"
-  },
-  {
-   "semilla": 1253,
-   "tipo": "promesa-compraventa",
-   "entrada": "foto",
-   "campo": "persona.sociedad_conyugal",
-   "de": 7,
-   "malas": [
-    "EL INMUEBLE HACE PARTE DE LA SOCIEDAD CONYUGAL",
-    "EL INMUEBLE HACE PARTE DE LA SOCIEDAD CONYUGAL"
-   ],
-   "era": "EL INMUEBLE HACE PARTE DE LA SOCIEDAD CONYUGAL VIGENTE"
-  },
-  {
-   "semilla": 1253,
-   "tipo": "promesa-compraventa",
-   "entrada": "foto",
-   "campo": "persona.estado_civil",
-   "de": 7,
-   "malas": [
-    "SOLTERA"
-   ],
-   "era": "SOLTERO"
-  },
-  {
-   "semilla": 1251,
-   "tipo": "promesa-compraventa",
-   "entrada": "foto",
-   "campo": "persona.sociedad_conyugal",
-   "de": 7,
-   "malas": [
-    "?"
-   ],
-   "era": ""
-  },
-  {
-   "semilla": 1251,
-   "tipo": "promesa-compraventa",
-   "entrada": "foto",
-   "campo": "persona.sociedad_conyugal",
-   "de": 7,
-   "malas": [
-    "HACE PARTE DE LA SOCIEDAD CONYUGAL VIGENTE"
-   ],
-   "era": "EL INMUEBLE HACE PARTE DE LA SOCIEDAD CONYUGAL VIGENTE"
-  },
-  {
-   "semilla": 1251,
-   "tipo": "promesa-compraventa",
-   "entrada": "foto",
-   "campo": "persona.sociedad_conyugal",
-   "de": 7,
-   "malas": [
-    "?"
-   ],
-   "era": ""
-  },
-  {
-   "semilla": 1254,
-   "tipo": "registro-civil",
-   "entrada": "escaneo",
-   "campo": "persona.nombre",
-   "de": 5,
-   "malas": [
-    "?",
-    "?",
-    "?",
-    "?",
-    "?"
-   ],
-   "era": "ESTELA GAITAN SALDARRIAGA"
-  },
-  {
-   "semilla": 1256,
-   "tipo": "promesa-compraventa",
-   "entrada": "foto",
-   "campo": "persona.domicilio",
-   "de": 7,
-   "malas": [
-    "?"
-   ],
-   "era": ""
-  },
-  {
-   "semilla": 1256,
-   "tipo": "promesa-compraventa",
-   "entrada": "foto",
-   "campo": "inmueble.matricula",
-   "de": 7,
-   "malas": [
-    "370-2560126"
-   ],
-   "era": "370-2580126"
-  },
-  {
-   "semilla": 1256,
-   "tipo": "predial",
-   "entrada": "escaneo",
-   "campo": "inmueble.codigo_catastral",
-   "de": 1,
-   "malas": [
-    "?"
-   ],
-   "era": "964002203260538888840947964271"
-  },
-  {
-   "semilla": 1256,
-   "tipo": "existencia-representacion",
-   "entrada": "pdf",
-   "campo": "persona.domicilio",
-   "de": 7,
-   "malas": [
-    "?"
-   ],
-   "era": ""
-  },
-  {
-   "semilla": 1256,
-   "tipo": "carta-banco",
-   "entrada": "fotocopia",
-   "campo": "negocio.credito_valor",
-   "de": 7,
-   "malas": [
-    "?"
-   ],
-   "era": "147000000"
-  }
- ],
- "dudas": {}
+  "fecha": "2026-12-24",
+  "modelo": "claude-haiku-5-5",
+  "esfuerzo": "medium",
+  "semillas": [1250, 1257],
+  "expedientes": 8,
+  "fallas": [],
+  "conErrorSinAviso": 0,
+  "sinPreguntas": {
+    "de": 8,
+    "son": 8
+  },
+  "archivosImposibles": 0,
+  "costo": {
+    "total": 0.9177784000000001,
+    "pagado": 0.9177784000000005,
+    "mediana": 0.10336689,
+    "p90": 0.13691105999999997
+  },
+  "segundos": {
+    "mediana": 344.38,
+    "p90": 358.846
+  },
+  "caidas": {},
+  "llamadas": {
+    "leer": {
+      "total": 67,
+      "fallidas": [],
+      "costo": 0.19729919000000007,
+      "entrada": 12606,
+      "salida": 1709,
+      "salidaP90": 5381,
+      "segundos": 7.78,
+      "segundosP90": 19
+    },
+    "releer": {
+      "total": 264,
+      "fallidas": [],
+      "costo": 0.6928603000000004,
+      "entrada": 10748,
+      "salida": 1293,
+      "salidaP90": 5766,
+      "segundos": 8.399,
+      "segundosP90": 22.783
+    },
+    "ubicar": {
+      "total": 7,
+      "fallidas": [],
+      "costo": 0.00433367,
+      "entrada": 5133,
+      "salida": 105,
+      "salidaP90": 124,
+      "segundos": 2.802,
+      "segundosP90": 3.242
+    },
+    "ampliar": {
+      "total": 21,
+      "fallidas": [],
+      "costo": 0.0025881900000000006,
+      "entrada": 1010,
+      "salida": 31,
+      "salidaP90": 31,
+      "segundos": 0.85,
+      "segundosP90": 0.964
+    },
+    "revisar": {
+      "total": 8,
+      "fallidas": [],
+      "costo": 0.020697050000000005,
+      "entrada": 9576,
+      "salida": 2184,
+      "salidaP90": 3211,
+      "segundos": 9.799,
+      "segundosP90": 13.592
+    }
+  },
+  "porRespaldo": {
+    "calculo · cancelacion-banco": {
+      "total": 2,
+      "mal": 0
+    },
+    "calculo · carta-banco": {
+      "total": 7,
+      "mal": 0
+    },
+    "calculo · certificado-tradicion": {
+      "total": 102,
+      "mal": 0
+    },
+    "calculo · existencia-representacion": {
+      "total": 2,
+      "mal": 0
+    },
+    "calculo · paz-y-salvo-municipal": {
+      "total": 14,
+      "mal": 0
+    },
+    "calculo · predial": {
+      "total": 14,
+      "mal": 0
+    },
+    "calculo · promesa-compraventa": {
+      "total": 22,
+      "mal": 0
+    },
+    "cruce · autorizacion-embargo": {
+      "total": 1,
+      "mal": 0
+    },
+    "cruce · cancelacion-banco": {
+      "total": 12,
+      "mal": 0
+    },
+    "cruce · carta-banco": {
+      "total": 12,
+      "mal": 0
+    },
+    "cruce · certificado-tradicion": {
+      "total": 77,
+      "mal": 0
+    },
+    "cruce · consentimiento-patrimonio": {
+      "total": 1,
+      "mal": 0
+    },
+    "cruce · consulta-redam": {
+      "total": 20,
+      "mal": 0
+    },
+    "cruce · escritura-anterior": {
+      "total": 10,
+      "mal": 0
+    },
+    "cruce · existencia-representacion": {
+      "total": 6,
+      "mal": 0
+    },
+    "cruce · identidad": {
+      "total": 38,
+      "mal": 0
+    },
+    "cruce · paz-y-salvo-administracion": {
+      "total": 5,
+      "mal": 0
+    },
+    "cruce · paz-y-salvo-municipal": {
+      "total": 40,
+      "mal": 0
+    },
+    "cruce · predial": {
+      "total": 39,
+      "mal": 0
+    },
+    "cruce · promesa-compraventa": {
+      "total": 88,
+      "mal": 0
+    },
+    "cruce · registro-civil": {
+      "total": 8,
+      "mal": 0
+    },
+    "cruce · rut": {
+      "total": 2,
+      "mal": 0
+    },
+    "relectura · autorizacion-embargo": {
+      "total": 1,
+      "mal": 0
+    },
+    "relectura · cancelacion-banco": {
+      "total": 6,
+      "mal": 0
+    },
+    "relectura · carta-banco": {
+      "total": 24,
+      "mal": 0
+    },
+    "relectura · certificado-tradicion": {
+      "total": 480,
+      "mal": 0
+    },
+    "relectura · consulta-redam": {
+      "total": 10,
+      "mal": 0
+    },
+    "relectura · escritura-anterior": {
+      "total": 1,
+      "mal": 0
+    },
+    "relectura · existencia-representacion": {
+      "total": 2,
+      "mal": 0
+    },
+    "relectura · paz-y-salvo-administracion": {
+      "total": 5,
+      "mal": 0
+    },
+    "relectura · paz-y-salvo-municipal": {
+      "total": 34,
+      "mal": 0
+    },
+    "relectura · predial": {
+      "total": 50,
+      "mal": 0
+    },
+    "relectura · promesa-compraventa": {
+      "total": 113,
+      "mal": 0
+    },
+    "relectura · registro-civil": {
+      "total": 6,
+      "mal": 0
+    }
+  },
+  "porEntrada": {
+    "escaneo": {
+      "total": 390,
+      "lecturas": 1774,
+      "mal": 0,
+      "ilegibles": 6,
+      "errorRepetido": 0
+    },
+    "foto": {
+      "total": 154,
+      "lecturas": 754,
+      "mal": 6,
+      "ilegibles": 3,
+      "errorRepetido": 1
+    },
+    "fotocopia": {
+      "total": 54,
+      "lecturas": 240,
+      "mal": 0,
+      "ilegibles": 1,
+      "errorRepetido": 0
+    },
+    "mixto": {
+      "total": 70,
+      "lecturas": 314,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "pdf": {
+      "total": 234,
+      "lecturas": 1170,
+      "mal": 0,
+      "ilegibles": 1,
+      "errorRepetido": 0
+    }
+  },
+  "porDocumento": {
+    "autorizacion-embargo · escaneo": {
+      "total": 2,
+      "lecturas": 10,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "cancelacion-banco · foto": {
+      "total": 8,
+      "lecturas": 40,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "cancelacion-banco · fotocopia": {
+      "total": 8,
+      "lecturas": 40,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "carta-banco · escaneo": {
+      "total": 14,
+      "lecturas": 70,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "carta-banco · foto": {
+      "total": 7,
+      "lecturas": 35,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "carta-banco · fotocopia": {
+      "total": 7,
+      "lecturas": 49,
+      "mal": 0,
+      "ilegibles": 1,
+      "errorRepetido": 0
+    },
+    "certificado-tradicion · escaneo": {
+      "total": 182,
+      "lecturas": 902,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "certificado-tradicion · mixto": {
+      "total": 42,
+      "lecturas": 198,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "certificado-tradicion · pdf": {
+      "total": 211,
+      "lecturas": 1039,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "consentimiento-patrimonio · fotocopia": {
+      "total": 1,
+      "lecturas": 5,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "consulta-redam · escaneo": {
+      "total": 15,
+      "lecturas": 75,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "consulta-redam · pdf": {
+      "total": 15,
+      "lecturas": 75,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "escritura-anterior · escaneo": {
+      "total": 11,
+      "lecturas": 23,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "existencia-representacion · pdf": {
+      "total": 8,
+      "lecturas": 56,
+      "mal": 0,
+      "ilegibles": 1,
+      "errorRepetido": 0
+    },
+    "identidad · escaneo": {
+      "total": 10,
+      "lecturas": 34,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "identidad · foto": {
+      "total": 16,
+      "lecturas": 16,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "identidad · fotocopia": {
+      "total": 12,
+      "lecturas": 12,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "paz-y-salvo-municipal · escaneo": {
+      "total": 45,
+      "lecturas": 177,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "paz-y-salvo-municipal · foto": {
+      "total": 18,
+      "lecturas": 66,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "paz-y-salvo-municipal · fotocopia": {
+      "total": 9,
+      "lecturas": 33,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "predial · escaneo": {
+      "total": 55,
+      "lecturas": 227,
+      "mal": 0,
+      "ilegibles": 1,
+      "errorRepetido": 0
+    },
+    "predial · foto": {
+      "total": 22,
+      "lecturas": 86,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "predial · mixto": {
+      "total": 11,
+      "lecturas": 43,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "promesa-compraventa · escaneo": {
+      "total": 39,
+      "lecturas": 183,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "promesa-compraventa · foto": {
+      "total": 83,
+      "lecturas": 511,
+      "mal": 6,
+      "ilegibles": 3,
+      "errorRepetido": 1
+    },
+    "promesa-compraventa · fotocopia": {
+      "total": 17,
+      "lecturas": 101,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "promesa-compraventa · mixto": {
+      "total": 17,
+      "lecturas": 73,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "registro-civil · escaneo": {
+      "total": 15,
+      "lecturas": 71,
+      "mal": 0,
+      "ilegibles": 5,
+      "errorRepetido": 0
+    },
+    "rut · escaneo": {
+      "total": 2,
+      "lecturas": 2,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    }
+  },
+  "porCampo": {
+    "anotacion.cancela": {
+      "total": 41,
+      "lecturas": 205,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "anotacion.codigo": {
+      "total": 41,
+      "lecturas": 205,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "anotacion.nombre": {
+      "total": 41,
+      "lecturas": 205,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "anotacion.numero": {
+      "total": 41,
+      "lecturas": 205,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "anotacion.valor": {
+      "total": 41,
+      "lecturas": 205,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.area": {
+      "total": 9,
+      "lecturas": 37,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.autorizacion_embargo": {
+      "total": 1,
+      "lecturas": 5,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.codigo_catastral": {
+      "total": 24,
+      "lecturas": 36,
+      "mal": 0,
+      "ilegibles": 1,
+      "errorRepetido": 0
+    },
+    "inmueble.direccion": {
+      "total": 33,
+      "lecturas": 173,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.linderos": {
+      "total": 9,
+      "lecturas": 41,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.matricula": {
+      "total": 37,
+      "lecturas": 193,
+      "mal": 1,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.municipal_fecha": {
+      "total": 8,
+      "lecturas": 40,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.municipal_identificacion": {
+      "total": 8,
+      "lecturas": 12,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.municipal_numero": {
+      "total": 8,
+      "lecturas": 40,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.municipal_oficina": {
+      "total": 8,
+      "lecturas": 40,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.municipal_titular": {
+      "total": 8,
+      "lecturas": 12,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.municipal_vence": {
+      "total": 8,
+      "lecturas": 40,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.municipio": {
+      "total": 8,
+      "lecturas": 40,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.predial_avaluo": {
+      "total": 8,
+      "lecturas": 40,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.predial_fecha": {
+      "total": 8,
+      "lecturas": 40,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.predial_identificacion": {
+      "total": 8,
+      "lecturas": 12,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.predial_numero": {
+      "total": 8,
+      "lecturas": 40,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.predial_oficina": {
+      "total": 8,
+      "lecturas": 40,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.predial_titular": {
+      "total": 8,
+      "lecturas": 12,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.predial_valor": {
+      "total": 8,
+      "lecturas": 40,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.predial_vigencia": {
+      "total": 8,
+      "lecturas": 40,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.total_anotaciones": {
+      "total": 8,
+      "lecturas": 40,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "negocio.credito_valor": {
+      "total": 4,
+      "lecturas": 22,
+      "mal": 0,
+      "ilegibles": 1,
+      "errorRepetido": 0
+    },
+    "negocio.forma_pago": {
+      "total": 8,
+      "lecturas": 48,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "negocio.precio": {
+      "total": 8,
+      "lecturas": 48,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "persona.domicilio": {
+      "total": 22,
+      "lecturas": 136,
+      "mal": 0,
+      "ilegibles": 2,
+      "errorRepetido": 0
+    },
+    "persona.estado_civil": {
+      "total": 23,
+      "lecturas": 133,
+      "mal": 2,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "persona.nacimiento_fecha": {
+      "total": 3,
+      "lecturas": 15,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "persona.nacimiento_lugar": {
+      "total": 3,
+      "lecturas": 15,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "persona.naturaleza": {
+      "total": 2,
+      "lecturas": 14,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "persona.nombre": {
+      "total": 112,
+      "lecturas": 516,
+      "mal": 0,
+      "ilegibles": 5,
+      "errorRepetido": 0
+    },
+    "persona.numero": {
+      "total": 112,
+      "lecturas": 516,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "persona.redam_consulta": {
+      "total": 10,
+      "lecturas": 50,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "persona.sociedad_conyugal": {
+      "total": 20,
+      "lecturas": 122,
+      "mal": 3,
+      "ilegibles": 2,
+      "errorRepetido": 1
+    },
+    "titulo.despacho": {
+      "total": 43,
+      "lecturas": 193,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "titulo.fecha": {
+      "total": 43,
+      "lecturas": 193,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "titulo.numero": {
+      "total": 43,
+      "lecturas": 193,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    }
+  },
+  "porNitidez": {
+    "000.5": {
+      "total": 4,
+      "lecturas": 4,
+      "mal": 0,
+      "ilegibles": 0
+    },
+    "001.0": {
+      "total": 30,
+      "lecturas": 144,
+      "mal": 1,
+      "ilegibles": 1
+    },
+    "001.5": {
+      "total": 4,
+      "lecturas": 4,
+      "mal": 0,
+      "ilegibles": 0
+    },
+    "002.0": {
+      "total": 8,
+      "lecturas": 40,
+      "mal": 0,
+      "ilegibles": 0
+    },
+    "002.5": {
+      "total": 25,
+      "lecturas": 101,
+      "mal": 0,
+      "ilegibles": 0
+    },
+    "003.5": {
+      "total": 11,
+      "lecturas": 43,
+      "mal": 0,
+      "ilegibles": 0
+    },
+    "004.0": {
+      "total": 28,
+      "lecturas": 128,
+      "mal": 0,
+      "ilegibles": 0
+    },
+    "004.5": {
+      "total": 22,
+      "lecturas": 154,
+      "mal": 1,
+      "ilegibles": 2
+    },
+    "005.0": {
+      "total": 22,
+      "lecturas": 136,
+      "mal": 4,
+      "ilegibles": 0
+    }
+  },
+  "errores": [],
+  "enMinuta": {
+    "sinPreguntas": 8,
+    "revisados": 8,
+    "conHallazgos": 0,
+    "hallazgos": [],
+    "distintasSinAviso": 0,
+    "detalle": []
+  },
+  "preguntas": [],
+  "equivocadas": [
+    {
+      "semilla": 1253,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.estado_civil",
+      "de": 7,
+      "malas": ["CASADA"],
+      "era": "CASADO"
+    },
+    {
+      "semilla": 1253,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": [
+        "EL INMUEBLE HACE PARTE DE LA SOCIEDAD CONYUGAL",
+        "EL INMUEBLE HACE PARTE DE LA SOCIEDAD CONYUGAL"
+      ],
+      "era": "EL INMUEBLE HACE PARTE DE LA SOCIEDAD CONYUGAL VIGENTE"
+    },
+    {
+      "semilla": 1253,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.estado_civil",
+      "de": 7,
+      "malas": ["SOLTERA"],
+      "era": "SOLTERO"
+    },
+    {
+      "semilla": 1251,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1251,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["HACE PARTE DE LA SOCIEDAD CONYUGAL VIGENTE"],
+      "era": "EL INMUEBLE HACE PARTE DE LA SOCIEDAD CONYUGAL VIGENTE"
+    },
+    {
+      "semilla": 1251,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1254,
+      "tipo": "registro-civil",
+      "entrada": "escaneo",
+      "campo": "persona.nombre",
+      "de": 5,
+      "malas": ["?", "?", "?", "?", "?"],
+      "era": "ESTELA GAITAN SALDARRIAGA"
+    },
+    {
+      "semilla": 1256,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1256,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "inmueble.matricula",
+      "de": 7,
+      "malas": ["370-2560126"],
+      "era": "370-2580126"
+    },
+    {
+      "semilla": 1256,
+      "tipo": "predial",
+      "entrada": "escaneo",
+      "campo": "inmueble.codigo_catastral",
+      "de": 1,
+      "malas": ["?"],
+      "era": "964002203260538888840947964271"
+    },
+    {
+      "semilla": 1256,
+      "tipo": "existencia-representacion",
+      "entrada": "pdf",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1256,
+      "tipo": "carta-banco",
+      "entrada": "fotocopia",
+      "campo": "negocio.credito_valor",
+      "de": 7,
+      "malas": ["?"],
+      "era": "147000000"
+    }
+  ],
+  "dudas": {}
 }
