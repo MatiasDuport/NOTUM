@@ -1,0 +1,5 @@
+---
+titulo: ENTREGA, INVENTARIO Y CAUCIÓN
+fuente: "Código Civil, arts. 2460 y 2461; Código de Comercio, arts. 1221 y 1222 (2026-12-24)"
+---
+LA PARTE ACREEDORA recibe el inmueble en esta fecha, y con esa entrega se perfecciona el contrato. {% if negocio.anticresis_exonera == true %}LA PARTE CONSTITUYENTE la exonera expresamente de prestar caución y de suscribir inventario.{% elsif negocio.anticresis_exonera == false %}LA PARTE ACREEDORA prestó previamente caución y suscribió un inventario de lo que recibe.{% else %}{{ negocio.anticresis_exonera }}{% endif %} La anticresis no le da un derecho real sobre el inmueble ni perjudica los derechos reales y los arrendamientos constituidos antes sobre él.
