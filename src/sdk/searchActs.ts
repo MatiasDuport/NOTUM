@@ -27,22 +27,20 @@ export function resumen(id: string, catalogo: Catalogo): ActoResumen & { solo_co
   };
 }
 
-/** Tipos de minuta que coinciden con la búsqueda, por categoría y, en cada una, primero los que coinciden por su nombre. */
+/** Tipos de minuta que coinciden con la búsqueda, por categoría. Cada palabra debe empezar alguna del acto. */
 export function searchActs(consulta: string, catalogo: Catalogo): TipoMinuta[] {
   const buscadas = palabras(consulta);
   const todos = { ...catalogo.noDisponibles, ...catalogo.actos };
   const { familias } = catalogo.comunes;
-  const coincide = (...textos: string[]) => {
-    const suyas = palabras(textos.join(" "));
-    return buscadas.every((b) => suyas.some((s) => s.startsWith(b)));
-  };
   return Object.entries(todos)
-    .filter(([, a]) => !a.solo_con && coincide(a.nombre, a.familia, ...a.sinonimos))
+    .filter(([, a]) => {
+      if (a.solo_con) return false;
+      const suyas = palabras([a.nombre, a.familia, ...a.sinonimos].join(" "));
+      return buscadas.every((b) => suyas.some((s) => s.startsWith(b)));
+    })
     .sort(
       ([, a], [, b]) =>
-        familias.indexOf(a.familia) - familias.indexOf(b.familia) ||
-        Number(coincide(b.nombre, ...b.sinonimos)) - Number(coincide(a.nombre, ...a.sinonimos)) ||
-        a.nombre.localeCompare(b.nombre, "es"),
+        familias.indexOf(a.familia) - familias.indexOf(b.familia) || a.nombre.localeCompare(b.nombre, "es"),
     )
     .map(([id]) => ({
       ...resumen(id, catalogo),

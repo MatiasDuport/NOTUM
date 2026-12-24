@@ -397,8 +397,3 @@ describe("un acto sin inmueble", () => {
     expect(nadie).toThrow(/apoderado/i);
   });
 });
-
-test("en cada categoría va primero el acto que coincide por su nombre y no por la categoría", () => {
-  const [primero] = searchActs("cancelacion hipoteca", catalogo);
-  expect(primero?.id).toBe("cancelacion-hipoteca");
-});

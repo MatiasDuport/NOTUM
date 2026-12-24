@@ -12,10 +12,11 @@ const coincide = (texto: string, busca: string) => {
   const suyas = plano(texto).split(/[^a-z0-9]+/);
   return plano(busca)
     .split(/\s+/)
-    .every((b) => suyas.some((s) => s.startsWith(b)))
-    ? 1
-    : 0;
+    .every((b) => suyas.some((s) => s.startsWith(b)));
 };
+/** Va primero lo que coincide por su nombre y no solo por su categoría. */
+const puntaje = (_: string, busca: string, [familia = "", ...claves]: string[] = []) =>
+  coincide(claves.join(" "), busca) ? 1 : coincide([familia, ...claves].join(" "), busca) ? 0.5 : 0;
 
 /** El menú para elegir el tipo de minuta, con buscador, categorías y lo que más usa la notaría. */
 export function TipoDeMinuta({
@@ -59,7 +60,7 @@ export function TipoDeMinuta({
         >
           <Command
             label="Tipo de minuta"
-            filter={(_, busca, claves) => coincide((claves ?? []).join(" "), busca)}
+            filter={puntaje}
           >
             <Command.Input
               placeholder="Busca: venta, hipoteca, poder…"
@@ -77,7 +78,7 @@ export function TipoDeMinuta({
                       <Command.Item
                         key={texto}
                         value={`frecuente ${texto}`}
-                        keywords={[texto]}
+                        keywords={["", texto]}
                         onSelect={() => elegir([tipo, ...otros])}
                         className={opcion}
                       >
@@ -95,7 +96,7 @@ export function TipoDeMinuta({
                       <Command.Item
                         key={t.id}
                         value={t.id}
-                        keywords={[t.nombre, t.familia, ...t.sinonimos]}
+                        keywords={[t.familia, t.nombre, ...t.sinonimos]}
                         disabled={!t.disponible}
                         onSelect={() => elegir([t.id])}
                         className={opcion}
