@@ -334,10 +334,15 @@ negocio.prueba_valor: { nombre: "Prueba del valor comercial: documento, quién l
 negocio.prueba_subsistencia: { nombre: Prueba de que quien dona conserva lo necesario para vivir, tipo: texto } # Decreto 1712 de 1989, art. 3
 negocio.donacion_con_cargas: { nombre: "La donación tiene un plazo, una condición o una carga, sin contar los del propio usufructo, o abarca todos los bienes de quien dona o una cuota de ellos", tipo: booleano } # Código Civil, arts. 1460 a 1465
 
+# Repartir lo que es de varios
+persona.cuota_comunidad: { nombre: "Cuota que tiene en lo que se reparte (en letras y cifras)", tipo: texto } # Código Civil, arts. 1394 y 2335
+negocio.reparto: { nombre: "A quién queda cada inmueble o lote (con su matrícula, si la tiene), en qué proporción, por qué valor y qué se paga en dinero para compensar", tipo: literal } # Código Civil, arts. 1382 y 1394; lo acuerdan las partes
+
 # Dación en pago
 negocio.deuda: { nombre: "Obligación que se paga: qué documento la contiene, su fecha y su concepto", tipo: texto }
 negocio.deuda_valor: { nombre: "Valor de la obligación hoy, con sus intereses", tipo: dinero }
 negocio.dacion_alcance: { nombre: Qué parte de la obligación queda pagada, tipo: texto, opciones: [Toda la obligación, Solo hasta el valor de lo que se transfiere] }
+negocio.compensacion_exigible: { nombre: "La deuda de quien transfiere es de dinero, de valor cierto, y ya se puede cobrar", tipo: booleano } # Código Civil, art. 1715
 
 # Permuta: cada parte da y recibe, así que todo se responde por parte
 negocio.inmuebles_primera: { nombre: Inmuebles que da la primera parte, tipo: inmueble, multiple: true }

@@ -1,0 +1,53 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble (transferencia de dominio por compensación).
+- bloquea: Falta decir quién o qué es: parte adquirente (transferencia de dominio por compensación).
+- bloquea: Falta: valor que las partes le dan a lo que se transfiere.
+- bloquea: Falta: valor de la obligación hoy, con sus intereses.
+- bloquea: Falta: obligación que se paga: qué documento la contiene, su fecha y su concepto.
+- bloquea: Falta: la deuda de quien transfiere es de dinero, de valor cierto, y ya se puede cobrar.
+- bloquea: Falta: certificado de tradición y libertad.
+- bloquea: Falta: impuesto predial o Paz y salvo municipal.
+- advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.
+- advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO UNO NUEVE CINCO (0195) TRANSFERENCIA DE DOMINIO POR COMPENSACIÓN. **VALOR:** [PENDIENTE: Valor que las partes le dan a lo que se transfiere]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**TRANSFERENCIA DE DOMINIO POR COMPENSACIÓN**
+
+PRIMERA. **DEUDA QUE SE COMPENSA:** LA PARTE TRANSFERENTE reconoce que debe a LA PARTE ADQUIRENTE [PENDIENTE: Valor de la obligación hoy, con sus intereses], por esta obligación: [PENDIENTE: Obligación que se paga: qué documento la contiene, su fecha y su concepto].
+
+SEGUNDA. **TRANSFERENCIA:** LA PARTE TRANSFERENTE transfiere a favor de LA PARTE ADQUIRENTE, que lo adquiere, el derecho de dominio y la posesión que tiene y ejerce sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria [PENDIENTE: Inmueble]. Las partes fijan el valor de lo que se transfiere en [PENDIENTE: Valor que las partes le dan a lo que se transfiere], suma que LA PARTE ADQUIRENTE debe hoy a LA PARTE TRANSFERENTE por esta transferencia y que se paga por compensación.
+
+TERCERA. **COMPENSACIÓN:** Las partes, que son deudoras una de otra, compensan las dos deudas. Ambas quedan extinguidas en su totalidad, y las partes se declaran a paz y salvo por ellas.
+
+CUARTA. **DECLARACIÓN SOBRE EL VALOR:** Las partes declaran, bajo la gravedad de juramento, que el valor incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale uno diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
+
+QUINTA. **ENTREGA:** El inmueble se entrega real y materialmente a quien lo recibe, con sus usos, costumbres y servidumbres, el día ________.
+
+SEXTA. **SANEAMIENTO:** Quien transfiere el inmueble se obliga al saneamiento por evicción y por vicios redhibitorios en los términos de la ley.
+
+SÉPTIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a quien transfiere sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y este declaró bajo la gravedad de juramento que el inmueble con matrícula [PENDIENTE: Inmueble] estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento.
+
+OCTAVA. **ACEPTACIÓN:** Las partes aceptan esta escritura y los derechos y obligaciones que contiene para cada una.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

@@ -3,6 +3,7 @@ familia: Englobe, desenglobe y loteo
 sinonimos: [loteo, urbanizar, lotes, manzanas]
 codigo: "0909"
 orden: 54
+admite: [division-comunidad]
 incluye: [predio, fraccionamiento, cesion-publica]
 requisitos:
   - { id: licencia-de-otra-clase, mensaje: La licencia no es de urbanización y no sirve para este acto, si: "negocio.licencia_clase | no_dice: 'urbanizaci'", efecto: bloquea, fuente: "Ley 810 de 2003, art. 7; Decreto 1077 de 2015, arts. 2.2.6.1.1.4 y 2.2.6.1.4.6 (2026-12-23)" }

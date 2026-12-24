@@ -1,0 +1,5 @@
+---
+titulo: TRANSFERENCIA
+fuente: "Código Civil, arts. 740, 756, 1625 y 1714 (2026-12-24)"
+---
+LA PARTE TRANSFERENTE transfiere a favor de LA PARTE ADQUIRENTE, que lo adquiere, el derecho de dominio y la posesión que tiene y ejerce sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}el inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}. Las partes fijan el valor de lo que se transfiere en {{ negocio.valor_transferencia | pesos }}, suma que LA PARTE ADQUIRENTE debe hoy a LA PARTE TRANSFERENTE por esta transferencia y que se paga por compensación.
