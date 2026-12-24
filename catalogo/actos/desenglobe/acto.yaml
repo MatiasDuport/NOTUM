@@ -5,7 +5,7 @@ codigo: "0915"
 orden: 52
 incluye: [predio, fraccionamiento]
 requisitos:
-  - { id: licencia-de-otra-clase, mensaje: "La licencia no es de subdivisión, reloteo, urbanización ni parcelación y no sirve para este desenglobe", si: ["negocio.licencia_clase | downcase | split: 'subdivisi' | size | at_most: 2 | dice: '1'", "negocio.licencia_clase | downcase | split: 'urbanizaci' | size | at_most: 2 | dice: '1'", "negocio.licencia_clase | downcase | split: 'parcelaci' | size | at_most: 2 | dice: '1'", "negocio.licencia_clase | downcase | split: 'relote' | size | at_most: 2 | dice: '1'"], efecto: bloquea, fuente: "Ley 810 de 2003, art. 7; Decreto 1077 de 2015, art. 2.2.6.1.1.6 (2026-12-23)" }
+  - { id: licencia-de-otra-clase, mensaje: "La licencia no es de subdivisión, reloteo, urbanización ni parcelación y no sirve para este desenglobe", si: ["negocio.licencia_clase | no_dice: 'subdivisi'", "negocio.licencia_clase | no_dice: 'urbanizaci'", "negocio.licencia_clase | no_dice: 'parcelaci'", "negocio.licencia_clase | no_dice: 'relote'"], efecto: bloquea, fuente: "Ley 810 de 2003, art. 7; Decreto 1077 de 2015, art. 2.2.6.1.1.6 (2026-12-23)" }
   - { id: licencia-con-cesiones, mensaje: "La licencia es de urbanización o parcelación. Si trae áreas de cesión pública que aún no están en una escritura, usa la constitución de urbanización o de parcelación", si: "negocio.licencia_clase | downcase | replace: 'parcelaci', 'urbanizaci' | dice: 'urbanizaci'", efecto: advierte, fuente: "Decreto 1077 de 2015, art. 2.2.6.1.4.6 (2026-12-23)" }
 papeles:
   inmueble: { etiqueta: Inmueble de mayor extensión, tipo: inmueble, origen: [certificado-tradicion] }

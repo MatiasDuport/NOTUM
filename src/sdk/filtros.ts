@@ -136,11 +136,13 @@ export function registrarFiltros(liquid: Liquid, falta: (v: unknown) => boolean)
       !xs.map((x) => x.liquidMethodMissing(campo)).includes(true),
   );
   // Lo que se copia de un documento viene con sus propias palabras: se busca dentro.
-  liquid.registerFilter("dice", (v: unknown, x: string) =>
+  const dice = (v: unknown, x: string) =>
     String(v ?? "")
       .toLowerCase()
-      .includes(x),
-  );
+      .includes(x);
+  liquid.registerFilter("dice", dice);
+  // Un texto que falta no "no dice" algo: se pregunta.
+  liquid.registerFilter("no_dice", (v: unknown, x: string) => !falta(v) && Boolean(v) && !dice(v, x));
   liquid.registerFilter("mayor_que", (v: unknown, otro: unknown) => Number(v) > Number(otro));
   liquid.registerFilter(
     "menos_de_la_mitad_de",

@@ -5,8 +5,8 @@ codigo: "0976"
 orden: 54
 incluye: [predio, fraccionamiento, cesion-publica]
 requisitos:
-  - { id: licencia-de-otra-clase, mensaje: La licencia no es de parcelación y no sirve para este acto, si: "negocio.licencia_clase | downcase | split: 'parcelaci' | size | at_most: 2 | dice: '1'", efecto: bloquea, fuente: "Ley 810 de 2003, art. 7; Decreto 1077 de 2015, arts. 2.2.6.1.1.5 y 2.2.6.1.4.6 (2026-12-23)" }
-  - { id: cesiones-sin-linderos, mensaje: La descripción de las áreas de cesión no menciona sus linderos, si: "negocio.cesiones | downcase | split: 'linder' | size | at_most: 2 | dice: '1'", efecto: advierte, fuente: "Decreto 1077 de 2015, art. 2.2.6.1.4.6 (2026-12-23)" }
+  - { id: licencia-de-otra-clase, mensaje: La licencia no es de parcelación y no sirve para este acto, si: "negocio.licencia_clase | no_dice: 'parcelaci'", efecto: bloquea, fuente: "Ley 810 de 2003, art. 7; Decreto 1077 de 2015, arts. 2.2.6.1.1.5 y 2.2.6.1.4.6 (2026-12-23)" }
+  - { id: cesiones-sin-linderos, mensaje: La descripción de las áreas de cesión no menciona sus linderos, si: "negocio.cesiones | no_dice: 'linder'", efecto: advierte, fuente: "Decreto 1077 de 2015, art. 2.2.6.1.4.6 (2026-12-23)" }
 papeles:
   inmueble: { etiqueta: Inmueble que se parcela, tipo: inmueble, origen: [certificado-tradicion] }
   propietario: { etiqueta: Parte propietaria, tipo: persona, origen: [inmueble.propietarios] }
