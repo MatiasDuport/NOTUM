@@ -75,7 +75,7 @@ services:
       start_interval: 1s
   gotenberg: # sin salida a internet: abre documentos ajenos
     <<: *comun
-    image: gotenberg/gotenberg:8.40.0
+    image: gotenberg/gotenberg:9.16.0
     command: [gotenberg, --api-timeout=60s, --chromium-disable-routes=true, --webhook-disable=true]
     mem_limit: 2g
     networks: [interna]
