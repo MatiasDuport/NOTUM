@@ -1,0 +1,36 @@
+# Cada caso arma un expediente (evals/casos.ts); sus pendientes y su minuta esperados están en casos/<nombre>.txt.
+simple: { actos: [compraventa], expediente: 36 }
+con-apoderado: { actos: [compraventa], expediente: 47 }
+persona-juridica: { actos: [compraventa], expediente: 10, datos: { negocio: { interes_social: "false" } } }
+varios-inmuebles:
+  actos: [compraventa]
+  expediente: 36
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 300-777777, direccion: CL 5 6 7 GARAJE 3, municipio: BUCARAMANGA, codigo_catastral: "680010001", linderos: "POR EL NORTE, EN 5 METROS, CON EL GARAJE 4", area: 12.50 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-28553605, nombre: BERNARDO IVÁN CIFUENTES QUINTERO }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE BUCARAMANGA }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "9000000", de: p2, a: p1, cancela: "" }
+    - tipo: predial
+      entidades:
+        inmueble i1: { matricula: 300-777777, predial_numero: "555001", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA, predial_titular: BERNARDO IVÁN CIFUENTES QUINTERO, predial_vigencia: "2026", predial_avaluo: "7000000" }
+  papeles: { compraventa: { inmueble: ["inmueble:300-3174379", "inmueble:300-777777"] } }
+vivienda-familiar-queda-afectada: { actos: [compraventa], expediente: 52, datos: { compraventa.transferente: { sociedad_conyugal: Hace parte de la sociedad vigente }, negocio: { vivienda_familiar: Queda afectado } } }
+faltan-documentos: { actos: [compraventa], expediente: 36, sin: [certificado-tradicion, predial, paz-y-salvo-municipal, consulta-redam] }
+ya-afectado: { actos: [compraventa], expediente: 21 }
+con-patrimonio-de-familia-sin-consentimiento: { actos: [compraventa], expediente: 49, sin: [consentimiento-patrimonio] }
+con-embargo-sin-autorizacion: { actos: [compraventa], expediente: 31, sin: [autorizacion-embargo] }
+vende-quien-no-es-propietario:
+  actos: [compraventa]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos:
+    - tipo: promesa-compraventa
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: soltero, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
+        persona p2: { numero: cc-42177389, nombre: BERNARDO VÍCTOR ACOSTA CIFUENTES, estado_civil: divorciado, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
+        inmueble i1: { matricula: 300-3174379 }
+        negocio n: { vendedores: p1, compradores: p2, inmuebles: i1, precio: "200000000", forma_pago: "de contado, a la firma de la escritura pública" }

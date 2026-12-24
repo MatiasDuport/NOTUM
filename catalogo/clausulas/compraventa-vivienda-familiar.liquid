@@ -1,0 +1,22 @@
+---
+titulo: AFECTACIÓN A VIVIENDA FAMILIAR
+fuente: "Ley 258 de 1996, arts. 1 y 6 (Ley 854 de 2003) (2026-12-23)"
+---
+El notario indagó a LA PARTE VENDEDORA sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento {% for persona in papeles.transferente %}{% if persona.tipo == 'natural' %}que el estado civil de {{ persona.nombre | mayusculas }} es {{ persona.estado_civil | estado_civil }}, {% endif %}{% endfor %}que {% for inmueble in papeles.inmueble %}{% unless forloop.first %} y {% endunless %}el inmueble con matrícula {{ inmueble.matricula }} {% if inmueble.afectacion_vivienda %}estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento{% else %}no está afectado a vivienda familiar{% endif %}{% endfor %}.
+{% assign pareja = false %}{% assign natural = false %}
+{% for persona in papeles.adquirente %}{% if persona.tipo == 'natural' %}{% assign natural = true %}{% if persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho' %}{% assign pareja = true %}{% endif %}{% endif %}{% endfor %}
+
+{% if natural %}
+{% capture estados %}{% for persona in papeles.adquirente %}{% if persona.tipo == 'natural' %}{{ persona.nombre | mayusculas }}, {{ persona.estado_civil | estado_civil }}; {% endif %}{% endfor %}{% endcapture %}
+El notario hizo la misma indagación a LA PARTE COMPRADORA, que declaró bajo la gravedad de juramento su estado civil: {{ estados }}
+{% if pareja %}
+{% case negocio.vivienda_familiar %}
+{% when 'Queda afectado' %}que no tiene otro inmueble afectado a vivienda familiar y que lo adquirido se destina a la habitación de la familia. En consecuencia, el inmueble queda afectado a vivienda familiar por ministerio de la ley.
+{% when 'Los cónyuges o compañeros acuerdan no afectarlo' %}y que, de común acuerdo con su cónyuge o compañero(a) permanente, quien firma este instrumento, decide no someter el inmueble a la afectación a vivienda familiar. Firma del cónyuge o compañero(a): ________
+{% when 'No se destina a la vivienda de la familia' %}y que lo adquirido no se destina a la habitación de la familia, por lo que no queda afectado a vivienda familiar.
+{% when 'Ya tienen otro inmueble afectado' %}y que ya tiene otro inmueble afectado a vivienda familiar, por lo que lo adquirido no queda afectado.
+{% else %}{{ negocio.vivienda_familiar }}
+{% endcase %}
+{% else %}y que no tiene matrimonio ni unión marital de hecho vigentes, por lo que el inmueble no queda afectado a vivienda familiar.
+{% endif %}
+{% endif %}

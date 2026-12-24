@@ -12,6 +12,7 @@ export const TIPOS = [
   "codigo",
   "numero",
   "booleano",
+  "literal",
   "persona",
   "inmueble",
   "titulo",
@@ -112,6 +113,13 @@ function uno(tipo: TipoCampo, v: string): string {
 /** Deja un valor en su forma única. Lo que no cumple el formato de su tipo pasa a ILEGIBLE. */
 export function normalizar(tipo: TipoCampo, multiple: boolean, valor: string | null): string | null {
   if (valor === null) return null;
+  if (tipo === "literal") {
+    const parrafos = valor
+      .normalize("NFC")
+      .split(/\r?\n/)
+      .map((p) => p.replace(/\s+/g, " ").trim());
+    return parrafos.filter(Boolean).join("\n") || ILEGIBLE;
+  }
   const limpio = valor.normalize("NFC").replace(/\s+/g, " ").trim();
   if (limpio.includes(ILEGIBLE)) return ILEGIBLE;
   if (!multiple) return limpio === "" ? ILEGIBLE : uno(tipo, limpio);

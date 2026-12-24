@@ -1,0 +1,23 @@
+simple:
+  actos: [hipoteca-abierta]
+  expediente: 43
+  sin: [promesa-compraventa]
+  documentos:
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-976288315, nombre: BANCO EJEMPLO DEL CENTRO S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+  datos:
+    hipoteca-abierta.hipotecante: { sociedad_conyugal: Hace parte de la sociedad vigente, estado_civil: unión marital de hecho, domicilio: CALI, apoderado: null }
+    negocio: { clausulas_banco: "Primero. El deudor acepta el reglamento de crédito.\n\n  Segundo.\tLos seguros los contrata el deudor." }
+segundo-grado:
+  actos: [hipoteca-abierta]
+  expediente: 53
+  documentos:
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-882630610, nombre: BANCO EJEMPLO DEL CENTRO S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-75219953, nombre: LEONARDO CAMILO MUÑOZ BARRERA }
+  datos: { hipoteca-abierta.hipotecante: { sociedad_conyugal: Hace parte de la sociedad vigente } }
+falta-el-credito: { actos: [hipoteca-abierta], expediente: 36, sin: [promesa-compraventa] }
+con-patrimonio-de-familia: { actos: [hipoteca-abierta], expediente: 49 }

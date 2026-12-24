@@ -23,7 +23,7 @@ function con(archivo: string, antes: string, despues: string) {
 }
 
 test("el catálogo del repositorio es válido", () => {
-  expect(Object.keys(catalogo.documentos)).toHaveLength(15);
+  expect(Object.keys(catalogo.documentos)).toHaveLength(16);
   expect(Object.keys(catalogo.codigos).length).toBeGreaterThan(430);
   expect(catalogo.codigos["0125"]).toMatchObject({ efecto: "transfiere", nombre: "COMPRAVENTA" });
 });
@@ -54,6 +54,57 @@ describe("rechaza", () => {
       ', pide: "a quién le dio poder esta persona natural"',
       "",
       /persona\.apoderado/,
+    ],
+    ["una cláusula que no existe", "actos/compraventa/acto.yaml", "- entrega", "- entregas", /entregas/],
+    [
+      "un acto que no existe en admite",
+      "actos/compraventa/acto.yaml",
+      "hipoteca-abierta, p",
+      "hipotecas, p",
+      /hipotecas/,
+    ],
+    [
+      "un documento que no existe en un requisito",
+      "comunes.yaml",
+      "documento: poder,",
+      "documento: podr,",
+      /podr/,
+    ],
+    [
+      "un campo mal escrito en una condición",
+      "comunes.yaml",
+      "si: inmueble.usufructo",
+      "si: inmueble.usufruto",
+      /usufruto/,
+    ],
+    [
+      "un campo mal escrito en una cláusula",
+      "clausulas/precio.liquid",
+      "negocio.precio",
+      "negocio.presio",
+      /presio/,
+    ],
+    ["una cláusula sin fuente", "clausulas/precio.liquid", "fuente:", "origen:", /precio\.liquid/],
+    [
+      "un papel que no existe",
+      "actos/compraventa/acto.yaml",
+      "cada: transferente, si",
+      "cada: vendedor, si",
+      /vendedor/,
+    ],
+    [
+      "un título que no cabe en un renglón",
+      "actos/compraventa/acto.yaml",
+      "nombre: Compraventa",
+      `nombre: ${"Compraventa ".repeat(4)}`,
+      /50/,
+    ],
+    [
+      "un acto a la vez disponible y no disponible",
+      "no-disponibles.yaml",
+      "permuta:",
+      "compraventa:",
+      /compraventa/,
     ],
     ["una medición que no está", "fiabilidad.yaml", "medicion: null", "medicion: nada.json", /nada\.json/],
     [

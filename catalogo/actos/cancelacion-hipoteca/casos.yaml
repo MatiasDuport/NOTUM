@@ -1,0 +1,33 @@
+simple:
+  actos: [cancelacion-hipoteca]
+  expediente: 19
+  sin: [identidad, promesa-compraventa]
+  documentos:
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-950745037, nombre: BANCO MUESTRA NACIONAL S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-1060454781, nombre: EDUARDO TOMÁS YEPES MONTOYA }
+sin-hipoteca-vigente: { actos: [cancelacion-hipoteca], expediente: 36, sin: [identidad, promesa-compraventa] }
+sin-representacion: { actos: [cancelacion-hipoteca], expediente: 19, sin: [identidad, promesa-compraventa, cancelacion-banco] }
+cancela-quien-no-es-acreedor:
+  actos: [cancelacion-hipoteca]
+  expediente: 19
+  sin: [identidad, promesa-compraventa, cancelacion-banco]
+  documentos:
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900123456, nombre: BANCO DISTINTO S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+cancela-y-compra-con-credito-de-otro-banco:
+  actos: [compraventa, cancelacion-hipoteca, hipoteca-abierta]
+  expediente: 12
+  documentos:
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-924201178, nombre: BANCO MUESTRA NACIONAL S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-84423504, nombre: HERNÁN JULIÁN GALVIS DUQUE }
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-870128274, nombre: BANCO FICTICIO DE VIVIENDA S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-29182732, nombre: PATRICIA SOFÍA TOBÓN YEPES }
+  datos: { hipoteca-abierta.hipotecante: { sociedad_conyugal: Hace parte de la sociedad vigente } }

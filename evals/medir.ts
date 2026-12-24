@@ -154,7 +154,7 @@ export function comparar(leido: Caso, entregados: Entregado[], catalogo: Catalog
   for (const h of verdad) {
     if (deduce.has(h.campo) || !h.valores.length || tenidos.has(llave(h))) continue;
     // Lo que el código no pudo calcular queda sin dato, y un dato que falta se pregunta.
-    if (calculados.has(h.campo) && catalogo.campos[h.campo]?.si_falta === undefined) {
+    if (calculados.has(h.campo)) {
       medida.dudas.push({ entidad: h.entidad, campo: h.campo });
       continue;
     }

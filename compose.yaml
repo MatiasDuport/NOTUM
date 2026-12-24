@@ -1,0 +1,10 @@
+# Servicios de desarrollo y de las pruebas. Los puertos solo se abren en este equipo.
+services:
+  gotenberg: # convierte la minuta de Word a PDF
+    image: gotenberg/gotenberg:8.40.0
+    ports: ["127.0.0.1:3080:3000"]
+    command: [gotenberg, --api-timeout=60s, --chromium-disable-routes=true, --webhook-disable=true]
+    healthcheck:
+      test: [CMD, curl, -fsS, "http://localhost:3000/health"]
+      interval: 2s
+      retries: 30

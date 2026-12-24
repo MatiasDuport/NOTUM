@@ -1,0 +1,5 @@
+---
+titulo: PROPIEDAD HORIZONTAL
+fuente: "Ley 675 de 2001, arts. 1 y 4; Decreto 960 de 1970, art. 31 (2026-12-23)"
+---
+El inmueble con matrícula {{ inmueble.matricula }} está sometido al régimen de propiedad horizontal, según {% for titulo in inmueble.reglamento %}{% unless forloop.first %} y {% endunless %}la escritura pública número {{ titulo.numero | numero }} del {{ titulo.fecha | fecha }}, de {{ titulo.despacho }}{% endfor %}. Comprende, además del bien privado, el derecho sobre los bienes comunes en la proporción que señala el reglamento.
