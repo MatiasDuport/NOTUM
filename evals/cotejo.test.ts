@@ -15,6 +15,7 @@ const pagina = {
   imagen: async () => ({ jpeg: vacia, ancho: 100, alto: 100 }),
   version: async () => [vacia],
   recorte: async () => vacia,
+  ampliada: async () => vacia,
 };
 
 /** Un expediente ficticio y su escritura: todo lo que dicen sus documentos, junto. */

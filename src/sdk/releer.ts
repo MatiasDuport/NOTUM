@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { type Caso, type Dato, type Documento, type Entidad, ILEGIBLE } from "#shared/caso.ts";
+import { ampliar } from "./ampliar.ts";
 import type { Catalogo } from "./catalogo.ts";
 import type { Bloque, ClienteIA } from "./claude.ts";
 import { claveDe, recuento } from "./comprobar.ts";
@@ -113,7 +114,33 @@ ${describir(pedidos, catalogo)}`;
     relecturas.push(...nuevas.map((r) => r ?? { tipo: ILEGIBLE, fecha: ILEGIBLE, entidades: [] }));
     resultado = combinar(documento, relecturas, pedidos, catalogo);
   }
-  return resultado;
+  return confirmar(resultado, propias, pedidos, catalogo, ia);
+}
+
+/** Lo que no se confirma en el recorte ampliado deja de tener cinco lecturas iguales: se pregunta. */
+async function confirmar(
+  doc: Documento,
+  propias: Pagina[],
+  campos: string[],
+  catalogo: Catalogo,
+  ia: ClienteIA,
+): Promise<Documento> {
+  const revisado = async (d: Dato): Promise<Dato> => {
+    const def = catalogo.campos[d.campo];
+    const pagina = propias.find((p) => p.n === d.pagina) ?? propias[0];
+    if (!def?.amplia || !def.pide || !campos.includes(d.campo) || !d.lecturas || !d.valor) return d;
+    if (!pagina || pagina.texto !== null || !firme(d, catalogo)) return d;
+    const vistas = await ampliar(pagina, d.valor, def.pide, ia);
+    if (!vistas) return d;
+    // El recorte quita el respaldo, nunca lo da: con cuatro de sus lecturas y dos previas no hay cinco iguales.
+    const quedan = [...d.lecturas.slice(0, 2), ...vistas.slice(0, 4)];
+    const relleno = Array<string>(MAXIMO - quedan.length).fill(ILEGIBLE);
+    return masLeido({ ...d, lecturas: [...quedan, ...relleno] }, catalogo);
+  };
+  const entidades = await Promise.all(
+    doc.entidades.map(async (e) => ({ ...e, datos: await Promise.all(e.datos.map(revisado)) })),
+  );
+  return { ...doc, entidades };
 }
 
 /** Con varios documentos en el archivo, la primera lectura pudo separarlos mal. */

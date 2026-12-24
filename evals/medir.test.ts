@@ -9,6 +9,7 @@ import { comparar, type Entregado, enMinuta, procesar } from "./medir.ts";
 import { equivocarse, type Falla, iaSimulada } from "./simulado.ts";
 
 const catalogo = cargarCatalogo();
+const conTodo = automatico();
 const vacia = Buffer.from("x");
 const pagina = (n: number): Pagina => ({
   n,
@@ -16,6 +17,7 @@ const pagina = (n: number): Pagina => ({
   imagen: async () => ({ jpeg: vacia, ancho: 100, alto: 100 }),
   version: async () => [vacia],
   recorte: async () => vacia,
+  ampliada: async () => vacia,
 });
 
 /** Cada documento en su archivo, de una página en blanco: aquí no se prueba la vista de Claude. */
@@ -40,20 +42,18 @@ async function medir(semilla: number, falla?: Falla) {
   });
   return {
     ...comparar(r.caso, entregados, catalogo),
-    minuta: enMinuta(r.caso, entregados, automatico(), NOTARIA),
+    minuta: enMinuta(r.caso, entregados, conTodo, NOTARIA),
     llamadas,
   };
 }
 const semillas = Array.from({ length: 60 }, (_, i) => i).filter((i) => i % 27 !== 0);
 
-test("si Claude lee bien, nada queda mal ni en duda", async () => {
-  for (const s of semillas) {
-    const { errores, dudas, llamadas, lecturas, minuta } = await medir(s);
-    expect({ s, ...minuta }).toMatchObject({ s, preguntas: [], avisosPerdidos: [], distinta: [] });
-    const malas = lecturas.filter((l) => l.mal || l.ilegibles);
-    expect({ s, errores, dudas, malas }).toEqual({ s, errores: [], dudas: [], malas: [] });
-    expect(llamadas.filter((l) => l === "releer").length).toBeGreaterThan(0);
-  }
+test.each(semillas)("si Claude lee bien, nada queda mal ni en duda: expediente %i", async (s) => {
+  const { errores, dudas, llamadas, lecturas, minuta } = await medir(s);
+  expect({ s, ...minuta }).toMatchObject({ s, preguntas: [], avisosPerdidos: [], distinta: [] });
+  const malas = lecturas.filter((l) => l.mal || l.ilegibles);
+  expect({ s, errores, dudas, malas }).toEqual({ s, errores: [], dudas: [], malas: [] });
+  expect(llamadas.filter((l) => l === "releer").length).toBeGreaterThan(0);
 });
 
 test("si Claude se equivoca a veces, ningún error se acepta sin preguntar", async () => {

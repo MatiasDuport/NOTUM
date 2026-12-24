@@ -13,6 +13,8 @@ const Campo = z.strictObject({
   manda: z.array(z.string()).default([]),
   /** Campo de persona con el que se respalda, si alguien ya respaldado tiene ese mismo valor. */
   cruza: z.string().optional(),
+  /** Número que ningún otro documento trae: en una imagen se confirma además en un recorte ampliado. */
+  amplia: z.boolean().default(false),
   si_falta: z.string().nullable().optional(),
   pide: z.string().optional(),
   opciones: z.array(z.string()).optional(),

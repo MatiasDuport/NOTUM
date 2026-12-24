@@ -18,6 +18,8 @@ export type Pagina = {
   /** La página para una relectura: `v` elige una de seis versiones distintas. */
   version(v: number, recuadro?: Recuadro): Promise<Buffer[]>;
   recorte(recuadro: Recuadro): Promise<Buffer>;
+  /** Un recorte pequeño, agrandado; `v` elige uno de tres tonos. */
+  ampliada(recuadro: Recuadro, v: number): Promise<Buffer>;
 };
 export type Abierto = { paginas: Pagina[]; cerrar(): Promise<void> };
 
@@ -103,6 +105,12 @@ function pagina(n: number, texto: string | null, original: () => Promise<Buffer>
     texto,
     imagen: (maxTokens) => sacar(TODA, "original", maxTokens),
     recorte: async (recuadro) => (await sacar(recuadro, "original")).jpeg,
+    async ampliada(recuadro, v) {
+      const { jpeg, ancho } = await sacar(recuadro, "original");
+      const grande = sharp(jpeg).resize({ width: Math.min(1600, ancho * 3), kernel: "lanczos3" });
+      const tono = (["original", "gris", "nitida"] as const)[v % 3] ?? "original";
+      return conTono(grande, tono).jpeg({ quality: 92 }).toBuffer();
+    },
     version(v, recuadro = TODA) {
       const { mitades, tono } = VERSIONES[v % VERSIONES.length] as (typeof VERSIONES)[number];
       const [x1, y1, x2, y2] = recuadro;
