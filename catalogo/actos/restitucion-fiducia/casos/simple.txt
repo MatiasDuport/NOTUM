@@ -1,5 +1,6 @@
 PENDIENTES
 - advierte: Parte fiduciaria: FIDUCIARIA DE MUESTRA S.A.. Pero los documentos dicen CONSTRUCTORA FORERO FICTICIA S.A.S..
+- advierte: Verifica que quien recibe sea el fideicomitente o sus herederos. Si es otro beneficiario, el acto es transferencia a título de beneficio, código 0164, y esta minuta no lo cubre.
 - advierte: OLGA YEPES CORREDOR tiene documento de identidad y no interviene en la minuta.
 
 MINUTA
@@ -32,7 +33,7 @@ Comparece **INÉS LAURA ARDILA SALDARRIAGA**, mayor de edad, de estado civil sol
 
 **RESTITUCIÓN DE FIDUCIA MERCANTIL**
 
-PRIMERA. **TRADICIÓN Y ANTECEDENTE:** LA PARTE FIDUCIARIA adquirió a título de fiducia mercantil el inmueble con matrícula 370-674453 por el título número SIETE MIL TRESCIENTOS CUARENTA Y TRES (7.343) del diecinueve (19) de junio de dos mil (2000), de NOTARIA 26 DE BOGOTA D.C., inscrito en ese folio de matrícula inmobiliaria. Lo tiene en el patrimonio autónomo denominado FIDEICOMISO MUESTRA, separado de sus bienes propios, en desarrollo del contrato de fiducia mercantil contenido en el mismo título.
+PRIMERA. **TRADICIÓN Y ANTECEDENTE:** LA PARTE FIDUCIARIA adquirió el inmueble con matrícula 370-674453 por el título número SIETE MIL TRESCIENTOS CUARENTA Y TRES (7.343) del diecinueve (19) de junio de dos mil (2000), de NOTARIA 26 DE BOGOTA D.C., inscrito en ese folio de matrícula inmobiliaria. LA PARTE FIDUCIARIA actúa en calidad de vocera y administradora del patrimonio autónomo denominado FIDEICOMISO MUESTRA, en el que tiene lo que restituye separado de sus bienes propios, en desarrollo del contrato de fiducia mercantil contenido en el mismo título.
 
 SEGUNDA. **RESTITUCIÓN:** LA PARTE FIDUCIARIA transfiere a título de restitución en fiducia mercantil a favor de LA PARTE QUE RECIBE, que adquiere al mismo título, el derecho de dominio que tiene sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria 370-674453. El motivo de la restitución es: se cumplió la finalidad de la fiducia. El inmueble sale así del patrimonio autónomo.
 
@@ -40,7 +41,7 @@ TERCERA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en DG 84 # 64 - 62 T
 
 CUARTA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula 370-674453 está sometido al régimen de propiedad horizontal, según la escritura pública número SEIS MIL NOVECIENTOS TRECE (6.913) del veintiséis (26) de diciembre de mil novecientos noventa y siete (1997), de NOTARIA 6 DE MEDELLIN. Comprende, además del bien privado, el derecho sobre los bienes comunes en la proporción que señala el reglamento.
 
-QUINTA. **LIBERTAD Y GRAVÁMENES:** **FIDUCIARIA DE MUESTRA S.A.** declara que el inmueble con matrícula 370-674453 está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que no lo ha enajenado antes.
+QUINTA. **LIBERTAD Y GRAVÁMENES:** **FIDUCIARIA DE MUESTRA S.A.** declara que el inmueble con matrícula 370-674453 está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que no lo ha enajenado antes y que lo posee, por sí o por quien lo tiene en su nombre.
 
 SEXTA. **VALOR DEL ACTO:** Las partes fijan el valor de este acto en DOSCIENTOS CINCUENTA MILLONES DE PESOS ($250.000.000) MONEDA CORRIENTE.
 

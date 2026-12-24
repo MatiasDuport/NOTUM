@@ -1,5 +1,6 @@
 PENDIENTES
 - advierte: Parte que transfiere: BANCO MUESTRA NACIONAL S.A.. Pero los documentos dicen CONSTRUCTORA FORERO FICTICIA S.A.S..
+- advierte: Verifica que quien transfiere sea un banco o una compañía de financiamiento, o la titularizadora o fiduciaria a la que se le pasó el inmueble (BANCO MUESTRA NACIONAL S.A.).
 - advierte: OLGA YEPES CORREDOR tiene documento de identidad y no interviene en la minuta.
 
 MINUTA
@@ -40,7 +41,7 @@ TERCERA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula 370-674453 está s
 
 CUARTA. **TRADICIÓN:** **BANCO MUESTRA NACIONAL S.A.** adquirió el inmueble con matrícula 370-674453 por el título número SIETE MIL TRESCIENTOS CUARENTA Y TRES (7.343) del diecinueve (19) de junio de dos mil (2000), de NOTARIA 26 DE BOGOTA D.C., inscrito en ese folio de matrícula inmobiliaria.
 
-QUINTA. **LIBERTAD Y GRAVÁMENES:** **BANCO MUESTRA NACIONAL S.A.** declara que el inmueble con matrícula 370-674453 está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que no lo ha enajenado antes.
+QUINTA. **LIBERTAD Y GRAVÁMENES:** **BANCO MUESTRA NACIONAL S.A.** declara que el inmueble con matrícula 370-674453 está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que no lo ha enajenado antes y que no tiene su tenencia material, que se entregó en desarrollo del contrato de leasing.
 
 SEXTA. **PRECIO Y FORMA DE PAGO:** El precio de esta adquisición es CIENTO NOVENTA Y CUATRO MILLONES DE PESOS ($194.000.000) MONEDA CORRIENTE, que LA PARTE ADQUIRENTE paga a LA PARTE QUE TRANSFIERE así: la suma de CIENTO NOVENTA MILLONES DE PESOS ($190.000.000) MONEDA CORRIENTE con los cánones pagados en desarrollo del contrato; la suma de CUATRO MILLONES DE PESOS ($4.000.000) MONEDA CORRIENTE con la opción de adquisición, ya pagada.
 

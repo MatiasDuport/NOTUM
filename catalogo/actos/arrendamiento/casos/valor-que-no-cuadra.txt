@@ -1,5 +1,5 @@
 PENDIENTES
-- bloquea: El valor del acto no es igual al canon por el número de meses. Corrige uno de los tres datos.
+- advierte: El valor del acto no es igual al canon por el número de meses. Verifica los tres datos.
 
 MINUTA
 

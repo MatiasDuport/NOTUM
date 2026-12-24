@@ -9,7 +9,8 @@ incluye: [disposicion]
 requisitos:
   - { documento: certificado-tradicion, cada: dominante, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 4, 8 y 16 (2026-12-23)" }
   - { id: mismo-predio, mensaje: El predio que soporta la servidumbre y el que se beneficia deben ser distintos, si: "papeles.inmueble[0].matricula == papeles.dominante[0].matricula", efecto: bloquea, fuente: "Código Civil, art. 879 (2026-12-23)" }
-  - { id: mismo-dueno, mensaje: Los dos predios son del mismo dueño y la servidumbre exige dueños distintos, si: ["papeles.transferente.size == 1", "papeles.beneficiario.size == 1", "papeles.transferente[0].numero == papeles.beneficiario[0].numero"], efecto: bloquea, fuente: "Código Civil, art. 879 (2026-12-23)" }
+  - { id: mismo-dueno, mensaje: Los dos predios son de los mismos dueños y la servidumbre exige dueños distintos, si: ["papeles.transferente.size == papeles.beneficiario.size", "papeles.transferente | concat: papeles.beneficiario | map: 'numero' | join: ' ' | split: ' ' | uniq | size | dice: papeles.transferente.size"], efecto: bloquea, fuente: "Código Civil, art. 879 (2026-12-23)" } # al unir las dos listas no aparece nadie nuevo
+  - { id: servidumbre-con-usufructo, mensaje: "El predio sirviente tiene usufructo inscrito, y la servidumbre no puede perjudicarlo. Verifica si debe comparecer quien tiene el usufructo", cada: inmueble, si: inmueble.usufructo, efecto: advierte, fuente: "Código Civil, art. 855 (2026-12-23)" }
   - { id: servidumbre-con-insinuacion, mensaje: "Lo que se da gratis y vale más de 50 salarios mínimos mensuales necesita insinuación ante notario, y esta minuta aún no la cubre", si: ["negocio.contraprestacion == 'No se paga nada'", negocio.supera_insinuacion], efecto: bloquea, fuente: "Código Civil, art. 1458; Decreto 1712 de 1989, art. 1 (2026-12-23)" }
 papeles:
   inmueble: { etiqueta: Predio sirviente, tipo: inmueble, origen: [negocio.predio_sirviente] }

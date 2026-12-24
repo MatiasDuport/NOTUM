@@ -1,5 +1,5 @@
 PENDIENTES
-- bloquea: Los dos predios son del mismo dueño y la servidumbre exige dueños distintos.
+- bloquea: Los dos predios son de los mismos dueños y la servidumbre exige dueños distintos.
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
 MINUTA
@@ -44,7 +44,7 @@ TERCERA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en DG 125 # 71 - 53 
 
 CUARTA. **TRADICIÓN:** **BERNARDO IVÁN CIFUENTES QUINTERO** adquirió el inmueble con matrícula 300-888888 por el título número OCHOCIENTOS DOCE (812) del cuatro (4) de mayo de dos mil doce (2012), de NOTARIA 2 DE BUCARAMANGA, inscrito en ese folio de matrícula inmobiliaria.
 
-QUINTA. **LIBERTAD Y GRAVÁMENES:** **BERNARDO IVÁN CIFUENTES QUINTERO** declara que el inmueble con matrícula 300-888888 está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio. Declara también que no lo ha enajenado antes.
+QUINTA. **LIBERTAD Y GRAVÁMENES:** **BERNARDO IVÁN CIFUENTES QUINTERO** declara que el inmueble con matrícula 300-888888 está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio. Declara también que no lo ha enajenado antes y que lo posee materialmente.
 
 SEXTA. **RECORRIDO Y MEDIDAS:** Una franja de 3 metros de ancho y 20 metros de largo, junto al lindero norte del predio sirviente.
 

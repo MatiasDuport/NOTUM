@@ -3,7 +3,7 @@ simple:
   expediente: 36
   sin: [promesa-compraventa]
   datos:
-    negocio: { beneficiarios: "persona:cc-42177389", conserva_propiedad: "true", condicion: la muerte de quien constituye este fideicomiso }
+    negocio: { beneficiarios: "persona:cc-42177389", conserva_propiedad: "true", condicion: que quien constituye este fideicomiso muera antes del 1 de enero de 2050, condicion_incierta: "true" }
     persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
 casado-y-con-sustituto:
   actos: [fideicomiso-civil]
@@ -14,13 +14,20 @@ casado-y-con-sustituto:
       entidades:
         persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
   datos:
-    negocio: { beneficiarios: "persona:cc-42177389", conserva_propiedad: "true", condicion: la muerte de quien constituye este fideicomiso, sustitutos: "persona:cc-51234567" }
+    negocio: { beneficiarios: "persona:cc-42177389", conserva_propiedad: "true", condicion: que quien constituye este fideicomiso muera antes del 1 de enero de 2050, condicion_incierta: "true", sustitutos: "persona:cc-51234567" }
     persona:cc-28553605: { estado_civil: casado, domicilio: CALI, sociedad_conyugal: Es un bien propio y no hace parte de ella }
 fiduciario-tercero:
   actos: [fideicomiso-civil]
   expediente: 36
   sin: [promesa-compraventa]
   datos:
-    negocio: { beneficiarios: "persona:cc-42177389", conserva_propiedad: "false", condicion: la muerte de quien constituye este fideicomiso }
+    negocio: { beneficiarios: "persona:cc-42177389", conserva_propiedad: "false", condicion: que quien constituye este fideicomiso muera antes del 1 de enero de 2050, condicion_incierta: "true" }
+    persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
+sola-muerte:
+  actos: [fideicomiso-civil]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    negocio: { beneficiarios: "persona:cc-42177389", conserva_propiedad: "true", condicion: la muerte de quien constituye este fideicomiso, condicion_incierta: "false" }
     persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
 faltan-datos: { actos: [fideicomiso-civil], expediente: 36, sin: [promesa-compraventa] }

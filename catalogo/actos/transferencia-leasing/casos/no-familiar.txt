@@ -5,6 +5,7 @@ PENDIENTES
 - bloquea: Falta: en qué calidad adquiere.
 - bloquea: Falta: forma de pago.
 - bloquea: El leasing de vivienda no familiar lleva otro código de registro y esta minuta aún no lo cubre.
+- advierte: Verifica que quien transfiere sea un banco o una compañía de financiamiento, o la titularizadora o fiduciaria a la que se le pasó el inmueble (CONSTRUCTORA FORERO FICTICIA S.A.S.).
 - advierte: INÉS LAURA ARDILA SALDARRIAGA tiene documento de identidad y no interviene en la minuta.
 
 MINUTA
@@ -41,7 +42,7 @@ TERCERA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula 370-674453 está s
 
 CUARTA. **TRADICIÓN:** **CONSTRUCTORA FORERO FICTICIA S.A.S.** adquirió el inmueble con matrícula 370-674453 por el título número SIETE MIL TRESCIENTOS CUARENTA Y TRES (7.343) del diecinueve (19) de junio de dos mil (2000), de NOTARIA 26 DE BOGOTA D.C., inscrito en ese folio de matrícula inmobiliaria.
 
-QUINTA. **LIBERTAD Y GRAVÁMENES:** **CONSTRUCTORA FORERO FICTICIA S.A.S.** declara que el inmueble con matrícula 370-674453 está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que no lo ha enajenado antes.
+QUINTA. **LIBERTAD Y GRAVÁMENES:** **CONSTRUCTORA FORERO FICTICIA S.A.S.** declara que el inmueble con matrícula 370-674453 está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que no lo ha enajenado antes y que no tiene su tenencia material, que se entregó en desarrollo del contrato de leasing.
 
 SEXTA. **PRECIO Y FORMA DE PAGO:** El precio de esta adquisición es [PENDIENTE: Precio], que LA PARTE ADQUIRENTE paga a LA PARTE QUE TRANSFIERE así: [PENDIENTE: Forma de pago].
 

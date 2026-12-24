@@ -1,6 +1,6 @@
 ---
 titulo: FIDEICOMISARIO(A)
-fuente: "Código Civil, arts. 794, 802, 820 (2026-12-23)"
+fuente: "Código Civil, arts. 794, 802 a 804 y 820 (2026-12-23)"
 ---
 Se {% if negocio.beneficiarios.size > 1 %}nombran fideicomisarios{% else %}nombra fideicomisario(a){% endif %} a {% for persona in negocio.beneficiarios %}{% unless forloop.first %}{% if forloop.last %} y {% else %}, {% endif %}{% endunless %}**{{ persona.nombre | mayusculas }}**, {{ persona.numero | documento }}{% endfor %}.{% if negocio.sustitutos.size > 0 %} Si {% if negocio.beneficiarios.size > 1 %}faltan{% else %}falta{% endif %}, {% if negocio.beneficiarios.size > 1 %}los{% else %}lo(a){% endif %} {% if negocio.sustitutos.size > 1 %}sustituyen{% else %}sustituye{% endif %} {% for persona in negocio.sustitutos %}{% unless forloop.first %}{% if forloop.last %} y {% else %}, {% endif %}{% endunless %}**{{ persona.nombre | mayusculas }}**, {{ persona.numero | documento }}{% endfor %}.{% endif %}
 Mientras no se cumpla la condición, no hay derecho sobre {% if papeles.inmueble.size > 1 %}los inmuebles{% else %}el inmueble{% endif %} sino la simple expectativa de adquirirlo.

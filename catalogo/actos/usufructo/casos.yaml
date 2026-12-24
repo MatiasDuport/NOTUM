@@ -38,6 +38,12 @@ sociedad-por-mas-de-treinta-anos:
   sin: [promesa-compraventa]
   datos:
     negocio: { otra_parte: "persona:nit-900123456", contraprestacion: No se paga nada, supera_insinuacion: "true", duracion_derecho: Hasta una fecha, fecha_terminacion: "2060-01-01", exonera_caucion: "true" }
+sociedad-hasta-el-ano-treinta:
+  actos: [usufructo]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    negocio: { otra_parte: "persona:nit-900123456", contraprestacion: No se paga nada, supera_insinuacion: "true", duracion_derecho: Hasta una fecha, fecha_terminacion: "2056-12-01", exonera_caucion: "true" }
 afectado-que-se-levanta-antes:
   actos: [usufructo, cancelacion-afectacion]
   expediente: 21

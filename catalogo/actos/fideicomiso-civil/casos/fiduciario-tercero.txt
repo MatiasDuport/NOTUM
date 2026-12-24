@@ -1,6 +1,8 @@
 PENDIENTES
 - bloquea: Si la propiedad pasa a otra persona como fiduciaria, el acto lleva cuantía y esta minuta aún no lo cubre.
-- advierte: La condición que tarde más de treinta años en cumplirse se tiene por fallida, salvo que sea la muerte de quien constituye. Verifícala.
+- advierte: Si la condición es que alguien muera antes de una fecha y esa persona sigue viva al llegar, la condición falla y la propiedad no pasa al fideicomisario. Confirma que quien constituye lo sabe.
+- advierte: La condición que tarde más de treinta años en cumplirse se tiene por fallida, salvo que dependa de la muerte de quien constituye. Verifícala.
+- advierte: Si el fideicomiso es gratuito y el inmueble vale más de 50 salarios mínimos mensuales, el notario debe decidir si exige insinuación.
 
 MINUTA
 
@@ -36,11 +38,11 @@ TERCERA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula 300-3174379 está 
 
 CUARTA. **TRADICIÓN:** **BERNARDO IVÁN CIFUENTES QUINTERO** adquirió el inmueble con matrícula 300-3174379 por el título número TRESCIENTOS SESENTA Y SEIS (366) del quince (15) de septiembre de dos mil once (2011), de NOTARIA 27 DE BOGOTA D.C., inscrito en ese folio de matrícula inmobiliaria.
 
-QUINTA. **LIBERTAD Y GRAVÁMENES:** **BERNARDO IVÁN CIFUENTES QUINTERO** declara que el inmueble con matrícula 300-3174379 está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que no lo ha enajenado antes.
+QUINTA. **LIBERTAD Y GRAVÁMENES:** **BERNARDO IVÁN CIFUENTES QUINTERO** declara que el inmueble con matrícula 300-3174379 está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que no lo ha enajenado antes y que lo posee materialmente.
 
 SEXTA. **FIDEICOMISARIO(A):** Se nombra fideicomisario(a) a **BERNARDO VÍCTOR ACOSTA CIFUENTES**, cédula de ciudadanía número 42.177.389. Mientras no se cumpla la condición, no hay derecho sobre el inmueble sino la simple expectativa de adquirirlo.
 
-SÉPTIMA. **CONDICIÓN Y RESTITUCIÓN:** La propiedad pasa a quien se nombra como fideicomisario(a) cuando se cumpla esta condición: la muerte de quien constituye este fideicomiso. Se entiende siempre incluida la de que exista en ese momento.
+SÉPTIMA. **CONDICIÓN Y RESTITUCIÓN:** La propiedad pasa a quien se nombra como fideicomisario(a) cuando se cumpla esta condición: que quien constituye este fideicomiso muera antes del 1 de enero de 2050. Se entiende siempre incluida la de que exista en ese momento.
 
 OCTAVA. **FACULTADES Y LÍMITES:** LA PARTE CONSTITUYENTE Y FIDUCIARIA puede enajenar entre vivos la propiedad fiduciaria, que se mantiene indivisa y sujeta a la misma restitución. Para gravarla necesita la autorización judicial que exige la ley. La administra, y responde de los deterioros que provengan de su hecho o culpa.
 

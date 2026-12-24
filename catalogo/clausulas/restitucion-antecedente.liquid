@@ -1,6 +1,6 @@
 ---
 titulo: TRADICIÓN Y ANTECEDENTE
-fuente: "Decreto 960 de 1970, art. 32; Código de Comercio, arts. 1228 y 1233 (2026-12-23)"
+fuente: "Decreto 960 de 1970, art. 32; Código de Comercio, arts. 1228 y 1233; Decreto 2555 de 2010, art. 2.5.2.1.1 (2026-12-23)"
 ---
-{% for inmueble in papeles.inmueble %}{% assign titulo = inmueble.titulo_adquisicion %}LA PARTE FIDUCIARIA adquirió a título de fiducia mercantil el inmueble con matrícula {{ inmueble.matricula }} por el título número {{ titulo.numero | numero }} del {{ titulo.fecha | fecha }}, de {{ titulo.despacho }}, inscrito en ese folio de matrícula inmobiliaria. {% endfor %}
-Lo tiene en el patrimonio autónomo denominado {{ negocio.patrimonio_autonomo | mayusculas }}, separado de sus bienes propios, en desarrollo del contrato de fiducia mercantil {{ negocio.contrato_fiducia }}.
+{% for inmueble in papeles.inmueble %}{% assign titulo = inmueble.titulo_adquisicion %}LA PARTE FIDUCIARIA adquirió el inmueble con matrícula {{ inmueble.matricula }} por el título número {{ titulo.numero | numero }} del {{ titulo.fecha | fecha }}, de {{ titulo.despacho }}, inscrito en ese folio de matrícula inmobiliaria. {% endfor %}
+LA PARTE FIDUCIARIA actúa en calidad de vocera y administradora del patrimonio autónomo denominado {{ negocio.patrimonio_autonomo | mayusculas }}, en el que tiene lo que restituye separado de sus bienes propios, en desarrollo del contrato de fiducia mercantil {{ negocio.contrato_fiducia }}.
