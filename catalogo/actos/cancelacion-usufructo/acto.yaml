@@ -1,0 +1,16 @@
+nombre: Cancelación de usufructo por renuncia
+familia: Usufructo, fideicomiso civil y servidumbres
+sinonimos: [renuncia al usufructo, levantar usufructo, consolidación]
+codigo: "0843" # sin cuantía: Resolución SNR RES-2026-001726-6, art. 11
+orden: 13
+requisitos:
+  - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62 (2026-12-23)" }
+  - { id: sin-usufructo, mensaje: El certificado no muestra un usufructo vigente. Carga un certificado reciente o cambia el tipo de minuta, cada: inmueble, si: inmueble.usufructo == false, efecto: bloquea, fuente: "Ley 1579 de 2012, art. 62 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se libera, tipo: inmueble, origen: [certificado-tradicion] }
+  usufructo: { etiqueta: Título que constituyó el usufructo, tipo: titulo, origen: [inmueble.titulo_usufructo] }
+  titular: { etiqueta: Parte usufructuaria, tipo: persona, origen: [inmueble.usufructuarios] }
+clausulas:
+  - { usar: usufructo-antecedente, cada: usufructo }
+  - usufructo-renuncia
+  - usufructo-cancelacion-registro
