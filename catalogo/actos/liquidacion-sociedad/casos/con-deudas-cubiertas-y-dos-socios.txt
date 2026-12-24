@@ -1,6 +1,9 @@
 PENDIENTES
 - constancia: Falta: paz y salvo de administración (370-674453).
-- advierte: El nombre de la sociedad no dice «en liquidación». Verifica en el certificado que la disolución esté inscrita y que firme quien está inscrito para liquidarla (CONSTRUCTORA FORERO FICTICIA S.A.S.).
+- advierte: El nombre de una sociedad disuelta debe llevar la expresión «en liquidación», y este no la lleva (CONSTRUCTORA FORERO FICTICIA S.A.S.).
+- advierte: La cuantía de esta minuta es el valor adjudicado, pero los derechos notariales se liquidan sobre el activo líquido que muestra el balance. Verifícalo.
+- advierte: Si lo adjudicado es vivienda, pregunta a quien lo recibe por su matrimonio o unión marital y deja constancia de si queda afectada a vivienda familiar (INÉS LAURA ARDILA SALDARRIAGA).
+- advierte: Si lo adjudicado es vivienda, pregunta a quien lo recibe por su matrimonio o unión marital y deja constancia de si queda afectada a vivienda familiar (ALBA RINCÓN MUESTRA).
 
 MINUTA
 
@@ -36,9 +39,9 @@ Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil casado(a), co
 
 **ADJUDICACIÓN POR LIQUIDACIÓN DE SOCIEDAD**
 
-PRIMERA. **DISOLUCIÓN Y LIQUIDACIÓN:** **CONSTRUCTORA FORERO FICTICIA S.A.S.** está disuelta y en liquidación, como consta en el certificado de existencia y representación legal que se protocoliza con este instrumento. LA SOCIEDAD EN LIQUIDACIÓN declara, por medio de quien la representa, que lo que se adjudica es parte de los activos que exceden del doble de las deudas con terceros inventariadas y no pagadas.
+PRIMERA. **DISOLUCIÓN Y LIQUIDACIÓN:** **CONSTRUCTORA FORERO FICTICIA S.A.S.** está disuelta y en liquidación y obra por medio de su liquidador(a), inscrito(a) en el registro mercantil, como consta en el certificado de existencia y representación legal que se protocoliza con este instrumento. También se protocoliza el balance de la liquidación, firmado por contador y con el pasivo declarado. LA SOCIEDAD EN LIQUIDACIÓN declara que lo que se adjudica es parte de los activos que exceden del doble de las deudas con terceros inventariadas y no pagadas.
 
-SEGUNDA. **DECISIÓN DE LA SOCIEDAD:** La asamblea de accionistas de **CONSTRUCTORA FORERO FICTICIA S.A.S.** aprobó la cuenta final de la liquidación y la adjudicación que contiene este instrumento, en la reunión del veintisiete (27) de noviembre de dos mil veintiséis (2026), según el acta número CUARENTA Y CUATRO (44). La copia del acta, autorizada por el secretario o por un representante de la sociedad, se protocoliza con este instrumento.
+SEGUNDA. **DECISIÓN DE LA SOCIEDAD:** La asamblea de accionistas de **CONSTRUCTORA FORERO FICTICIA S.A.S.** aprobó la distribución anticipada de activos y la adjudicación que contiene este instrumento, en la reunión del veintisiete (27) de noviembre de dos mil veintiséis (2026), según el acta número CUARENTA Y CUATRO (44). La copia del acta, autorizada por el secretario o por un representante de la sociedad, se protocoliza con este instrumento.
 
 TERCERA. **ADJUDICACIÓN:** LA SOCIEDAD EN LIQUIDACIÓN transfiere a LA PARTE ADJUDICATARIA, a título de adjudicación por la liquidación de la sociedad, el dominio y la posesión de lo que se identifica en este instrumento: el inmueble con matrícula inmobiliaria 370-674453. El valor de la adjudicación es TRESCIENTOS DIEZ MILLONES DE PESOS ($310.000.000) MONEDA CORRIENTE. La parte pertinente del acta dice:
 

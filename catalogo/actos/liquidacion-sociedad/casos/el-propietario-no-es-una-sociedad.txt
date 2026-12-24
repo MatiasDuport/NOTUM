@@ -3,14 +3,16 @@ PENDIENTES
 - bloquea: Falta: valor por el que se adjudican los inmuebles.
 - bloquea: Falta: estado civil (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: domicilio (BERNARDO IVÁN CIFUENTES QUINTERO).
+- bloquea: Falta: el certificado muestra que está disuelta y quién es su liquidador (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: deudas de la sociedad con terceros.
 - bloquea: Falta: órgano que tomó la decisión (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: fecha de la reunión (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: número del acta de la decisión (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: parte del acta que adjudica los inmuebles: a quién, en qué proporción y por qué valor.
 - bloquea: Falta: está la copia del acta, autorizada por el secretario o por un representante de la sociedad (BERNARDO IVÁN CIFUENTES QUINTERO).
+- bloquea: Falta: están el balance o los estados financieros que sirven de base, certificados y aprobados; en una escisión, con su dictamen; en una liquidación, con el pasivo y la firma del contador.
 - bloquea: Es una persona natural y aquí va una sociedad. Cámbiala (BERNARDO IVÁN CIFUENTES QUINTERO).
-- advierte: El nombre de la sociedad no dice «en liquidación». Verifica en el certificado que la disolución esté inscrita y que firme quien está inscrito para liquidarla (BERNARDO IVÁN CIFUENTES QUINTERO).
+- advierte: El nombre de una sociedad disuelta debe llevar la expresión «en liquidación», y este no la lleva (BERNARDO IVÁN CIFUENTES QUINTERO).
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
 MINUTA
@@ -39,7 +41,7 @@ Comparece **BERNARDO IVÁN CIFUENTES QUINTERO**, mayor de edad, de estado civil 
 
 **ADJUDICACIÓN POR LIQUIDACIÓN DE SOCIEDAD**
 
-PRIMERA. **DISOLUCIÓN Y LIQUIDACIÓN:** **BERNARDO IVÁN CIFUENTES QUINTERO** está disuelta y en liquidación, como consta en el certificado de existencia y representación legal que se protocoliza con este instrumento. LA SOCIEDAD EN LIQUIDACIÓN declara, por medio de quien la representa, que [PENDIENTE: Deudas de la sociedad con terceros].
+PRIMERA. **DISOLUCIÓN Y LIQUIDACIÓN:** **BERNARDO IVÁN CIFUENTES QUINTERO** está disuelta y en liquidación y obra por medio de su liquidador(a), inscrito(a) en el registro mercantil, como consta en el certificado de existencia y representación legal que se protocoliza con este instrumento. También se protocoliza el balance de la liquidación, firmado por contador y con el pasivo declarado. LA SOCIEDAD EN LIQUIDACIÓN declara que [PENDIENTE: Deudas de la sociedad con terceros].
 
 SEGUNDA. **DECISIÓN DE LA SOCIEDAD:** La [PENDIENTE: Órgano que tomó la decisión] de **BERNARDO IVÁN CIFUENTES QUINTERO** aprobó la cuenta final de la liquidación y la adjudicación que contiene este instrumento, en la reunión del [PENDIENTE: Fecha de la reunión], según el acta número [PENDIENTE: Número del acta de la decisión]. La copia del acta, autorizada por el secretario o por un representante de la sociedad, se protocoliza con este instrumento.
 

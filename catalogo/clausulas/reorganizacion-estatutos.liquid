@@ -1,0 +1,15 @@
+---
+titulo: REFORMA DE LOS ESTATUTOS
+fuente: "Texto que aportan los interesados; Código de Comercio, arts. 122, 158 y 162; Ley 222 de 1995, art. 8 (2026-12-23)"
+---
+{% capture hecho %}{% if actos contains 'fusion' %}fusión{% else %}escisión{% endif %}{% endcapture %}
+{% capture quienes %}{% if actos contains 'fusion' %}LA SOCIEDAD ABSORBENTE{% elsif papeles.beneficiaria.size > 0 %}las sociedades que participan en ella{% else %}LA SOCIEDAD ESCINDIDA{% endif %}{% endcapture %}
+{% if negocio.cambian_estatutos == false %}
+Los comparecientes, en la representación en que obran, declaran que la {{ hecho }} no cambia los estatutos de {{ quienes }}.
+{% else %}
+Por la {{ hecho }} se reforman los estatutos de {{ quienes }}. Los artículos reformados quedan así:
+
+{{ negocio.estatutos_reformados | parrafos }}
+
+Los demás artículos no cambian.
+{% endif %}

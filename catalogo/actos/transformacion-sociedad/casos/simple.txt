@@ -1,4 +1,5 @@
 PENDIENTES
+- advierte: Verifica en el acta que el proyecto estuvo a disposición de los socios quince días hábiles antes de la reunión y que la convocatoria incluyó el tema y mencionó el derecho de retiro: sin eso la decisión es ineficaz. Pueden retirarse los ausentes y los que votaron en contra, si quedan con más responsabilidad o con menos derechos patrimoniales.
 - advierte: Verifica que los estatutos digan: objeto, capital y aporte de cada socio, administración, reuniones y mayorías, balances y utilidades, duración, causales de disolución, liquidación, solución de diferencias, representante legal con su nombre y facultades, y revisor fiscal si lo hay.
 - advierte: Verifica que se cumple el número de socios de la nueva clase: entre dos y veinticinco en la limitada; cinco o más accionistas en la anónima y en la comandita por acciones.
 
@@ -10,7 +11,7 @@ MINUTA
 
 **NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
 
-**NATURALEZA JURÍDICA DEL ACTO:** TRANSFORMACIÓN DE SOCIEDAD. **VALOR:** SIN CUANTÍA
+**NATURALEZA JURÍDICA DEL ACTO:** TRANSFORMACIÓN DE SOCIEDAD. **VALOR:** CUARENTA MILLONES DE PESOS ($40.000.000) MONEDA CORRIENTE
 
 **PERSONAS QUE INTERVIENEN EN EL ACTO:**
 
@@ -28,7 +29,15 @@ SEGUNDA. **DECISIÓN DE LA SOCIEDAD:** La asamblea de accionistas de **TALLERES 
 
 TERCERA. **TRANSFORMACIÓN:** **TALLERES FICTICIOS S.A.S.**, sociedad por acciones simplificada, se transforma en sociedad de responsabilidad limitada y se denominará **TALLERES FICTICIOS LTDA.**, con domicilio principal en CALI. La transformación no disuelve la sociedad ni interrumpe su existencia: conserva sus actividades y su patrimonio. Tampoco cambia la responsabilidad de los socios por las obligaciones que la sociedad contrajo antes de la inscripción de esta escritura.
 
-CUARTA. **BALANCE:** El balance con corte al treinta (30) de noviembre de dos mil veintiséis (2026), aprobado por los socios y autorizado por contador público, que sirve de base para determinar el capital de la sociedad transformada, se protocoliza con este instrumento.
+CUARTA. **BALANCE:** El balance con corte al treinta (30) de noviembre de dos mil veintiséis (2026), aprobado por los socios y autorizado por contador público, que sirve de base para determinar el capital de la sociedad transformada, que es CUARENTA MILLONES DE PESOS ($40.000.000) MONEDA CORRIENTE, se inserta en este instrumento, del que hace parte, y es el siguiente:
+
+Activo: sesenta millones de pesos ($60.000.000).
+
+Pasivo: veinte millones de pesos ($20.000.000).
+
+Patrimonio: cuarenta millones de pesos ($40.000.000).
+
+Firman Alba Rincón Muestra, representante legal, y Darío Pinzón Ejemplo, contador público.
 
 QUINTA. **ESTATUTOS:** Los estatutos de **TALLERES FICTICIOS LTDA.** son los siguientes:
 

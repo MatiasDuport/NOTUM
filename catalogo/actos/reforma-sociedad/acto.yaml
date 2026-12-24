@@ -3,9 +3,10 @@ familia: Sociedades
 sinonimos: [estatutos, aumento de capital, cambio de nombre, cambio de objeto, prórroga]
 valor: negocio.aumento_capital
 orden: 51
-incluye: [decision-social, cambio-capital]
+incluye: [decision-social, mayoria, cambio-capital]
 requisitos:
   - { id: reforma-sas, mensaje: "La reforma de una S.A.S. consta en documento privado inscrito en el registro mercantil. Solo necesita escritura pública si transfiere bienes que la exijan", cada: sociedad, si: "persona.conocido.naturaleza | dice: 'simplificada'", efecto: advierte, fuente: "Ley 1258 de 2008, art. 29 (2026-12-23)" }
+  - { id: aumento-sin-pagar, mensaje: En una limitada el aumento del capital debe estar pagado en su totalidad al otorgar la escritura, cada: sociedad, si: ["negocio.capital_reforma == 'Aumenta'", "persona.conocido.naturaleza | dice: 'limitada'", negocio.aumento_pagado == false], efecto: bloquea, fuente: "Código de Comercio, art. 354 (2026-12-23)" }
   - { id: cambio-domicilio, mensaje: "La reforma habla del domicilio. Si pasa a la jurisdicción de otra cámara de comercio, allí se registran también esta escritura, las reformas anteriores y los nombramientos", si: "negocio.conocido.reforma_texto | dice: 'domicilio'", efecto: advierte, fuente: "Código de Comercio, art. 165 (2026-12-23)" }
   - { id: sociedad-controlada, mensaje: "Si la sociedad está sometida a control, la cámara de comercio exige la autorización previa de la Superintendencia de Sociedades", cada: sociedad, si: persona.conocido.naturaleza, efecto: advierte, fuente: "Código de Comercio, art. 159 (2026-12-23)" }
 papeles:

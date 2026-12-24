@@ -1,7 +1,8 @@
 PENDIENTES
 - advierte: Verifica que los estatutos digan: objeto, capital y aporte de cada socio, administración, reuniones y mayorías, balances y utilidades, duración, causales de disolución, liquidación, solución de diferencias, representante legal con su nombre y facultades, y revisor fiscal si lo hay.
 - bloquea: Una sociedad anónima no puede constituirse con menos de cinco accionistas.
-- advierte: Al constituirse se suscribe por lo menos la mitad del capital autorizado y se paga por lo menos la tercera parte de cada acción suscrita. Verifica que los estatutos lo cumplan.
+- bloquea: Al constituirse se suscribe por lo menos la mitad del capital autorizado, y este capital suscrito no alcanza.
+- advierte: Al constituirse se paga por lo menos la tercera parte de cada acción suscrita. Verifica que los estatutos lo cumplan.
 
 MINUTA
 
@@ -31,7 +32,7 @@ PRIMERA. **CONSTITUCIÓN:** LA PARTE CONSTITUYENTE constituye una sociedad anón
 
 SEGUNDA. **SOCIOS:** Constituyen la sociedad: **ALBA RINCÓN MUESTRA**, de nacionalidad colombiana, cédula de ciudadanía número 51.234.567, con domicilio en CALI; **DARÍO PINZÓN EJEMPLO**, de nacionalidad colombiana, cédula de ciudadanía número 79.123.456, con domicilio en PALMIRA.
 
-TERCERA. **CAPITAL:** El capital suscrito es CUARENTA MILLONES DE PESOS ($40.000.000) MONEDA CORRIENTE. El capital autorizado, el pagado, la clase y el valor nominal de las acciones, y lo que suscribe y paga cada accionista, constan en los estatutos.
+TERCERA. **CAPITAL:** El capital autorizado es CUARENTA MILLONES DE PESOS ($40.000.000) MONEDA CORRIENTE y el suscrito es DIEZ MILLONES DE PESOS ($10.000.000) MONEDA CORRIENTE. El capital pagado, la clase y el valor nominal de las acciones, y lo que suscribe y paga cada accionista, constan en los estatutos.
 
 CUARTA. **ESTATUTOS:** Los estatutos de **TALLERES FICTICIOS S.A.** son los siguientes:
 

@@ -7,6 +7,7 @@ PENDIENTES
 - bloquea: Falta: artículos reformados, como quedan después de la reforma.
 - bloquea: Falta: qué pasa con el capital de la sociedad.
 - bloquea: Falta: está la copia del acta, autorizada por el secretario o por un representante de la sociedad (CC-51234567).
+- bloquea: Falta: votos a favor de la decisión, sobre el total de la sociedad (CC-51234567).
 - bloquea: Falta: documento de identidad (CC-51234567).
 - bloquea: Es una persona natural y aquí va una sociedad. Cámbiala (CC-51234567).
 

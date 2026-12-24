@@ -2,6 +2,7 @@ PENDIENTES
 - bloquea: Falta: órgano que tomó la decisión (TALLERES RINCÓN PINZÓN FICTICIA LTDA.).
 - bloquea: Falta: fecha de la reunión (TALLERES RINCÓN PINZÓN FICTICIA LTDA.).
 - bloquea: Falta: número del acta de la decisión (TALLERES RINCÓN PINZÓN FICTICIA LTDA.).
+- bloquea: Falta: votos a favor de la decisión, sobre el total de la sociedad (TALLERES RINCÓN PINZÓN FICTICIA LTDA.).
 - bloquea: Falta: existencia y representación legal (TALLERES RINCÓN PINZÓN FICTICIA LTDA.).
 - bloquea: Falta la copia del acta, autorizada por el secretario o por un representante de la sociedad (TALLERES RINCÓN PINZÓN FICTICIA LTDA.).
 

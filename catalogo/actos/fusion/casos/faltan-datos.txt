@@ -1,18 +1,24 @@
 PENDIENTES
 - bloquea: Falta decir quién o qué es: parte absorbida (fusión por absorción).
-- bloquea: Falta: valor del patrimonio que pasa a la otra sociedad.
+- bloquea: Falta: capital de la sociedad absorbente o transformada, después del acto; en una por acciones, el suscrito.
 - bloquea: Falta: órgano que tomó la decisión (CICLAS DEL VALLE FICTICIA S.A.).
 - bloquea: Falta: fecha de la reunión (CICLAS DEL VALLE FICTICIA S.A.).
 - bloquea: Falta: número del acta de la decisión (CICLAS DEL VALLE FICTICIA S.A.).
+- bloquea: Falta: valor del patrimonio que pasa a la otra sociedad.
 - bloquea: Falta: con este acto se transfieren inmuebles o derechos sobre ellos.
 - bloquea: Falta: capital después de este acto y cómo queda repartido.
-- bloquea: Falta: aviso del acuerdo: diario y fecha en que se publicó.
-- bloquea: Falta: acreedores: qué pasó en los treinta días siguientes al aviso.
+- bloquea: Falta: la fusión o la escisión reforma los estatutos de una sociedad que ya existe.
+- bloquea: Falta: artículos de los estatutos que se reforman, como quedan; si son varias sociedades, di de cuál es cada uno.
+- bloquea: Falta: avisos del acuerdo: cada diario y su fecha (en una escisión, uno nacional y uno del domicilio de cada sociedad).
+- bloquea: Falta: además del aviso, el acuerdo se comunicó a los acreedores de cada sociedad.
+- bloquea: Falta: acreedores: qué pasó en los treinta días hábiles siguientes al último aviso.
 - bloquea: Falta: fecha de corte del balance o de los estados financieros.
 - bloquea: Falta: permiso de la autoridad de competencia.
 - bloquea: Falta: autorización de la entidad que vigila a la sociedad (CICLAS DEL VALLE FICTICIA S.A.).
-- bloquea: Falta: están el balance o los estados financieros que sirven de base, certificados, aprobados y, en una escisión, con su dictamen.
+- bloquea: Falta: están el balance o los estados financieros que sirven de base, certificados y aprobados; en una escisión, con su dictamen; en una liquidación, con el pasivo y la firma del contador.
 - bloquea: Falta: está la copia del acta, autorizada por el secretario o por un representante de la sociedad (CICLAS DEL VALLE FICTICIA S.A.).
+- bloquea: Falta: votos a favor de la decisión, sobre el total de la sociedad (CICLAS DEL VALLE FICTICIA S.A.).
+- advierte: Verifica en el acta que el proyecto estuvo a disposición de los socios quince días hábiles antes de la reunión y que la convocatoria incluyó el tema y mencionó el derecho de retiro: sin eso la decisión es ineficaz. Pueden retirarse los ausentes y los que votaron en contra, si quedan con más responsabilidad o con menos derechos patrimoniales.
 
 MINUTA
 
@@ -22,7 +28,7 @@ MINUTA
 
 **NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
 
-**NATURALEZA JURÍDICA DEL ACTO:** FUSIÓN POR ABSORCIÓN. **VALOR:** [PENDIENTE: Valor del patrimonio que pasa a la otra sociedad]
+**NATURALEZA JURÍDICA DEL ACTO:** FUSIÓN POR ABSORCIÓN. **VALOR:** [PENDIENTE: Capital de la sociedad absorbente o transformada, después del acto; en una por acciones, el suscrito]
 
 **PERSONAS QUE INTERVIENEN EN EL ACTO:**
 
@@ -44,13 +50,19 @@ CUARTA. **CAPITAL Y PARTICIPACIÓN DE LOS SOCIOS:** Cumplida la fusión, el capi
 
 [PENDIENTE: Capital después de este acto y cómo queda repartido].
 
-QUINTA. **AVISO Y ACREEDORES:** El acuerdo se dio a conocer al público por aviso en [PENDIENTE: Aviso del acuerdo: diario y fecha en que se publicó]. Los comparecientes, en la representación en que obran, declaran que [PENDIENTE: Acreedores: qué pasó en los treinta días siguientes al aviso].
+QUINTA. **REFORMA DE LOS ESTATUTOS:** Por la fusión se reforman los estatutos de LA SOCIEDAD ABSORBENTE. Los artículos reformados quedan así:
 
-SEXTA. **ANEXOS:** Se protocolizan con este instrumento los balances generales de las sociedades que se fusionan y el consolidado de LA SOCIEDAD ABSORBENTE, con corte al [PENDIENTE: Fecha de corte del balance o de los estados financieros].
+[PENDIENTE: Artículos de los estatutos que se reforman, como quedan; si son varias sociedades, di de cuál es cada uno]
 
-SÉPTIMA. **AUTORIZACIÓN DE LA ENTIDAD QUE VIGILA:** [PENDIENTE: Autorización de la entidad que vigila a la sociedad].
+Los demás artículos no cambian.
 
-OCTAVA. **REGISTRO MERCANTIL:** Una copia de esta escritura debe inscribirse en el registro mercantil de la cámara de comercio con jurisdicción en CALI, domicilio de **CICLAS DEL VALLE FICTICIA S.A.**, y en las cámaras de los lugares donde tenga sucursales. Antes de esa inscripción la fusión no produce efectos frente a terceros.
+SEXTA. **AVISO Y ACREEDORES:** El acuerdo se dio a conocer al público por aviso en [PENDIENTE: Avisos del acuerdo: cada diario y su fecha (en una escisión, uno nacional y uno del domicilio de cada sociedad)] [PENDIENTE: Además del aviso, el acuerdo se comunicó a los acreedores de cada sociedad]. Los comparecientes, en la representación en que obran, declaran que [PENDIENTE: Acreedores: qué pasó en los treinta días hábiles siguientes al último aviso].
+
+SÉPTIMA. **ANEXOS:** Se protocolizan con este instrumento los balances generales de las sociedades que se fusionan y el consolidado de LA SOCIEDAD ABSORBENTE, con corte al [PENDIENTE: Fecha de corte del balance o de los estados financieros].
+
+OCTAVA. **AUTORIZACIÓN DE LA ENTIDAD QUE VIGILA:** [PENDIENTE: Autorización de la entidad que vigila a la sociedad].
+
+NOVENA. **REGISTRO MERCANTIL:** Una copia de esta escritura debe inscribirse en el registro mercantil de la cámara de comercio con jurisdicción en CALI, domicilio de **CICLAS DEL VALLE FICTICIA S.A.**, y en las cámaras de los lugares donde tenga sucursales. Antes de esa inscripción la fusión no produce efectos frente a terceros.
 
 **OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, los datos de la sociedad y los demás datos, y que deben inscribirla en el registro mercantil, en la cámara de comercio del domicilio social.
 

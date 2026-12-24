@@ -10,7 +10,7 @@ simple:
     - &irene { tipo: identidad, entidades: { persona p1: { numero: cc-31987654, nombre: IRENE DUQUE MUESTRA } } }
   papeles: &papeles { cesion-cuotas: { sociedad: ["persona:nit-900123456"], cedente: ["persona:cc-79123456"], cesionario: ["persona:cc-31987654"] } }
   datos:
-    persona:nit-900123456: &acta { acta_organo: junta de socios, acta_numero: "16", acta_fecha: "2026-12-14", acta_copia: "true" }
+    persona:nit-900123456: &acta { acta_organo: junta de socios, acta_numero: "16", acta_fecha: "2026-12-14", acta_copia: "true", votos_reforma: Todos los socios o accionistas }
     persona:cc-79123456: &de-dario { estado_civil: casado, domicilio: PALMIRA }
     persona:cc-31987654: &de-irene { estado_civil: soltero, domicilio: CALI, cuotas_cesion: "1600" }
     negocio: &negocio
@@ -43,6 +43,15 @@ quien-representa-a-la-sociedad-tambien-compra:
       capital_distribucion: |
         Alba Rincón Muestra: tres mil doscientas (3.200) cuotas, por treinta y dos millones de pesos ($32.000.000).
         Darío Pinzón Ejemplo: ochocientas (800) cuotas, por ocho millones de pesos ($8.000.000).
+los-estatutos-excluyen-la-preferencia:
+  actos: [cesion-cuotas]
+  documentos: [*limitada, *dario, *irene]
+  papeles: *papeles
+  datos:
+    persona:nit-900123456: { acta_organo: junta de socios, acta_numero: "16", acta_fecha: "2026-12-14", acta_copia: "true", votos_reforma: "Varios que suman el 70 % o más, sin ser todos" }
+    persona:cc-79123456: *de-dario
+    persona:cc-31987654: *de-irene
+    negocio: { precio: "16000000", forma_pago: de contado, cuotas_libres: "true", cesion_preferencia: Los estatutos excluyen ese derecho, capital_distribucion: "Alba Rincón Muestra: dos mil cuatrocientas (2.400) cuotas. Irene Duque Muestra: mil seiscientas (1.600) cuotas." }
 sin-ofrecer-a-los-socios:
   actos: [cesion-cuotas]
   documentos: [*limitada, *dario, *irene]

@@ -59,7 +59,14 @@ anonima-con-dos-accionistas:
   datos:
     persona:cc-51234567: *de-alba
     persona:cc-79123456: *de-dario
-    negocio: { sociedad_tipo: sociedad anónima, sociedad_nombre: TALLERES FICTICIOS S.A., sociedad_domicilio: CALI, capital: "40000000", transfiere_inmuebles: "false", estatutos: "ARTÍCULO 1. Texto de los estatutos." }
+    negocio: { sociedad_tipo: sociedad anónima, sociedad_nombre: TALLERES FICTICIOS S.A., sociedad_domicilio: CALI, capital: "40000000", capital_suscrito: "10000000", transfiere_inmuebles: "false", estatutos: "ARTÍCULO 1. Texto de los estatutos." }
+comandita-por-acciones-con-un-gestor:
+  actos: [constitucion-sociedad]
+  documentos: [*alba]
+  papeles: { constitucion-sociedad: { socio: ["persona:cc-51234567"] } }
+  datos:
+    persona:cc-51234567: *de-alba
+    negocio: { sociedad_tipo: sociedad en comandita por acciones, sociedad_nombre: ALBA RINCÓN Y COMPAÑÍA, sociedad_domicilio: CALI, capital: "40000000", capital_suscrito: "20000000", transfiere_inmuebles: "false", estatutos: "ARTÍCULO 1. SOCIOS. Es socia gestora Alba Rincón Muestra. Siguen aquí los nombres de cinco accionistas comanditarios y lo que suscribe cada uno." }
 aportan-un-inmueble:
   actos: [constitucion-sociedad]
   documentos: [*alba, *dario]

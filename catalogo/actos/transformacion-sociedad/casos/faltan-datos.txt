@@ -1,16 +1,19 @@
 PENDIENTES
+- bloquea: Falta: capital de la sociedad absorbente o transformada, después del acto; en una por acciones, el suscrito.
 - bloquea: Falta: órgano que tomó la decisión (TALLERES FICTICIOS S.A.S.).
-- bloquea: Falta: cómo se aprobó la transformación.
+- bloquea: Falta: votos a favor de la decisión, sobre el total de la sociedad (TALLERES FICTICIOS S.A.S.).
 - bloquea: Falta: fecha de la reunión (TALLERES FICTICIOS S.A.S.).
 - bloquea: Falta: número del acta de la decisión (TALLERES FICTICIOS S.A.S.).
 - bloquea: Falta: clase de sociedad que resulta (una S.A.S. se hace en documento privado, no aquí).
 - bloquea: Falta: nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.).
 - bloquea: Falta: domicilio principal de la sociedad que resulta.
 - bloquea: Falta: fecha de corte del balance o de los estados financieros.
+- bloquea: Falta: balance general que sirve de base para la transformación.
 - bloquea: Falta: qué pasa con el capital de la sociedad.
 - bloquea: Falta: estatutos completos.
 - bloquea: Falta: está la copia del acta, autorizada por el secretario o por un representante de la sociedad (TALLERES FICTICIOS S.A.S.).
-- bloquea: Falta: están el balance o los estados financieros que sirven de base, certificados, aprobados y, en una escisión, con su dictamen.
+- bloquea: Falta: están el balance o los estados financieros que sirven de base, certificados y aprobados; en una escisión, con su dictamen; en una liquidación, con el pasivo y la firma del contador.
+- advierte: Verifica en el acta que el proyecto estuvo a disposición de los socios quince días hábiles antes de la reunión y que la convocatoria incluyó el tema y mencionó el derecho de retiro: sin eso la decisión es ineficaz. Pueden retirarse los ausentes y los que votaron en contra, si quedan con más responsabilidad o con menos derechos patrimoniales.
 
 MINUTA
 
@@ -20,7 +23,7 @@ MINUTA
 
 **NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
 
-**NATURALEZA JURÍDICA DEL ACTO:** TRANSFORMACIÓN DE SOCIEDAD. **VALOR:** SIN CUANTÍA
+**NATURALEZA JURÍDICA DEL ACTO:** TRANSFORMACIÓN DE SOCIEDAD. **VALOR:** [PENDIENTE: Capital de la sociedad absorbente o transformada, después del acto; en una por acciones, el suscrito]
 
 **PERSONAS QUE INTERVIENEN EN EL ACTO:**
 
@@ -34,11 +37,13 @@ Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil ________, con
 
 PRIMERA. **EXISTENCIA Y REPRESENTACIÓN:** La constitución de **TALLERES FICTICIOS S.A.S.** y las reformas anteriores de sus estatutos constan en el certificado de existencia y representación legal que se protocoliza con este instrumento.
 
-SEGUNDA. **DECISIÓN DE LA SOCIEDAD:** La [PENDIENTE: Órgano que tomó la decisión] de **TALLERES FICTICIOS S.A.S.** aprobó [PENDIENTE: Cómo se aprobó la transformación] la transformación de la sociedad que contiene este instrumento, en la reunión del [PENDIENTE: Fecha de la reunión], según el acta número [PENDIENTE: Número del acta de la decisión]. La copia del acta, autorizada por el secretario o por un representante de la sociedad, se protocoliza con este instrumento.
+SEGUNDA. **DECISIÓN DE LA SOCIEDAD:** La [PENDIENTE: Órgano que tomó la decisión] de **TALLERES FICTICIOS S.A.S.** aprobó [PENDIENTE: Votos a favor de la decisión, sobre el total de la sociedad] la transformación de la sociedad que contiene este instrumento, en la reunión del [PENDIENTE: Fecha de la reunión], según el acta número [PENDIENTE: Número del acta de la decisión]. La copia del acta, autorizada por el secretario o por un representante de la sociedad, se protocoliza con este instrumento.
 
 TERCERA. **TRANSFORMACIÓN:** **TALLERES FICTICIOS S.A.S.**, sociedad por acciones simplificada, se transforma en [PENDIENTE: Clase de sociedad que resulta (una S.A.S. se hace en documento privado, no aquí)] y se denominará **[PENDIENTE: Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)]**, con domicilio principal en [PENDIENTE: Domicilio principal de la sociedad que resulta]. La transformación no disuelve la sociedad ni interrumpe su existencia: conserva sus actividades y su patrimonio. Tampoco cambia la responsabilidad de los socios por las obligaciones que la sociedad contrajo antes de la inscripción de esta escritura.
 
-CUARTA. **BALANCE:** El balance con corte al [PENDIENTE: Fecha de corte del balance o de los estados financieros], aprobado por los socios y autorizado por contador público, que sirve de base para determinar el capital de la sociedad transformada, se protocoliza con este instrumento.
+CUARTA. **BALANCE:** El balance con corte al [PENDIENTE: Fecha de corte del balance o de los estados financieros], aprobado por los socios y autorizado por contador público, que sirve de base para determinar el capital de la sociedad transformada, que es [PENDIENTE: Capital de la sociedad absorbente o transformada, después del acto; en una por acciones, el suscrito], se inserta en este instrumento, del que hace parte, y es el siguiente:
+
+[PENDIENTE: Balance general que sirve de base para la transformación].
 
 QUINTA. **ESTATUTOS:** Los estatutos de **[PENDIENTE: Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)]** son los siguientes:
 

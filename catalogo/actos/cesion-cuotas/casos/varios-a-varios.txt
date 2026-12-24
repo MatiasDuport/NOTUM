@@ -19,6 +19,7 @@ PENDIENTES
 - bloquea: Falta: derecho de los demás socios a comprar primero.
 - bloquea: Falta: capital después de este acto y cómo queda repartido.
 - bloquea: Falta: está la copia del acta, autorizada por el secretario o por un representante de la sociedad (TALLERES RINCÓN PINZÓN FICTICIA LTDA.).
+- bloquea: Falta: votos a favor de la decisión, sobre el total de la sociedad (TALLERES RINCÓN PINZÓN FICTICIA LTDA.).
 - bloquea: Falta: las cuotas que se ceden están libres de embargos, prendas y demás gravámenes.
 - bloquea: Varios ceden a varios y no se sabe quién cede a quién. Haz una escritura por cada cedente o por cada cesionario.
 

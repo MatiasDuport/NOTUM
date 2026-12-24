@@ -2,4 +2,4 @@
 titulo: ANEXOS
 fuente: "Ley 222 de 1995, arts. 4 y 8 (2026-12-23)"
 ---
-Se protocolizan con este instrumento los estados financieros que sirvieron de base para la escisión, certificados y acompañados de la opinión de quien los revisó, con corte al {{ negocio.balance_fecha | fecha }}. {% case negocio.permiso_competencia %}{% when 'No se requiere' %}Los comparecientes declaran que la escisión no requiere permiso de la autoridad de competencia.{% when 'Se protocoliza el permiso' %}También se protocoliza el permiso de la autoridad de competencia.{% else %}{% endcase %}
+Se protocolizan con este instrumento los estados financieros que sirvieron de base para la escisión, certificados y dictaminados, de cada una de las sociedades participantes, con corte al {{ negocio.balance_fecha | fecha }}. {% case negocio.permiso_competencia %}{% when 'No se requiere' %}Los comparecientes declaran que la escisión no requiere permiso de la autoridad de competencia.{% when 'Se protocoliza el permiso' %}También se protocoliza el permiso de la autoridad de competencia.{% else %}{% endcase %}

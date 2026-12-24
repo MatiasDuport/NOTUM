@@ -1,11 +1,14 @@
 PENDIENTES
+- bloquea: Falta: capital de la sociedad absorbente o transformada, después del acto; en una por acciones, el suscrito.
 - bloquea: Falta: fecha de corte del balance o de los estados financieros.
+- bloquea: Falta: balance general que sirve de base para la transformación.
+- advierte: No votaron a favor todos los socios. Verifica que se alcanzó la mayoría que exigen la ley y los estatutos para reformarlos (TALLERES FICTICIOS S.A.S.).
+- advierte: Verifica en el acta que el proyecto estuvo a disposición de los socios quince días hábiles antes de la reunión y que la convocatoria incluyó el tema y mencionó el derecho de retiro: sin eso la decisión es ineficaz. Pueden retirarse los ausentes y los que votaron en contra, si quedan con más responsabilidad o con menos derechos patrimoniales.
 - advierte: Verifica que los estatutos digan: objeto, capital y aporte de cada socio, administración, reuniones y mayorías, balances y utilidades, duración, causales de disolución, liquidación, solución de diferencias, representante legal con su nombre y facultades, y revisor fiscal si lo hay.
+- advierte: Verifica que se cumple el número de socios de la nueva clase: entre dos y veinticinco en la limitada; cinco o más accionistas en la anónima y en la comandita por acciones.
 - bloquea: Falta el balance que sirve de base para el capital, aprobado por los socios y autorizado por contador público.
 - bloquea: Una S.A.S. solo se transforma por decisión unánime de todos sus accionistas (TALLERES FICTICIOS S.A.S.).
-- bloquea: La transformación en sociedad colectiva hace responsables a los socios por todas las deudas sociales. Si antes no lo eran, necesita la aprobación de todos.
-- advierte: Hubo socios que no votaron a favor. Si la transformación les impone más responsabilidad o desmejora sus derechos, los ausentes y disidentes pueden retirarse.
-- advierte: Verifica que se cumple el número de socios de la nueva clase: entre dos y veinticinco en la limitada; cinco o más accionistas en la anónima y en la comandita por acciones.
+- bloquea: La nueva clase hace responsables sin límite a todos los socios o a los gestores. Si antes no lo eran, necesita la aprobación de todos (TALLERES FICTICIOS S.A.S.).
 
 MINUTA
 
@@ -15,7 +18,7 @@ MINUTA
 
 **NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
 
-**NATURALEZA JURÍDICA DEL ACTO:** TRANSFORMACIÓN DE SOCIEDAD. **VALOR:** SIN CUANTÍA
+**NATURALEZA JURÍDICA DEL ACTO:** TRANSFORMACIÓN DE SOCIEDAD. **VALOR:** [PENDIENTE: Capital de la sociedad absorbente o transformada, después del acto; en una por acciones, el suscrito]
 
 **PERSONAS QUE INTERVIENEN EN EL ACTO:**
 
@@ -33,7 +36,9 @@ SEGUNDA. **DECISIÓN DE LA SOCIEDAD:** La asamblea de accionistas de **TALLERES 
 
 TERCERA. **TRANSFORMACIÓN:** **TALLERES FICTICIOS S.A.S.**, sociedad por acciones simplificada, se transforma en sociedad colectiva y se denominará **RINCÓN PINZÓN Y COMPAÑÍA**, con domicilio principal en CALI. La transformación no disuelve la sociedad ni interrumpe su existencia: conserva sus actividades y su patrimonio. Tampoco cambia la responsabilidad de los socios por las obligaciones que la sociedad contrajo antes de la inscripción de esta escritura.
 
-CUARTA. **BALANCE:** El balance con corte al [PENDIENTE: Fecha de corte del balance o de los estados financieros], aprobado por los socios y autorizado por contador público, que sirve de base para determinar el capital de la sociedad transformada, se protocoliza con este instrumento.
+CUARTA. **BALANCE:** El balance con corte al [PENDIENTE: Fecha de corte del balance o de los estados financieros], aprobado por los socios y autorizado por contador público, que sirve de base para determinar el capital de la sociedad transformada, que es [PENDIENTE: Capital de la sociedad absorbente o transformada, después del acto; en una por acciones, el suscrito], se inserta en este instrumento, del que hace parte, y es el siguiente:
+
+[PENDIENTE: Balance general que sirve de base para la transformación].
 
 QUINTA. **ESTATUTOS:** Los estatutos de **RINCÓN PINZÓN Y COMPAÑÍA** son los siguientes:
 

@@ -12,12 +12,16 @@ simple:
         persona p1: { numero: nit-901234567, nombre: TALLERES FICTICIOS LTDA., naturaleza: sociedad de responsabilidad limitada, domicilio: PALMIRA, representante: p2 }
         persona p2: { numero: cc-79123456, nombre: DARÍO PINZÓN EJEMPLO }
   datos:
-    persona:nit-900123456: &una { acta_organo: asamblea de accionistas, acta_numero: "31", acta_fecha: "2026-09-10", acta_copia: "true", autorizacion_vigilancia: Se protocoliza la autorización }
-    persona:nit-901234567: &otra { acta_organo: junta de socios, acta_numero: "18", acta_fecha: "2026-09-11", acta_copia: "true", autorizacion_vigilancia: No requiere autorización previa }
+    persona:nit-900123456: &una { votos_reforma: Todos los socios o accionistas, acta_organo: asamblea de accionistas, acta_numero: "31", acta_fecha: "2026-09-10", acta_copia: "true", autorizacion_vigilancia: Se protocoliza la autorización }
+    persona:nit-901234567: &otra { votos_reforma: "Varios que suman el 70 % o más, sin ser todos", acta_organo: junta de socios, acta_numero: "18", acta_fecha: "2026-09-11", acta_copia: "true", autorizacion_vigilancia: No requiere autorización previa }
     negocio:
       sociedad: persona:nit-900123456
       absorbidas: persona:nit-901234567
       patrimonio_valor: "85000000"
+      capital_resultante: "585000000"
+      acreedores_comunicados: "true"
+      cambian_estatutos: "true"
+      estatutos_reformados: "ARTÍCULO 5. CAPITAL. El autorizado es de mil millones de pesos ($1.000.000.000); el suscrito y pagado, de quinientos ochenta y cinco millones de pesos ($585.000.000)."
       aviso: "el diario El Ejemplo del 25 de septiembre de 2026"
       acreedores: Vencieron y nadie pidió garantías
       permiso_competencia: No se requiere
@@ -33,18 +37,30 @@ con-inmuebles-y-permisos:
   datos:
     persona:nit-900123456: *una
     persona:nit-901234567: *otra
-    negocio: { sociedad: persona:nit-900123456, absorbidas: persona:nit-901234567, patrimonio_valor: "85000000", aviso: "el diario El Ejemplo del 25 de septiembre de 2026", balance_listo: "true", balance_fecha: "2026-08-31", capital_distribucion: "Capital suscrito y pagado: quinientos ochenta y cinco millones de pesos ($585.000.000).", transfiere_inmuebles: "true", permiso_competencia: Se protocoliza el permiso, acreedores: Se dieron las garantías que pidieron }
+    negocio: { sociedad: persona:nit-900123456, absorbidas: persona:nit-901234567, patrimonio_valor: "85000000", capital_resultante: "585000000", acreedores_comunicados: "true", cambian_estatutos: "false", aviso: "el diario El Ejemplo del 25 de septiembre de 2026", balance_listo: "true", balance_fecha: "2026-08-31", capital_distribucion: "Capital suscrito y pagado: quinientos ochenta y cinco millones de pesos ($585.000.000).", transfiere_inmuebles: "true", permiso_competencia: Se protocoliza el permiso, acreedores: Se dieron las garantías que pidieron }
+absorbe-una-sas-por-mayoria:
+  actos: [fusion]
+  documentos:
+    - *absorbente
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-901234567, nombre: TALLERES FICTICIOS S.A.S., naturaleza: sociedad por acciones simplificada, domicilio: PALMIRA, representante: p2 }
+        persona p2: { numero: cc-79123456, nombre: DARÍO PINZÓN EJEMPLO }
+  datos:
+    persona:nit-900123456: *una
+    persona:nit-901234567: *otra
+    negocio: { sociedad: persona:nit-900123456, absorbidas: persona:nit-901234567, patrimonio_valor: "85000000", capital_resultante: "500000000", acreedores_comunicados: "false", cambian_estatutos: "false", aviso: "el diario El Ejemplo del 25 de septiembre de 2026", balance_listo: "true", balance_fecha: "2026-08-31", capital_distribucion: "El capital no cambia.", transfiere_inmuebles: "false", permiso_competencia: No se requiere, acreedores: Vencieron y nadie pidió garantías }
 antes-de-los-treinta-dias:
   actos: [fusion]
   documentos: [*absorbente, *absorbida]
   datos:
-    persona:nit-900123456: { acta_organo: asamblea de accionistas, acta_numero: "31", acta_fecha: "2026-09-10", autorizacion_vigilancia: Se protocoliza la autorización, acta_copia: "false" }
-    persona:nit-901234567: { acta_organo: junta de socios, acta_numero: "18", acta_fecha: "2026-09-11", acta_copia: "true", autorizacion_vigilancia: Falta la autorización }
-    negocio: { sociedad: persona:nit-900123456, absorbidas: persona:nit-901234567, patrimonio_valor: "85000000", aviso: "el diario El Ejemplo del 25 de septiembre de 2026", balance_fecha: "2026-08-31", transfiere_inmuebles: "false", capital_distribucion: "Capital suscrito y pagado: quinientos ochenta y cinco millones de pesos ($585.000.000).", acreedores: No han vencido o hay garantías pendientes, permiso_competencia: Falta el permiso, balance_listo: "false" }
+    persona:nit-900123456: { acta_organo: asamblea de accionistas, acta_numero: "31", acta_fecha: "2026-09-10", autorizacion_vigilancia: Se protocoliza la autorización, acta_copia: "false", votos_reforma: Todos los socios o accionistas }
+    persona:nit-901234567: { acta_organo: junta de socios, acta_numero: "18", acta_fecha: "2026-09-11", acta_copia: "true", autorizacion_vigilancia: Falta la autorización, votos_reforma: "Menos del 70 %, o uno solo" }
+    negocio: { sociedad: persona:nit-900123456, absorbidas: persona:nit-901234567, patrimonio_valor: "85000000", capital_resultante: "585000000", acreedores_comunicados: "true", cambian_estatutos: "false", aviso: "el diario El Ejemplo del 25 de septiembre de 2026", balance_fecha: "2026-08-31", transfiere_inmuebles: "false", capital_distribucion: "Capital suscrito y pagado: quinientos ochenta y cinco millones de pesos ($585.000.000).", acreedores: No han vencido o hay garantías pendientes, permiso_competencia: Falta el permiso, balance_listo: "false" }
 se-absorbe-a-si-misma:
   actos: [fusion]
   documentos: [*absorbente]
   datos:
     persona:nit-900123456: *una
-    negocio: { sociedad: persona:nit-900123456, patrimonio_valor: "85000000", aviso: "el diario El Ejemplo del 25 de septiembre de 2026", permiso_competencia: No se requiere, balance_listo: "true", balance_fecha: "2026-08-31", transfiere_inmuebles: "false", capital_distribucion: "Capital suscrito y pagado: quinientos ochenta y cinco millones de pesos ($585.000.000).", absorbidas: persona:nit-900123456, acreedores: "En una escisión, los activos son al menos el doble de las deudas externas" }
+    negocio: { sociedad: persona:nit-900123456, patrimonio_valor: "85000000", capital_resultante: "585000000", acreedores_comunicados: "true", cambian_estatutos: "false", aviso: "el diario El Ejemplo del 25 de septiembre de 2026", permiso_competencia: No se requiere, balance_listo: "true", balance_fecha: "2026-08-31", transfiere_inmuebles: "false", capital_distribucion: "Capital suscrito y pagado: quinientos ochenta y cinco millones de pesos ($585.000.000).", absorbidas: persona:nit-900123456, acreedores: "En una escisión, los activos son al menos el doble de las deudas externas" }
 faltan-datos: { actos: [fusion], documentos: [*absorbente], datos: { negocio: { sociedad: persona:nit-900123456 } } }

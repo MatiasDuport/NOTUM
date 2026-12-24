@@ -1,6 +1,6 @@
 PENDIENTES
 - bloquea: Falta decir quién o qué es: parte constituyente (constitución de sociedad).
-- bloquea: Falta: capital social; en una sociedad por acciones, el suscrito.
+- bloquea: Falta: capital social; en una sociedad por acciones, el autorizado.
 - bloquea: Falta: clase de sociedad que resulta (una S.A.S. se hace en documento privado, no aquí).
 - bloquea: Falta: nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.).
 - bloquea: Falta: domicilio principal de la sociedad que resulta.
@@ -16,7 +16,7 @@ MINUTA
 
 **NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
 
-**NATURALEZA JURÍDICA DEL ACTO:** CONSTITUCIÓN DE SOCIEDAD. **VALOR:** [PENDIENTE: Capital social; en una sociedad por acciones, el suscrito]
+**NATURALEZA JURÍDICA DEL ACTO:** CONSTITUCIÓN DE SOCIEDAD. **VALOR:** [PENDIENTE: Capital social; en una sociedad por acciones, el autorizado]
 
 **PERSONAS QUE INTERVIENEN EN EL ACTO:**
 
@@ -28,7 +28,7 @@ PRIMERA. **CONSTITUCIÓN:** LA PARTE CONSTITUYENTE constituye una [PENDIENTE: Cl
 
 SEGUNDA. **SOCIOS:** Constituyen la sociedad: **[PENDIENTE: Parte constituyente]**, de nacionalidad [PENDIENTE: Parte constituyente], [PENDIENTE: Parte constituyente], con domicilio en [PENDIENTE: Parte constituyente].
 
-TERCERA. **CAPITAL:** El capital social es [PENDIENTE: Capital social; en una sociedad por acciones, el suscrito]. El aporte de cada socio y la forma de pagarlo constan en los estatutos.
+TERCERA. **CAPITAL:** El capital social es [PENDIENTE: Capital social; en una sociedad por acciones, el autorizado]. El aporte de cada socio y la forma de pagarlo constan en los estatutos.
 
 CUARTA. **ESTATUTOS:** Los estatutos de **[PENDIENTE: Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)]** son los siguientes:
 

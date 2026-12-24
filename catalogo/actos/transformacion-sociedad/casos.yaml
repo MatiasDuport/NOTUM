@@ -7,15 +7,20 @@ simple:
         persona p1: { numero: nit-900123456, nombre: TALLERES FICTICIOS S.A.S., naturaleza: sociedad por acciones simplificada, domicilio: CALI, representante: p2 }
         persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
   datos:
-    persona:nit-900123456: &acta { acta_organo: asamblea de accionistas, acta_numero: "9", acta_fecha: "2026-12-04", acta_copia: "true" }
+    persona:nit-900123456: &acta { acta_organo: asamblea de accionistas, acta_numero: "9", acta_fecha: "2026-12-04", acta_copia: "true", votos_reforma: Todos los socios o accionistas }
     negocio: &negocio
       sociedad: persona:nit-900123456
-      transformacion_votos: por unanimidad
+      capital_resultante: "40000000"
       sociedad_tipo: sociedad de responsabilidad limitada
       sociedad_nombre: TALLERES FICTICIOS LTDA.
       sociedad_domicilio: CALI
       balance_listo: "true"
       balance_fecha: "2026-11-30"
+      balance_texto: |
+        Activo: sesenta millones de pesos ($60.000.000).
+        Pasivo: veinte millones de pesos ($20.000.000).
+        Patrimonio: cuarenta millones de pesos ($40.000.000).
+        Firman Alba Rincón Muestra, representante legal, y Darío Pinzón Ejemplo, contador público.
       capital_reforma: No cambia
       estatutos: |
         ARTÍCULO 1. NOMBRE, CLASE Y DOMICILIO. La sociedad es de responsabilidad limitada, se denomina TALLERES FICTICIOS LTDA. y tiene su domicilio principal en Cali.
@@ -31,14 +36,20 @@ aumenta-el-capital-por-mayoria:
         persona p1: { numero: nit-900123456, nombre: TALLERES FICTICIOS LTDA., naturaleza: sociedad de responsabilidad limitada, domicilio: CALI, representante: p2 }
         persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
   datos:
-    persona:nit-900123456: &junta { acta_organo: junta de socios, acta_numero: "30", acta_fecha: "2026-12-04", acta_copia: "true" }
-    negocio: { sociedad: persona:nit-900123456, transformacion_votos: por mayoría, sociedad_tipo: sociedad anónima, sociedad_nombre: TALLERES FICTICIOS S.A., sociedad_domicilio: CALI, balance_listo: "true", balance_fecha: "2026-11-30", capital_reforma: Aumenta, aumento_capital: "60000000", transfiere_inmuebles: "false", estatutos: "ARTÍCULO 1. NOMBRE, CLASE Y DOMICILIO. La sociedad es anónima, se denomina TALLERES FICTICIOS S.A. y tiene su domicilio principal en Cali." }
+    persona:nit-900123456: &junta { acta_organo: junta de socios, acta_numero: "30", acta_fecha: "2026-12-04", acta_copia: "true", votos_reforma: "Varios que suman el 70 % o más, sin ser todos" }
+    negocio: { sociedad: persona:nit-900123456, capital_resultante: "100000000", balance_texto: "Activo: ciento veinte millones de pesos ($120.000.000). Pasivo: veinte millones de pesos ($20.000.000). Patrimonio: cien millones de pesos ($100.000.000).", sociedad_tipo: sociedad anónima, sociedad_nombre: TALLERES FICTICIOS S.A., sociedad_domicilio: CALI, balance_listo: "true", balance_fecha: "2026-11-30", capital_reforma: Aumenta, aumento_capital: "60000000", transfiere_inmuebles: "false", estatutos: "ARTÍCULO 1. NOMBRE, CLASE Y DOMICILIO. La sociedad es anónima, se denomina TALLERES FICTICIOS S.A. y tiene su domicilio principal en Cali." }
 sas-por-mayoria-y-sin-balance:
   actos: [transformacion-sociedad]
   documentos: [*sas]
   datos:
-    persona:nit-900123456: *acta
-    negocio: { sociedad: persona:nit-900123456, transformacion_votos: por mayoría, sociedad_tipo: sociedad colectiva, sociedad_nombre: RINCÓN PINZÓN Y COMPAÑÍA, sociedad_domicilio: CALI, balance_listo: "false", capital_reforma: No cambia, estatutos: "ARTÍCULO 1. La sociedad es colectiva." }
+    persona:nit-900123456: { acta_organo: asamblea de accionistas, acta_numero: "9", acta_fecha: "2026-12-04", acta_copia: "true", votos_reforma: "Varios que suman el 70 % o más, sin ser todos" }
+    negocio: { sociedad: persona:nit-900123456, sociedad_tipo: sociedad colectiva, sociedad_nombre: RINCÓN PINZÓN Y COMPAÑÍA, sociedad_domicilio: CALI, balance_listo: "false", capital_reforma: No cambia, estatutos: "ARTÍCULO 1. La sociedad es colectiva." }
+a-comandita-por-mayoria:
+  actos: [transformacion-sociedad]
+  documentos: [*limitada]
+  datos:
+    persona:nit-900123456: *junta
+    negocio: { sociedad: persona:nit-900123456, capital_resultante: "40000000", sociedad_tipo: sociedad en comandita simple, sociedad_nombre: RINCÓN Y COMPAÑÍA, sociedad_domicilio: CALI, balance_listo: "true", balance_fecha: "2026-11-30", balance_texto: "Activo y patrimonio: cuarenta millones de pesos ($40.000.000).", capital_reforma: No cambia, estatutos: "ARTÍCULO 1. La sociedad es en comandita simple." }
 misma-clase:
   actos: [transformacion-sociedad]
   documentos: [*limitada]

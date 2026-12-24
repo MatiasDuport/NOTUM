@@ -259,7 +259,9 @@ negocio.socios: { nombre: Socios que constituyen la sociedad, tipo: persona, mul
 negocio.sociedad_tipo: { nombre: "Clase de sociedad que resulta (una S.A.S. se hace en documento privado, no aquí)", tipo: texto, opciones: [sociedad de responsabilidad limitada, sociedad anónima, sociedad en comandita simple, sociedad en comandita por acciones, sociedad colectiva] } # Código de Comercio, art. 110; Ley 1258 de 2008, arts. 5 y 31
 negocio.sociedad_nombre: { nombre: "Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)", tipo: texto } # Código de Comercio, arts. 303, 324, 357 y 373
 negocio.sociedad_domicilio: { nombre: Domicilio principal de la sociedad que resulta, tipo: texto }
-negocio.capital: { nombre: "Capital social; en una sociedad por acciones, el suscrito", tipo: dinero }
+negocio.capital: { nombre: "Capital social; en una sociedad por acciones, el autorizado", tipo: dinero } # Decreto 1069 de 2015, art. 2.2.6.13.2.3.1
+negocio.capital_suscrito: { nombre: Capital suscrito de la sociedad por acciones, tipo: dinero } # Código de Comercio, arts. 345 y 376
+negocio.capital_resultante: { nombre: "Capital de la sociedad absorbente o transformada, después del acto; en una por acciones, el suscrito", tipo: dinero } # Decreto 1069 de 2015, art. 2.2.6.13.2.3.1, lit. c
 negocio.estatutos: { nombre: Estatutos completos, tipo: literal } # se insertan tal cual
 negocio.transfiere_inmuebles: { nombre: Con este acto se transfieren inmuebles o derechos sobre ellos, tipo: booleano } # Código de Comercio, arts. 111 y 178; Ley 222 de 1995, art. 9
 persona.nacionalidad: { nombre: "Nacionalidad, en femenino: colombiana, española", tipo: texto } # Código de Comercio, art. 110, num. 1; Decreto 2668 de 1988, art. 6
@@ -269,27 +271,33 @@ persona.acta_organo: { nombre: Órgano que tomó la decisión, tipo: texto, opci
 persona.acta_numero: { nombre: Número del acta de la decisión, tipo: numero }
 persona.acta_fecha: { nombre: Fecha de la reunión, tipo: fecha }
 persona.acta_copia: { nombre: "Está la copia del acta, autorizada por el secretario o por un representante de la sociedad", tipo: booleano } # Código de Comercio, art. 189
+persona.votos_reforma: { nombre: "Votos a favor de la decisión, sobre el total de la sociedad", tipo: texto, opciones: [Todos los socios o accionistas, "Varios que suman el 70 % o más, sin ser todos", "Menos del 70 %, o uno solo"] } # Código de Comercio, arts. 168 y 360; Ley 1258 de 2008, art. 31
+persona.en_liquidacion: { nombre: "El certificado muestra que está disuelta y quién es su liquidador", tipo: booleano } # Código de Comercio, arts. 222 y 228
 persona.autorizacion_vigilancia: { nombre: Autorización de la entidad que vigila a la sociedad, tipo: texto, opciones: [No requiere autorización previa, Se protocoliza la autorización, Falta la autorización] } # Ley 222 de 1995, art. 84, num. 7; Código de Comercio, art. 145
 negocio.reforma_texto: { nombre: "Artículos reformados, como quedan después de la reforma", tipo: literal } # se insertan tal cual
+negocio.cambian_estatutos: { nombre: La fusión o la escisión reforma los estatutos de una sociedad que ya existe, tipo: booleano } # Ley 222 de 1995, art. 8
+negocio.estatutos_reformados: { nombre: "Artículos de los estatutos que se reforman, como quedan; si son varias sociedades, di de cuál es cada uno", tipo: literal } # se insertan tal cual (Ley 222 de 1995, art. 8)
 negocio.capital_reforma: { nombre: Qué pasa con el capital de la sociedad, tipo: texto, opciones: [No cambia, Aumenta, Disminuye] }
 negocio.aumento_capital: { nombre: En cuánto aumenta el capital, tipo: dinero, si_falta: null } # solo si aumenta
+negocio.aumento_pagado: { nombre: El aumento del capital ya está pagado en su totalidad, tipo: booleano } # Código de Comercio, art. 354
 negocio.cedentes: { nombre: Quienes ceden las cuotas, tipo: persona, multiple: true }
 negocio.cesionarios: { nombre: Quienes reciben las cuotas, tipo: persona, multiple: true }
 persona.cuotas_cesion: { nombre: Número de cuotas que cede o recibe en esta cesión, tipo: numero }
 negocio.cuotas_libres: { nombre: "Las cuotas que se ceden están libres de embargos, prendas y demás gravámenes", tipo: booleano } # Código de Comercio, art. 361
-negocio.cesion_preferencia: { nombre: Derecho de los demás socios a comprar primero, tipo: texto, opciones: [Se les ofrecieron las cuotas y ninguno las quiso, Quienes reciben las cuotas son los socios que aceptaron la oferta, Los estatutos no dan ese derecho, Falta ofrecerles las cuotas] } # Código de Comercio, arts. 363 y 367
+negocio.cesion_preferencia: { nombre: Derecho de los demás socios a comprar primero, tipo: texto, opciones: [Se les ofrecieron las cuotas y ninguno las quiso, Quienes reciben las cuotas son los socios que aceptaron la oferta, Los estatutos excluyen ese derecho, Falta ofrecerles las cuotas] } # Código de Comercio, arts. 363 y 367
 negocio.capital_distribucion: { nombre: Capital después de este acto y cómo queda repartido, tipo: literal } # se inserta tal cual
-negocio.balance_listo: { nombre: "Están el balance o los estados financieros que sirven de base, certificados, aprobados y, en una escisión, con su dictamen", tipo: booleano } # Código de Comercio, arts. 170 y 177; Ley 222 de 1995, art. 4
+negocio.balance_listo: { nombre: "Están el balance o los estados financieros que sirven de base, certificados y aprobados; en una escisión, con su dictamen; en una liquidación, con el pasivo y la firma del contador", tipo: booleano } # Código de Comercio, arts. 170 y 177; Ley 222 de 1995, art. 4; Decreto 1069 de 2015, art. 2.2.6.13.2.3.1, lit. f
 negocio.balance_fecha: { nombre: Fecha de corte del balance o de los estados financieros, tipo: fecha }
-negocio.transformacion_votos: { nombre: Cómo se aprobó la transformación, tipo: texto, opciones: [por unanimidad, por mayoría] } # Código de Comercio, art. 168; Ley 1258 de 2008, art. 31
+negocio.balance_texto: { nombre: Balance general que sirve de base para la transformación, tipo: literal } # se inserta tal cual (Código de Comercio, art. 170)
 negocio.adjudicatarios: { nombre: Quienes reciben los inmuebles de la sociedad liquidada, tipo: persona, multiple: true }
 negocio.valor_adjudicado: { nombre: Valor por el que se adjudican los inmuebles, tipo: dinero }
 negocio.adjudicacion_texto: { nombre: "Parte del acta que adjudica los inmuebles: a quién, en qué proporción y por qué valor", tipo: literal } # se inserta tal cual (Código de Comercio, art. 247)
 negocio.pasivo_externo: { nombre: Deudas de la sociedad con terceros, tipo: texto, opciones: [Están pagadas, No hay, Quedan deudas y solo se adjudica lo que excede del doble de ellas, Quedan deudas sin cubrir] } # Código de Comercio, art. 241
 negocio.absorbidas: { nombre: Sociedades absorbidas, tipo: persona, multiple: true }
 negocio.patrimonio_valor: { nombre: Valor del patrimonio que pasa a la otra sociedad, tipo: dinero }
-negocio.aviso: { nombre: "Aviso del acuerdo: diario y fecha en que se publicó", tipo: texto } # Código de Comercio, art. 174; Ley 222 de 1995, art. 5
-negocio.acreedores: { nombre: "Acreedores: qué pasó en los treinta días siguientes al aviso", tipo: texto, opciones: [Vencieron y nadie pidió garantías, Se dieron las garantías que pidieron, "En una escisión, los activos son al menos el doble de las deudas externas", No han vencido o hay garantías pendientes] } # Código de Comercio, art. 175; Ley 222 de 1995, art. 6
+negocio.aviso: { nombre: "Avisos del acuerdo: cada diario y su fecha (en una escisión, uno nacional y uno del domicilio de cada sociedad)", tipo: texto } # Código de Comercio, art. 174; Ley 222 de 1995, art. 5
+negocio.acreedores_comunicados: { nombre: "Además del aviso, el acuerdo se comunicó a los acreedores de cada sociedad", tipo: booleano } # Ley 222 de 1995, arts. 5 y 11
+negocio.acreedores: { nombre: "Acreedores: qué pasó en los treinta días hábiles siguientes al último aviso", tipo: texto, opciones: [Vencieron y nadie pidió garantías, Se dieron las garantías que pidieron, "En una escisión, los activos son al menos el doble de las deudas externas", No han vencido o hay garantías pendientes] } # Código de Comercio, art. 175; Ley 222 de 1995, art. 6
 negocio.permiso_competencia: { nombre: Permiso de la autoridad de competencia, tipo: texto, opciones: [No se requiere, Se protocoliza el permiso, Falta el permiso] } # Código de Comercio, art. 177, num. 1
 negocio.escision_beneficiaria: { nombre: Quién recibe el patrimonio que se escinde, tipo: texto, opciones: [Una sociedad nueva, Una sociedad que ya existe, Varias sociedades] } # Ley 222 de 1995, art. 3
 persona.beneficiaria: { nombre: Sociedad que recibe el patrimonio que se escinde, tipo: persona }

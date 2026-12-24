@@ -1,16 +1,22 @@
 nombre: Fusión por absorción
 familia: Sociedades
 sinonimos: [fusión de sociedades, absorción, unir empresas]
-valor: negocio.patrimonio_valor
+valor: negocio.capital_resultante
 orden: 54
-incluye: [reorganizacion]
+incluye: [reorganizacion, retiro]
 requisitos:
   - { id: absorbente-persona, mensaje: &persona Es una persona natural y aquí va una sociedad. Cámbiala, cada: absorbente, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: &fpersona "Código de Comercio, arts. 98 y 172 (2026-12-23)" }
   - { id: absorbida-persona, mensaje: *persona, cada: absorbida, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: *fpersona }
   - { id: absorbente-sin-acta, mensaje: &acta "Falta la copia del acta en que se aprobó el compromiso de fusión, autorizada por el secretario o por un representante de la sociedad", cada: absorbente, si: persona.acta_copia == false, efecto: bloquea, fuente: &facta "Código de Comercio, arts. 173, 177 y 189 (2026-12-23)" }
   - { id: absorbida-sin-acta, mensaje: *acta, cada: absorbida, si: persona.acta_copia == false, efecto: bloquea, fuente: *facta }
-  - { id: absorbente-sin-autorizacion, mensaje: &autorizacion Falta la autorización de la entidad que la vigila, cada: absorbente, si: "persona.autorizacion_vigilancia == 'Falta la autorización'", efecto: bloquea, fuente: &fautorizacion "Ley 222 de 1995, art. 84, num. 7; Decreto 1074 de 2015, arts. 2.2.2.1.1.1 a 2.2.2.1.1.6 (2026-12-23)" }
+  - { id: absorbente-sin-autorizacion, mensaje: &autorizacion Falta la autorización de la entidad que la vigila, cada: absorbente, si: "persona.autorizacion_vigilancia == 'Falta la autorización'", efecto: bloquea, fuente: &fautorizacion "Ley 222 de 1995, arts. 84, num. 7, y 85; Decreto 1074 de 2015, arts. 2.2.2.1.1.1 a 2.2.2.1.1.6; Circular Básica Jurídica 100-000020 de 2026 de la Superintendencia de Sociedades, nums. 5.1 a 5.9 (2026-12-23)" }
   - { id: absorbida-sin-autorizacion, mensaje: *autorizacion, cada: absorbida, si: "persona.autorizacion_vigilancia == 'Falta la autorización'", efecto: bloquea, fuente: *fautorizacion }
+  - { id: absorbente-votos, mensaje: &pocos "Reformar una limitada exige el voto de varios socios que sumen por lo menos el 70 % de las cuotas, y estos no alcanzan", cada: absorbente, si: &limitada ["persona.conocido.naturaleza | dice: 'limitada'", "persona.votos_reforma == 'Menos del 70 %, o uno solo'"], efecto: bloquea, fuente: &fpocos "Código de Comercio, arts. 190 y 360 (2026-12-23)" }
+  - { id: absorbida-votos, mensaje: *pocos, cada: absorbida, si: *limitada, efecto: bloquea, fuente: *fpocos }
+  - { id: absorbente-votos, mensaje: &mayoria "No votaron a favor todos los socios. Verifica que se alcanzó la mayoría que exigen la ley y los estatutos para reformarlos", cada: absorbente, si: &no-todos "persona.votos_reforma != 'Todos los socios o accionistas'", efecto: advierte, fuente: &fmayoria "Código de Comercio, arts. 190, 316, 340, 349 y 360; Ley 222 de 1995, art. 68 (2026-12-23)" }
+  - { id: absorbida-votos, mensaje: *mayoria, cada: absorbida, si: *no-todos, efecto: advierte, fuente: *fmayoria }
+  - { id: absorbida-sin-unanimidad, mensaje: &unanimidad "Los socios pasan de una S.A.S. a otra clase de sociedad, o al revés, y eso exige el voto de todos", cada: absorbida, si: ["persona.conocido.naturaleza | dice: 'simplificada'", "papeles.absorbente[0].naturaleza", "not papeles.absorbente[0].naturaleza contains 'implificada'", "not papeles.absorbente[0].naturaleza contains 'IMPLIFICADA'", "persona.votos_reforma != 'Todos los socios o accionistas'"], efecto: bloquea, fuente: &funanimidad "Ley 1258 de 2008, art. 31, par. (2026-12-23)" }
+  - { id: absorbida-sin-unanimidad, mensaje: *unanimidad, cada: absorbida, si: ["papeles.absorbente[0].conocido.naturaleza | dice: 'simplificada'", persona.naturaleza, "not persona.naturaleza contains 'implificada'", "not persona.naturaleza contains 'IMPLIFICADA'", "persona.votos_reforma != 'Todos los socios o accionistas'"], efecto: bloquea, fuente: *funanimidad }
   - { id: se-absorbe-a-si-misma, mensaje: La misma sociedad aparece como absorbente y como absorbida. Corrige una de las dos, cada: absorbida, si: "persona.numero == papeles.absorbente[0].numero", efecto: bloquea, fuente: "Código de Comercio, art. 172 (2026-12-23)" }
   - { id: garantias-de-escision, mensaje: "La respuesta sobre los acreedores solo sirve para una escisión. Cámbiala", si: "negocio.acreedores == 'En una escisión, los activos son al menos el doble de las deudas externas'", efecto: bloquea, fuente: "Código de Comercio, art. 175 (2026-12-23)" }
   - { id: fusion-sas, mensaje: "Si la fusión no transfiere bienes que exijan escritura, la de una S.A.S. puede constar en documento privado inscrito en el registro mercantil", cada: absorbente, si: "persona.conocido.naturaleza | dice: 'simplificada'", efecto: advierte, fuente: "Ley 1258 de 2008, arts. 29 y 30 (2026-12-23)" }
@@ -26,6 +32,7 @@ clausulas:
   - fusion-objeto
   - { usar: fusion-inmuebles, si: negocio.transfiere_inmuebles }
   - fusion-capital
+  - reorganizacion-estatutos
   - reorganizacion-acreedores
   - fusion-anexos
   - { usar: sociedad-vigilancia, cada: absorbente }

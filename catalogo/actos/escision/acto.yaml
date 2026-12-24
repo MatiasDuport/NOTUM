@@ -1,9 +1,9 @@
 nombre: Escisión parcial de sociedad
 familia: Sociedades
 sinonimos: [escisión, dividir una sociedad, separar patrimonio]
-valor: negocio.patrimonio_valor
+# Sin `valor`: es un acto sin cuantía (Decreto 1069 de 2015, art. 2.2.6.13.2.3.1, lit. d).
 orden: 55
-incluye: [reorganizacion, estatutos]
+incluye: [reorganizacion, retiro, estatutos, clase-nueva]
 requisitos:
   - { id: varias-beneficiarias, mensaje: Esta minuta aún no cubre una escisión a favor de varias sociedades, si: "negocio.escision_beneficiaria == 'Varias sociedades'", efecto: bloquea, fuente: "Ley 222 de 1995, art. 3 (2026-12-23)" }
   - { id: escision-con-inmuebles, mensaje: La escisión transfiere inmuebles y esta minuta aún no los identifica, si: negocio.transfiere_inmuebles, efecto: bloquea, fuente: "Ley 222 de 1995, art. 9 (2026-12-23)" }
@@ -12,8 +12,15 @@ requisitos:
   - { id: sin-beneficiaria, mensaje: "Falta la sociedad que recibe el patrimonio, o es la misma que se escinde. Escríbela en los datos de la escindida", si: ["negocio.escision_beneficiaria == 'Una sociedad que ya existe'", "papeles.beneficiaria.size == 0"], efecto: bloquea, fuente: "Ley 222 de 1995, art. 3 (2026-12-23)" }
   - { id: escindida-sin-acta, mensaje: &acta "Falta la copia del acta en que se aprobó el proyecto de escisión, autorizada por el secretario o por un representante de la sociedad", cada: escindida, si: persona.acta_copia == false, efecto: bloquea, fuente: &facta "Código de Comercio, art. 189; Ley 222 de 1995, arts. 4 y 8 (2026-12-23)" }
   - { id: beneficiaria-sin-acta, mensaje: *acta, cada: beneficiaria, si: persona.acta_copia == false, efecto: bloquea, fuente: *facta }
-  - { id: escindida-sin-autorizacion, mensaje: &autorizacion Falta la autorización de la entidad que la vigila, cada: escindida, si: "persona.autorizacion_vigilancia == 'Falta la autorización'", efecto: bloquea, fuente: &fautorizacion "Ley 222 de 1995, art. 84, num. 7; Decreto 1074 de 2015, arts. 2.2.2.1.1.1 a 2.2.2.1.1.6 (2026-12-23)" }
+  - { id: escindida-sin-autorizacion, mensaje: &autorizacion Falta la autorización de la entidad que la vigila, cada: escindida, si: "persona.autorizacion_vigilancia == 'Falta la autorización'", efecto: bloquea, fuente: &fautorizacion "Ley 222 de 1995, arts. 84, num. 7, y 85; Decreto 1074 de 2015, arts. 2.2.2.1.1.1 a 2.2.2.1.1.6; Circular Básica Jurídica 100-000020 de 2026 de la Superintendencia de Sociedades, nums. 5.1 a 5.9 (2026-12-23)" }
   - { id: beneficiaria-sin-autorizacion, mensaje: *autorizacion, cada: beneficiaria, si: "persona.autorizacion_vigilancia == 'Falta la autorización'", efecto: bloquea, fuente: *fautorizacion }
+  - { id: escindida-votos, mensaje: &pocos "Reformar una limitada exige el voto de varios socios que sumen por lo menos el 70 % de las cuotas, y estos no alcanzan", cada: escindida, si: &limitada ["persona.conocido.naturaleza | dice: 'limitada'", "persona.votos_reforma == 'Menos del 70 %, o uno solo'"], efecto: bloquea, fuente: &fpocos "Código de Comercio, arts. 190 y 360 (2026-12-23)" }
+  - { id: beneficiaria-votos, mensaje: *pocos, cada: beneficiaria, si: *limitada, efecto: bloquea, fuente: *fpocos }
+  - { id: escindida-votos, mensaje: &mayoria "No votaron a favor todos los socios. Verifica que se alcanzó la mayoría que exigen la ley y los estatutos para reformarlos", cada: escindida, si: &no-todos "persona.votos_reforma != 'Todos los socios o accionistas'", efecto: advierte, fuente: &fmayoria "Código de Comercio, arts. 190, 316, 340, 349 y 360; Ley 222 de 1995, art. 68 (2026-12-23)" }
+  - { id: beneficiaria-votos, mensaje: *mayoria, cada: beneficiaria, si: *no-todos, efecto: advierte, fuente: *fmayoria }
+  - { id: escindida-sin-unanimidad, mensaje: &unanimidad "Los socios pasan de una S.A.S. a otra clase de sociedad, o al revés, y eso exige el voto de todos", cada: escindida, si: [papeles.beneficiaria.size > 0, "persona.conocido.naturaleza | dice: 'simplificada'", "papeles.beneficiaria[0].naturaleza", "not papeles.beneficiaria[0].naturaleza contains 'implificada'", "not papeles.beneficiaria[0].naturaleza contains 'IMPLIFICADA'", "persona.votos_reforma != 'Todos los socios o accionistas'"], efecto: bloquea, fuente: &funanimidad "Ley 1258 de 2008, art. 31, par. (2026-12-23)" }
+  - { id: escindida-sin-unanimidad, mensaje: *unanimidad, cada: escindida, si: [papeles.beneficiaria.size > 0, "papeles.beneficiaria[0].conocido.naturaleza | dice: 'simplificada'", persona.naturaleza, "not persona.naturaleza contains 'implificada'", "not persona.naturaleza contains 'IMPLIFICADA'", "persona.votos_reforma != 'Todos los socios o accionistas'"], efecto: bloquea, fuente: *funanimidad }
+  - { id: escindida-sin-unanimidad, mensaje: *unanimidad, cada: escindida, si: ["negocio.escision_beneficiaria == 'Una sociedad nueva'", "persona.conocido.naturaleza | dice: 'simplificada'", "persona.votos_reforma != 'Todos los socios o accionistas'"], efecto: bloquea, fuente: *funanimidad } # la nueva nunca es S.A.S.: no está entre las opciones
   - { id: participacion-de-los-socios, mensaje: "Los socios de la escindida participan en la beneficiaria en la misma proporción, salvo que todos los presentes en la asamblea o junta aprueben otra. Verifica el acta", si: negocio.conocido.capital_distribucion, efecto: advierte, fuente: "Ley 222 de 1995, art. 3 (2026-12-23)" }
 papeles:
   escindida: { etiqueta: Sociedad escindida, tipo: persona, origen: [negocio.sociedad] }
@@ -25,6 +32,7 @@ clausulas:
   - { usar: sociedad-decision, cada: beneficiaria }
   - escision-objeto
   - escision-capital
+  - reorganizacion-estatutos
   - reorganizacion-acreedores
   - escision-anexos
   - { usar: sociedad-vigilancia, cada: escindida }

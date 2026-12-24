@@ -3,7 +3,7 @@ familia: Sociedades
 sinonimos: [venta de cuotas, cambio de socios, limitada]
 valor: negocio.precio
 orden: 52
-incluye: [decision-social]
+incluye: [decision-social, mayoria]
 requisitos:
   - { id: sin-cuotas, mensaje: "Esta minuta solo cede cuotas de una sociedad de responsabilidad limitada. Las acciones no se transfieren así, y en las colectivas y comanditas rigen otras aprobaciones", cada: sociedad, si: [persona.conocido.naturaleza, "not persona.conocido.naturaleza contains 'imitada'", "not persona.conocido.naturaleza contains 'IMITADA'"], efecto: bloquea, fuente: "Código de Comercio, arts. 301, 338, 362 y 375 (2026-12-23)" }
   - { id: varios-a-varios, mensaje: "Varios ceden a varios y no se sabe quién cede a quién. Haz una escritura por cada cedente o por cada cesionario", si: ["papeles.cedente.size > 1", "papeles.cesionario.size > 1"], efecto: bloquea, fuente: "Decreto 960 de 1970, art. 30 (2026-12-23)" }

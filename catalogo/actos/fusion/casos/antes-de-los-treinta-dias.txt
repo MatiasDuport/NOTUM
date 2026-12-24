@@ -1,9 +1,11 @@
 PENDIENTES
 - bloquea: Faltan los estados financieros que sirven de base, certificados y aprobados.
-- bloquea: Los acreedores tienen treinta días desde el aviso para pedir garantías, y la escritura no puede otorgarse antes de que venzan o de que se den.
+- bloquea: Los acreedores tienen treinta días hábiles desde el último aviso para pedir garantías, y la escritura no puede otorgarse antes de que venzan o de que se den.
 - bloquea: Falta el permiso de la autoridad de competencia.
+- advierte: Verifica en el acta que el proyecto estuvo a disposición de los socios quince días hábiles antes de la reunión y que la convocatoria incluyó el tema y mencionó el derecho de retiro: sin eso la decisión es ineficaz. Pueden retirarse los ausentes y los que votaron en contra, si quedan con más responsabilidad o con menos derechos patrimoniales.
 - bloquea: Falta la copia del acta en que se aprobó el compromiso de fusión, autorizada por el secretario o por un representante de la sociedad (CICLAS DEL VALLE FICTICIA S.A.).
 - bloquea: Falta la autorización de la entidad que la vigila (TALLERES FICTICIOS LTDA.).
+- bloquea: Reformar una limitada exige el voto de varios socios que sumen por lo menos el 70 % de las cuotas, y estos no alcanzan (TALLERES FICTICIOS LTDA.).
 - advierte: Si hay bienes en especie que avaluar o acciones que emitir, verifica las autorizaciones que también deben insertarse.
 
 MINUTA
@@ -14,7 +16,7 @@ MINUTA
 
 **NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
 
-**NATURALEZA JURÍDICA DEL ACTO:** FUSIÓN POR ABSORCIÓN. **VALOR:** OCHENTA Y CINCO MILLONES DE PESOS ($85.000.000) MONEDA CORRIENTE
+**NATURALEZA JURÍDICA DEL ACTO:** FUSIÓN POR ABSORCIÓN. **VALOR:** QUINIENTOS OCHENTA Y CINCO MILLONES DE PESOS ($585.000.000) MONEDA CORRIENTE
 
 **PERSONAS QUE INTERVIENEN EN EL ACTO:**
 
@@ -44,17 +46,19 @@ SEXTA. **CAPITAL Y PARTICIPACIÓN DE LOS SOCIOS:** Cumplida la fusión, el capit
 
 Capital suscrito y pagado: quinientos ochenta y cinco millones de pesos ($585.000.000).
 
-SÉPTIMA. **AVISO Y ACREEDORES:** El acuerdo se dio a conocer al público por aviso en el diario El Ejemplo del 25 de septiembre de 2026. Los comparecientes, en la representación en que obran, declaran que ________.
+SÉPTIMA. **REFORMA DE LOS ESTATUTOS:** Los comparecientes, en la representación en que obran, declaran que la fusión no cambia los estatutos de LA SOCIEDAD ABSORBENTE.
 
-OCTAVA. **ANEXOS:** Se protocolizan con este instrumento los balances generales de las sociedades que se fusionan y el consolidado de LA SOCIEDAD ABSORBENTE, con corte al treinta y uno (31) de agosto de dos mil veintiséis (2026).
+OCTAVA. **AVISO Y ACREEDORES:** El acuerdo se dio a conocer al público por aviso en el diario El Ejemplo del 25 de septiembre de 2026, y se comunicó a los acreedores sociales. Los comparecientes, en la representación en que obran, declaran que ________.
 
-NOVENA. **AUTORIZACIÓN DE LA ENTIDAD QUE VIGILA:** La autorización que la entidad que vigila a **CICLAS DEL VALLE FICTICIA S.A.** dio para la fusión se protocoliza con este instrumento.
+NOVENA. **ANEXOS:** Se protocolizan con este instrumento los balances generales de las sociedades que se fusionan y el consolidado de LA SOCIEDAD ABSORBENTE, con corte al treinta y uno (31) de agosto de dos mil veintiséis (2026).
 
-DÉCIMA. **AUTORIZACIÓN DE LA ENTIDAD QUE VIGILA:** ________.
+DÉCIMA. **AUTORIZACIÓN DE LA ENTIDAD QUE VIGILA:** La autorización que la entidad que vigila a **CICLAS DEL VALLE FICTICIA S.A.** dio para la fusión se protocoliza con este instrumento.
 
-UNDÉCIMA. **REGISTRO MERCANTIL:** Una copia de esta escritura debe inscribirse en el registro mercantil de la cámara de comercio con jurisdicción en CALI, domicilio de **CICLAS DEL VALLE FICTICIA S.A.**, y en las cámaras de los lugares donde tenga sucursales. Antes de esa inscripción la fusión no produce efectos frente a terceros.
+UNDÉCIMA. **AUTORIZACIÓN DE LA ENTIDAD QUE VIGILA:** ________.
 
-DUODÉCIMA. **REGISTRO MERCANTIL:** Una copia de esta escritura debe inscribirse en el registro mercantil de la cámara de comercio con jurisdicción en PALMIRA, domicilio de **TALLERES FICTICIOS LTDA.**, y en las cámaras de los lugares donde tenga sucursales. Antes de esa inscripción la fusión no produce efectos frente a terceros.
+DUODÉCIMA. **REGISTRO MERCANTIL:** Una copia de esta escritura debe inscribirse en el registro mercantil de la cámara de comercio con jurisdicción en CALI, domicilio de **CICLAS DEL VALLE FICTICIA S.A.**, y en las cámaras de los lugares donde tenga sucursales. Antes de esa inscripción la fusión no produce efectos frente a terceros.
+
+DÉCIMA TERCERA. **REGISTRO MERCANTIL:** Una copia de esta escritura debe inscribirse en el registro mercantil de la cámara de comercio con jurisdicción en PALMIRA, domicilio de **TALLERES FICTICIOS LTDA.**, y en las cámaras de los lugares donde tenga sucursales. Antes de esa inscripción la fusión no produce efectos frente a terceros.
 
 **OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, los datos de la sociedad y los demás datos, y que deben inscribirla en el registro mercantil, en la cámara de comercio del domicilio social.
 

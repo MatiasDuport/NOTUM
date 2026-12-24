@@ -7,7 +7,7 @@ simple:
         persona p1: { numero: nit-900123456, nombre: TALLERES RINCÓN PINZÓN FICTICIA LTDA., naturaleza: sociedad de responsabilidad limitada, domicilio: CALI, representante: p2 }
         persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
   datos:
-    persona:nit-900123456: &acta { acta_organo: junta de socios, acta_numero: "15", acta_fecha: "2026-12-10", acta_copia: "true" }
+    persona:nit-900123456: &acta { acta_organo: junta de socios, acta_numero: "15", acta_fecha: "2026-12-10", acta_copia: "true", votos_reforma: "Varios que suman el 70 % o más, sin ser todos" }
     negocio: &objeto
       sociedad: persona:nit-900123456
       capital_reforma: No cambia
@@ -21,6 +21,7 @@ aumenta-el-capital:
       sociedad: persona:nit-900123456
       capital_reforma: Aumenta
       aumento_capital: "20000000"
+      aumento_pagado: "true"
       transfiere_inmuebles: "false"
       reforma_texto: |
         ARTÍCULO 1. NOMBRE, CLASE Y DOMICILIO. La sociedad es de responsabilidad limitada, se denomina TALLERES RINCÓN PINZÓN FICTICIA LTDA. y tiene su domicilio principal en Palmira.
@@ -33,7 +34,7 @@ disminuye-el-capital-de-una-sas:
         persona p1: { numero: nit-900123456, nombre: TALLERES FICTICIOS S.A.S., naturaleza: sociedad por acciones simplificada, domicilio: CALI, representante: p2 }
         persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
   datos:
-    persona:nit-900123456: { acta_organo: asamblea de accionistas, acta_numero: "21", acta_fecha: "2026-12-01", acta_copia: "true", autorizacion_vigilancia: Se protocoliza la autorización }
+    persona:nit-900123456: { acta_organo: asamblea de accionistas, acta_numero: "21", acta_fecha: "2026-12-01", acta_copia: "true", votos_reforma: Todos los socios o accionistas, autorizacion_vigilancia: Se protocoliza la autorización }
     negocio: { sociedad: persona:nit-900123456, capital_reforma: Disminuye, reforma_texto: "ARTÍCULO 5. CAPITAL SUSCRITO. Treinta millones de pesos ($30.000.000)." }
 sin-acta-ni-certificado:
   actos: [reforma-sociedad]
@@ -46,4 +47,10 @@ capital-que-se-contradice:
   datos:
     persona:nit-900123456: *acta
     negocio: { sociedad: persona:nit-900123456, capital_reforma: No cambia, aumento_capital: "20000000", reforma_texto: "ARTÍCULO 4. CAPITAL. Sesenta millones de pesos ($60.000.000)." }
+sin-mayoria-ni-pago:
+  actos: [reforma-sociedad]
+  documentos: [*limitada]
+  datos:
+    persona:nit-900123456: { acta_organo: junta de socios, acta_numero: "15", acta_fecha: "2026-12-10", acta_copia: "true", votos_reforma: "Menos del 70 %, o uno solo" }
+    negocio: { sociedad: persona:nit-900123456, capital_reforma: Aumenta, aumento_capital: "20000000", aumento_pagado: "false", transfiere_inmuebles: "false", reforma_texto: "ARTÍCULO 4. CAPITAL. Sesenta millones de pesos ($60.000.000)." }
 persona-natural: { actos: [reforma-sociedad], datos: { negocio: { sociedad: "persona:cc-51234567" } } }
