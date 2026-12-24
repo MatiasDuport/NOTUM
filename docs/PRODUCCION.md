@@ -17,6 +17,7 @@ Cómo se instala, se actualiza, se copia y se recupera. Los archivos están en [
    ```
 
    Antes de cerrar esa sesión, comprobar en otra que `ssh notum@servidor` entra y que la cuenta de administración con `sudo` también.
+   Reiniciar y comprobar `getent hosts debian.org`. En la Debian de server4you, `dhcpcd` deja `/etc/resolv.conf` sin DNS al reiniciar, y sin él no llegan los parches: escribir los `nameserver` en `/etc/resolv.conf.tail`.
 3. Cloudflare R2 (sin él, solo para probar: ver el final de esta sección), con jurisdicción **us** (no se puede cambiar después): `notum` para los archivos y `notum-copias` para las copias, con una credencial de lectura y escritura limitada a esos dos. En `notum-copias`: bloqueo de borrado de 30 días y eliminación a los 31, para todo el bucket.
 4. En tu equipo, `age-keygen -o llave-copias.txt`. **Esa llave privada se guarda fuera del servidor, en dos lugares: sin ella las copias no se abren.** Al servidor va solo la pública.
 5. Crear `/srv/notum/.env` a partir de [`env.ejemplo`](../despliegue/env.ejemplo), con permisos 600. Guardar `CLAVE_MAESTRA` junto a la llave privada.
