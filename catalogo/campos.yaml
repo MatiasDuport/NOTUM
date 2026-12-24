@@ -354,3 +354,22 @@ negocio.pareja_residencia: { nombre: Dirección donde vive la pareja, tipo: dire
 negocio.union_desde: { nombre: Fecha en que comenzó la unión marital, tipo: fecha }
 negocio.sociedad_patrimonial: { nombre: Declaran también la sociedad patrimonial (la unión lleva dos años o más), tipo: booleano } # Ley 54 de 1990, art. 2
 negocio.sociedad_patrimonial_bienes: { nombre: "Bienes con su avalúo y deudas de la sociedad patrimonial, o que no hay", tipo: literal } # Decreto 1069 de 2015, art. 2.2.6.15.2.5.7
+negocio.abogados: { nombre: Abogado que presenta la solicitud, tipo: persona, multiple: true, pide: "el abogado o los abogados que presentan la solicitud" }
+negocio.inmuebles_masa: { nombre: Inmuebles de la herencia o de la sociedad, tipo: inmueble, multiple: true } # sin ninguno, la escritura no va a la Oficina de Registro
+negocio.herederos: { nombre: "Herederos, legatarios, cesionarios y cónyuge o compañero sobreviviente", tipo: persona, multiple: true, pide: "todas las personas que piden la herencia o a quienes se adjudica, con el cónyuge o compañero sobreviviente" }
+persona.interes_sucesion: { nombre: Con qué derecho interviene en la sucesión, tipo: texto, opciones: [hijo(a), cónyuge sobreviviente, compañero(a) permanente sobreviviente, padre o madre, hermano(a), "heredero(a) en representación de su padre o madre", heredero(a) por testamento, legatario(a), cesionario(a) de derechos herenciales] } # Decreto 902 de 1988, arts. 1 y 2
+persona.aceptacion_herencia: { nombre: Cómo acepta la herencia, tipo: texto, opciones: [con beneficio de inventario, pura y simplemente] } # Decreto 902 de 1988, art. 2
+negocio.causante: { nombre: Causante (la persona que falleció), tipo: persona, pide: "la persona fallecida cuya herencia se liquida" }
+negocio.causante_fecha: { nombre: Fecha en que falleció el causante, tipo: fecha, pide: "fecha del fallecimiento" }
+negocio.causante_lugar: { nombre: Municipio donde falleció el causante, tipo: texto, pide: "municipio donde falleció" }
+negocio.causante_domicilio: { nombre: "Último domicilio del causante, que debe ser de este círculo notarial", tipo: texto, pide: "municipio del último domicilio de la persona fallecida" } # Decreto 902 de 1988, art. 1
+negocio.causante_pareja: { nombre: Cónyuge o compañero permanente del causante, tipo: texto, opciones: [No tenía, Comparece en esta escritura, "Murió antes, o la sociedad ya estaba disuelta"] } # Decreto 902 de 1988, art. 2
+negocio.testamento: { nombre: Escritura del testamento del causante, tipo: titulo }
+negocio.hay_testamento: { nombre: El causante dejó testamento, tipo: booleano }
+negocio.sucesion_acta: { nombre: Número y fecha del acta que aceptó la solicitud, tipo: texto }
+negocio.sucesion_edicto: { nombre: Periódico y fecha en que se publicó el edicto, tipo: texto, pide: "periódico de circulación nacional que publicó el edicto y fecha de la publicación" }
+negocio.sucesion_sin_oposicion: { nombre: Pasaron diez días desde la publicación del edicto sin oposición, tipo: booleano } # Decreto 902 de 1988, art. 3, num. 3
+negocio.sucesion_dian: { nombre: Respuesta de la DIAN sobre los impuestos del causante, tipo: texto, opciones: [No hay impuestos pendientes, Hay acuerdo de pago, La DIAN no se hizo parte dentro del plazo, "Los bienes no superan 700 UVT, así que no hubo que informar a la DIAN", Hay impuestos sin pagar y sin acuerdo] } # Estatuto Tributario, art. 844
+negocio.sucesion_valor: { nombre: "Valor líquido de lo que se adjudica (bienes menos deudas)", tipo: dinero } # Decreto 902 de 1988, art. 12
+negocio.sucesion_inventario: { nombre: Inventario y avalúo de los bienes y relación de las deudas, tipo: literal } # lo redacta el abogado
+negocio.sucesion_particion: { nombre: "Trabajo de partición o adjudicación, con el número de matrícula de cada inmueble", tipo: literal } # lo redacta el abogado

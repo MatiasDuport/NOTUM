@@ -1,0 +1,4 @@
+---
+fuente: "Decreto 902 de 1988, art. 2 (Decreto 1729 de 1989, art. 2) (2026-12-23)"
+---
+{% assign causante = negocio.conocido.causante %}{% if causante %}CAUSANTE: **{{ causante.nombre | mayusculas }}**, {{ causante.numero | documento }}{% endif %}

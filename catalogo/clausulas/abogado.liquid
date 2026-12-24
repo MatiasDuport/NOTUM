@@ -1,0 +1,5 @@
+---
+titulo: ABOGADO
+fuente: "Decreto 902 de 1988, art. 1 (Decreto 1729 de 1989, art. 1); Ley 962 de 2005, art. 34 (2026-12-23)"
+---
+La solicitud se presentó por medio de {% for abogado in negocio.abogados %}{% unless forloop.first %} y {% endunless %}**{{ abogado.nombre | mayusculas }}**, abogado(a) con {{ abogado.numero | documento }} y tarjeta profesional número {{ abogado.tarjeta_profesional }}{% endfor %}, según poder que se protocoliza.

@@ -88,3 +88,11 @@ inventario-hijos: # del curador, sobre los bienes de los hijos de otra pareja: D
   nombre: Inventario de bienes de los hijos o declaración de que no hay
   ancla: "INVENTARIO.*(SOLEMNE|HIJOS|MENORES)|INEXISTENCIA DE BIENES"
   campos: [persona.nombre, persona.numero]
+inventario-particion:
+  nombre: Inventario, avalúo y partición
+  ancla: "^(?!.*(SOLEMNE|HIJOS|MENORES)).*(INVENTARIO|PARTICI[OÓ]N|ADJUDICACI[OÓ]N)"
+  campos: [negocio.causante, negocio.herederos]
+edicto:
+  nombre: Edicto y su publicación
+  ancla: "EDICTO"
+  campos: [negocio.sucesion_edicto]

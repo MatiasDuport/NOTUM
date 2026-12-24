@@ -12,7 +12,6 @@ divorcio: { nombre: Divorcio o cesación de efectos civiles, familia: Familia y 
 liquidacion-conyugal: { nombre: Liquidación de sociedad conyugal o patrimonial, familia: Familia y estado civil }
 cambio-nombre: { nombre: Cambio de nombre, familia: Familia y estado civil }
 correccion-registro: { nombre: Corrección del registro civil, familia: Familia y estado civil }
-sucesion: { nombre: Liquidación de herencia, familia: Sucesión y testamento, sinonimos: [sucesión] }
 particion-adicional: { nombre: Partición adicional, familia: Sucesión y testamento }
 testamento: { nombre: Testamento abierto, familia: Sucesión y testamento }
 derechos-herenciales: { nombre: Venta de derechos herenciales, familia: Sucesión y testamento }

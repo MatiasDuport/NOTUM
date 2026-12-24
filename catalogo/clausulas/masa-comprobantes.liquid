@@ -1,0 +1,9 @@
+---
+titulo: COMPROBANTES FISCALES
+fuente: "Decreto 960 de 1970, arts. 43 y 44; Ley 1430 de 2010, art. 60 (2026-12-23)"
+---
+{% for inmueble in negocio.inmuebles_masa %}
+
+Sobre el inmueble con matrícula {{ inmueble.matricula }} se protocolizan estos comprobantes fiscales: {% if inmueble.documentos contains 'paz-y-salvo-municipal' %}paz y salvo municipal número {{ inmueble.municipal_numero }}, expedido el {{ inmueble.municipal_fecha | fecha }} por {{ inmueble.municipal_oficina }}, a nombre de {{ inmueble.municipal_titular | mayusculas }}, válido hasta el {{ inmueble.municipal_vence | fecha }}.{% else %}impuesto predial, documento número {{ inmueble.predial_numero }}, pagado el {{ inmueble.predial_fecha | fecha }} ante {{ inmueble.predial_oficina }}, a nombre de {{ inmueble.predial_titular | mayusculas }}, vigencia {{ inmueble.predial_vigencia }}, avalúo catastral {{ inmueble.predial_avaluo | pesos }}.{% endif %}
+
+{% endfor %}

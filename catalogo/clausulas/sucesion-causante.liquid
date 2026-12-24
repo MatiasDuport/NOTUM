@@ -1,0 +1,5 @@
+---
+titulo: CAUSANTE
+fuente: "Decreto 902 de 1988, arts. 1 y 2 (Decreto 1729 de 1989); Código General del Proceso, art. 489 (2026-12-23)"
+---
+Se liquida la herencia de **{{ negocio.causante.nombre | mayusculas }}**, quien se identificaba con {{ negocio.causante.numero | documento }}. Falleció en {{ negocio.causante_lugar }} el {{ negocio.causante_fecha | fecha }}, según el registro civil de defunción que se protocoliza, y tuvo su último domicilio en {{ negocio.causante_domicilio }}. {% if negocio.hay_testamento == true %}Dejó testamento, contenido en la escritura pública número {{ negocio.testamento.numero | numero }} del {{ negocio.testamento.fecha | fecha }}, de {{ negocio.testamento.despacho }}, cuya copia se protocoliza.{% elsif negocio.hay_testamento == false %}LA PARTE ADJUDICATARIA declara que no conoce testamento del causante.{% else %}{{ negocio.hay_testamento }}{% endif %}
