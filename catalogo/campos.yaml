@@ -156,6 +156,13 @@ negocio.reforma_texto: { nombre: Texto de la reforma aprobada, tipo: literal }
 negocio.extincion_total: { nombre: Se extingue toda la propiedad horizontal, tipo: booleano } # Ley 675 de 2001, art. 10
 negocio.extincion_causa: { nombre: Causa de la extinción, tipo: texto, opciones: [Decisión unánime de los propietarios, "Destrucción o deterioro de al menos el 75 % de la edificación, sin decisión de reconstruirla", Orden judicial o administrativa] } # Ley 675 de 2001, art. 9
 negocio.extincion_acreedores: { nombre: Acreedores con garantía real, tipo: texto, opciones: [No hay, Todos aceptaron por escrito la extinción, Falta la aceptación de alguno] } # Ley 675 de 2001, art. 9, num. 2
+# Aclaración: Decreto 960 de 1970, arts. 102 a 104
+negocio.aclaracion_escritura: { nombre: Escritura que se aclara, tipo: titulo }
+negocio.aclaracion_error: { nombre: Qué error tiene la escritura, tipo: texto, opciones: ["Nomenclatura, descripción, código catastral, título citado o nombre, y se ve en los documentos", "Linderos o área mal transcritos, y se ve en los documentos", "Otro error, o uno que no se ve en los documentos", Se equivocaron de inmueble] } # decide quién firma
+negocio.aclaracion_firman_todos: { nombre: Firman todas las personas que otorgaron la escritura que se aclara, tipo: booleano } # solo si el error no se ve en los documentos
+negocio.aclaracion_dice: { nombre: "Lo que dice la escritura, tal como está", tipo: literal }
+negocio.aclaracion_correcto: { nombre: Lo que debe decir, tipo: literal }
+negocio.aclaracion_soporte: { nombre: Documentos que muestran el error, tipo: texto } # recibo, título anterior, documento de identidad…: se protocolizan
 
 # Comprobantes fiscales: Decreto 960 de 1970, art. 44
 inmueble.predial_numero: { nombre: Número del recibo predial, tipo: texto, pide: "número del recibo, factura o declaración del impuesto predial" }

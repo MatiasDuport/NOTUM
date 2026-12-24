@@ -1,0 +1,49 @@
+PENDIENTES
+- bloquea: Falta: lo que dice la escritura, tal como está.
+- bloquea: Falta: lo que debe decir.
+- bloquea: Falta: qué error tiene la escritura.
+- bloquea: Falta: documentos que muestran el error.
+- bloquea: Falta decir quién o qué es: inmueble (aclaración de escritura).
+- bloquea: Falta decir quién o qué es: escritura que se aclara (aclaración de escritura).
+- bloquea: Falta: certificado de tradición y libertad.
+- advierte: Falta: escritura anterior.
+- advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.
+- advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0901 ACLARACIÓN DE ESCRITURA. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**ACLARACIÓN DE ESCRITURA**
+
+PRIMERA. **ANTECEDENTE:** La escritura pública número [PENDIENTE: Escritura que se aclara] del [PENDIENTE: Escritura que se aclara], de [PENDIENTE: Escritura que se aclara], está inscrita en el folio de matrícula inmobiliaria [PENDIENTE: Inmueble] y contiene un error que se corrige por este instrumento.
+
+SEGUNDA. **ACLARACIÓN:** LA PARTE QUE ACLARA corrige esa escritura así. Donde dice: [PENDIENTE: Lo que dice la escritura, tal como está]
+
+Debe decir: [PENDIENTE: Lo que debe decir].
+
+TERCERA. **SOPORTE Y OTORGANTES:** El error aparece de manifiesto en los documentos que se protocolizan con este instrumento: [PENDIENTE: Documentos que muestran el error]. LA PARTE QUE ACLARA otorga esta escritura como titular actual del derecho, calidad que acredita con el certificado de tradición, que también se protocoliza y del que el notario deja constancia.
+
+CUARTA. **ALCANCE:** La corrección no cambia el inmueble ni el objeto del contrato. En lo demás, la escritura que se aclara queda como está.
+
+QUINTA. **NOTA DE REFERENCIA Y REGISTRO:** De esta aclaración se pondrá nota en la escritura corregida; si está en otra notaría, el notario expedirá con ese fin el certificado dirigido a ella. Se solicita al Registrador de Instrumentos Públicos inscribir la aclaración en el folio de matrícula [PENDIENTE: Inmueble].
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

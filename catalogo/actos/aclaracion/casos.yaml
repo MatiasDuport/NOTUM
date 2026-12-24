@@ -1,0 +1,50 @@
+simple: # firma el titular actual
+  actos: [aclaracion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    "persona:cc-28553605": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio:
+      aclaracion_escritura: "titulo:366-2011-09-15"
+      aclaracion_error: "Nomenclatura, descripción, código catastral, título citado o nombre, y se ve en los documentos"
+      aclaracion_dice: "«Apartamento 440 de la torre 6»."
+      aclaracion_correcto: "«Apartamento 404 de la torre 6»."
+      aclaracion_soporte: el recibo del impuesto predial y la escritura del reglamento de propiedad horizontal
+linderos: # con varios párrafos
+  actos: [aclaracion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    "persona:cc-28553605": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio:
+      aclaracion_escritura: "titulo:366-2011-09-15"
+      aclaracion_error: Linderos o área mal transcritos, y se ve en los documentos
+      aclaracion_dice: "Por el norte, en 19.16 metros, con zona común."
+      aclaracion_correcto: "Por el norte, en 11.96 metros, con zona común.\nLos demás linderos no cambian."
+      aclaracion_soporte: la escritura del reglamento de propiedad horizontal
+firman-todos: # el error no se ve en los documentos
+  actos: [aclaracion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    "persona:cc-28553605": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    "persona:cc-42177389": { estado_civil: divorciado, domicilio: BOGOTÁ D.C., apoderado: null }
+    negocio:
+      aclaracion_escritura: "titulo:366-2011-09-15"
+      aclaracion_error: "Otro error, o uno que no se ve en los documentos"
+      aclaracion_dice: "El precio se pagó de contado."
+      aclaracion_correcto: "El precio se pagó en dos cuotas iguales, ya recibidas."
+      aclaracion_soporte: los comprobantes de los dos pagos
+      aclaracion_firman_todos: "true"
+  papeles: { aclaracion: { otorgante: ["persona:cc-28553605", "persona:cc-42177389"] } }
+faltan-datos: { actos: [aclaracion], expediente: 36, sin: [promesa-compraventa, certificado-tradicion] }
+otro-inmueble:
+  actos: [aclaracion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos: { negocio: { aclaracion_error: Se equivocaron de inmueble, aclaracion_escritura: "titulo:366-2011-09-15" } }
+faltan-otorgantes:
+  actos: [aclaracion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos: { negocio: { aclaracion_error: "Otro error, o uno que no se ve en los documentos", aclaracion_firman_todos: "false", aclaracion_escritura: "titulo:366-2011-09-15" } }

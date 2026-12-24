@@ -10,7 +10,6 @@ cancelacion-parcial-hipoteca: { nombre: Cancelación parcial de hipoteca, famili
 afectacion-vivienda: { nombre: Afectación a vivienda familiar, familia: Vivienda familiar y patrimonio de familia }
 patrimonio-voluntario: { nombre: Patrimonio de familia voluntario, familia: Vivienda familiar y patrimonio de familia }
 sustitucion-patrimonio: { nombre: Sustitución de patrimonio de familia, familia: Vivienda familiar y patrimonio de familia }
-aclaracion: { nombre: Aclaración de escritura, familia: "Aclaración, resciliación y ratificación", sinonimos: [corrección] }
 actualizacion-inmueble: { nombre: "Actualización de área, linderos o nomenclatura", familia: "Aclaración, resciliación y ratificación" }
 resciliacion: { nombre: Resciliación, familia: "Aclaración, resciliación y ratificación", sinonimos: [deshacer, mutuo acuerdo] }
 ratificacion: { nombre: Ratificación, familia: "Aclaración, resciliación y ratificación" }
