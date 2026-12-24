@@ -1,0 +1,39 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble que se libera (cancelación de un pacto o de una condición).
+- bloquea: Falta decir quién o qué es: escritura que contiene el pacto o la condición (cancelación de un pacto o de una condición).
+- bloquea: Falta decir quién o qué es: parte que cancela (cancelación de un pacto o de una condición).
+- bloquea: Falta: qué se cancela.
+- bloquea: Falta: por qué se cancela.
+- bloquea: Falta: certificado de tradición y libertad.
+- advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.
+- advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO OCHO CUATRO TRES (0843) CANCELACIÓN DE UN PACTO O DE UNA CONDICIÓN. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**CANCELACIÓN DE UN PACTO O DE UNA CONDICIÓN**
+
+PRIMERA. **CANCELACIÓN:** LA PARTE QUE CANCELA cancela ese [pendiente: qué se cancela], por esta razón: [PENDIENTE: Por qué se cancela]. La venta queda en firme, sin ese pacto.
+
+SEGUNDA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos cancelar la inscripción de ese pacto en el folio de matrícula [PENDIENTE: Inmueble que se libera].
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

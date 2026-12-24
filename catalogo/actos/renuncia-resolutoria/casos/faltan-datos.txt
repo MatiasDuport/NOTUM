@@ -1,0 +1,55 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble (compraventa de inmueble urbano).
+- bloquea: Falta decir quién o qué es: parte compradora (compraventa de inmueble urbano).
+- bloquea: Falta decir quién o qué es: inmueble (renuncia a la condición resolutoria).
+- bloquea: Falta: precio.
+- bloquea: Falta: forma de pago.
+- bloquea: Falta: certificado de tradición y libertad.
+- advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.
+- advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO UNO DOS CINCO (0125) COMPRAVENTA DE INMUEBLE URBANO. **VALOR:** [PENDIENTE: Precio]
+
+**NATURALEZA JURÍDICA DEL ACTO:** RENUNCIA A LA CONDICIÓN RESOLUTORIA. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**COMPRAVENTA DE INMUEBLE URBANO**
+
+PRIMERA. **OBJETO:** LA PARTE VENDEDORA transfiere a título de compraventa a favor de LA PARTE COMPRADORA, que adquiere al mismo título, el derecho de dominio y la posesión que tiene y ejerce sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria [PENDIENTE: Inmueble]. La venta se hace como cuerpo cierto, sin perjuicio de la cabida y los linderos expresados.
+
+SEGUNDA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es [PENDIENTE: Precio], que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: [PENDIENTE: Forma de pago].
+
+TERCERA. **DECLARACIÓN SOBRE EL PRECIO:** Las partes declaran, bajo la gravedad de juramento, que el precio incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale un valor diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
+
+CUARTA. **ENTREGA:** LA PARTE VENDEDORA entrega real y materialmente lo vendido a LA PARTE COMPRADORA, con sus usos, costumbres y servidumbres, el día ________.
+
+QUINTA. **SANEAMIENTO:** LA PARTE VENDEDORA se obliga al saneamiento por evicción y por vicios redhibitorios en los términos de la ley.
+
+SEXTA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE VENDEDORA sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el inmueble con matrícula [PENDIENTE: Inmueble] estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento.
+
+SÉPTIMA. **ACEPTACIÓN:** LA PARTE COMPRADORA acepta esta escritura y la venta que contiene, y recibirá lo vendido en la fecha de entrega.
+
+**RENUNCIA A LA CONDICIÓN RESOLUTORIA**
+
+PRIMERA. **RENUNCIA A LA CONDICIÓN RESOLUTORIA:** Cualquiera que sea la forma de pago del precio, LA PARTE VENDEDORA renuncia a pedir que la compraventa contenida en este instrumento se resuelva por falta de pago, y la compraventa queda en firme. Conserva el derecho a cobrar el precio que se le deba y sus intereses.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

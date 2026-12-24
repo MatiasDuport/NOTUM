@@ -1,0 +1,37 @@
+nombre: Compraventa de mejoras en suelo ajeno
+familia: Compraventas
+sinonimos: [folio de mejoras, mejoratario, construcción en terreno ajeno]
+codigo: "0616"
+valor: negocio.precio
+orden: 21
+admite: []
+incluye: [disposicion-posesion]
+requisitos:
+  - { documento: promesa-compraventa, inicial: true, efecto: apoya, fuente: "Decreto 960 de 1970, arts. 25, 27 y 34 (2026-12-24)" }
+  - { id: mejoras-un-inmueble, mensaje: Esta minuta vende las mejoras de un solo folio. Deja solo ese, si: papeles.inmueble.size > 1, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 32 (2026-12-24)" }
+  - { id: mejoras-sin-antecedente, mensaje: "El registro solo inscribe la venta de mejoras en suelo ajeno si ya estaban inscritas el 29 de abril de 1994. En los demás casos solo se cede un derecho personal contra el dueño del terreno, y esta minuta no lo cubre", cada: inmueble, si: inmueble.mejoras_inscritas == false, efecto: bloquea, fuente: &mejoras "Instrucción SNR 01-33 de 2001, nums. 3 y 5 (2026-12-24)" }
+  - { id: mejoras-suelo-embargado, mensaje: "Consulta también el folio del terreno, si lo tiene: si está embargado, la venta de las mejoras no se inscribe", cada: inmueble, si: inmueble.mejoras_inscritas, efecto: advierte, fuente: *mejoras }
+  - { documento: autorizacion-embargo, cada: inmueble, si: inmueble.embargo, efecto: bloquea, fuente: "Código Civil, art. 1521, num. 3 (2026-12-24)" }
+  - { documento: [predial, paz-y-salvo-municipal], cada: inmueble, si: "inmueble.documentos contains 'predial' or inmueble.documentos contains 'paz-y-salvo-municipal'", efecto: constancia, clausula: comprobantes-fiscales, fuente: "Decreto 960 de 1970, art. 44 (2026-12-24)" }
+  - { id: mejoras-sin-predial, mensaje: No está el impuesto predial ni el paz y salvo municipal. Verifica que las mejoras estén al día, cada: inmueble, si: ["not inmueble.documentos contains 'predial'", "not inmueble.documentos contains 'paz-y-salvo-municipal'"], efecto: advierte, fuente: "Ley 1430 de 2010, art. 60 (2026-12-23)" }
+  - { documento: consulta-redam, mensaje: "Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla", cada: transferente, si: "persona.tipo == 'natural'", inicial: true, efecto: constancia, clausula: constancia-redam, fuente: "Ley 2097 de 2021, art. 6, num. 3 (2026-12-24)" }
+  - { id: redam-vencido, mensaje: "La consulta del REDAM tiene más de tres meses. Pide una nueva", cada: transferente, si: ["persona.documentos contains 'consulta-redam'", "hoy | despues_de: persona.redam_consulta, 0, 3"], efecto: bloquea, fuente: "Ley 2097 de 2021, art. 4 (2026-12-24)" }
+  - { id: hipoteca-vigente, mensaje: "El folio tiene una hipoteca vigente. La minuta la menciona, pero no la cancela: verifica que quien compra lo sepa", cada: inmueble, si: "inmueble.hipotecas.size > 0", efecto: advierte, fuente: "Decreto 960 de 1970, art. 33 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Folio de las mejoras, tipo: inmueble, origen: [negocio.inmuebles, certificado-tradicion] }
+  # El dueño inscrito puede ser el del terreno y no el de las mejoras.
+  transferente: { etiqueta: Parte vendedora, tipo: persona, origen: [negocio.vendedores] }
+  adquirente: { etiqueta: Parte compradora, tipo: persona, origen: [negocio.compradores] }
+clausulas:
+  - mejoras-objeto
+  - mejoras-descripcion
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: mejoras-tradicion, cada: inmueble }
+  - { usar: folio-libertad, cada: inmueble }
+  - precio
+  - precio-real
+  - entrega
+  - mejoras-alcance
+  - { usar: sociedad-conyugal, cada: transferente, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - compraventa-aceptacion

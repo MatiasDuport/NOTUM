@@ -1,0 +1,33 @@
+simple:
+  actos: [venta-aeronave]
+  documentos:
+    - &promesa
+      tipo: promesa-compraventa
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: soltero, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
+        persona p2: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO, estado_civil: casado, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
+        negocio n: { vendedores: p1, compradores: p2, precio: "480000000", forma_pago: "de contado, a la firma de la escritura pública" }
+    - &vende { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &compra { tipo: identidad, entidades: { persona p1: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO } } }
+    - &redam { tipo: consulta-redam, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, redam_consulta: "2026-12-10" } } }
+  datos:
+    negocio: { aeronave_matricula: HK-0000, aeronave_descripcion: "Avión monomotor marca EJEMPLO, modelo E-172, número de serie 17200001, con motor marca MUESTRA, serie L-0001, y hélice marca MUESTRA, serie H-0001.", aeronave_titulo: "la escritura pública número 812, del 4 de mayo de 2012, de la Notaría 2 de Cali", muebles_libres: "true" }
+de-una-sociedad-y-con-hipoteca:
+  actos: [venta-aeronave]
+  documentos:
+    - *compra
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900123456, nombre: SOCIEDAD DE MUESTRA S.A.S., naturaleza: sociedad por acciones simplificada, domicilio: CALI, representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: soltero, domicilio: CALI }
+    - *vende
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-51234570: { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio: { aeronave_matricula: HK-0000, aeronave_descripcion: "Avión monomotor marca EJEMPLO, modelo E-172, número de serie 17200001, con motor marca MUESTRA, serie L-0001, y hélice marca MUESTRA, serie H-0001.", aeronave_titulo: "la escritura pública número 812, del 4 de mayo de 2012, de la Notaría 2 de Cali", muebles_libres: "false", muebles_cargas: hipoteca a favor de BANCO DE MUESTRA S.A., precio: "480000000", forma_pago: "de contado, a la firma de la escritura pública" }
+  papeles: { venta-aeronave: { transferente: ["persona:nit-900123456"], adquirente: ["persona:cc-51234570"] } }
+embargada-y-sin-redam:
+  actos: [venta-aeronave]
+  documentos: [*promesa, *vende, *compra]
+  datos: { negocio: { aeronave_matricula: HK-0000, aeronave_descripcion: "Avión monomotor marca EJEMPLO, modelo E-172, número de serie 17200001, con motor marca MUESTRA, serie L-0001, y hélice marca MUESTRA, serie H-0001.", aeronave_titulo: "la escritura pública número 812, del 4 de mayo de 2012, de la Notaría 2 de Cali", muebles_libres: "false", muebles_cargas: embargo del Juzgado 1 Civil del Circuito de Cali } }
+faltan-datos: { actos: [venta-aeronave], documentos: [*vende, *compra] }

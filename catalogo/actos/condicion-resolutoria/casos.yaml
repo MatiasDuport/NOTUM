@@ -1,0 +1,13 @@
+simple:
+  actos: [compraventa, condicion-resolutoria]
+  expediente: 36
+  datos: { negocio: { condicion_resolutoria: que la curaduría niegue en firme la licencia de construcción que LA PARTE COMPRADORA pidió para el inmueble, condicion_hasta: "2027-06-30" } }
+con-varios-actos:
+  actos: [compraventa, cancelacion-hipoteca, condicion-resolutoria]
+  expediente: 19
+  datos: { negocio: { condicion_resolutoria: que el municipio expropie el inmueble, condicion_hasta: "2028-12-31" } }
+es-la-falta-de-pago:
+  actos: [compraventa, condicion-resolutoria]
+  expediente: 36
+  datos: { negocio: { condicion_resolutoria: que no se pague el saldo del precio, condicion_hasta: "2026-12-01" } }
+faltan-datos: { actos: [compraventa, condicion-resolutoria], expediente: 36 }

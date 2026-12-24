@@ -1,0 +1,13 @@
+nombre: Pacto comisorio
+familia: Compraventas
+codigo: "0326"
+orden: 40
+solo_con: [compraventa, compraventa-rural]
+requisitos:
+  - { id: comisorio-mas-de-cuatro-anos, mensaje: "El pacto comisorio prescribe a los cuatro años de la venta, aunque se escriba un plazo mayor. Escribe 48 meses o menos", si: "negocio.comisorio_meses | mayor_que: 48", efecto: bloquea, fuente: "Código Civil, art. 1938 (2026-12-24)" }
+  - { id: comisorio-precio-pagado, mensaje: "Un pago es de contado. Si con él se paga todo el precio, este pacto no tiene efecto: verifica que quede un saldo", si: "negocio.conocido.forma_pago | dice: 'contado'", efecto: advierte, fuente: "Código Civil, arts. 1934 y 1935 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [compraventa.inmueble, compraventa-rural.inmueble] }
+clausulas:
+  - comisorio-pacto
+  - comisorio-efectos

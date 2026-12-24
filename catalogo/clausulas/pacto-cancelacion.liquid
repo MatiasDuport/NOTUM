@@ -1,0 +1,16 @@
+---
+titulo: CANCELACIÓN
+fuente: "Decreto 960 de 1970, art. 49; Código Civil, arts. 15, 1374, 1544, 1602, 1935, 1938 y 1943; Código de Comercio, arts. 952, 959 y 967 (2026-12-24)"
+---
+{% capture que %}{% if negocio.pacto_clase == 'Condición resolutoria' %}esa condición resolutoria{% else %}ese {{ negocio.pacto_clase | downcase }}{% endif %}{% endcapture %}{% assign lo = 'lo' %}{% if negocio.pacto_clase == 'Condición resolutoria' %}{% assign lo = 'la' %}{% endif %}
+{% case negocio.pacto_motivo %}
+{% when 'Se pagó todo el precio' %}LA PARTE QUE CANCELA declara que recibió la totalidad del precio de la venta y cancela {{ que }}.
+{% when 'Renuncian a su derecho' %}{% if negocio.pacto_clase == 'Pacto de indivisión' %}LA PARTE QUE CANCELA, integrada por todos los dueños, deja sin efecto de común acuerdo y cancela {{ que }}.{% else %}LA PARTE QUE CANCELA renuncia al derecho que le da {{ que }}, y {{ lo }} cancela.{% endif %}
+{% when 'Venció sin que se usara' %}LA PARTE QUE CANCELA declara que venció el plazo de {{ que }} sin que se {% if negocio.pacto_clase == 'Condición resolutoria' %}cumpliera{% elsif negocio.pacto_clase == 'Pacto de indivisión' %}renovara{% else %}hiciera valer{% endif %}, y {{ lo }} cancela.
+{% else %}LA PARTE QUE CANCELA cancela {{ que }}, por esta razón: {{ negocio.pacto_motivo }}.
+{% endcase %}
+{% case negocio.pacto_clase %}
+{% when 'Pacto de indivisión' %}Desde ahora cualquiera de los dueños puede pedir la división o la venta del inmueble.
+{% when 'Pacto de reserva de dominio' %}El dominio queda plenamente en quien compró.
+{% else %}La venta queda en firme, sin {% if negocio.pacto_clase == 'Condición resolutoria' %}esa condición{% else %}ese pacto{% endif %}.
+{% endcase %}

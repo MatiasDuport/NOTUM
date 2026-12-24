@@ -1,0 +1,7 @@
+---
+titulo: EFECTOS
+fuente: "Código Civil, arts. 1374, 1868 y 2334 (2026-12-24)"
+---
+Mientras este pacto esté vigente, ninguno de los dueños puede pedir que {% if papeles.inmueble.size > 1 %}los inmuebles se dividan o se vendan{% else %}el inmueble se divida o se venda{% endif %} para repartir su producto. Cada uno conserva la facultad de vender su cuota. Cumplido el término, el pacto puede renovarse.
+
+Se solicita al Registrador de Instrumentos Públicos inscribir este pacto en {% if papeles.inmueble.size > 1 %}los folios{% else %}el folio{% endif %} de matrícula {{ papeles.inmueble | map: "matricula" | lista }}.

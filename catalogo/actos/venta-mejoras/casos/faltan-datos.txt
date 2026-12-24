@@ -1,0 +1,52 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: folio de las mejoras (compraventa de mejoras en suelo ajeno).
+- bloquea: Falta decir quién o qué es: parte vendedora (compraventa de mejoras en suelo ajeno).
+- bloquea: Falta decir quién o qué es: parte compradora (compraventa de mejoras en suelo ajeno).
+- bloquea: Falta: precio.
+- bloquea: Falta: dueño del terreno donde están las mejoras: nombre y, si se conocen, documento y matrícula.
+- bloquea: Falta: mejoras que se venden: construcciones y cultivos, con sus medidas y ubicación.
+- bloquea: Falta: forma de pago.
+- bloquea: Falta: certificado de tradición y libertad.
+- constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla.
+- advierte: ALBA RINCÓN MUESTRA tiene documento de identidad y no interviene en la minuta.
+- advierte: DARÍO SUPUESTO EJEMPLO tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO SEIS UNO SEIS (0616) COMPRAVENTA DE MEJORAS EN SUELO AJENO. **VALOR:** [PENDIENTE: Precio]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**COMPRAVENTA DE MEJORAS EN SUELO AJENO**
+
+PRIMERA. **OBJETO:** LA PARTE VENDEDORA transfiere a título de compraventa a favor de LA PARTE COMPRADORA, que adquiere al mismo título, el derecho que tiene sobre las mejoras que se describen en este instrumento, plantadas en suelo ajeno e inscritas en el folio de matrícula inmobiliaria [PENDIENTE: Folio de las mejoras]. No se transfiere el derecho de dominio sobre el terreno, cuyo dueño es [PENDIENTE: Dueño del terreno donde están las mejoras: nombre y, si se conocen, documento y matrícula].
+
+SEGUNDA. **DESCRIPCIÓN DE LAS MEJORAS:** [PENDIENTE: Mejoras que se venden: construcciones y cultivos, con sus medidas y ubicación].
+
+TERCERA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es [PENDIENTE: Precio], que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: [PENDIENTE: Forma de pago].
+
+CUARTA. **DECLARACIÓN SOBRE EL PRECIO:** Las partes declaran, bajo la gravedad de juramento, que el precio incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale un valor diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
+
+QUINTA. **ENTREGA:** LA PARTE VENDEDORA entrega real y materialmente lo vendido a LA PARTE COMPRADORA, con sus usos, costumbres y servidumbres, el día ________.
+
+SEXTA. **ALCANCE DE LA VENTA:** LA PARTE COMPRADORA conoce que las mejoras acceden al terreno, que esta compra no la hace dueña de él y que, frente a su dueño, solo tiene los derechos que la ley reconoce a quien construye o siembra en suelo ajeno. LA PARTE VENDEDORA responde de la existencia de las mejoras y de su derecho sobre ellas, pero no del dominio del terreno.
+
+SÉPTIMA. **ACEPTACIÓN:** LA PARTE COMPRADORA acepta esta escritura y la venta que contiene, y recibirá lo vendido en la fecha de entrega.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

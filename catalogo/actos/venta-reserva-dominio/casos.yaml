@@ -1,0 +1,20 @@
+simple:
+  actos: [venta-reserva-dominio]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos:
+    - tipo: promesa-compraventa
+      entidades:
+        persona p1: { numero: cc-28553605, nombre: BERNARDO IVÁN CIFUENTES QUINTERO, estado_civil: soltero, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
+        persona p2: { numero: cc-42177389, nombre: BERNARDO VÍCTOR ACOSTA CIFUENTES, estado_civil: divorciado, domicilio: BOGOTÁ D.C., sociedad_conyugal: null, apoderado: null }
+        inmueble i1: { matricula: 300-3174379 }
+        negocio n: { vendedores: p1, compradores: p2, inmuebles: i1, precio: "389000000", forma_pago: "la suma de $189.000.000 a la firma de la escritura pública; la suma de $200.000.000 en veinte cuotas mensuales iguales, desde el 30 de enero de 2027" }
+con-apoderado:
+  actos: [venta-reserva-dominio]
+  expediente: 47
+  datos: { venta-reserva-dominio.transferente: { poder_vivienda_familiar: "true" } }
+pareja-que-quiere-afectarlo:
+  actos: [venta-reserva-dominio]
+  expediente: 51
+  datos: { negocio: { vivienda_familiar: Queda afectado } }
+faltan-datos: { actos: [venta-reserva-dominio], expediente: 36, sin: [promesa-compraventa, certificado-tradicion] }

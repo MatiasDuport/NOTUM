@@ -1,0 +1,7 @@
+---
+titulo: OBJETO
+fuente: "Código Civil, arts. 1849 y 1857; Ley 685 de 2001, arts. 5 y 28 (2026-12-24)"
+---
+LA PARTE VENDEDORA transfiere a título de compraventa a favor de LA PARTE COMPRADORA, que adquiere al mismo título, el derecho de propiedad privada que tiene sobre el subsuelo {% if papeles.inmueble.size > 1 %}de los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}del inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}.
+
+La venta comprende solo el derecho que consta en los títulos inscritos. No comprende el suelo, ni los demás minerales y recursos del subsuelo, que son del Estado.

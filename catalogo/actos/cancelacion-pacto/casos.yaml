@@ -1,0 +1,49 @@
+simple: # quien vendió recibió el precio
+  actos: [cancelacion-pacto]
+  documentos:
+    - &certificado
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 LOTE 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 200 M2, total_anotaciones: "2" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2024-05-04", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "90000000", de: p3, a: "p1 | p2", cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0326", nombre: PACTO COMISORIO, titulo: t1, valor: null, de: p3, a: "p1 | p2", cancela: "" }
+    - &vendio { tipo: identidad, entidades: { persona p1: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA } } }
+  datos:
+    negocio: { pacto_clase: Pacto comisorio, pacto_escritura: "titulo:812-2024-05-04", pacto_titulares: "persona:cc-51234569", pacto_motivo: Se pagó todo el precio }
+    persona:cc-51234569: &carla { estado_civil: soltero, domicilio: CALI, apoderado: null }
+renuncia-a-la-condicion:
+  actos: [cancelacion-pacto]
+  documentos: [*certificado, *vendio]
+  datos: { persona:cc-51234569: *carla, negocio: { pacto_clase: Condición resolutoria, pacto_escritura: "titulo:812-2024-05-04", pacto_titulares: "persona:cc-51234569", pacto_motivo: Renuncian a su derecho } }
+retroventa-vencida:
+  actos: [cancelacion-pacto]
+  documentos: [*certificado, *vendio]
+  datos: { persona:cc-51234569: *carla, negocio: { pacto_clase: Pacto de retroventa, pacto_escritura: "titulo:812-2024-05-04", pacto_titulares: "persona:cc-51234569", pacto_motivo: Venció sin que se usara } }
+reserva-de-dominio-pagada:
+  actos: [cancelacion-pacto]
+  documentos: [*certificado, *vendio]
+  datos: { persona:cc-51234569: *carla, negocio: { pacto_clase: Pacto de reserva de dominio, pacto_escritura: "titulo:812-2024-05-04", pacto_titulares: "persona:cc-51234569", pacto_motivo: Se pagó todo el precio } }
+indivision-de-comun-acuerdo:
+  actos: [cancelacion-pacto]
+  documentos:
+    - *certificado
+    - &una { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA } } }
+  datos:
+    negocio: { pacto_clase: Pacto de indivisión, pacto_escritura: "titulo:812-2024-05-04", pacto_titulares: "persona:cc-51234567 | persona:cc-51234568", pacto_motivo: Renuncian a su derecho }
+    persona:cc-51234567: { estado_civil: casado, domicilio: CALI, apoderado: null }
+    persona:cc-51234568: { estado_civil: soltero, domicilio: CALI, apoderado: null }
+indivision-sin-un-dueno-y-por-pago:
+  actos: [cancelacion-pacto]
+  documentos: [*certificado, *una]
+  datos: { negocio: { pacto_clase: Pacto de indivisión, pacto_escritura: "titulo:812-2024-05-04", pacto_titulares: "persona:cc-51234567", pacto_motivo: Se pagó todo el precio } }
+reserva-que-vence-y-cancela-el-dueno:
+  actos: [cancelacion-pacto]
+  documentos: [*certificado, *una]
+  datos: { negocio: { pacto_clase: Pacto de reserva de dominio, pacto_escritura: "titulo:812-2024-05-04", pacto_titulares: "persona:cc-51234567", pacto_motivo: Venció sin que se usara } }
+faltan-datos: { actos: [cancelacion-pacto], expediente: 36, sin: [promesa-compraventa, certificado-tradicion] }
