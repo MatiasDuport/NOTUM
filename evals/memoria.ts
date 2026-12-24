@@ -4,32 +4,17 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ClienteIA, Uso } from "#sdk/claude.ts";
+import type { Turnos } from "#sdk/turnos.ts";
 
 const CARPETA = join(import.meta.dirname, "memoria");
 type Guardado = { respuesta: unknown; uso: Uso | null };
-
-export function turnos(cuantos: number): <T>(tarea: () => Promise<T>) => Promise<T> {
-  let libres = cuantos;
-  const cola: (() => void)[] = [];
-  return async (tarea) => {
-    if (libres > 0) libres--;
-    else await new Promise<void>((r) => cola.push(r));
-    try {
-      return await tarea();
-    } finally {
-      const siguiente = cola.shift();
-      if (siguiente) siguiente();
-      else libres++;
-    }
-  };
-}
 
 /** `ia` recibe dónde anotar lo que gastó cada petición; de memoria se anota lo que costó en su momento. */
 export async function conMemoria(
   firma: string,
   ia: (registrar: (u: Uso) => void) => ClienteIA,
   registrar: (u: Uso, deMemoria: boolean) => void,
-  enTurno: ReturnType<typeof turnos>,
+  turnos: Turnos,
 ): Promise<ClienteIA> {
   await mkdir(CARPETA, { recursive: true });
   // La misma petición repetida son lecturas distintas: cada una tiene su número.
@@ -50,7 +35,7 @@ export async function conMemoria(
         if (previo.uso) registrar(previo.uso, true);
         return previo.respuesta as T | null;
       }
-      return enTurno(async () => {
+      return turnos.usar(async () => {
         let uso: Uso | null = null;
         const anotar = (u: Uso) => {
           uso = u;

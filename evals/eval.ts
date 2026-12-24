@@ -7,6 +7,7 @@ import { parseArgs } from "node:util";
 import { cargarCatalogo } from "#sdk/catalogo.ts";
 import { crearClienteIA, MODELO, type Uso } from "#sdk/claude.ts";
 import { abrirArchivo, nitidez } from "#sdk/paginas.ts";
+import { Turnos } from "#sdk/turnos.ts";
 import { automatico, NOTARIA } from "./casos.ts";
 import { expediente } from "./expediente.ts";
 import { abrirImprenta } from "./imprimir.ts";
@@ -19,7 +20,7 @@ import {
   type Medida,
   procesar,
 } from "./medir.ts";
-import { conMemoria, turnos } from "./memoria.ts";
+import { conMemoria } from "./memoria.ts";
 import { iaSimulada } from "./simulado.ts";
 
 const { values } = parseArgs({
@@ -51,7 +52,7 @@ type Resultado = Medida & {
 };
 const catalogo = cargarCatalogo();
 let gastado = 0;
-const enTurno = turnos(Number(values["a-la-vez"]));
+const turnos = new Turnos(Number(values["a-la-vez"]));
 const caidas = new Map<string, number>();
 
 async function medir(semilla: number): Promise<Resultado> {
@@ -95,7 +96,7 @@ async function medir(semilla: number): Promise<Resultado> {
         usos.push(u);
         if (!deMemoria) gastado += u.costo;
       },
-      enTurno,
+      turnos,
     );
     const inicio = Date.now();
     const { caso, imposibles } = await procesar(entregados, catalogo, (x) =>

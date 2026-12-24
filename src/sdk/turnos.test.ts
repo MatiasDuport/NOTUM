@@ -1,12 +1,12 @@
 import { expect, test } from "vitest";
-import { turnos } from "./memoria.ts";
+import { Turnos } from "./turnos.ts";
 
 test("nunca hay más tareas a la vez que turnos, y una que falla devuelve el suyo", async () => {
-  const enTurno = turnos(3);
+  const turnos = new Turnos(3);
   let ahora = 0;
   let maximo = 0;
   const tareas = Array.from({ length: 20 }, (_, i) =>
-    enTurno(async () => {
+    turnos.usar(async () => {
       maximo = Math.max(maximo, ++ahora);
       await new Promise((r) => setTimeout(r, 1));
       ahora--;
@@ -16,5 +16,6 @@ test("nunca hay más tareas a la vez que turnos, y una que falla devuelve el suy
   );
   const hechas = await Promise.allSettled(tareas);
   expect(maximo).toBe(3);
+  expect(turnos.ocioso).toBe(true);
   expect(hechas.filter((h) => h.status === "fulfilled")).toHaveLength(15);
 });
