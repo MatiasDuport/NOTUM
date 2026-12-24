@@ -1,0 +1,5 @@
+---
+titulo: CONSTITUCIÓN
+fuente: "Ley 388 de 1997, art. 117; Decreto 1077 de 2015, art. 2.2.6.1.4.6 (2026-12-23)"
+---
+LA PARTE PROPIETARIA constituye la {% if actos contains 'parcelacion' %}parcelación{% else %}urbanización{% endif %} denominada **{{ negocio.urbanizacion_nombre | mayusculas }}** en el inmueble con matrícula inmobiliaria {{ papeles.inmueble | map: "matricula" | lista }}, y determina sus áreas privadas y las áreas públicas que cede, con base en los planos aprobados con la licencia. Número de lotes privados: {{ negocio.numero_lotes | numero }}.
