@@ -65,4 +65,8 @@ test.concurrent("un recorte amplía solo esa parte", async () => {
   const recorte = await paginas[0]?.recorte([0.1, 0.1, 0.5, 0.2]);
   const { width, height } = await sharp(recorte).metadata();
   expect(width / height).toBeGreaterThan(2);
+  const ampliadas = await Promise.all([0, 1, 2].map((v) => paginas[0]?.ampliada([0.1, 0.1, 0.2, 0.12], v)));
+  const chico = await sharp(await paginas[0]?.recorte([0.1, 0.1, 0.2, 0.12])).metadata();
+  expect((await sharp(ampliadas[0]).metadata()).width).toBeGreaterThan(chico.width * 2);
+  expect(new Set(ampliadas.map((b) => b?.toString("base64"))).size).toBe(3);
 }, 60_000);

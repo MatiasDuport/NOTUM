@@ -16,6 +16,7 @@ const pagina = (n: number): Pagina => ({
   imagen: async () => ({ jpeg: vacia, ancho: 100, alto: 100 }),
   version: async () => [vacia],
   recorte: async () => vacia,
+  ampliada: async () => vacia,
 });
 
 /** Cada documento en su archivo, de una página en blanco: aquí no se prueba la vista de Claude. */

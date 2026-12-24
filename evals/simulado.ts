@@ -50,6 +50,13 @@ export function iaSimulada(
             entidades: d.entidades.map((e) => responder(e, textos, falla)),
           })),
         });
+      if (operacion === "ubicar") return esquema.parse({ caja: [100, 100, 300, 130] });
+      if (operacion === "ampliar") {
+        const dato = documentos
+          .flatMap((d) => d.entidades.flatMap((e) => e.datos))
+          .find((d) => catalogo.campos[d.campo]?.amplia && d.valor);
+        return esquema.parse({ numero: dato?.valor ? falla(dato.valor, dato.campo) : null });
+      }
       const mismos = documentos.filter((d) => d.paginas.map((p) => p.n).join() === propias.join());
       const doc = mismos.find((d) => pedido.includes(d.titulo ?? "¿?")) ?? mismos[0];
       if (!doc) return null;

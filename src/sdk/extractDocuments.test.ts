@@ -6,6 +6,7 @@ import { esquemaLectura, extractDocuments, instrucciones, LecturaImposible } fro
 import { caso, documento, leido as visto } from "./muestras.ts";
 import type { Abierto, Pagina } from "./paginas.ts";
 import { combinar, porReleer, releer } from "./releer.ts";
+import { unirHechos } from "./unirHechos.ts";
 
 const catalogo = cargarCatalogo();
 const imagen = Buffer.from("x");
@@ -21,6 +22,10 @@ const pagina = (n: number, texto: string | null, pedidas: unknown[] = []): Pagin
     return [imagen];
   },
   recorte: async () => imagen,
+  ampliada: async (r, v) => {
+    pedidas.push(["ampliada", r, v]);
+    return imagen;
+  },
 });
 const abierto = (...paginas: Pagina[]): Abierto => ({ paginas, cerrar: async () => {} });
 
@@ -386,6 +391,85 @@ test("una relectura sin respuesta cuenta como ilegible", async () => {
     ia,
   );
   expect(doc.entidades[0]?.datos[1]?.lecturas).toEqual(["CC 1234561", "?", "?", "?", "?"]);
+});
+
+describe("un número sin otro documento que lo respalde se confirma en un recorte ampliado", () => {
+  const N = "15136039199";
+  const recibo = (valor = N) => ({
+    tipo: "predial",
+    fecha: null,
+    entidades: [
+      {
+        ref: "i1",
+        clase: "inmueble",
+        datos: [dato("inmueble.matricula", "50C-100"), dato("inmueble.predial_numero", valor)],
+      },
+    ],
+  });
+  const leer = async (
+    recorte: (string | null)[],
+    caja = [100, 100, 300, 120],
+    texto: string | null = null,
+  ) => {
+    const llamadas: string[] = [];
+    const pedidas: unknown[] = [];
+    const ia: ClienteIA = {
+      async pedir(p) {
+        llamadas.push(p.operacion);
+        if (p.operacion === "releer") return p.esquema.parse(recibo());
+        if (p.operacion === "ubicar") return p.esquema.parse({ caja });
+        return p.esquema.parse({ numero: recorte.shift() ?? null });
+      },
+    };
+    const doc = documento("predial", [
+      {
+        ref: "i1",
+        clase: "inmueble",
+        datos: [visto("inmueble.matricula", "50C-100", 1), visto("inmueble.predial_numero", N, 1)],
+      },
+    ]);
+    const con = { ...doc, paginas: [{ n: 1, texto: texto !== null }] };
+    const archivo = abierto(pagina(1, texto, pedidas));
+    const r = await releer(archivo, con, ["inmueble.predial_numero"], catalogo, ia);
+    const numero = r.entidades[0]?.datos.find((d) => d.campo === "inmueble.predial_numero");
+    const hechos = unirHechos(caso({ "a/1": r }), catalogo);
+    const hecho = hechos.find((h) => h.campo === "inmueble.predial_numero");
+    return { numero, respaldo: hecho?.respaldo, llamadas: llamadas.filter((l) => l !== "releer"), pedidas };
+  };
+  const junto = "1 5 1 3 6 0 3 9 1 9 9";
+  const otro = "1 5 1 3 6 0 8 9 1 9 9";
+  const tapado = "1 5 1 3 6 0 ? 9 1 9 9";
+
+  test("dos de tres lecturas iguales lo confirman, y queda como estaba", async () => {
+    const { numero, respaldo, llamadas, pedidas } = await leer([junto, tapado, junto]);
+    expect(numero?.lecturas).toEqual(Array(5).fill(N));
+    expect(respaldo).toBe("relectura");
+    expect(llamadas).toEqual(["ubicar", "ampliar", "ampliar", "ampliar"]);
+    // Con margen alrededor, y cada vez con otro tono.
+    expect(pedidas).toContainEqual(["ampliada", [0.05, 0.08, 0.35, 0.14], 2]);
+  });
+  test("si en el recorte no se distingue, se pregunta", async () => {
+    const { numero, respaldo, llamadas } = await leer([tapado, tapado, junto]);
+    expect(respaldo).toBeNull();
+    expect(numero?.lecturas).toHaveLength(7);
+    expect(llamadas).toHaveLength(4);
+  });
+  test("si dice otra cosa, se pregunta y ese valor queda entre las opciones", async () => {
+    const { numero, respaldo } = await leer(Array(6).fill(otro));
+    expect(respaldo).toBeNull();
+    expect(numero?.lecturas).toContain("15136089199");
+    expect(numero?.lecturas).toContain(N);
+  });
+  test("una transcripción que varía la decide otra tanda", async () => {
+    const repetido = "1 5 1 3 6 0 0 3 9 1 9 9";
+    expect((await leer([repetido, junto, repetido, junto, junto, repetido])).respaldo).toBe("relectura");
+    expect((await leer([repetido, junto, repetido, junto, repetido, repetido])).respaldo).toBeNull();
+  });
+  test("si no se ubica, se pregunta; en un PDF con texto no hace falta", async () => {
+    expect((await leer([], [])).respaldo).toBeNull();
+    const conTexto = await leer([], [], `IMPUESTO PREDIAL 50C-100 ${N}`);
+    expect(conTexto.llamadas).toEqual([]);
+  });
 });
 
 describe("qué se relee", () => {
