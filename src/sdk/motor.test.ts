@@ -1,0 +1,241 @@
+import { describe, expect, test } from "vitest";
+import type { Caso } from "#shared/caso.ts";
+import { MANO } from "#shared/caso.ts";
+import { enParrafos, ordinal, ordinales } from "#shared/minuta.ts";
+import { armarCaso, automatico, type Definicion, NOTARIA } from "../../evals/casos.ts";
+import { cargarCatalogo, sinRetirados } from "./catalogo.ts";
+import { generateMinute } from "./generateMinute.ts";
+import { identifyVariants, resolveRequirements } from "./resolveRequirements.ts";
+import { confirmar, escribir, responder } from "./responder.ts";
+import { searchActs } from "./searchActs.ts";
+import { asignarPapeles, camposUsados, validateCase } from "./validateCase.ts";
+
+const catalogo = automatico();
+const armar = (d: Partial<Definicion> = {}) =>
+  armarCaso({ actos: ["compraventa"], expediente: 36, ...d }, catalogo);
+const pendientes = (c: Caso, cat = catalogo) => validateCase(c, cat, NOTARIA);
+const ids = (c: Caso, cat = catalogo) => pendientes(c, cat).map((p) => p.id);
+const VENDEDOR = "persona:cc-28553605";
+const INMUEBLE = "inmueble:300-3174379";
+const cambiar = (c: Caso, tipo: string, campo: string, lecturas: (string | null)[]): Caso => {
+  const nuevo = structuredClone(c);
+  const doc = Object.values(nuevo.documentos).find((d) => d.tipo === tipo);
+  const dato = doc?.entidades.flatMap((e) => e.datos).find((d) => d.campo === campo);
+  if (!dato) throw new Error(`Sin ${campo}`);
+  dato.lecturas = lecturas;
+  dato.valor = lecturas[0] ?? null;
+  return nuevo;
+};
+const texto = (c: Caso) =>
+  generateMinute(c, catalogo, NOTARIA)
+    .map((b) => b.base)
+    .join("\n");
+
+describe("elegir la minuta", () => {
+  test("busca por nombre, familia o sinónimo, sin tildes ni orden", () => {
+    expect(searchActs("apartamento venta", catalogo).map((a) => a.id)).toEqual(["compraventa"]);
+    expect(searchActs("cancelacion hipo", catalogo).map((a) => a.id)).toContain("cancelacion-hipoteca");
+    expect(searchActs("zzz", catalogo)).toEqual([]);
+  });
+  test("muestra todo por familias y distingue lo que aún no está", () => {
+    const todos = searchActs("", catalogo);
+    expect(todos.length).toBeGreaterThan(60);
+    expect(todos[0]?.familia).toBe("Compraventas");
+    expect(todos.find((a) => a.id === "permuta")?.disponible).toBe(false);
+    expect(todos.some((a) => a.id === "patrimonio-familia")).toBe(false);
+    const admite = todos.find((a) => a.id === "compraventa")?.admite;
+    expect(admite?.find((a) => a.id === "patrimonio-familia")).toMatchObject({
+      disponible: true,
+      solo_con: ["compraventa"],
+    });
+  });
+  test("bloquea lo que no se puede combinar, lo retirado y lo que no existe", () => {
+    expect(ids(armar({ actos: [] }))).toEqual(["acto/ninguno"]);
+    expect(ids(armar({ actos: ["permuta"] }))).toEqual(["acto/permuta"]);
+    expect(ids(armar({ actos: ["inventado"] }))).toEqual(["acto/inventado"]);
+    expect(ids(armar({ actos: ["cancelacion-hipoteca", "permuta"] }))).toContain("acto/permuta");
+    const retirado = sinRetirados(catalogo, ["compraventa"]);
+    expect(ids(armar(), retirado)).toEqual(["acto/compraventa"]);
+    expect(searchActs("apartamento", retirado)[0]).toMatchObject({ disponible: false, motivo: "retirado" });
+  });
+});
+
+test("los documentos iniciales se ven antes de cargar nada", () => {
+  const c = armar({ expediente: undefined });
+  const documentos = resolveRequirements(c, catalogo, NOTARIA).flatMap((r) => r.documentos);
+  expect(documentos).toEqual(
+    expect.arrayContaining(["identidad", "certificado-tradicion", "predial", "promesa-compraventa"]),
+  );
+  expect(documentos).not.toContain("poder");
+});
+
+test("reconoce variantes y papeles", () => {
+  const c = armar({ expediente: 47 });
+  expect(identifyVariants(c, catalogo, NOTARIA)).toEqual([
+    { id: "apoderado", nombre: "Actúa por apoderado", entidad: "persona:cc-1033234840" },
+  ]);
+  expect(asignarPapeles(c, catalogo, NOTARIA)[0]?.papeles).toEqual({
+    inmueble: ["inmueble:001-139662"],
+    transferente: ["persona:cc-1033234840"],
+    adquirente: ["persona:cc-1075880588"],
+  });
+});
+
+test("solo cuentan los campos que usa la solicitud", () => {
+  const usados = camposUsados(armar(), catalogo, NOTARIA);
+  expect(usados).toContain("negocio.precio");
+  expect(usados).not.toContain("negocio.credito_valor");
+});
+
+describe("responder", () => {
+  const PRECIO = { entidad: "negocio", campo: "negocio.precio" };
+  test("una duda se pregunta con lo leído y la respuesta vale", () => {
+    const c = cambiar(armar(), "promesa-compraventa", "negocio.precio", ["1", "2", "2", "?", "1"]);
+    expect(pendientes(c)).toMatchObject([{ ...PRECIO, efecto: "bloquea", opciones: ["1", "2"] }]);
+    const listo = responder(c, catalogo, PRECIO, ["389000000"]);
+    expect(pendientes(listo)).toEqual([]);
+    expect(texto(listo)).toContain("($389.000.000)");
+  });
+  test("lo que falta se escribe a mano", () => {
+    const c = armar({ expediente: 52 });
+    const falta = { entidad: "negocio", campo: "negocio.vivienda_familiar" };
+    expect(pendientes(c)).toContainEqual(expect.objectContaining(falta));
+    const listo = responder(c, catalogo, falta, ["No se destina a la vivienda de la familia"]);
+    expect(pendientes(listo)).not.toContainEqual(expect.objectContaining(falta));
+    expect(texto(listo)).toContain("no se destina a la habitación de la familia");
+  });
+  test("un número dudoso se corrige en su documento y une a la persona", () => {
+    const c = cambiar(armar(), "identidad", "persona.numero", ["cc-28553606", "cc-28553605", "?", "?", "?"]);
+    const duda = pendientes(c).find((p) => p.campo === "persona.numero");
+    expect(duda?.efecto).toBe("bloquea");
+    const listo = responder(c, catalogo, { entidad: duda?.entidad ?? "", campo: "persona.numero" }, [
+      "cc-28553605",
+    ]);
+    expect(pendientes(listo)).toEqual([]);
+    expect(texto(listo)).toBe(texto(armar()));
+  });
+  test("primero se aclara quién es, y después lo demás", () => {
+    // Cédula con el número tapado, de alguien a quien además hay que preguntarle por la sociedad conyugal.
+    const suyos = pendientes(armar({ expediente: 54 })).filter((p) => p.entidad === "persona:cc-64833051");
+    expect(suyos.map((p) => p.campo)).toEqual(["persona.numero"]);
+  });
+  test("se puede escribir quién representa, aunque ningún documento lo nombre", () => {
+    const c = escribir(armar(), catalogo, VENDEDOR, { "persona.apoderado": ["persona:cc-51234567"] });
+    const con = escribir(c, catalogo, "persona:cc-51234567", { "persona.nombre": ["ALBA RINCÓN"] });
+    expect(con.correcciones[MANO]?.entidades).toHaveLength(2);
+    expect(texto(con)).toContain("Comparece **ALBA RINCÓN**");
+  });
+  test("rechaza un campo de otra clase", () => {
+    expect(() => escribir(armar(), catalogo, VENDEDOR, { "inmueble.area": ["1"] })).toThrow();
+  });
+});
+
+describe("modo asistido", () => {
+  const asistido = cargarCatalogo();
+  test("pide un clic por documento usado y con eso basta", () => {
+    let c = armar();
+    const porConfirmar = () => pendientes(c, asistido).filter((p) => p.id.startsWith("confirmar/"));
+    expect(porConfirmar().length).toBeGreaterThan(3);
+    for (const p of porConfirmar()) c = confirmar(c, asistido, p.documento ?? "");
+    expect(ids(c, asistido)).toEqual(["papeles/compraventa"]);
+    c = { ...c, actos: asignarPapeles(c, asistido, NOTARIA) };
+    expect(pendientes(c, asistido)).toEqual([]);
+    expect(texto(c)).toBe(texto(armar()));
+  });
+  test("lo ilegible se sigue preguntando después de confirmar el documento", () => {
+    let c = cambiar(armar(), "promesa-compraventa", "negocio.precio", Array(5).fill("?"));
+    const id = Object.keys(c.documentos).find((k) => c.documentos[k]?.tipo === "promesa-compraventa") ?? "";
+    c = confirmar(c, asistido, id);
+    expect(pendientes(c, asistido)).toContainEqual(expect.objectContaining({ campo: "negocio.precio" }));
+    expect(ids(c, asistido)).not.toContain(`confirmar/${id}`);
+  });
+});
+
+describe("avisos", () => {
+  test("un cierre vale para lo que advierte, nunca para lo que bloquea", () => {
+    const c = armar({ expediente: 21 });
+    const todos = pendientes(c);
+    const cerrado = { ...c, cerrados: todos.map((p) => p.id) };
+    expect(pendientes(cerrado).map((p) => p.efecto)).toEqual(
+      todos.filter((p) => p.efecto === "bloquea").map(() => "bloquea"),
+    );
+    expect(pendientes(cerrado).length).toBeLessThan(todos.length);
+  });
+  test("dejar fuera una hipoteca al cancelar avisa y la minuta no dice que se cancela", () => {
+    const base = { actos: ["compraventa", "cancelacion-hipoteca"], expediente: 19 };
+    const otro = "titulo:1-2001-01-01";
+    const c = armar({ ...base, papeles: { "cancelacion-hipoteca": { hipoteca: [otro] } } });
+    expect(ids(c).some((id) => id.startsWith("coincide/cancelacion-hipoteca/hipoteca/"))).toBe(true);
+    const libertad = (x: Caso) =>
+      generateMinute(x, catalogo, NOTARIA).find((b) => b.id.includes("compraventa-libertad"))?.base;
+    expect(libertad(armar(base))).toContain("que se cancela por este mismo instrumento");
+    expect(libertad(c)).not.toContain("que se cancela por este mismo instrumento");
+  });
+  test("un documento que no se reconoce se avisa", () => {
+    const c = armar({ documentos: [{ tipo: "otro", entidades: {} }] });
+    expect(pendientes(c)).toMatchObject([{ efecto: "advierte", id: expect.stringMatching(/^otro\//) }]);
+  });
+  test("lo que trae un documento que falta no se pregunta aparte", () => {
+    const c = armar({ sin: ["certificado-tradicion", "predial", "paz-y-salvo-municipal"] });
+    expect(pendientes(c).filter((p) => p.efecto === "bloquea")).toMatchObject([
+      { id: `requisito/certificado-tradicion/${INMUEBLE}` },
+      { id: `requisito/predial+paz-y-salvo-municipal/${INMUEBLE}` },
+    ]);
+  });
+});
+
+describe("la minuta editada", () => {
+  const c = armar();
+  const previa = generateMinute(c, catalogo, NOTARIA);
+  const editar = (id: string) =>
+    previa.map((b) => (b.id === id ? { ...b, editado: true, parrafos: enParrafos("Mi texto") } : b));
+  const otroPrecio = responder(c, catalogo, { entidad: "negocio", campo: "negocio.precio" }, ["5000000"]);
+  const bloque = (bs: typeof previa, id: string) => bs.find((b) => b.id === id);
+
+  test("sin cambios queda igual", () => {
+    expect(generateMinute(c, catalogo, NOTARIA, previa)).toEqual(previa);
+    expect(previa.some((b) => b.revisar || b.editado)).toBe(false);
+  });
+  test("conserva lo editado y pide revisarlo si cambió el dato de que partía", () => {
+    const nueva = generateMinute(otroPrecio, catalogo, NOTARIA, editar("compraventa/precio"));
+    expect(bloque(nueva, "compraventa/precio")).toMatchObject({
+      editado: true,
+      revisar: true,
+      parrafos: enParrafos("Mi texto"),
+      base: expect.stringContaining("$5.000.000"),
+    });
+    const igual = generateMinute(otroPrecio, catalogo, NOTARIA, editar("compraventa/entrega"));
+    expect(bloque(igual, "compraventa/entrega")).toMatchObject({ editado: true, revisar: false });
+  });
+  test("lo no editado se actualiza sin preguntar, salvo si cambió el catálogo", () => {
+    expect(bloque(generateMinute(otroPrecio, catalogo, NOTARIA, previa), "compraventa/precio")?.revisar).toBe(
+      false,
+    );
+    const nueva = generateMinute(otroPrecio, catalogo, NOTARIA, previa, true);
+    expect(nueva.filter((b) => b.revisar).map((b) => b.id)).toEqual([
+      "apertura/actos-iniciales",
+      "compraventa/precio",
+    ]);
+  });
+});
+
+test("un valor con asteriscos no cambia el formato", () => {
+  const c = responder(armar(), catalogo, { entidad: "negocio", campo: "negocio.forma_pago" }, [
+    "**de** contado",
+  ]);
+  const bloque = generateMinute(c, catalogo, NOTARIA).find((b) => b.id === "compraventa/precio");
+  expect(bloque?.parrafos.flat().filter((t) => t.negrita)).toHaveLength(1);
+});
+
+test("los ordinales vuelven a empezar en cada acto", () => {
+  expect(
+    ordinales(["apertura/x", "a/titulo", "a/1", "a/2", "b/titulo", "b/1", "cierre/z"].map((id) => ({ id }))),
+  ).toEqual([null, null, "PRIMERA", "SEGUNDA", null, "PRIMERA", null]);
+  expect([10, 13, 20, 21, 32].map(ordinal)).toEqual([
+    "DÉCIMA",
+    "DÉCIMA TERCERA",
+    "VIGÉSIMA",
+    "VIGÉSIMA PRIMERA",
+    "TRIGÉSIMA SEGUNDA",
+  ]);
+});

@@ -1,0 +1,16 @@
+con-hipoteca:
+  actos: [compraventa, hipoteca-abierta, patrimonio-familia]
+  expediente: 1
+  documentos:
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-888011939, nombre: BANCO MUESTRA NACIONAL S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-69007498, nombre: JIMENA PATIÑO LONDOÑO }
+  datos:
+    persona:ce-821311: { mayor_edad: "true" }
+    compraventa.inmueble: { linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2" }
+simple: { actos: [compraventa, patrimonio-familia], expediente: 36 }
+solo-no-se-puede: { actos: [patrimonio-familia], expediente: 36 }
+sin-compraventa: { actos: [hipoteca-abierta, patrimonio-familia], expediente: 43 }
+compra-una-sociedad: { actos: [compraventa, patrimonio-familia], expediente: 8 }
+vis-sin-patrimonio: { actos: [compraventa], expediente: 10, datos: { negocio: { interes_social: "true" } } }

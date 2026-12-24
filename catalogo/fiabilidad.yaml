@@ -3,3 +3,4 @@
 calculo: { automatica: [], medicion: null }
 cruce: { automatica: [], medicion: null }
 relectura: { automatica: [], medicion: null }
+papeles: { automatica: [], medicion: null } # aquí, actos: en los demás se confirma quién es quién

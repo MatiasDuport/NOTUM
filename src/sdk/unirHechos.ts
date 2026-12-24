@@ -55,6 +55,46 @@ export function unirHechos(caso: Caso, catalogo: Catalogo): Hecho[] {
   return hechos.sort((a, b) => comparar(a.entidad, b.entidad) || comparar(a.campo, b.campo));
 }
 
+const valoresDe = (v: string | null, def: Def | undefined): string[] =>
+  v === null ? [] : def?.multiple && v !== ILEGIBLE ? partir(v) : [v];
+
+/** Cada documento con sus correcciones y lo que calcula el código. */
+export const documentosListos = (caso: Caso, catalogo: Catalogo): Map<string, Documento> =>
+  new Map(prepararDocumentos(caso, catalogo).map((d) => [d.id, d.doc]));
+
+/** Lo que dice de un dato cada documento, con su lugar: para preguntar y para mostrar su origen. */
+export type Dicho = {
+  entidad: string;
+  campo: string;
+  documento: string;
+  clase: Entidad["clase"];
+  ref: string;
+  valor: string | null;
+  /** Como en un Hecho: lo que nombra a otra entidad, con su id. */
+  valores: string[];
+  pagina?: number;
+  /** Valores distintos que dieron las lecturas, sin contar las ilegibles. */
+  leidos: string[];
+};
+export function dichos(caso: Caso, catalogo: Catalogo): Dicho[] {
+  const entidades = identificar(prepararDocumentos(caso, catalogo), catalogo);
+  return agrupar(entidades, catalogo).flatMap(({ entidad, campo, aportes }) =>
+    aportes.map(({ origen, ent, dato }) => ({
+      entidad,
+      campo,
+      documento: origen.id,
+      clase: ent.clase,
+      ref: ent.ref,
+      valor: dato.valor,
+      valores: valoresDe(dato.valor, catalogo.campos[campo]),
+      ...(dato.pagina ? { pagina: dato.pagina } : {}),
+      leidos: [
+        ...new Set((dato.lecturas ?? [dato.valor]).filter((l): l is string => l !== null && l !== ILEGIBLE)),
+      ],
+    })),
+  );
+}
+
 const comparar = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 // --- Documentos -----------------------------------------------------------------------------------
@@ -297,7 +337,7 @@ function compararFechas(entidades: Ent[], grupos: Grupo[], catalogo: Catalogo) {
 
 // --- Que lo dicho sea de quien se cree ------------------------------------------------------------
 
-const IDENTIDAD = new Set(["persona.numero", "inmueble.matricula", "titulo.numero", "titulo.fecha"]);
+export const IDENTIDAD = new Set(["persona.numero", "inmueble.matricula", "titulo.numero", "titulo.fecha"]);
 
 /**
  * Entidades a las que un documento les atribuye datos sin que se sepa de cierto que habla de ellas: un
@@ -462,10 +502,7 @@ function seCruzan(iguales: Aporte[], campo: string, def: Def): boolean {
 function sigueValiendo(decision: Decision, aportes: Aporte[], def: Def): boolean {
   const igual = (a: string[], b: string[]) =>
     juntar(a.map((v) => clave(def.tipo, v))) === juntar(b.map((v) => clave(def.tipo, v)));
-  const valores = (a: Aporte): string[] => {
-    const v = a.dato.valor;
-    return v === null ? [] : def.multiple && v !== ILEGIBLE ? partir(v) : [v];
-  };
+  const valores = (a: Aporte) => valoresDe(a.dato.valor, def);
   return [...Map.groupBy(aportes, (a) => a.origen.id)].every(([id, suyos]) => {
     const visto = decision.vistos[id];
     if (visto) return igual(suyos.flatMap(valores), visto);

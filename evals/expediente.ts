@@ -633,6 +633,22 @@ function autorizacionEmbargo(m: Modelo): Pieza {
   };
 }
 
+function consentimiento(m: Modelo): Pieza {
+  const encabezado = "CONSENTIMIENTO PARA ENAJENAR CON PATRIMONIO DE FAMILIA";
+  return {
+    html:
+      titulo(encabezado) +
+      p(`${m.ciudad.municipio}, ${larga(m.fechas.otra)}`) +
+      p(
+        `Se consiente la enajenación del inmueble con matrícula inmobiliaria ${m.matricula}, que tiene patrimonio de familia inscrito, según el artículo 23 de la Ley 70 de 1931.`,
+      ) +
+      firma("Cónyuge", "Curador de los hijos menores"),
+    verdad: verdad("consentimiento-patrimonio", encabezado, m.fechas.otra, [
+      ["inmueble", "i1", { matricula: m.matricula }],
+    ]),
+  };
+}
+
 function redam(m: Modelo, q: Parte): Pieza {
   const encabezado = "REGISTRO DE DEUDORES ALIMENTARIOS MOROSOS - REDAM";
   return {
@@ -689,6 +705,7 @@ export function expediente(semilla: number): Expediente {
     ...(m.credito ? [cartaBanco(m)] : []),
     ...(m.hipoteca ? [cancelacion(m)] : []),
     ...(m.embargo ? [autorizacionEmbargo(m)] : []),
+    ...(m.patrimonio ? [consentimiento(m)] : []),
     ...(m.r.si(0.3) ? [escrituraAnterior(m)] : []),
     ...(m.r.si(0.15) && !primera.numero.startsWith("ce") ? [rut(m, primera)] : []),
     ...(casado && m.r.si(0.5) ? [registroCivil(m, casado)] : []),

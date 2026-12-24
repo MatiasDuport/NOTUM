@@ -1,0 +1,416 @@
+// Lo que ven las condiciones y las cláusulas (Liquid). Anota cada dato que se lee: así se sabe cuáles usa la
+// minuta y cuáles faltan, y un dato desconocido nunca se toma por un "no".
+import { Drop, Liquid } from "liquidjs";
+import type { Caso, Hecho } from "#shared/caso.ts";
+import type { DatosNotaria } from "#shared/minuta.ts";
+import type { Acto, Catalogo } from "./catalogo.ts";
+import { registrarFiltros } from "./filtros.ts";
+import { unirHechos } from "./unirHechos.ts";
+import type { TipoCampo } from "./valores.ts";
+
+const liquid = new Liquid({ strictVariables: true, strictFilters: true, cache: 1000 });
+
+/** Donde falta un dato. Todo lo que se le pida también falta. */
+export class Hueco extends Drop {
+  readonly texto: string;
+  constructor(nombre: string) {
+    super();
+    this.texto = `[PENDIENTE: ${nombre}]`;
+  }
+  override liquidMethodMissing() {
+    return this;
+  }
+  override valueOf() {
+    return this.texto;
+  }
+}
+registrarFiltros(liquid, (v) => v instanceof Hueco);
+
+const llave = (entidad: string, campo: string) => `${entidad}\n${campo}`;
+export const claseDeEntidad = (entidad: string): string => entidad.split(":", 1)[0] as string;
+export const sePuedeUsar = (h: Hecho): boolean => h.respaldo !== null && !h.enConflicto;
+const APUNTAN: TipoCampo[] = ["persona", "inmueble", "titulo"];
+
+export type Dato = { entidad: string; campo: string };
+
+class EntidadLiquid extends Drop {
+  readonly id: string;
+  readonly #ctx: Contexto;
+  readonly #soloConocido: boolean;
+  constructor(id: string, ctx: Contexto, soloConocido = false) {
+    super();
+    this.id = id;
+    this.#ctx = ctx;
+    this.#soloConocido = soloConocido;
+  }
+  override liquidMethodMissing(clave: string | number): unknown {
+    const k = String(clave);
+    // `conocido`: nada si ningún documento habla de ese dato; si uno lo trae con dudas, sí se pregunta.
+    if (k === "conocido") return new EntidadLiquid(this.id, this.#ctx, true);
+    // Los actos de la escritura en que interviene.
+    if (k === "actos") return this.#ctx.actosDe(this.id);
+    if (k === "firma") return this.#ctx.firma(this.id);
+    if (k === "calidades") return this.#ctx.calidades(this.id);
+    if (k === "representa") return this.#ctx.representa(this.id);
+    if (k === "documentos") return [...this.#ctx.tiposDe(this.id)];
+    const campo = `${claseDeEntidad(this.id)}.${k}`;
+    return this.#soloConocido ? this.#ctx.conocido(this.id, campo) : this.#ctx.leer(this.id, campo);
+  }
+  override valueOf() {
+    return this.id;
+  }
+}
+
+class PapelesLiquid extends Drop {
+  readonly #ctx: Contexto;
+  readonly #acto: string;
+  constructor(ctx: Contexto, acto: string) {
+    super();
+    this.#ctx = ctx;
+    this.#acto = acto;
+  }
+  override liquidMethodMissing(clave: string | number): unknown {
+    const papel = String(clave);
+    const def = this.#ctx.catalogo.actos[this.#acto]?.papeles[papel];
+    if (!def) throw new Error(`${this.#acto} no tiene el papel ${papel}`);
+    const quienes = this.#ctx.papel(this.#acto, papel).map((e) => this.#ctx.entidad(e));
+    return quienes.length ? quienes : [new Hueco(def.etiqueta)];
+  }
+}
+
+/** Se resuelve al pedirlo: una condición que no lo usa no debe quedar en duda por el valor de un acto. */
+class EscrituraLiquid extends Drop {
+  readonly #actos: () => unknown;
+  constructor(actos: () => unknown) {
+    super();
+    this.#actos = actos;
+  }
+  override liquidMethodMissing(clave: string | number): unknown {
+    return clave === "actos" ? this.#actos() : undefined;
+  }
+}
+
+export type Alcance = { acto?: string; entidad?: string; aportado?: boolean };
+
+export class Contexto {
+  readonly catalogo: Catalogo;
+  readonly notaria: DatosNotaria;
+  readonly hechos: Hecho[];
+  /** Los actos de la solicitud que existen, en el orden en que van en la escritura. */
+  readonly actos: [id: string, acto: Acto][];
+  /** Datos leídos por las condiciones y cláusulas, y los que además faltan o están en duda. */
+  readonly leidos = new Map<string, Dato>();
+  readonly faltan = new Map<string, Dato>();
+  /** El tipo de cada documento, ya con sus correcciones. */
+  readonly tipos: Map<string, string>;
+  readonly #porLlave: Map<string, Hecho>;
+  readonly #entidades = new Map<string, EntidadLiquid>();
+  readonly #documentos = new Map<string, Set<string>>();
+  readonly #caso: Caso;
+  readonly #papeles = new Map<string, string[]>();
+  #huecos = 0;
+
+  constructor(caso: Caso, catalogo: Catalogo, notaria: DatosNotaria) {
+    this.#caso = caso;
+    this.catalogo = catalogo;
+    this.notaria = notaria;
+    this.hechos = unirHechos(caso, catalogo);
+    this.#porLlave = new Map(this.hechos.map((h) => [llave(h.entidad, h.campo), h]));
+    this.tipos = new Map(
+      this.hechos
+        .filter((h) => h.campo === "documento.tipo")
+        .map((h) => [h.documentos[0] ?? "", h.valores[0] ?? ""]),
+    );
+    for (const h of this.hechos) {
+      const suyos = this.#documentos.get(h.entidad) ?? new Set();
+      for (const d of h.documentos) suyos.add(d);
+      this.#documentos.set(h.entidad, suyos);
+    }
+    const ids = [...new Set(caso.actos.map((a) => a.id))];
+    this.actos = ids
+      .flatMap((id): [string, Acto][] => {
+        const acto = catalogo.actos[id];
+        return acto ? [[id, acto]] : [];
+      })
+      .sort((a, b) => a[1].orden - b[1].orden);
+  }
+
+  hecho(entidad: string, campo: string): Hecho | undefined {
+    return this.#porLlave.get(llave(entidad, campo));
+  }
+
+  entidad(id: string): EntidadLiquid {
+    const e = this.#entidades.get(id) ?? new EntidadLiquid(id, this);
+    this.#entidades.set(id, e);
+    return e;
+  }
+
+  documentosDe(entidad: string): Set<string> {
+    return this.#documentos.get(entidad) ?? new Set();
+  }
+
+  /** Tipos de los documentos que hablan de esa entidad. */
+  tiposDe(entidad: string): Set<string> {
+    return new Set([...this.documentosDe(entidad)].flatMap((d) => this.tipos.get(d) ?? []));
+  }
+
+  deTipo(tipos: string[]): string[] {
+    return [...this.tipos].filter(([, t]) => tipos.includes(t)).map(([id]) => id);
+  }
+
+  // --- Datos --------------------------------------------------------------------------------------
+
+  #valor(campo: string, valores: string[]): unknown {
+    const def = this.catalogo.campos[campo];
+    if (!def) throw new Error(`No existe el campo ${campo}`);
+    const uno = (v: string) =>
+      APUNTAN.includes(def.tipo)
+        ? this.entidad(v)
+        : def.tipo === "booleano"
+          ? v === "true"
+          : v.replace(/\*{2,}/g, "*");
+    return def.multiple ? valores.map(uno) : valores[0] === undefined ? null : uno(valores[0]);
+  }
+
+  #falta(entidad: string, campo: string): unknown {
+    const def = this.catalogo.campos[campo];
+    this.#huecos++;
+    this.faltan.set(llave(entidad, campo), { entidad, campo });
+    const hueco = new Hueco(def?.nombre ?? campo);
+    return def?.multiple ? [hueco] : hueco;
+  }
+
+  /** El dato que necesita una condición o una cláusula; si no se sabe, queda anotado que falta. */
+  leer(entidad: string, campo: string): unknown {
+    const def = this.catalogo.campos[campo];
+    if (!def) throw new Error(`No existe el campo ${campo}`);
+    // Lo que sale del número se pregunta por el número.
+    if (campo === "persona.tipo" && !this.hecho(entidad, campo)) return this.leer(entidad, "persona.numero");
+    this.leidos.set(llave(entidad, campo), { entidad, campo });
+    const h = this.hecho(entidad, campo);
+    if (h && !sePuedeUsar(h)) return this.#falta(entidad, campo);
+    if (h && (h.valores.length || def.multiple)) return this.#valor(campo, h.valores);
+    if (def.si_falta === undefined || (!h && this.#calculable(entidad, campo)))
+      return this.#falta(entidad, campo);
+    return this.#valor(campo, def.si_falta === null ? [] : [def.si_falta]);
+  }
+
+  /** Un certificado que no permitió calcularlo deja la duda: ni vale como "no hay" ni lo suple otra fuente. */
+  #calculable(entidad: string, campo: string): boolean {
+    return [...this.tiposDe(entidad)].some((t) => this.catalogo.documentos[t]?.calcula.includes(campo));
+  }
+
+  conocido(entidad: string, campo: string): unknown {
+    if (!this.catalogo.campos[campo]) throw new Error(`No existe el campo ${campo}`);
+    const h = this.hecho(entidad, campo);
+    if (h) this.leidos.set(llave(entidad, campo), { entidad, campo });
+    if (!h) return null;
+    return sePuedeUsar(h) ? this.#valor(campo, h.valores) : this.#falta(entidad, campo);
+  }
+
+  // --- Papeles ------------------------------------------------------------------------------------
+
+  /** Quiénes ocupan un papel: los que puso una persona o, si no, los del primer origen que aplique. */
+  papel(acto: string, papel: string): string[] {
+    const k = llave(acto, papel);
+    const ya = this.#papeles.get(k);
+    if (ya) return ya;
+    this.#papeles.set(k, []); // corta un origen que se refiera a sí mismo
+    const fijado = this.fijado(acto, papel);
+    let quienes = fijado ?? [];
+    if (!fijado)
+      for (const o of this.catalogo.actos[acto]?.papeles[papel]?.origen ?? []) {
+        const r = this.origen(acto, o, true);
+        if (!r) continue;
+        quienes = r;
+        break;
+      }
+    this.#papeles.set(k, quienes);
+    return quienes;
+  }
+
+  fijado(acto: string, papel: string): string[] | undefined {
+    return this.#caso.actos.find((a) => a.id === acto)?.papeles?.[papel];
+  }
+
+  /** null = ese origen no aplica. `usar`: lo que falte para resolverlo se pregunta. */
+  origen(acto: string, ruta: string, usar: boolean): string[] | null {
+    const [primero = "", ...resto] = ruta.split(".");
+    if (primero === "negocio") return this.#seguir(["negocio"], resto, usar);
+    if (this.catalogo.documentos[primero]) {
+      const ids = new Set(this.deTipo([primero]));
+      const inmuebles = [...this.#documentos].filter(
+        ([e, docs]) => e.startsWith("inmueble:") && !docs.isDisjointFrom(ids),
+      );
+      return inmuebles.length ? inmuebles.map(([e]) => e).sort() : null;
+    }
+    if (primero in (this.catalogo.actos[acto]?.papeles ?? {})) {
+      const base = this.papel(acto, primero);
+      return base.length ? this.#seguir(base, resto, usar) : null;
+    }
+    const [papel, ...campos] = resto;
+    if (!papel || !this.actos.some(([id]) => id === primero)) return null;
+    return this.#seguir(this.papel(primero, papel), campos, usar) ?? [];
+  }
+
+  #seguir(entidades: string[], campos: string[], usar: boolean): string[] | null {
+    let actuales = entidades;
+    for (const c of campos) {
+      const siguientes: string[] = [];
+      let aplica = false;
+      for (const e of actuales) {
+        const campo = `${claseDeEntidad(e)}.${c}`;
+        const h = this.hecho(e, campo);
+        if (!h && !this.#calculable(e, campo)) continue;
+        aplica = true;
+        if (usar) this.leer(e, campo);
+        if (h && sePuedeUsar(h)) siguientes.push(...h.valores);
+      }
+      if (!aplica) return null;
+      actuales = [...new Set(siguientes)];
+    }
+    return actuales;
+  }
+
+  /** Personas que otorgan algún acto. */
+  comparecientes(): string[] {
+    return this.#enPapeles("persona");
+  }
+
+  #enPapeles(tipo: string): string[] {
+    const todos = this.actos.flatMap(([id, a]) =>
+      Object.entries(a.papeles)
+        .filter(([, p]) => p.tipo === tipo)
+        .flatMap(([papel]) => this.papel(id, papel)),
+    );
+    return [...new Set(todos)];
+  }
+
+  actosDe(entidad: string): string[] {
+    return this.actos
+      .filter(([id, a]) => Object.keys(a.papeles).some((p) => this.papel(id, p).includes(entidad)))
+      .map(([id]) => id);
+  }
+
+  calidades(persona: string): string[] {
+    const suyas = this.actos.flatMap(([id, a]) =>
+      Object.entries(a.papeles)
+        .filter(([papel, p]) => p.tipo === "persona" && this.papel(id, papel).includes(persona))
+        .map(([, p]) => p.etiqueta),
+    );
+    return [...new Set(suyas)];
+  }
+
+  /** Quien firma por esa persona: su representante o apoderado, o nadie si firma ella misma. */
+  firma(persona: string): unknown {
+    const tipo = this.leer(persona, "persona.tipo");
+    if (tipo instanceof Hueco) return null;
+    return this.leer(persona, tipo === "juridica" ? "persona.representante" : "persona.apoderado");
+  }
+
+  /** Las partes por las que firma. */
+  representa(persona: string): EntidadLiquid[] {
+    return this.comparecientes()
+      .map((p) => this.entidad(p))
+      .filter((p) => {
+        const f = this.firma(p.id);
+        return f instanceof EntidadLiquid && f.id === persona;
+      });
+  }
+
+  /** Para quiénes se repite un requisito o una cláusula. */
+  cada(cual: string, acto?: string): string[] {
+    if (acto && this.catalogo.actos[acto]?.papeles[cual]) return this.papel(acto, cual);
+    if (cual === "compareciente") return this.comparecientes();
+    if (cual === "firmante" || cual === "persona") {
+      const firmantes = this.comparecientes().map((p) => {
+        const f = this.firma(p);
+        return f instanceof EntidadLiquid ? f.id : p;
+      });
+      return [...new Set(cual === "persona" ? [...this.comparecientes(), ...firmantes] : firmantes)];
+    }
+    return this.#enPapeles(cual);
+  }
+
+  // --- Condiciones y cláusulas --------------------------------------------------------------------
+
+  #variables({ acto, entidad, aportado }: Alcance): Record<string, unknown> {
+    const deActo = ([id, a]: [string, Acto]) => ({
+      id,
+      nombre: a.nombre,
+      codigo: a.codigo ?? null,
+      valor: a.valor ? this.#valorDelActo(id, a.valor) : null,
+      papeles: Object.entries(a.papeles)
+        .filter(([, p]) => p.tipo === "persona")
+        .map(([papel, p]) => ({
+          etiqueta: p.etiqueta,
+          personas: this.papel(id, papel).map((e) => this.entidad(e)),
+        })),
+    });
+    return {
+      actos: this.actos.map(([id]) => id),
+      documentos: [...new Set(this.tipos.values())],
+      negocio: this.entidad("negocio"),
+      notaria: this.notaria,
+      aportado: aportado ?? false,
+      ...(acto
+        ? { papeles: new PapelesLiquid(this, acto) }
+        : { escritura: new EscrituraLiquid(() => this.actos.map(deActo)) }),
+      ...(entidad ? { [claseDeEntidad(entidad)]: this.entidad(entidad) } : {}),
+    };
+  }
+
+  #valorDelActo(acto: string, ruta: string): unknown {
+    const [primero = "", campo = ""] = ruta.split(".");
+    if (primero === "negocio") return this.leer("negocio", ruta);
+    const [entidad, ...otras] = this.papel(acto, primero);
+    // Con varias, cada una tiene su valor y no se suman.
+    if (!entidad || otras.length) return null;
+    return this.leer(entidad, `${claseDeEntidad(entidad)}.${campo}`);
+  }
+
+  /** null = no se sabe, y lo que falta quedó anotado. */
+  cumple(condiciones: string[] | undefined, alcance: Alcance): boolean | null {
+    for (const c of condiciones ?? []) {
+      const antes = this.#huecos;
+      const r = liquid.evalValueSync(c, this.#variables(alcance));
+      if (this.#huecos > antes) return null;
+      if (!r) return false;
+    }
+    return true;
+  }
+
+  variante(id: string, alcance: Alcance): { entidad: string; cumple: boolean | null }[] {
+    const v = this.catalogo.comunes.variantes[id];
+    if (!v) throw new Error(`No existe la variante ${id}`);
+    return this.cada(v.cada, alcance.acto).map((entidad) => ({
+      entidad,
+      cumple: this.cumple(v.si, { ...alcance, entidad }),
+    }));
+  }
+
+  /** El texto de una cláusula, con un párrafo por bloque separado por una línea en blanco. */
+  redactar(clausula: string, alcance: Alcance): string {
+    const c = this.catalogo.clausulas[clausula];
+    if (!c) throw new Error(`No existe la cláusula ${clausula}`);
+    let crudo: string;
+    try {
+      crudo = liquid.parseAndRenderSync(c.texto, this.#variables(alcance));
+    } catch (e) {
+      throw new Error(`Cláusula ${clausula}: ${(e as Error).message}`);
+    }
+    const texto = crudo
+      .split(/\n\s*\n/)
+      .map((p) =>
+        p
+          .replace(/\s+/g, " ")
+          .replace(/ ([,.;:)])/g, "$1")
+          .replace(/([^.])\.\.(?!\.)/g, "$1.")
+          .trim(),
+      )
+      .filter(Boolean)
+      .join("\n\n");
+    if (!texto || !c.titulo) return texto;
+    return `**${c.titulo}:** ${texto}${/[.:]$/.test(texto) ? "" : "."}`;
+  }
+}

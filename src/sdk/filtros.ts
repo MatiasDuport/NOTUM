@@ -1,3 +1,6 @@
+import type { Liquid } from "liquidjs";
+import { digitoNit } from "./valores.ts";
+
 const HASTA_29 =
   " UN DOS TRES CUATRO CINCO SEIS SIETE OCHO NUEVE DIEZ ONCE DOCE TRECE CATORCE QUINCE DIECISÉIS DIECISIETE DIECIOCHO DIECINUEVE VEINTE VEINTIÚN VEINTIDÓS VEINTITRÉS VEINTICUATRO VEINTICINCO VEINTISÉIS VEINTISIETE VEINTIOCHO VEINTINUEVE".split(
     " ",
@@ -27,4 +30,93 @@ export function enLetras(n: number): string {
   const millones = Math.floor(n / 1e6);
   const escritos = millones ? `${hastaMillon(millones)} ${millones === 1 ? "MILLÓN" : "MILLONES"}` : "";
   return `${escritos} ${hastaMillon(n % 1e6)}`.trim();
+}
+
+const cifras = (n: number | string): string => String(n).replace(/\B(?=(\d{3})+$)/g, ".");
+/** Un número que no va antes de un sustantivo: VEINTIUNO, TREINTA Y UNO. */
+const sueltoEnLetras = (n: number): string =>
+  enLetras(n)
+    .replace(/VEINTIÚN$/, "VEINTIUNO")
+    .replace(/\bUN$/, "UNO");
+
+/** CIENTO OCHENTA MILLONES DE PESOS ($180.000.000) MONEDA CORRIENTE */
+export function pesos(valor: string): string {
+  const n = Number(valor);
+  const unidad = n % 1e6 === 0 ? "DE PESOS" : n === 1 ? "PESO" : "PESOS";
+  return `${enLetras(n)} ${unidad} ($${cifras(valor)}) MONEDA CORRIENTE`;
+}
+
+/** Un número de escritura en letras y cifras; un radicado o un número con letras queda igual. */
+export const numero = (valor: string): string =>
+  /^\d{1,6}$/.test(valor) && Number(valor) > 0
+    ? `${sueltoEnLetras(Number(valor))} (${cifras(valor)})`
+    : valor;
+
+const MESES =
+  "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" ");
+/** diez (10) de marzo de dos mil quince (2015) */
+export function fecha(valor: string): string {
+  const [a = 0, m = 0, d = 0] = valor.split("-").map(Number);
+  const dia = d === 1 ? "primero" : sueltoEnLetras(d).toLowerCase();
+  return `${dia} (${d}) de ${MESES[m - 1]} de ${sueltoEnLetras(a).toLowerCase()} (${a})`;
+}
+
+const CLASES: Record<string, string> = {
+  cc: "cédula de ciudadanía número",
+  ce: "cédula de extranjería número",
+  ti: "tarjeta de identidad número",
+  pa: "pasaporte número",
+  nit: "NIT",
+};
+/** Los números de identificación van solo en cifras. */
+export function documento(valor: string): string {
+  const [clase = "", n = ""] = valor.split("-");
+  if (clase === "nit") return `NIT ${cifras(n)}-${digitoNit(n)}`;
+  return `${CLASES[clase] ?? clase} ${/^\d+$/.test(n) ? cifras(n) : n}`;
+}
+
+/** SETENTA Y DOS PUNTO CINCUENTA METROS CUADRADOS (72,50 M2); si no entiende el área, la deja igual. */
+export function area(valor: string): string {
+  const m = /^(\d+|\d{1,3}(?:\.\d{3})+)(?:([.,])(\d{1,3}))?\s*(?:M2|M²|MTS2|MTS²|METROS CUADRADOS)\.?$/i.exec(
+    valor.trim(),
+  );
+  const [, entera = "", separador, decimales = ""] = m ?? [];
+  // 1.250 no se sabe si son miles o decimales.
+  const dudoso = (!separador && /^\d+\.\d{3}$/.test(entera)) || (separador === "." && decimales.length === 3);
+  const entero = Number(entera.replaceAll(".", ""));
+  if (!m || dudoso || !(entero > 0)) return valor;
+  const parte = Number(decimales);
+  const ceros = "CERO ".repeat(/^0*/.exec(decimales)?.[0].length ?? 0);
+  const letras = parte
+    ? `${sueltoEnLetras(entero)} PUNTO ${ceros}${sueltoEnLetras(parte)}`
+    : enLetras(entero);
+  return `${letras} METROS CUADRADOS (${entera}${decimales ? `,${decimales}` : ""} M2)`;
+}
+
+/** Sin saber el género se escriben las dos formas. */
+export const estadoCivil = (valor: string): string =>
+  /^(solter|casad|divorciad|viud)o$/i.test(valor) ? `${valor.toLowerCase()}(a)` : valor.toLowerCase();
+
+const enLista = (xs: unknown[]): string => {
+  const textos = xs.map(String);
+  return textos.length < 2 ? (textos[0] ?? "") : `${textos.slice(0, -1).join(", ")} y ${textos.at(-1)}`;
+};
+
+/** Un dato que falta pasa por cualquier filtro sin cambiar. */
+export function registrarFiltros(liquid: Liquid, falta: (v: unknown) => boolean): void {
+  const registrar = (nombre: string, f: (v: string) => string) =>
+    liquid.registerFilter(nombre, (v: unknown) =>
+      falta(v) || v === null || v === undefined ? v : f(String(v)),
+    );
+  registrar("pesos", pesos);
+  registrar("numero", numero);
+  registrar("fecha", fecha);
+  registrar("documento", documento);
+  registrar("area", area);
+  registrar("estado_civil", estadoCivil);
+  registrar("mayusculas", (v) => v.toLocaleUpperCase("es"));
+  registrar("parrafos", (v) => v.replaceAll("\n", "\n\n"));
+  liquid.registerFilter("lista", (v: unknown) =>
+    Array.isArray(v) ? enLista(v.map((x) => x?.valueOf())) : v,
+  );
 }

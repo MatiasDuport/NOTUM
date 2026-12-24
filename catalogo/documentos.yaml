@@ -64,3 +64,7 @@ consulta-redam: # sin extraer su resultado
   nombre: Consulta REDAM
   ancla: "DEUDORES ALIMENTARIOS|REDAM"
   campos: [persona.nombre, persona.numero, persona.redam_consulta]
+consentimiento-patrimonio: # del cónyuge y de los hijos menores, por curador: Ley 70 de 1931, art. 23
+  nombre: Consentimiento para vender con patrimonio de familia
+  ancla: "PATRIMONIO DE FAMILIA"
+  campos: [inmueble.matricula]

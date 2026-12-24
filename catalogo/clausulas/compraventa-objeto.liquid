@@ -1,0 +1,6 @@
+---
+titulo: OBJETO
+fuente: "Código Civil, arts. 1849 y 1857 (2026-12-23)"
+---
+LA PARTE VENDEDORA transfiere a título de compraventa a favor de LA PARTE COMPRADORA, que adquiere al mismo título, el derecho de dominio y la posesión que tiene y ejerce sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican{% else %}el inmueble que se identifica{% endif %} en este instrumento con {% if papeles.inmueble.size > 1 %}las matrículas inmobiliarias{% else %}la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}.
+{% if papeles.inmueble.size > 1 %}Las ventas se hacen como cuerpos ciertos{% else %}La venta se hace como cuerpo cierto{% endif %}, sin perjuicio de la cabida y los linderos expresados.

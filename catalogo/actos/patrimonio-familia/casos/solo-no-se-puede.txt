@@ -1,0 +1,40 @@
+PENDIENTES
+- bloquea: Patrimonio de familia inembargable no es un tipo de minuta: solo se marca junto a otro acto.
+- bloquea: Falta decir quién o qué es: inmueble (patrimonio de familia inembargable).
+- bloquea: Falta decir quién o qué es: parte constituyente (patrimonio de familia inembargable).
+- advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.
+- advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0315 PATRIMONIO DE FAMILIA INEMBARGABLE. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**PATRIMONIO DE FAMILIA INEMBARGABLE**
+
+PRIMERA. **CONSTITUCIÓN:** LA PARTE CONSTITUYENTE constituye patrimonio de familia inembargable sobre el inmueble con matrícula inmobiliaria [PENDIENTE: Inmueble], que adquiere por la compraventa contenida en este mismo instrumento.
+
+SEGUNDA. **BENEFICIARIOS:** El patrimonio de familia se constituye a favor de LA PARTE CONSTITUYENTE, de su cónyuge o compañero(a) permanente, si lo tiene, y de los hijos menores que tenga o llegue a tener.
+
+TERCERA. **EFECTOS:** El inmueble queda inembargable, salvo por quien financie su construcción, adquisición, mejora o subdivisión. Mientras el patrimonio esté vigente no puede hipotecarse a favor de otras personas, y para enajenarlo o cancelarlo se requiere el consentimiento del cónyuge y el de los hijos menores, dado por medio de curador, en los casos que exige la ley.
+
+CUARTA. **REGISTRO:** La constitución del patrimonio de familia debe inscribirse en el registro de instrumentos públicos dentro de los noventa (90) días hábiles siguientes a la fecha de esta escritura.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal; la hipoteca y el patrimonio de familia solo pueden inscribirse dentro de los noventa (90) días hábiles siguientes a su otorgamiento.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

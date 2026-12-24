@@ -1,0 +1,17 @@
+nombre: Patrimonio de familia inembargable
+familia: Vivienda familiar y patrimonio de familia
+sinonimos: [vivienda de interés social, inembargable]
+codigo: "0315"
+orden: 40
+admite: []
+solo_con: [compraventa]
+requisitos:
+  - { id: patrimonio-persona-juridica, mensaje: Solo una persona natural puede constituir patrimonio de familia, cada: constituyente, si: "persona.tipo == 'juridica'", efecto: bloquea, fuente: "Ley 70 de 1931, art. 4 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [compraventa.inmueble] }
+  constituyente: { etiqueta: Parte constituyente, tipo: persona, origen: [compraventa.adquirente] }
+clausulas:
+  - patrimonio-constitucion
+  - patrimonio-beneficiarios
+  - patrimonio-efectos
+  - patrimonio-registro

@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { enLetras } from "./filtros.ts";
+import { area, documento, enLetras, estadoCivil, fecha, numero, pesos } from "./filtros.ts";
 
 test.each([
   [1, "UN"],
@@ -18,4 +18,34 @@ test.each([
 
 test("no escribe lo que no sabe escribir", () => {
   for (const n of [0, -1, 1.5, 1e12]) expect(() => enLetras(n)).toThrow();
+});
+
+test("escribe cantidades en letras y cifras, y las identificaciones solo en cifras", () => {
+  expect(pesos("180000000")).toBe("CIENTO OCHENTA MILLONES DE PESOS ($180.000.000) MONEDA CORRIENTE");
+  expect(pesos("180500000")).toBe(
+    "CIENTO OCHENTA MILLONES QUINIENTOS MIL PESOS ($180.500.000) MONEDA CORRIENTE",
+  );
+  expect(numero("1234")).toBe("MIL DOSCIENTOS TREINTA Y CUATRO (1.234)");
+  expect(numero("21")).toBe("VEINTIUNO (21)");
+  expect(numero("2019-00123")).toBe("2019-00123");
+  expect(fecha("2015-03-10")).toBe("diez (10) de marzo de dos mil quince (2015)");
+  expect(fecha("2021-12-01")).toBe("primero (1) de diciembre de dos mil veintiuno (2021)");
+  expect(documento("cc-1012345678")).toBe("cédula de ciudadanía número 1.012.345.678");
+  expect(documento("nit-900123456")).toBe("NIT 900.123.456-8");
+  expect(documento("pa-AB12345")).toBe("pasaporte número AB12345");
+});
+
+test.each([
+  ["72,50 M2", "SETENTA Y DOS PUNTO CINCUENTA METROS CUADRADOS (72,50 M2)"],
+  ["72.05 M2", "SETENTA Y DOS PUNTO CERO CINCO METROS CUADRADOS (72,05 M2)"],
+  ["90 M2", "NOVENTA METROS CUADRADOS (90 M2)"],
+  ["1.250,5 M2", "MIL DOSCIENTOS CINCUENTA PUNTO CINCO METROS CUADRADOS (1.250,5 M2)"],
+  ["1.250 M2", "1.250 M2"],
+  ["72.500 M2", "72.500 M2"],
+  ["2 HECTÁREAS 300 M2", "2 HECTÁREAS 300 M2"],
+])("área %s", (valor, dice) => expect(area(valor)).toBe(dice));
+
+test("sin saber el género escribe las dos formas", () => {
+  expect(estadoCivil("casado")).toBe("casado(a)");
+  expect(estadoCivil("unión marital de hecho")).toBe("unión marital de hecho");
 });
