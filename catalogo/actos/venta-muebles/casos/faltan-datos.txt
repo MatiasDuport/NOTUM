@@ -1,0 +1,55 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: parte vendedora (compraventa de bienes muebles).
+- bloquea: Falta decir quién o qué es: parte compradora (compraventa de bienes muebles).
+- bloquea: Falta: precio.
+- bloquea: Falta: bienes que se venden, uno por uno: clase, marca, modelo, serie y cantidad.
+- bloquea: Falta: cómo adquirió esos bienes quien vende, y con qué documento.
+- bloquea: Falta: lo que se vende está libre de embargos, garantías mobiliarias, hipotecas y otros gravámenes.
+- bloquea: Falta: forma de pago.
+- bloquea: Falta: alguno de los bienes necesita inscribirse en un registro para cambiar de dueño (como un vehículo).
+- advierte: ALBA RINCÓN MUESTRA tiene documento de identidad y no interviene en la minuta.
+- advierte: DARÍO SUPUESTO EJEMPLO tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** COMPRAVENTA DE BIENES MUEBLES. **VALOR:** [PENDIENTE: Precio]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**COMPRAVENTA DE BIENES MUEBLES**
+
+PRIMERA. **OBJETO:** LA PARTE VENDEDORA transfiere a título de compraventa a favor de LA PARTE COMPRADORA, que adquiere al mismo título, el derecho de dominio y la posesión que tiene sobre los bienes muebles que se describen en este instrumento.
+
+SEGUNDA. **BIENES QUE SE VENDEN:** [PENDIENTE: Bienes que se venden, uno por uno: clase, marca, modelo, serie y cantidad].
+
+TERCERA. **PROCEDENCIA:** LA PARTE VENDEDORA declara que lo vendido es suyo y que lo adquirió así: [PENDIENTE: Cómo adquirió esos bienes quien vende, y con qué documento].
+
+CUARTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE VENDEDORA declara que lo vendido está libre de embargos, garantías mobiliarias, hipotecas y otros gravámenes, y que no lo ha enajenado antes.
+
+QUINTA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es [PENDIENTE: Precio], que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: [PENDIENTE: Forma de pago].
+
+SEXTA. **DECLARACIÓN SOBRE EL PRECIO:** Las partes declaran, bajo la gravedad de juramento, que el precio incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale un valor diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
+
+SÉPTIMA. **ENTREGA:** LA PARTE VENDEDORA entrega materialmente lo vendido a LA PARTE COMPRADORA el día ________. La venta de los bienes que necesitan registro debe inscribirse además en el que corresponda, y las partes harán los trámites para lograrlo.
+
+OCTAVA. **SANEAMIENTO:** LA PARTE VENDEDORA se obliga al saneamiento por evicción y por vicios redhibitorios en los términos de la ley.
+
+NOVENA. **ACEPTACIÓN:** LA PARTE COMPRADORA acepta esta escritura y la venta que contiene, y recibirá lo vendido en la fecha de entrega.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad y los demás datos.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

@@ -385,6 +385,35 @@ negocio.posesion_origen: { nombre: "De dónde viene la posesión: cómo la obtuv
 negocio.posesion_desde: { nombre: Fecha desde la que posee, tipo: fecha }
 negocio.posesion_inscrita: { nombre: "La posesión de quien vende, o de aquel de quien la recibió, está inscrita en el folio", tipo: booleano } # Ley 1579 de 2012, art. 8, pars. 2 y 3: solo así se inscribe la venta
 
+# Compraventas especiales: predio rural, subsuelo, mejoras, muebles y aeronaves
+inmueble.origen_rural: { nombre: "Si el predio rural viene de tierras del Estado, según los títulos del folio", tipo: texto, opciones: [No viene de tierras ni de subsidios del Estado, Fue un baldío que adjudicó el Estado, Lo entregó un programa de tierras del Estado o se compró con su subsidio] } # Ley 160 de 1994, arts. 25, 39 y 72; Decreto Ley 902 de 2017, art. 8
+inmueble.autorizacion_tierras: { nombre: Autorización de la autoridad de tierras para vender el predio, tipo: texto, opciones: [La autoridad de tierras autorizó la venta, "Se le ofreció primero a la autoridad de tierras, que no lo compró", "No se necesita: la ley no la exige o ya pasó el plazo", Todavía no se tiene] }
+inmueble.autorizacion_tierras_datos: { nombre: "Documento que lo prueba, con su artículo: la resolución número…, del…, de la Agencia Nacional de Tierras", tipo: texto }
+inmueble.supera_unidad: { nombre: "Con esta compra, quien compra reúne más de una Unidad Agrícola Familiar en tierras que fueron del Estado", tipo: booleano } # Ley 160 de 1994, arts. 40, num. 5, y 72
+inmueble.subsuelo_inscrito: { nombre: "El folio es del subsuelo y trae inscrito un título de propiedad privada sobre él", tipo: booleano } # Ley 685 de 2001, art. 5
+inmueble.mejoras_inscritas: { nombre: Las mejoras ya estaban inscritas en este folio el 29 de abril de 1994, tipo: booleano } # Instrucción SNR 01-33 de 2001
+negocio.mejoras: { nombre: "Mejoras que se venden: construcciones y cultivos, con sus medidas y ubicación", tipo: literal }
+negocio.mejoras_suelo: { nombre: "Dueño del terreno donde están las mejoras: nombre y, si se conocen, documento y matrícula", tipo: texto }
+negocio.muebles: { nombre: "Bienes que se venden, uno por uno: clase, marca, modelo, serie y cantidad", tipo: literal } # Código Civil, art. 1867
+negocio.muebles_origen: { nombre: "Cómo adquirió esos bienes quien vende, y con qué documento", tipo: texto }
+negocio.muebles_registro: { nombre: Alguno de los bienes necesita inscribirse en un registro para cambiar de dueño (como un vehículo), tipo: booleano } # Código de Comercio, art. 922, par.
+negocio.muebles_libres: { nombre: "Lo que se vende está libre de embargos, garantías mobiliarias, hipotecas y otros gravámenes", tipo: booleano }
+negocio.muebles_cargas: { nombre: Gravámenes que tiene lo que se vende, tipo: texto }
+negocio.aeronave_matricula: { nombre: Matrícula de la aeronave en el Registro Aeronáutico Nacional, tipo: texto } # Código de Comercio, art. 1793
+negocio.aeronave_descripcion: { nombre: "Descripción de la aeronave: clase, marca, modelo, número de serie, motores y hélices", tipo: literal }
+negocio.aeronave_titulo: { nombre: "Título por el que la adquirió quien vende, con su artículo: la escritura pública número…, del…, de la Notaría…", tipo: texto }
+
+# Pactos de la venta y de los copropietarios
+negocio.condicion_resolutoria: { nombre: "Hecho futuro e incierto que deshace la venta si ocurre (empieza con «que»)", tipo: texto } # Código Civil, arts. 1530 y 1536
+negocio.condicion_hasta: { nombre: Último día en que ese hecho puede ocurrir, tipo: fecha } # Código Civil, art. 1539
+negocio.comisorio_inmediato: { nombre: "Si no se paga a tiempo, la venta se resuelve de inmediato (ipso facto)", tipo: booleano } # Código Civil, art. 1937
+negocio.comisorio_meses: { nombre: "Plazo para usar el pacto comisorio, en meses", tipo: entero } # Código Civil, art. 1938: no más de cuatro años
+negocio.indivision_hasta: { nombre: Fecha hasta la que acuerdan no dividir el inmueble, tipo: fecha } # Código Civil, art. 1374: no más de cinco años
+negocio.pacto_clase: { nombre: Qué se cancela, tipo: texto, opciones: [Condición resolutoria, Pacto comisorio, Pacto de retroventa, Pacto de reserva de dominio, Pacto de indivisión] }
+negocio.pacto_escritura: { nombre: Escritura que contiene ese pacto o condición, tipo: titulo }
+negocio.pacto_titulares: { nombre: "Quienes tienen a su favor el pacto o la condición; en la indivisión, todos los dueños", tipo: persona, multiple: true } # Decreto 960 de 1970, art. 49
+negocio.pacto_motivo: { nombre: Por qué se cancela, tipo: texto, opciones: [Se pagó todo el precio, Renuncian a su derecho, Venció sin que se usara] }
+
 # Renta vitalicia
 negocio.renta_valor: { nombre: Valor de cada pensión, tipo: dinero } # Código Civil, art. 2290: solo en dinero
 negocio.renta_periodo: { nombre: Cada cuánto se paga la pensión, tipo: texto, opciones: [Cada mes, Cada tres meses, Cada seis meses, Cada año] }

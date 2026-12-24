@@ -1,0 +1,63 @@
+simple: # el dueño lo constituye al venderlo
+  actos: [venta-usufructo]
+  expediente: 36
+  datos: { negocio: { duracion_derecho: Por toda la vida de quien lo recibe, exonera_caucion: "true" } }
+lo-cede-quien-lo-tiene:
+  actos: [venta-usufructo]
+  documentos:
+    - &certificado
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 LOTE 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 200 M2, total_anotaciones: "2" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        titulo t2: { numero: "455", fecha: "2020-02-11", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "90000000", de: p3, a: p1, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0314", nombre: CONSTITUCION DE USUFRUCTO, titulo: t2, valor: null, de: p1, a: p2, cancela: "" }
+    - &predial
+      tipo: predial
+      entidades:
+        inmueble i1: { matricula: 370-555111, predial_numero: "555001", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA DE CALI, predial_titular: ALBA RINCÓN MUESTRA, predial_vigencia: "2026", predial_avaluo: "120000000" }
+    - tipo: promesa-compraventa
+      entidades:
+        persona p1: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA, estado_civil: soltero, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
+        persona p2: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO, estado_civil: soltero, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
+        inmueble i1: { matricula: 370-555111 }
+        negocio n: { vendedores: p1, compradores: p2, inmuebles: i1, precio: "40000000", forma_pago: "de contado, a la firma de la escritura pública" }
+    - &vende { tipo: identidad, entidades: { persona p1: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO } } }
+    - &redam { tipo: consulta-redam, entidades: { persona p1: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA, redam_consulta: "2026-12-10" } } }
+  datos: { venta-usufructo.inmueble: &derecho { usufructuarios: "persona:cc-51234568", titulo_usufructo: "titulo:455-2020-02-11" } }
+lo-compra-el-dueno:
+  actos: [venta-usufructo]
+  documentos:
+    - *certificado
+    - *predial
+    - *vende
+    - *redam
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+  datos:
+    venta-usufructo.inmueble: *derecho
+    persona:cc-51234568: { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio: { precio: "40000000", forma_pago: "de contado, a la firma de la escritura pública" }
+  papeles: { venta-usufructo: { transferente: ["persona:cc-51234568"], titular: ["persona:cc-51234567"] } }
+a-una-sociedad-por-toda-la-vida:
+  actos: [venta-usufructo]
+  expediente: 36
+  documentos:
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900123456, nombre: SOCIEDAD DE MUESTRA S.A.S., naturaleza: sociedad por acciones simplificada, domicilio: CALI, representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+  datos: { negocio: { duracion_derecho: Por toda la vida de quien lo recibe, exonera_caucion: "false" } }
+  papeles: { venta-usufructo: { titular: ["persona:nit-900123456"] } }
+vende-quien-no-lo-tiene:
+  actos: [venta-usufructo]
+  documentos: [*certificado, *predial]
+  datos: { venta-usufructo.inmueble: *derecho }
+  papeles: { venta-usufructo: { transferente: ["persona:cc-51234567"], titular: ["persona:cc-51234569"] } }
+faltan-datos: { actos: [venta-usufructo], expediente: 36, sin: [promesa-compraventa, certificado-tradicion] }

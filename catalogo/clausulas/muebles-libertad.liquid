@@ -1,0 +1,5 @@
+---
+titulo: LIBERTAD Y GRAVÁMENES
+fuente: "Código Civil, arts. 1521, num. 3, y 1895; Ley 1676 de 2013, art. 21 (2026-12-24)"
+---
+LA PARTE VENDEDORA declara que lo vendido {% if negocio.muebles_libres %}está libre de embargos, garantías mobiliarias, hipotecas y otros gravámenes{% else %}tiene estos gravámenes y ningún otro: {{ negocio.muebles_cargas }}{% endif %}, y que no lo ha enajenado antes.
