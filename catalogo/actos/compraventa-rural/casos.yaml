@@ -1,0 +1,79 @@
+simple:
+  actos: [compraventa-rural]
+  documentos:
+    - &certificado
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 375-444111, direccion: FINCA LA MUESTRA VEREDA EL EJEMPLO, municipio: CARTAGO, codigo_catastral: "761470001", linderos: "POR EL NORTE, EN 210 METROS, CON EL PREDIO EL SUPUESTO; POR EL SUR, EN 190 METROS, CON EL CAMINO VEREDAL", area: 4 HECTAREAS 5000 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 1 DE CARTAGO }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "90000000", de: p3, a: p1, cancela: "" }
+    - &predial
+      tipo: predial
+      entidades:
+        inmueble i1: { matricula: 375-444111, predial_numero: "555001", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA DE CARTAGO, predial_titular: ALBA RINCÓN MUESTRA, predial_vigencia: "2026", predial_avaluo: "120000000" }
+    - &promesa
+      tipo: promesa-compraventa
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: soltero, domicilio: CARTAGO, sociedad_conyugal: null, apoderado: null }
+        persona p2: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO, estado_civil: soltero, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
+        inmueble i1: { matricula: 375-444111 }
+        negocio n: { vendedores: p1, compradores: p2, inmuebles: i1, precio: "150000000", forma_pago: "la suma de $100.000.000 a la firma de la escritura pública; la suma de $50.000.000 el 30 de junio de 2027" }
+    - &vende { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &compra { tipo: identidad, entidades: { persona p1: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO } } }
+    - &redam { tipo: consulta-redam, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, redam_consulta: "2026-12-10" } } }
+  datos: { compraventa-rural.inmueble: { origen_rural: No viene de tierras ni de subsidios del Estado } }
+con-autorizacion:
+  actos: [compraventa-rural]
+  documentos: [*certificado, *predial, *promesa, *vende, *compra, *redam]
+  datos: { compraventa-rural.inmueble: { origen_rural: Lo entregó un programa de tierras del Estado o se compró con su subsidio, autorizacion_tierras: La autoridad de tierras autorizó la venta, autorizacion_tierras_datos: "la resolución número 1234, del 5 de octubre de 2026, de la Agencia Nacional de Tierras", supera_unidad: "false" } }
+ofrecido-primero:
+  actos: [compraventa-rural]
+  documentos: [*certificado, *predial, *promesa, *vende, *compra, *redam]
+  datos: { compraventa-rural.inmueble: { origen_rural: Lo entregó un programa de tierras del Estado o se compró con su subsidio, autorizacion_tierras: "Se le ofreció primero a la autoridad de tierras, que no lo compró", autorizacion_tierras_datos: "el oficio número 567, del 5 de octubre de 2026, de la Agencia Nacional de Tierras", supera_unidad: "false" } }
+baldio-con-varios-actos: # se paga por partes, con pacto comisorio
+  actos: [compraventa-rural, pacto-comisorio]
+  documentos: [*certificado, *predial, *promesa, *vende, *compra, *redam]
+  datos:
+    compraventa-rural.inmueble: { origen_rural: Fue un baldío que adjudicó el Estado, autorizacion_tierras: "No se necesita: la ley no la exige o ya pasó el plazo", supera_unidad: "false" }
+    negocio: { comisorio_inmediato: "false", comisorio_meses: "24" }
+sin-autorizacion-y-con-exceso:
+  actos: [compraventa-rural]
+  documentos: [*certificado, *predial, *promesa, *vende, *compra, *redam]
+  datos: { compraventa-rural.inmueble: { origen_rural: Fue un baldío que adjudicó el Estado, autorizacion_tierras: Todavía no se tiene, supera_unidad: "true" } }
+# Se compra con crédito: quien compra, que tiene pareja, hipoteca el predio en la misma escritura.
+con-hipoteca-del-banco:
+  actos: [compraventa-rural, hipoteca-abierta]
+  documentos:
+    - *certificado
+    - *predial
+    - tipo: promesa-compraventa
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: soltero, domicilio: CARTAGO, sociedad_conyugal: null, apoderado: null }
+        persona p2: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO, estado_civil: casado, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
+        inmueble i1: { matricula: 375-444111 }
+        negocio n: { vendedores: p1, compradores: p2, inmuebles: i1, precio: "150000000", forma_pago: "la suma de $100.000.000 a la firma de la escritura pública; la suma de $50.000.000 con el crédito del banco" }
+    - *vende
+    - *compra
+    - *redam
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234571, nombre: ELENA SUPUESTO EJEMPLO } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-976288315, nombre: BANCO EJEMPLO DEL CENTRO S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO }
+    - { tipo: carta-banco, entidades: { persona p1: { numero: nit-976288315, nombre: BANCO EJEMPLO DEL CENTRO S.A. }, negocio n: { credito_banco: p1, credito_valor: "50000000" } } }
+  datos:
+    compraventa-rural.inmueble: { origen_rural: No viene de tierras ni de subsidios del Estado }
+    persona:cc-51234570: { conyuge: "persona:cc-51234571", sociedad_conyugal: Hace parte de la sociedad vigente }
+    persona:cc-51234571: { estado_civil: casado, domicilio: CALI }
+    negocio: { vivienda_familiar: Queda afectado }
+con-saldo-garantizado: # quien vende recibe hipoteca de cuantía determinada por el saldo
+  actos: [compraventa-rural, hipoteca-cerrada]
+  documentos: [*certificado, *predial, *promesa, *vende, *compra, *redam]
+  datos:
+    compraventa-rural.inmueble: { origen_rural: Fue un baldío que adjudicó el Estado, autorizacion_tierras: "No se necesita: la ley no la exige o ya pasó el plazo", supera_unidad: "false" }
+    negocio: { credito_banco: "persona:cc-51234567", credito_valor: "50000000", deuda_de_hipotecante: "true", credito_condiciones: "La obligación es el saldo del precio de la compraventa contenida en esta escritura.\nSe paga el 30 de junio de 2027, sin intereses." }
+faltan-datos: { actos: [compraventa-rural], expediente: 36, sin: [certificado-tradicion, promesa-compraventa, predial, paz-y-salvo-municipal, consulta-redam] }

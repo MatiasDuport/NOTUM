@@ -76,3 +76,29 @@ aportan-un-inmueble:
     persona:cc-79123456: *de-dario
     negocio: { sociedad_tipo: sociedad de responsabilidad limitada, sociedad_nombre: TALLERES FICTICIOS, sociedad_domicilio: CALI, capital: "40000000", transfiere_inmuebles: "true", estatutos: *estatutos }
 faltan-datos: { actos: [constitucion-sociedad], documentos: [*alba] }
+de-economia-mixta: # uno de los socios es una entidad pública
+  actos: [constitucion-sociedad]
+  documentos: [*alba, *dario]
+  papeles: { constitucion-sociedad: { socio: ["persona:nit-900765432", "persona:cc-79123456"] } }
+  datos:
+    persona:nit-900765432: { nombre: MUNICIPIO DE MUESTRA, entidad_publica: "true", domicilio: MUESTRA, representante: "persona:cc-51234567", cargo_publico: "alcaldesa, según el acta de posesión número 1 del 1 de enero de 2024, de la Notaría Única de Muestra", origen_legal: "la Ordenanza número 5 de 1920, de la Asamblea Departamental" }
+    persona:cc-79123456: *de-dario
+    negocio:
+      sociedad_tipo: sociedad de responsabilidad limitada
+      sociedad_nombre: MERCADO DE MUESTRA FICTICIO LTDA.
+      sociedad_domicilio: MUESTRA
+      capital: "90000000"
+      transfiere_inmuebles: "false"
+      mixta_caracter: municipal
+      mixta_vinculacion: a la Secretaría de Desarrollo Económico de Muestra
+      mixta_autorizacion: "el Acuerdo número 14 del 8 de agosto de 2026, del Concejo Municipal de Muestra"
+      mixta_condiciones: "1. El municipio aporta hasta el cincuenta y uno por ciento (51 %) del capital, en dinero.\n2. El municipio nombra dos de los tres miembros de la junta directiva."
+      estatutos: |
+        ARTÍCULO 1. NOMBRE Y CLASE. MERCADO DE MUESTRA FICTICIO LTDA. es una sociedad de economía mixta de responsabilidad limitada.
+        ARTÍCULO 2. DEMÁS ESTIPULACIONES. Siguen aquí las que exige la ley.
+solo-entidades-publicas: # sin capital privado
+  actos: [constitucion-sociedad]
+  papeles: { constitucion-sociedad: { socio: ["persona:nit-900765432", "persona:nit-900765431"] } }
+  datos:
+    persona:nit-900765432: { nombre: MUNICIPIO DE MUESTRA, entidad_publica: "true" }
+    persona:nit-900765431: { nombre: DEPARTAMENTO DE MUESTRA, entidad_publica: "true" }

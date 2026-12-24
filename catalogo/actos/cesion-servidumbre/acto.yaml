@@ -1,0 +1,26 @@
+nombre: Cesión de servidumbre
+familia: Usufructo, fideicomiso civil y servidumbres
+sinonimos: [cesión de posición contractual en servidumbre, ceder servidumbre]
+codigo: "0966"
+valor: negocio.valor_acto # Resolución SNR RES-2026-001726-6, art. 1, par. 7
+orden: 52
+requisitos:
+  - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 4, 8 y 16 (2026-12-24)" }
+  - { id: sin-servidumbre, mensaje: "El certificado no muestra una servidumbre vigente. Carga un certificado reciente o cambia el tipo de minuta", cada: inmueble, si: inmueble.otras_cargas.size == 0, efecto: bloquea, fuente: "Ley 1579 de 2012, art. 62 (2026-12-24)" }
+  - { id: otra-carga, mensaje: "El certificado muestra otras cargas, pero ninguna dice que sea una servidumbre. Verifica que la que se cede esté inscrita", cada: inmueble, si: [inmueble.otras_cargas.size > 0, "inmueble.otras_cargas | join: ' ' | no_dice: 'servidumbre'"], efecto: advierte, fuente: "Ley 1579 de 2012, art. 62 (2026-12-24)" }
+  - { id: servidumbre-inseparable, mensaje: "La servidumbre a favor de otro predio es inseparable de él: pasa a quien lo adquiera y no se cede aparte", si: "negocio.servidumbre_favor == 'Otro predio'", efecto: bloquea, fuente: "Código Civil, art. 883 (2026-12-24)" }
+  - { id: cesion-permitida, mensaje: "Verifica que el contrato no prohíba ni limite cederlo. Sin eso no hace falta que acepte quien es dueño del predio, pero ante él la cesión solo produce efectos desde que se le notifica o la acepta", si: papeles.derecho.size > 0, efecto: advierte, fuente: "Código de Comercio, arts. 887 y 894 (2026-12-24)" }
+  - { id: cesion-con-insinuacion, mensaje: "Lo que se da gratis y vale más de 50 salarios mínimos mensuales necesita insinuación ante notario, y esta minuta aún no la cubre", si: ["negocio.contraprestacion == 'No se paga nada'", negocio.supera_insinuacion], efecto: bloquea, fuente: "Código Civil, art. 1458; Decreto 1712 de 1989, art. 1 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Predio sirviente, tipo: inmueble, origen: [negocio.predio_sirviente, certificado-tradicion] }
+  derecho: { etiqueta: Título que constituyó la servidumbre, tipo: titulo, origen: [negocio.titulo_derecho] }
+  titular: { etiqueta: Parte titular de la servidumbre, tipo: persona, origen: [negocio.titulares_derecho] }
+  cesionario: { etiqueta: Parte cesionaria, tipo: persona, origen: [negocio.otra_parte] }
+clausulas:
+  - { usar: servidumbre-antecedente, cada: derecho }
+  - servidumbre-cesion
+  - servidumbre-cesion-pago
+  - valor-acto
+  - servidumbre-cesion-efectos
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - aceptacion

@@ -1,0 +1,61 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble (donación de la nuda propiedad).
+- bloquea: Falta decir quién o qué es: parte donataria (donación de la nuda propiedad).
+- bloquea: Falta decir quién o qué es: inmueble (reserva del usufructo).
+- bloquea: Falta decir quién o qué es: parte usufructuaria (reserva del usufructo).
+- bloquea: Falta: valor que las partes le dan a lo que se transfiere.
+- bloquea: Falta: salario mínimo mensual vigente.
+- bloquea: Falta: hasta cuándo dura el derecho.
+- bloquea: Falta: la donación tiene un plazo, una condición o una carga, sin contar los del propio usufructo, o abarca todos los bienes de quien dona o una cuota de ellos.
+- bloquea: Falta: certificado de tradición y libertad.
+- bloquea: Falta: impuesto predial o Paz y salvo municipal.
+- advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.
+- advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO TRES DOS DOS (0322) DONACIÓN DE LA NUDA PROPIEDAD. **VALOR:** [PENDIENTE: Valor que las partes le dan a lo que se transfiere]
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO TRES TRES TRES (0333) RESERVA DEL USUFRUCTO. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**DONACIÓN DE LA NUDA PROPIEDAD**
+
+PRIMERA. **DONACIÓN:** LA PARTE DONANTE transfiere gratuita e irrevocablemente, a título de donación entre vivos, a favor de LA PARTE DONATARIA, que adquiere al mismo título, la nuda propiedad que tiene sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria [PENDIENTE: Inmueble]. La donación es de presente y no tiene plazo, condición ni carga. La donación no comprende el usufructo, que LA PARTE DONANTE se reserva en este mismo instrumento.
+
+SEGUNDA. **VALOR:** El valor comercial de lo donado es [PENDIENTE: Valor que las partes le dan a lo que se transfiere].
+
+TERCERA. **GOCE DEL INMUEBLE Y CONSOLIDACIÓN:** LA PARTE DONATARIA respeta el usufructo y no recibe el goce material del inmueble mientras este dure. Cuando el usufructo se extinga, se consolidará con la nuda propiedad.
+
+CUARTA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a quien transfiere sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y este declaró bajo la gravedad de juramento que el inmueble con matrícula [PENDIENTE: Inmueble] estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento.
+
+QUINTA. **ACEPTACIÓN:** LA PARTE DONATARIA acepta la donación, y LA PARTE DONANTE queda notificada de la aceptación en este mismo acto. Por ser gratuita, la donación no da acción de saneamiento.
+
+**RESERVA DEL USUFRUCTO**
+
+PRIMERA. **RESERVA DEL USUFRUCTO:** LA PARTE DONANTE, que en este acto es también LA PARTE USUFRUCTUARIA, se reserva el derecho de usufructo sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria [PENDIENTE: Inmueble], cuya nuda propiedad dona en este mismo instrumento. Puede usar el inmueble y percibir sus frutos, con cargo de conservar su forma y sustancia y de restituirlo cuando el usufructo termine.
+
+SEGUNDA. **DURACIÓN:** El derecho dura: [PENDIENTE: Hasta cuándo dura el derecho]. Al terminar, el derecho se consolida con la propiedad.
+
+TERCERA. **CAUCIÓN E INVENTARIO:** LA PARTE USUFRUCTUARIA no está obligada a prestar caución, porque es quien dona y se reserva el usufructo. El inventario solemne del inmueble lo hará LA PARTE USUFRUCTUARIA, a su costa, antes de entrar en el goce.
+
+CUARTA. **GASTOS:** Mientras dure el usufructo, LA PARTE USUFRUCTUARIA paga las expensas ordinarias de conservación del inmueble y los impuestos periódicos que lo graven. Las obras mayores necesarias para su conservación corresponden a quien tenga la nuda propiedad.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

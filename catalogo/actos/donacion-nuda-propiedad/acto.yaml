@@ -1,0 +1,33 @@
+nombre: Donación de la nuda propiedad
+familia: Donación, permuta y dación
+sinonimos: [donación con reserva de usufructo, nudo propietario, insinuación]
+codigo: "0322" # Resolución SNR 0826 de 2018: 03220000
+valor: negocio.valor_transferencia
+orden: 23
+admite: [reserva-usufructo, cancelacion-afectacion, cancelacion-patrimonio]
+incluye: [disposicion, enajenacion-sin-precio, donacion, rural]
+requisitos:
+  - { id: donacion-con-cargas, mensaje: "Esta minuta solo cubre la donación sin plazo, condición ni carga, de un inmueble determinado, que no abarque todos los bienes de quien dona ni una cuota de ellos", si: negocio.donacion_con_cargas, efecto: bloquea, fuente: "Código Civil, arts. 1460, 1462, 1464 y 1465 (2026-12-24)" }
+  - { id: afectacion-de-nuda-propiedad, mensaje: Solo se afecta a vivienda familiar el inmueble adquirido en su totalidad y aquí se recibe la nuda propiedad. Cambia esa respuesta, si: "negocio.conocido.vivienda_familiar == 'Queda afectado'", efecto: bloquea, fuente: "Ley 258 de 1996, art. 1 (Ley 854 de 2003, art. 1) (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [negocio.inmuebles, certificado-tradicion] }
+  transferente: { etiqueta: Parte donante, tipo: persona, origen: [inmueble.propietarios] }
+  adquirente: { etiqueta: Parte donataria, tipo: persona, origen: [negocio.compradores] }
+  conyuge: { etiqueta: Parte que consiente, tipo: persona, origen: [adquirente.conyuge], si: ["persona.tipo == 'natural'", "persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho'", "negocio.vivienda_familiar == 'Los cónyuges o compañeros acuerdan no afectarlo'"] } # Ley 258 de 1996, art. 6
+menores: [adquirente]
+sugiere:
+  - { acto: reserva-usufructo, cada: inmueble, si: inmueble.usufructo == false, efecto: bloquea, mensaje: "El inmueble no tiene usufructo inscrito: para donar solo la nuda propiedad, quien dona debe reservarse el usufructo", fuente: "Código Civil, arts. 824, 825 y 832 (2026-12-24)" }
+  - { acto: cancelacion-afectacion, cada: inmueble, si: inmueble.afectacion_vivienda, efecto: bloquea, mensaje: "El inmueble está afectado a vivienda familiar, y enajenarlo exige la firma de los dos cónyuges o compañeros", fuente: "Ley 258 de 1996, art. 3 (2026-12-24)" }
+  - { acto: cancelacion-patrimonio, cada: inmueble, si: inmueble.patrimonio_familia, efecto: bloquea, mensaje: El inmueble tiene patrimonio de familia y esta minuta no cubre los consentimientos para disponer de él, fuente: "Ley 70 de 1931, art. 23 (2026-12-23)" }
+clausulas:
+  - donacion-nuda-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: transferencia-tradicion, cada: inmueble }
+  - { usar: dominio-libertad, cada: inmueble }
+  - donacion-valor
+  - { usar: donacion-insinuacion, si: "negocio.valor_transferencia | divided_by: 50 | mayor_que: negocio.salario_minimo" }
+  - nuda-goce
+  - { usar: sociedad-conyugal, cada: transferente, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - transferencia-vivienda-familiar
+  - donacion-aceptacion

@@ -1,0 +1,5 @@
+---
+titulo: PROTOCOLIZACIÓN
+fuente: "Código de Comercio, arts. 469, 471, num. 1, y 480 (2026-12-24)"
+---
+LA PARTE QUE PROTOCOLIZA obra por **{{ negocio.sucursal_sociedad | mayusculas }}**, sociedad extranjera con domicilio principal en {{ negocio.sucursal_sociedad_domicilio }}, para establecer su sucursal en Colombia, denominada **{{ negocio.sucursal_nombre | mayusculas }}**, con domicilio en {{ negocio.sucursal_domicilio }}. {% if negocio.sucursal_documentos and negocio.sucursal_legalizados %}Con ese fin protocoliza con este instrumento copias auténticas, autenticadas para obrar en Colombia, del documento de fundación de la sociedad, de sus estatutos, del acto que acordó establecer la sucursal y de los documentos que acreditan la existencia de la sociedad y la personería de sus representantes.{% else %}________.{% endif %}

@@ -1,5 +1,6 @@
 PENDIENTES
 - advierte: Verifica la prueba de que es representante legal o heredero de la persona inscrita.
+- advierte: Si el registro está en una notaría del lugar donde reside, la escritura debe otorgarse en esa misma notaría. Verifícalo.
 
 MINUTA
 

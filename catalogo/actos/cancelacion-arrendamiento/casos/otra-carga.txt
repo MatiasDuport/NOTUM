@@ -1,0 +1,42 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: título que contiene el contrato (cancelación de arrendamiento).
+- bloquea: Falta decir quién o qué es: parte arrendadora (cancelación de arrendamiento).
+- bloquea: Falta decir quién o qué es: parte arrendataria (cancelación de arrendamiento).
+- bloquea: Falta: propietarios (370-555111).
+- bloquea: Falta: qué pasa con la tenencia del inmueble.
+- bloquea: Falta: documento de identidad.
+- advierte: El certificado muestra otras cargas, pero ninguna dice que sea un arrendamiento. Verifica que lo que se cancela esté inscrito (370-555111).
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111)
+
+**UBICACIÓN DEL INMUEBLE:** LOTE DOS (2) VEREDA EL EJEMPLO, CALI
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO OCHO CUATRO TRES (0843) CANCELACIÓN DE ARRENDAMIENTO. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**CANCELACIÓN DE ARRENDAMIENTO**
+
+PRIMERA. **TERMINACIÓN Y CANCELACIÓN:** LA PARTE ARRENDADORA y LA PARTE ARRENDATARIA declaran terminado el contrato de arrendamiento y lo cancelan en su totalidad. Sobre la tenencia, las partes declaran: [PENDIENTE: Qué pasa con la tenencia del inmueble].
+
+SEGUNDA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos cancelar la inscripción del arrendamiento en el folio de matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111).
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

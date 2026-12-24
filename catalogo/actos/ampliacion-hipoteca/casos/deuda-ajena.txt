@@ -1,7 +1,4 @@
 PENDIENTES
-- bloquea: Falta: estado civil (EDUARDO MAURICIO VALBUENA HENAO).
-- bloquea: Falta: domicilio (EDUARDO MAURICIO VALBUENA HENAO).
-- bloquea: Alguien hipoteca para garantizar una deuda ajena y esta minuta aún no lo cubre.
 - advierte: IRENE FERNANDA CIFUENTES VALBUENA tiene documento de identidad y no interviene en la minuta.
 
 MINUTA
@@ -28,7 +25,7 @@ PARTE ACREEDORA: **BANCO MUESTRA NACIONAL S.A.**, NIT NOVECIENTOS CINCUENTA MILL
 
 En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
 
-Comparece **EDUARDO MAURICIO VALBUENA HENAO**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número VEINTISÉIS MILLONES OCHOCIENTOS CUATRO MIL OCHOCIENTOS OCHENTA Y OCHO (26.804.888) y obra en nombre propio. En este instrumento se denomina **LA PARTE HIPOTECANTE**.
+Comparece **EDUARDO MAURICIO VALBUENA HENAO**, mayor de edad, de estado civil soltero(a), con domicilio en CALI, quien se identifica con cédula de ciudadanía número VEINTISÉIS MILLONES OCHOCIENTOS CUATRO MIL OCHOCIENTOS OCHENTA Y OCHO (26.804.888) y obra en nombre propio. En este instrumento se denomina **LA PARTE HIPOTECANTE**.
 
 Comparece **EDUARDO TOMÁS YEPES MONTOYA**, mayor de edad, de estado civil ________, con domicilio en ________, quien se identifica con cédula de ciudadanía número MIL SESENTA MILLONES CUATROCIENTOS CINCUENTA Y CUATRO MIL SETECIENTOS OCHENTA Y UNO (1.060.454.781), y obra como representante legal de **BANCO MUESTRA NACIONAL S.A.**, sociedad anónima, NIT NOVECIENTOS CINCUENTA MILLONES SETECIENTOS CUARENTA Y CINCO MIL TREINTA Y SIETE GUION SEIS (950.745.037-6), con domicilio en BOGOTÁ D.C., según certificado de existencia y representación legal que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE ACREEDORA**.
 
@@ -46,13 +43,15 @@ QUINTA. **TRADICIÓN:** LA PARTE HIPOTECANTE adquirió el inmueble con matrícul
 
 SEXTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE HIPOTECANTE declara que el inmueble con matrícula TRESCIENTOS SETENTA GUION CINCO MILLONES OCHOCIENTOS SESENTA Y SIETE MIL CIENTO SETENTA Y UNO (370-5867171) no tiene más gravámenes ni limitaciones del dominio que los siguientes: la hipoteca constituida por la escritura pública número SIETE MIL SEISCIENTOS NOVENTA Y UNO (7.691) del siete (7) de junio de dos mil tres (2003), de NOTARIA CINCO (5) DE CALI; fuera de ellos, está libre, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que lo posee materialmente y que no lo ha enajenado antes.
 
-SÉPTIMA. **ALCANCE:** La suma en que se amplía la hipoteca garantiza las obligaciones de LA PARTE HIPOTECANTE con LA PARTE ACREEDORA, por capital, intereses y gastos de cobranza, en los términos de los documentos en que consten. La hipoteca inicial conserva su fecha; lo que se amplía tiene la de su propia inscripción. En lo demás, la escritura de constitución queda como está.
+SÉPTIMA. **DEUDA AJENA:** Las obligaciones que garantiza la hipoteca son a cargo de **BRUNO SALAS EJEMPLO**, con cédula de ciudadanía número SETENTA Y NUEVE MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (79.234.568), en adelante LA PARTE DEUDORA. Quien hipoteca sin ser parte deudora grava lo suyo por una deuda ajena: responde solo con lo hipotecado y no se obliga personalmente a pagarla.
 
-OCTAVA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE HIPOTECANTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de EDUARDO MAURICIO VALBUENA HENAO es [PENDIENTE: Estado civil], y que el inmueble con matrícula TRESCIENTOS SETENTA GUION CINCO MILLONES OCHOCIENTOS SESENTA Y SIETE MIL CIENTO SETENTA Y UNO (370-5867171) no está afectado a vivienda familiar.
+OCTAVA. **ALCANCE:** La suma en que se amplía la hipoteca garantiza las obligaciones de LA PARTE DEUDORA con LA PARTE ACREEDORA, por capital, intereses y gastos de cobranza, en los términos de los documentos en que consten. La hipoteca inicial conserva su fecha; lo que se amplía tiene la de su propia inscripción. En lo demás, la escritura de constitución queda como está.
 
-NOVENA. **VALOR DE LA AMPLIACIÓN:** Para liquidar los derechos notariales se toma como base CUARENTA MILLONES DE PESOS ($40.000.000) MONEDA CORRIENTE, según la comunicación de LA PARTE ACREEDORA que se protocoliza con este instrumento.
+NOVENA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE HIPOTECANTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de EDUARDO MAURICIO VALBUENA HENAO es soltero(a), y que el inmueble con matrícula TRESCIENTOS SETENTA GUION CINCO MILLONES OCHOCIENTOS SESENTA Y SIETE MIL CIENTO SETENTA Y UNO (370-5867171) no está afectado a vivienda familiar.
 
-DÉCIMA. **REGISTRO:** La ampliación solo vale si se inscribe en el registro de instrumentos públicos, dentro de los noventa (90) días hábiles siguientes al otorgamiento de esta escritura. Se solicita al Registrador inscribirla en el folio de matrícula TRESCIENTOS SETENTA GUION CINCO MILLONES OCHOCIENTOS SESENTA Y SIETE MIL CIENTO SETENTA Y UNO (370-5867171).
+DÉCIMA. **VALOR DE LA AMPLIACIÓN:** Para liquidar los derechos notariales se toma como base CUARENTA MILLONES DE PESOS ($40.000.000) MONEDA CORRIENTE, según la comunicación de LA PARTE ACREEDORA que se protocoliza con este instrumento.
+
+UNDÉCIMA. **REGISTRO:** La ampliación solo vale si se inscribe en el registro de instrumentos públicos, dentro de los noventa (90) días hábiles siguientes al otorgamiento de esta escritura. Se solicita al Registrador inscribirla en el folio de matrícula TRESCIENTOS SETENTA GUION CINCO MILLONES OCHOCIENTOS SESENTA Y SIETE MIL CIENTO SETENTA Y UNO (370-5867171).
 
 **OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
 

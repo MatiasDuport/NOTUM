@@ -1,0 +1,79 @@
+# La renuncia de quien es dueño del predio dominante.
+simple:
+  actos: [cancelacion-servidumbre]
+  documentos:
+    - &sirviente
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: LOTE 2 VEREDA EL EJEMPLO, municipio: CALI, total_anotaciones: "2" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234568, nombre: BRUNO EJEMPLO FICTICIO }
+        persona p3: { numero: cc-2345678, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        titulo t2: { numero: "915", fecha: "2013-06-07", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: p1, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0344", nombre: SERVIDUMBRE DE TRANSITO PASIVA, titulo: t2, valor: null, de: p1, a: p2, cancela: "" }
+    - &dominante
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555112, direccion: LOTE 2 VEREDA EL EJEMPLO, municipio: CALI, total_anotaciones: "2" }
+        persona p1: { numero: cc-51234568, nombre: BRUNO EJEMPLO FICTICIO }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p3: { numero: cc-2345678, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        titulo t2: { numero: "915", fecha: "2013-06-07", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: p1, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0343", nombre: SERVIDUMBRE DE TRANSITO ACTIVA, titulo: t2, valor: null, de: p1, a: p2, cancela: "" }
+    - &bruno { tipo: identidad, entidades: { persona p1: { numero: cc-51234568, nombre: BRUNO EJEMPLO FICTICIO } } }
+  datos:
+    negocio: { predio_sirviente: "inmueble:370-555111", servidumbre_favor: Otro predio, clase_servidumbre: Tránsito, titulo_derecho: "titulo:915-2013-06-07" }
+    inmueble:370-555111: { predio_dominante: "inmueble:370-555112" }
+    persona:cc-51234568: { estado_civil: soltero, domicilio: CALI }
+de-una-empresa:
+  actos: [cancelacion-servidumbre]
+  documentos:
+    - &red
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: LOTE 2 VEREDA EL EJEMPLO, municipio: CALI, total_anotaciones: "2" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: { numero: nit-900111222, nombre: ENERGÍA MUESTRA S.A. E.S.P. }
+        persona p3: { numero: cc-2345678, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        titulo t2: { numero: "915", fecha: "2013-06-07", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: p1, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0339", nombre: SERVIDUMBRE DE ENERGIA ELÉCTRICA, titulo: t2, valor: null, de: p1, a: p2, cancela: "" }
+    - &energia
+      tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900111222, nombre: ENERGÍA MUESTRA S.A. E.S.P., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-2345679, nombre: DARÍO RINCÓN FICTICIO }
+    - &dario { tipo: identidad, entidades: { persona p1: { numero: cc-2345679, nombre: DARÍO RINCÓN FICTICIO } } }
+  datos:
+    negocio: { predio_sirviente: "inmueble:370-555111", servidumbre_favor: "Una empresa, sin predio dominante", titulares_derecho: "persona:nit-900111222", clase_servidumbre: Energía eléctrica, titulo_derecho: "titulo:915-2013-06-07" }
+falta-el-otro-certificado:
+  actos: [cancelacion-servidumbre]
+  documentos: [*sirviente, *bruno]
+  datos:
+    negocio: { predio_sirviente: "inmueble:370-555111", servidumbre_favor: Otro predio, clase_servidumbre: Tránsito, titulo_derecho: "titulo:915-2013-06-07" }
+# El certificado muestra una carga, pero de otra clase.
+otra-carga:
+  actos: [cancelacion-servidumbre]
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: LOTE 2 VEREDA EL EJEMPLO, municipio: CALI, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234568, nombre: BRUNO EJEMPLO FICTICIO }
+        titulo t1: { numero: "915", fecha: "2013-06-07", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0313", nombre: CONSTITUCION DE FIDEICOMISO CIVIL, titulo: t1, valor: null, de: p1, a: p2, cancela: "" }
+  datos: { negocio: { predio_sirviente: "inmueble:370-555111" } }
+sin-servidumbre-vigente:
+  actos: [cancelacion-servidumbre]
+  expediente: 36
+  sin: [promesa-compraventa, consulta-redam]
+  datos: { negocio: { predio_sirviente: "inmueble:300-3174379", servidumbre_favor: "Una empresa, sin predio dominante" } }

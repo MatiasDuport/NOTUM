@@ -1,0 +1,57 @@
+PENDIENTES
+- bloquea: Falta: domicilio (BRUNO SALAS EJEMPLO).
+- bloquea: Falta: hijos menores de edad (no van los mayores): nombre, documento, fecha y lugar de nacimiento, domicilio y registro civil.
+- bloquea: Falta: nombre de quien viaja con el menor.
+- bloquea: Falta: con quién viaja el menor.
+- bloquea: Falta: lugar de destino del viaje.
+- bloquea: Falta: propósito del viaje, como en: vacaciones.
+- bloquea: Falta: fecha en que sale del país.
+- bloquea: Falta: fecha en que regresa al país.
+- bloquea: Falta el registro civil de nacimiento del menor.
+- advierte: La ley no exige escritura: también sirve un documento autenticado ante notario o cónsul.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** PERMISO DE SALIDA DEL PAÍS DE UN MENOR. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE QUE DA EL PERMISO: **BRUNO SALAS EJEMPLO**, cédula de ciudadanía número SETENTA Y NUEVE MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (79.234.568)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **BRUNO SALAS EJEMPLO**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número SETENTA Y NUEVE MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (79.234.568) y obra en nombre propio. En este instrumento se denomina **LA PARTE QUE DA EL PERMISO**.
+
+**PERMISO DE SALIDA DEL PAÍS DE UN MENOR**
+
+PRIMERA. **PERMISO:** LA PARTE QUE DA EL PERMISO autoriza la salida del país de cada hijo(a) menor de edad que aquí se indica, según las copias de los registros civiles de nacimiento que se protocolizan:
+
+[PENDIENTE: Hijos menores de edad (no van los mayores): nombre, documento, fecha y lugar de nacimiento, domicilio y registro civil]
+
+El viaje se hará en compañía de **[PENDIENTE: Nombre de quien viaja con el menor]**, [PENDIENTE: Con quién viaja el menor], con destino a [PENDIENTE: Lugar de destino del viaje], y con este propósito: [PENDIENTE: Propósito del viaje, como en: vacaciones]. La salida del país será el [PENDIENTE: Fecha en que sale del país] y el regreso, el [PENDIENTE: Fecha en que regresa al país]. Este permiso vale solo para ese viaje.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad y los demás datos.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**BRUNO SALAS EJEMPLO**
+
+cédula de ciudadanía número SETENTA Y NUEVE MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (79.234.568)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

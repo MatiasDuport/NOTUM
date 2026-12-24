@@ -1,0 +1,33 @@
+simple:
+  actos: [venta-subsuelo]
+  documentos:
+    - &certificado
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 033-222333, direccion: MINA LA MUESTRA VEREDA EL EJEMPLO, municipio: TITIRIBÍ, codigo_catastral: null, linderos: "POR EL NORTE, EN 410 METROS, CON EL PREDIO EL SUPUESTO; POR EL SUR, EN 390 METROS, CON EL CAMINO VEREDAL", area: 16 HECTAREAS, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 1 DE FREDONIA }
+        anotacion a1: { numero: "1", codigo: "0309", nombre: COMPRAVENTA SUBSUELO CON ANTECEDENTE REGISTRAL, titulo: t1, valor: "90000000", de: p3, a: p1, cancela: "" }
+    - &municipal
+      tipo: paz-y-salvo-municipal
+      entidades:
+        inmueble i1: { matricula: 033-222333, municipal_numero: "7711", municipal_fecha: "2026-11-20", municipal_oficina: TESORERÍA DE TITIRIBÍ, municipal_titular: ALBA RINCÓN MUESTRA, municipal_vence: "2026-12-31" }
+    - &promesa
+      tipo: promesa-compraventa
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: soltero, domicilio: MEDELLÍN, sociedad_conyugal: null, apoderado: null }
+        persona p2: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO, estado_civil: soltero, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
+        inmueble i1: { matricula: 033-222333 }
+        negocio n: { vendedores: p1, compradores: p2, inmuebles: i1, precio: "150000000", forma_pago: "de contado, a la firma de la escritura pública" }
+    - &vende { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &compra { tipo: identidad, entidades: { persona p1: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO } } }
+    - &redam { tipo: consulta-redam, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, redam_consulta: "2026-12-10" } } }
+  datos: { venta-subsuelo.inmueble: &antecedente { subsuelo_inscrito: "true", propietarios: "persona:cc-51234567", titulo_adquisicion: "titulo:812-2012-05-04", usufructo: "false" } }
+con-otras-estipulaciones-y-sin-redam:
+  actos: [venta-subsuelo]
+  documentos: [*certificado, *municipal, *promesa, *vende, *compra]
+  datos: { venta-subsuelo.inmueble: *antecedente, negocio: { otras_estipulaciones: LA PARTE VENDEDORA entregará los planos y los estudios que tenga del subsuelo. } }
+sin-antecedente: { actos: [venta-subsuelo], expediente: 21, datos: { venta-subsuelo.inmueble: { subsuelo_inscrito: "false" } } }
+faltan-datos: { actos: [venta-subsuelo], expediente: 36, sin: [promesa-compraventa, certificado-tradicion, predial, paz-y-salvo-municipal, consulta-redam] }

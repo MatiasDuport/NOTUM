@@ -1,0 +1,25 @@
+nombre: Bienes de la unión para la sociedad conyugal
+familia: Familia y estado civil
+sinonimos: [declaración de bienes, sociedad patrimonial no declarada ni liquidada, ingresan a la sociedad conyugal, matrimonio de compañeros permanentes]
+orden: 67
+admite: []
+requisitos:
+  - { documento: solicitud-notarial, efecto: advierte, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.6.2 (2026-12-24)" }
+  - { documento: inventario-hijos, cada: pareja, si: persona.hijos_otra_pareja, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.3.1 (2026-12-24)" }
+  - { id: inventario-vigencia, mensaje: "Verifica que el inventario o la declaración sobre los bienes de sus hijos tenga menos de seis meses", cada: pareja, si: [persona.hijos_otra_pareja, "persona.documentos contains 'inventario-hijos'"], efecto: advierte, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.3.7 (2026-12-24)" }
+  - { id: ingreso-dos-personas, mensaje: La declaración la otorgan las dos personas que se van a casar, si: papeles.pareja.size != 2, efecto: bloquea, fuente: &ingreso "Decreto 1069 de 2015, art. 2.2.6.15.2.6.1 (2026-12-24)" }
+  - { id: ingreso-casados, mensaje: "Figura como casado. Esta declaración se hace antes del matrimonio", cada: pareja, si: persona.estado_civil == 'casado', efecto: bloquea, fuente: *ingreso }
+  - { id: ingreso-impedimento, mensaje: "Tiene un impedimento para casarse, y esta declaración es de quienes se van a casar entre sí", cada: pareja, si: persona.impedimento != 'No tiene impedimento para casarse', efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.6.1; Código Civil, art. 140, num. 12 (2026-12-24)" }
+  - { id: ingreso-sociedad-anterior, mensaje: "Estuvo casado antes. Verifica que su sociedad conyugal se disolvió antes de comenzar la unión", cada: pareja, si: "persona.estado_civil == 'divorciado' or persona.estado_civil == 'viudo'", efecto: advierte, fuente: "Ley 54 de 1990, art. 2, lit. b (Ley 979 de 2005, art. 1); Sentencias C-700 de 2013 y C-193 de 2016 (2026-12-24)" }
+  - { id: ingreso-ya-declarada, mensaje: "La sociedad patrimonial ya se declaró o se liquidó. Esta declaración solo sirve para la que no se ha declarado ni liquidado", si: negocio.union_sin_declarar == false, efecto: bloquea, fuente: *ingreso }
+  - { id: union-futura, mensaje: La fecha en que comenzó la unión todavía no llega, si: negocio.union_desde > hoy, efecto: bloquea, fuente: "Ley 54 de 1990, art. 1 (2026-12-24)" }
+  - { id: union-menos-de-dos-anos, mensaje: "La unión no completa dos años, y sin ellos no hay sociedad patrimonial", si: "negocio.union_desde | despues_de: hoy, -2", efecto: bloquea, fuente: "Ley 54 de 1990, art. 2 (Ley 979 de 2005, art. 1) (2026-12-24)" }
+  - { id: ingreso-inmuebles, mensaje: "La relación debe identificar todos los bienes. Si hay inmuebles, compara la dirección, la matrícula y el dueño con su certificado de tradición", si: papeles.pareja.size == 2, efecto: advierte, fuente: *ingreso }
+papeles:
+  pareja: { etiqueta: Parte declarante, tipo: persona, origen: [negocio.pareja] }
+clausulas:
+  - ingreso-declaracion
+  - hijos-otra-pareja
+  - ingreso-bienes
+  - ingreso-voluntad
+  - union-anexos

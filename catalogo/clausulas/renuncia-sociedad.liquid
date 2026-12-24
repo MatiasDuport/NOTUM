@@ -1,0 +1,5 @@
+---
+titulo: SOCIEDAD DISUELTA
+fuente: "Código Civil, arts. 1775 y 1820; Ley 54 de 1990, arts. 4, 5 y 7 (Ley 979 de 2005, arts. 2 y 3) (2026-12-24)"
+---
+**{{ papeles.renunciante | map: "nombre" | lista | mayusculas }}** tuvo con **{{ negocio.renuncia_pareja.nombre | mayusculas }}**, quien se identifica o se identificaba con {{ negocio.renuncia_pareja.numero | documento }}, sociedad {% if negocio.sociedad_clase == "conyugal" %}conyugal por el matrimonio que consta en el registro civil ({{ negocio.matrimonio_registro }}) que se protocoliza{% else %}{{ negocio.sociedad_clase }}, que consta en este documento, cuya copia se protocoliza: {{ negocio.union_prueba }}{% endif %}. Esa sociedad ya se disolvió, según este documento, cuya copia se protocoliza: {{ negocio.sociedad_disolucion_titulo }}. Todavía no se ha liquidado.

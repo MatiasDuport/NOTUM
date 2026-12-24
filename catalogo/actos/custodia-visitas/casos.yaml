@@ -1,0 +1,31 @@
+simple:
+  actos: [ custodia-visitas ]
+  documentos:
+    - &dato1 { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &dato2 { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }
+    - &dato3 { tipo: solicitud-notarial, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: soltero, domicilio: CALI } } }
+    - &dato4 { tipo: registro-civil, entidades: { persona p1: { nombre: ELENA SALAS RINCÓN, nacimiento_fecha: 2018-05-04, nacimiento_lugar: "Cali, Valle del Cauca" } } }
+  papeles: &dato5 { custodia-visitas: { progenitor: [ persona:cc-51234567, persona:cc-79234568 ] } }
+  datos:
+    custodia-visitas.progenitor: &dato6 { estado_civil: soltero, domicilio: CALI }
+    negocio: &dato7
+      menores: Elena Salas Rincón, registro civil de nacimiento 1140555666, nacida el 4 de mayo de 2018 en Cali, domiciliada en Cali.
+      custodia_acuerdo: Elena vive con Alba Rincón Muestra, y ambos padres deciden juntos sobre su salud y su educación.
+      visitas_acuerdo: |-
+        1. Bruno Salas Ejemplo la visita los sábados, de 9 a. m. a 6 p. m.
+        2. Las vacaciones se reparten por mitades.
+con-otras-estipulaciones:
+  actos: [ custodia-visitas ]
+  documentos: [ *dato1, *dato2, *dato3, *dato4 ]
+  papeles: *dato5
+  datos:
+    custodia-visitas.progenitor: *dato6
+    negocio:
+      menores: Elena Salas Rincón, registro civil de nacimiento 1140555666, nacida el 4 de mayo de 2018 en Cali, domiciliada en Cali.
+      custodia_acuerdo: Elena vive con Alba Rincón Muestra, y ambos padres deciden juntos sobre su salud y su educación.
+      visitas_acuerdo: |-
+        1. Bruno Salas Ejemplo la visita los sábados, de 9 a. m. a 6 p. m.
+        2. Las vacaciones se reparten por mitades.
+      otras_estipulaciones: Bruno Salas Ejemplo paga los útiles escolares de cada año.
+faltantes: { actos: [ custodia-visitas ], documentos: [ *dato1, *dato2 ], papeles: *dato5 }
+un-solo-padre: { actos: [ custodia-visitas ], documentos: [ *dato1, *dato3, *dato4 ], papeles: { custodia-visitas: { progenitor: [ persona:cc-51234567 ] } }, datos: { negocio: *dato7 } }

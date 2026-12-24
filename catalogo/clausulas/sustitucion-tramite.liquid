@@ -1,0 +1,5 @@
+---
+titulo: INTERVENCIÓN DEL DEFENSOR DE FAMILIA
+fuente: "Decreto 19 de 2012, arts. 87 y 88; Consejo de Estado, concepto 2151 de 2013 (2026-12-24)"
+---
+El notario comunicó la solicitud al Defensor de Familia{% case negocio.sustitucion_defensor %}{% when "Aceptó la sustitución" %}, que aceptó la sustitución{% when "La condicionó y ya se cumplió lo que pidió" %}, que condicionó la sustitución. LA PARTE CONSTITUYENTE declara que ya cumplió las condiciones{% when "No se pronunció dentro del plazo" %}. Pasaron quince (15) días hábiles, contados desde el tercer día hábil siguiente al envío de la comunicación, sin que se pronunciara, de lo cual se deja constancia{% else %}. Su respuesta: {{ negocio.sustitucion_defensor }}{% endcase %}. Se protocolizan la solicitud, sus anexos y toda la actuación.

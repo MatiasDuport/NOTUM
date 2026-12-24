@@ -1,0 +1,39 @@
+nombre: Venta de inmueble de una entidad pública
+familia: Compraventas
+sinonimos: [bien fiscal, ejido, ejidos y baldíos, municipio vende, enajenación de bienes del Estado, subasta]
+codigo: "0125" # en la tabla de ocho cifras, 01250003 si es un ejido o un baldío
+valor: negocio.precio
+orden: 20
+admite: [cancelacion-hipoteca]
+incluye: [disposicion, enajenacion, dominio]
+requisitos:
+  - { documento: promesa-compraventa, inicial: true, efecto: apoya, fuente: "Decreto 960 de 1970, arts. 25, 27 y 34 (2026-12-23)" }
+  - { id: vende-particular, mensaje: "Quien vende no es una entidad pública: usa la compraventa", cada: transferente, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: "Ley 9 de 1989, art. 33; Decreto 1082 de 2015, art. 2.2.1.2.2.1.1 (2026-12-24)" }
+  - { id: vende-particular, mensaje: "Quien vende no es una entidad pública: usa la compraventa", cada: transferente, si: ["persona.tipo == 'juridica'", persona.entidad_publica == false], efecto: bloquea, fuente: "Ley 9 de 1989, art. 33; Decreto 1082 de 2015, art. 2.2.1.2.2.1.1 (2026-12-24)" }
+  - { id: bien-de-uso-publico, mensaje: Los bienes de uso público no se pueden vender, si: "negocio.bien_publico == 'Es un bien de uso público'", efecto: bloquea, fuente: "Constitución Política, art. 63 (2026-12-24)" }
+  - { id: venta-ejido, mensaje: "La venta de ejidos y baldíos urbanos del municipio sigue las normas de su concejo. Si es un baldío que cedió la Ley 137 de 1959, verifica el edicto con treinta días para reclamar, sin el cual la venta es nula, y el avalúo si compra el dueño de las mejoras", si: "negocio.bien_publico == 'Es un ejido o un baldío urbano del municipio'", efecto: advierte, fuente: "Decreto 1333 de 1986, art. 167; Ley 388 de 1997, art. 123; Ley 137 de 1959, arts. 4, 5 y 7 (2026-12-24)" }
+  - { id: sin-ofrecer-a-anteriores, mensaje: "La entidad debe ofrecer antes el inmueble a los propietarios que se lo transfirieron, que tienen dos meses para responder. Sin eso la venta es absolutamente nula", si: "negocio.preferencia_anteriores == 'Falta ofrecérselo o no ha vencido el plazo'", efecto: bloquea, fuente: "Ley 9 de 1989, art. 34 (2026-12-24)" }
+  - { id: venta-publica-reparto, mensaje: "Verifica que la escritura haya llegado por reparto notarial y que el avalúo comercial no tenga más de un año", si: negocio.conocido.venta_autorizacion, efecto: advierte, fuente: "Decreto 1082 de 2015, arts. 2.2.1.2.2.3.1 y 2.2.1.2.2.3.3 (2026-12-24)" }
+  - { id: venta-sin-licitacion, mensaje: "Si se vende sin licitación a una entidad sin ánimo de lucro, la ley exige autorización del gobernador o alcalde y una condición resolutoria por cambio de uso: escríbela en las otras estipulaciones", cada: adquirente, si: "persona.tipo == 'juridica'", efecto: advierte, fuente: "Ley 9 de 1989, art. 36, num. 2 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [negocio.inmuebles, certificado-tradicion] }
+  transferente: { etiqueta: Parte vendedora, tipo: persona, origen: [inmueble.propietarios], coincide: [negocio.vendedores] }
+  adquirente: { etiqueta: Parte compradora, tipo: persona, origen: [negocio.compradores] }
+  conyuge: { etiqueta: Parte que consiente, tipo: persona, origen: [adquirente.conyuge], si: ["persona.tipo == 'natural'", "persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho'", "negocio.vivienda_familiar == 'Los cónyuges o compañeros acuerdan no afectarlo'"] } # Ley 258 de 1996, art. 6
+sugiere:
+  - { acto: cancelacion-hipoteca, cada: inmueble, si: "inmueble.hipotecas.size > 0", mensaje: El inmueble tiene una hipoteca vigente, fuente: "Decreto 960 de 1970, art. 33 (2026-12-23)" }
+clausulas:
+  - venta-publica-autorizacion
+  - compraventa-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: tradicion, cada: inmueble, una_vez: true }
+  - { usar: compraventa-libertad, cada: inmueble }
+  - venta-publica-preferencia
+  - precio
+  - precio-real
+  - entrega
+  - saneamiento
+  - compraventa-vivienda-familiar
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - compraventa-aceptacion

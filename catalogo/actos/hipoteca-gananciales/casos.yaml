@@ -1,0 +1,27 @@
+simple: # hipoteca la dueña inscrita, ya viuda
+  actos: [hipoteca-gananciales]
+  expediente: 43
+  sin: [promesa-compraventa, carta-banco]
+  documentos: [&alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }]
+  datos:
+    "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    persona:cc-67624471: { estado_civil: viudo, domicilio: CALI, apoderado: null, sociedad_conyugal: Hace parte de una sociedad disuelta y sin liquidar }
+    negocio: &datos { hipotecantes: "persona:cc-67624471", sociedad_disuelta: "la sociedad conyugal con CARLA EJEMPLO FICTICIA, disuelta por su muerte el 3 de marzo de 2026, según el registro civil de defunción de la Notaría Segunda de Cali que se protocoliza", credito_banco: "persona:cc-51234567", hipoteca_clase: Abierta con límite de cuantía, hipoteca_valor: "40000000", deuda_de_hipotecante: "true" }
+excompanera-que-no-es-duena: # el inmueble está a nombre de la otra persona
+  actos: [hipoteca-gananciales]
+  expediente: 43
+  sin: [promesa-compraventa, carta-banco]
+  documentos: [*alba, { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }]
+  datos:
+    "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    persona:cc-79234568: { estado_civil: divorciado, domicilio: CALI, apoderado: null, sociedad_conyugal: Hace parte de una sociedad disuelta y sin liquidar }
+    negocio: { hipotecantes: "persona:cc-79234568", sociedad_disuelta: "la sociedad conyugal con ÓSCAR NICOLÁS DUQUE VILLAMIZAR, disuelta por el divorcio que consta en la escritura pública 100 del 3 de marzo de 2026, de la Notaría Segunda de Cali", credito_banco: "persona:cc-51234567", hipoteca_clase: De cuantía determinada, hipoteca_valor: "40000000", deuda_de_hipotecante: "true", credito_condiciones: "La obligación proviene de un préstamo que LA PARTE ACREEDORA entrega hoy.\nEl plazo es de veinticuatro (24) meses contados desde hoy. El capital se paga al vencimiento, y los intereses, del uno por ciento (1 %) mensual, por mes vencido." }
+sociedad-vigente:
+  actos: [hipoteca-gananciales]
+  expediente: 43
+  sin: [promesa-compraventa, carta-banco]
+  documentos: [*alba]
+  datos:
+    persona:cc-67624471: { sociedad_conyugal: Hace parte de la sociedad vigente, estado_civil: unión marital de hecho, domicilio: CALI, apoderado: null }
+    negocio: *datos
+faltan-datos: { actos: [hipoteca-gananciales], expediente: 36, sin: [promesa-compraventa] }

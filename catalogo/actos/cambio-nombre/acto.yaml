@@ -1,6 +1,6 @@
 nombre: Cambio de nombre
 familia: Familia y estado civil
-sinonimos: [apellidos, identidad, registro civil]
+sinonimos: [apellidos, identidad, registro civil, indígena]
 orden: 64
 admite: []
 requisitos:
@@ -8,6 +8,7 @@ requisitos:
   - { id: nombre-una-persona, mensaje: Cada persona cambia su nombre en su propia escritura, si: papeles.inscrito.size != 1, efecto: bloquea, fuente: "Decreto 1260 de 1970, art. 94 (Decreto 999 de 1988, art. 6) (2026-12-23)" }
   - { id: nombre-igual, mensaje: El nombre nuevo es igual al que ya tiene, cada: inscrito, si: persona.nombre == negocio.nombre_nuevo, efecto: bloquea, fuente: "Decreto 1260 de 1970, art. 94 (Decreto 999 de 1988, art. 6) (2026-12-23)" }
   - { id: nombre-segunda-vez, mensaje: "La ley permite cambiar el nombre una sola vez. Otra solo procede con una justificación constitucional clara y suficiente: verifícala", si: negocio.nombre_cambiado_antes, efecto: advierte, fuente: "Decreto 1260 de 1970, art. 94; Sentencia C-114 de 2017 (2026-12-23)" }
+  - { id: registro-en-notaria, mensaje: "Si el registro está en una notaría del lugar donde reside, la escritura debe otorgarse en esa misma notaría. Verifícalo", si: papeles.inscrito.size > 0, efecto: advierte, fuente: "Decreto 999 de 1988, art. 7 (Decreto 1555 de 1989, art. 1) (2026-12-24)" }
 papeles:
   inscrito: { etiqueta: Parte que cambia su nombre, tipo: persona, origen: [negocio.inscrito] }
 clausulas:

@@ -3,6 +3,7 @@ familia: Englobe, desenglobe y loteo
 sinonimos: [subdivisión, partir un lote, partición material]
 codigo: "0918"
 orden: 51
+admite: [division-comunidad]
 incluye: [predio, fraccionamiento]
 requisitos:
   - { id: licencia-de-otra-clase, mensaje: "La licencia no es de subdivisión, reloteo, urbanización ni parcelación y no sirve para esta división", si: ["negocio.licencia_clase | no_dice: 'subdivisi'", "negocio.licencia_clase | no_dice: 'urbanizaci'", "negocio.licencia_clase | no_dice: 'parcelaci'", "negocio.licencia_clase | no_dice: 'relote'"], efecto: bloquea, fuente: "Ley 810 de 2003, art. 7; Decreto 1077 de 2015, art. 2.2.6.1.1.6 (2026-12-23)" }

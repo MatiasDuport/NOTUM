@@ -1,0 +1,5 @@
+---
+titulo: SOLICITUD
+fuente: "Decreto 1069 de 2015, arts. 2.2.6.15.1.1, 2.2.6.15.2.5.3 y 2.2.6.15.2.5.4, num. 3 (2026-12-24)"
+---
+Los dos compañeros permanentes presentaron la solicitud en forma conjunta, por medio de {% for abogado in negocio.abogados %}{% unless forloop.first %} y {% endunless %}**{{ abogado.nombre | mayusculas }}**, con {{ abogado.numero | documento }}{% if abogado.conocido.tarjeta_profesional %} y tarjeta profesional de abogado(a) número {{ abogado.tarjeta_profesional }}{% endif %}{% endfor %}, según poder que se protocoliza.

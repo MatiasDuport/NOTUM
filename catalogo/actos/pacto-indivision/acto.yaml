@@ -1,0 +1,23 @@
+nombre: Pacto de indivisión
+familia: Englobe, desenglobe y loteo
+sinonimos: [copropietarios, comuneros, proindiviso, no dividir, mantener la indivisión]
+codigo: "0327"
+orden: 42
+incluye: [predio]
+requisitos:
+  - { id: indivision-de-un-dueno, mensaje: "El inmueble tiene un solo dueño y no hay indivisión que pactar", cada: inmueble, si: inmueble.propietarios.size == 1, efecto: bloquea, fuente: "Código Civil, art. 2322 (2026-12-24)" }
+  - { id: indivision-falta-un-dueno, mensaje: "Falta alguno de los dueños del inmueble. El pacto solo obliga a quienes lo firman: deben otorgarlo todos", cada: inmueble, si: "inmueble.propietarios.size > papeles.propietario.size", efecto: bloquea, fuente: "Código Civil, arts. 1374 y 1602 (2026-12-24)" }
+  - { id: indivision-larga, mensaje: "La indivisión no se puede pactar por más de cinco años. Después puede renovarse", si: "negocio.indivision_hasta | despues_de: hoy, 5", efecto: bloquea, fuente: &plazo "Código Civil, art. 1374 (2026-12-24)" }
+  - { id: indivision-vencida, mensaje: La fecha hasta la que acuerdan no dividir el inmueble ya pasó, si: negocio.indivision_hasta <= hoy, efecto: bloquea, fuente: *plazo }
+papeles:
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [certificado-tradicion] }
+  propietario: { etiqueta: Parte propietaria, tipo: persona, origen: [inmueble.propietarios] }
+clausulas:
+  - indivision-pacto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: predio-tradicion, cada: inmueble }
+  - { usar: predio-libertad, cada: inmueble }
+  - indivision-efectos
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - aceptacion

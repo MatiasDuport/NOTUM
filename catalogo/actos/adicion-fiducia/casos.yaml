@@ -1,0 +1,36 @@
+simple:
+  actos: [adicion-fiducia]
+  expediente: 36
+  sin: [identidad, promesa-compraventa]
+  documentos: &partes
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-28553605, nombre: BERNARDO IVÁN CIFUENTES QUINTERO }
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900654321, nombre: FIDUCIARIA DE MUESTRA S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+  datos:
+    negocio: { otra_parte: "persona:nit-900654321", patrimonio_autonomo: Fideicomiso Muestra, fideicomiso_nit: nit-900111222, contrato_fiducia: "contenido en la escritura pública número 812 del 4 de mayo de 2020, de la Notaría 2 de Cali", adicion_prevista: "true", adicion_titulo: "Fiducia mercantil: se aportan más bienes al mismo contrato", valor_acto: "400000000" }
+    persona:cc-28553605: { mayor_edad: "true", estado_civil: soltero, domicilio: CALI }
+casado-y-con-estipulaciones:
+  actos: [adicion-fiducia]
+  expediente: 36
+  sin: [identidad, promesa-compraventa]
+  documentos: *partes
+  datos:
+    negocio: { otra_parte: "persona:nit-900654321", patrimonio_autonomo: Fideicomiso Muestra, fideicomiso_nit: nit-900111222, contrato_fiducia: "número 55 del 2 de mayo de 2010", adicion_prevista: "true", adicion_titulo: "Fiducia mercantil: se aportan más bienes al mismo contrato", valor_acto: "1000000", otras_estipulaciones: LA PARTE QUE TRANSFIERE paga los gastos de esta escritura. }
+    persona:cc-28553605: { mayor_edad: "true", estado_civil: casado, domicilio: CALI, sociedad_conyugal: Es un bien propio y no hace parte de ella }
+no-prevista-y-por-compraventa:
+  actos: [adicion-fiducia]
+  expediente: 36
+  sin: [identidad, promesa-compraventa]
+  documentos: *partes
+  datos:
+    negocio: { otra_parte: "persona:nit-900654321", patrimonio_autonomo: Fideicomiso Muestra, fideicomiso_nit: nit-900654321, contrato_fiducia: "número 55 del 2 de mayo de 2010", adicion_prevista: "false", adicion_titulo: "Compraventa, permuta, donación u otro contrato", valor_acto: "400000000" }
+    persona:cc-28553605: { mayor_edad: "true", estado_civil: soltero, domicilio: CALI }
+faltan-datos: { actos: [adicion-fiducia], expediente: 36, sin: [promesa-compraventa] }
+afectado-que-se-levanta-antes: { actos: [adicion-fiducia], expediente: 21, sin: [promesa-compraventa] }

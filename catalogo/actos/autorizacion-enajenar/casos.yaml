@@ -1,0 +1,62 @@
+simple:
+  actos: [ autorizacion-enajenar ]
+  documentos:
+    - &dato1 { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }
+    - &dato2 { tipo: solicitud-notarial, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: soltero, domicilio: CALI } } }
+    - &dato3 { tipo: registro-civil, entidades: { persona p1: { nombre: ELENA SALAS RINCÓN, nacimiento_fecha: 2018-05-04, nacimiento_lugar: "Cali, Valle del Cauca" } } }
+    - &dato4 { tipo: concepto-defensor, entidades: { persona p1: { nombre: ELENA SALAS RINCÓN } } }
+  papeles: { autorizacion-enajenar: { solicitante: [ persona:cc-51234567, persona:cc-79234568 ] } }
+  datos:
+    autorizacion-enajenar.solicitante: { estado_civil: soltero, domicilio: CALI }
+    negocio:
+      representacion_menor: Los padres
+      menores: Elena Salas Rincón, registro civil de nacimiento 1140555666, nacida el 4 de mayo de 2018 en Cali, domiciliada en Cali.
+      enajena_inmueble: "false"
+      enajena_bienes: Automóvil de placas AAA000, con un valor estimado de $40.000.000.
+      enajena_razones: El vehículo está detenido y pierde valor cada año.
+      enajena_destino: Pagar la matrícula del colegio de Elena y ahorrar el resto a su nombre.
+      enajena_defensor: La aprobó
+un-solo-padre-inmueble-y-condiciones:
+  actos: [ autorizacion-enajenar ]
+  documentos: [ *dato1, *dato2, *dato3, *dato4, { tipo: certificado-tradicion, fecha: 2026-12-01, entidades: { inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10, municipio: CALI } } } ]
+  papeles: &dato5 { autorizacion-enajenar: { solicitante: [ persona:cc-51234567 ] } }
+  datos:
+    negocio:
+      representacion_menor: Un solo padre o madre
+      menores: Elena Salas Rincón, registro civil de nacimiento 1140555666, nacida el 4 de mayo de 2018 en Cali, domiciliada en Cali.
+      enajena_inmueble: "true"
+      enajena_bienes: "Lote en la calle 8 # 9-10 de Cali, matrícula 370-555111, cédula catastral 760010002, con valor catastral de $45.000.000."
+      enajena_razones: El lote no produce renta y genera impuestos cada año.
+      enajena_destino: Pagar la matrícula del colegio de Elena y ahorrar el resto a su nombre.
+      enajena_defensor: La condicionó
+      representacion_prueba: el registro civil de defunción del otro padre, indicativo serial 5550001, de la Notaría 2 de Cali
+      enajena_condiciones: Consignar el precio en una cuenta a nombre de Elena.
+guardador-sin-respuesta-del-defensor:
+  actos: [ autorizacion-enajenar ]
+  documentos: [ *dato1, *dato2, *dato3 ]
+  papeles: *dato5
+  datos:
+    negocio:
+      representacion_menor: Un guardador nombrado por el juez
+      menores: Elena Salas Rincón, registro civil de nacimiento 1140555666, nacida el 4 de mayo de 2018 en Cali, domiciliada en Cali.
+      enajena_inmueble: "false"
+      enajena_bienes: Automóvil de placas AAA000, con un valor estimado de $40.000.000.
+      enajena_razones: El vehículo está detenido y pierde valor cada año.
+      enajena_destino: Pagar la matrícula del colegio de Elena y ahorrar el resto a su nombre.
+      enajena_defensor: No se pronunció dentro de los quince días hábiles
+      representacion_prueba: la sentencia del 3 de marzo de 2025 del Juzgado 1 de Familia de Cali, ejecutoriada, y el acta de posesión
+faltantes: { actos: [ autorizacion-enajenar ], documentos: [ *dato1 ], papeles: *dato5 }
+negada-y-falta-un-padre:
+  actos: [ autorizacion-enajenar ]
+  documentos: [ *dato1, *dato2, *dato3, *dato4 ]
+  papeles: *dato5
+  datos:
+    negocio:
+      representacion_menor: Los padres
+      menores: Elena Salas Rincón, registro civil de nacimiento 1140555666, nacida el 4 de mayo de 2018 en Cali, domiciliada en Cali.
+      enajena_inmueble: "true"
+      enajena_bienes: Automóvil de placas AAA000, con un valor estimado de $40.000.000.
+      enajena_razones: El vehículo está detenido y pierde valor cada año.
+      enajena_destino: Pagar la matrícula del colegio de Elena y ahorrar el resto a su nombre.
+      enajena_defensor: La negó

@@ -2,9 +2,10 @@
 titulo: CAUCIÓN E INVENTARIO
 fuente: "Código Civil, art. 834 (2026-12-23)"
 ---
-{% case negocio.exonera_caucion %}
-{% when true %}{% if actos contains 'reserva-usufructo' %}LA PARTE COMPRADORA{% else %}LA PARTE CONSTITUYENTE{% endif %} exonera a LA PARTE USUFRUCTUARIA de prestar caución.
-{% when false %}LA PARTE USUFRUCTUARIA prestará caución suficiente de conservación y restitución antes de entrar en el goce del usufructo.
+{% assign quien = 'LA PARTE USUFRUCTUARIA' %}{% if actos contains 'venta-usufructo' %}{% assign quien = 'LA PARTE COMPRADORA' %}{% endif %}
+{% if actos contains 'donacion-nuda-propiedad' %}LA PARTE USUFRUCTUARIA no está obligada a prestar caución, porque es quien dona y se reserva el usufructo.{% else %}{% case negocio.exonera_caucion %}
+{% when true %}{% if actos contains 'reserva-usufructo' %}LA PARTE COMPRADORA{% elsif actos contains 'venta-usufructo' %}LA PARTE VENDEDORA{% elsif actos contains 'donacion-usufructo' %}LA PARTE DONANTE{% else %}LA PARTE CONSTITUYENTE{% endif %} exonera a {{ quien }} de prestar caución.
+{% when false %}{{ quien }} prestará caución suficiente de conservación y restitución antes de entrar en el goce del usufructo.
 {% else %}Caución: {{ negocio.exonera_caucion }}.
-{% endcase %}
-El inventario solemne del inmueble lo hará LA PARTE USUFRUCTUARIA, a su costa, antes de entrar en el goce.
+{% endcase %}{% endif %}
+El inventario solemne del inmueble lo hará {{ quien }}, a su costa, antes de entrar en el goce.

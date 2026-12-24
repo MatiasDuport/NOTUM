@@ -1,0 +1,7 @@
+---
+titulo: DOCUMENTOS
+fuente: "Decreto 960 de 1970, art. 56 (2026-12-24)"
+---
+LA PARTE INTERESADA presenta al notario, para que se incorporen al protocolo, estos documentos{% case negocio.protocoliza_clase %}{% when 'Matrimonio religioso' %} de un matrimonio religioso{% when 'Matrimonio civil ante juez' %} de un matrimonio civil celebrado ante juez{% when 'Matrimonio celebrado en el exterior' %} de un matrimonio celebrado en el exterior{% when 'Divorcio decretado por un juez' %} de un divorcio decretado por un juez{% when 'Proceso judicial de sucesión' %} de un proceso judicial de sucesión{% when 'Silencio administrativo positivo' %} para invocar el silencio administrativo positivo{% when 'Testamento cerrado ya abierto y publicado' %} de la apertura y publicación de un testamento cerrado{% when 'Otros documentos' %}{% else %} {{ negocio.protocoliza_clase }}{% endcase %}:
+
+{{ negocio.protocoliza_documentos | parrafos }}

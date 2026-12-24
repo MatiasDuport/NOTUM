@@ -1,0 +1,23 @@
+nombre: Cancelación de fideicomiso civil
+familia: Usufructo, fideicomiso civil y servidumbres
+sinonimos: [revocar fideicomiso, levantar fideicomiso, renuncia al fideicomiso, propiedad fiduciaria]
+codigo: "0843" # sin cuantía: Resolución SNR RES-2026-001726-6, art. 10, lit. u
+orden: 13
+requisitos:
+  - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62 (2026-12-24)" }
+  - { id: sin-fideicomiso, mensaje: "El certificado no muestra un fideicomiso civil vigente. Carga un certificado reciente o cambia el tipo de minuta", cada: inmueble, si: inmueble.otras_cargas.size == 0, efecto: bloquea, fuente: "Ley 1579 de 2012, art. 62 (2026-12-24)" }
+  - { id: otra-carga, mensaje: "El certificado muestra otras cargas, pero ninguna dice que sea un fideicomiso. Verifica que lo que se cancela esté inscrito", cada: inmueble, si: [inmueble.otras_cargas.size > 0, "inmueble.otras_cargas | join: ' ' | no_dice: 'fideicomiso'"], efecto: advierte, fuente: "Ley 1579 de 2012, art. 62 (2026-12-24)" }
+  - { id: fideicomiso-otro-motivo, mensaje: "Esta minuta solo cubre la revocación y la renuncia de todos los fideicomisarios. Si la condición falló o murió quien era fideicomisario(a), defínelo con el notario", si: "negocio.causa_cancelacion == 'Otro motivo'", efecto: bloquea, fuente: "Código Civil, arts. 821 y 822 (2026-12-24)" }
+  - { id: fideicomiso-ya-cumplido, mensaje: "La condición ya se cumplió: corresponde la restitución, no la cancelación", si: negocio.fideicomiso_cumplido, efecto: bloquea, fuente: "Código Civil, arts. 794 y 822 (2026-12-24)" }
+  - { id: fideicomiso-ya-aceptado, mensaje: "Un fideicomisario ya aceptó, y quien constituyó el fideicomiso no puede revocarlo por su cuenta. Sí pueden renunciar todos los fideicomisarios y sus sustitutos", si: ["negocio.causa_cancelacion == 'Lo revoca quien lo constituyó y conserva la propiedad'", negocio.fideicomiso_aceptado], efecto: bloquea, fuente: "Código Civil, arts. 822, num. 4, 1470 y 1471; CSJ, SC2119-2025 (2026-12-24)" }
+  - { id: revoca-quien-no-es-dueno, mensaje: "Revoca el fideicomiso quien lo constituyó y conserva la propiedad, y quienes otorgan no son los mismos dueños que muestra el certificado", cada: inmueble, si: ["negocio.causa_cancelacion == 'Lo revoca quien lo constituyó y conserva la propiedad'", "papeles.titular | concat: inmueble.propietarios | map: 'numero' | uniq | size | times: 2 | minus: papeles.titular.size | minus: inmueble.propietarios.size | mayor_que: 0"], efecto: bloquea, fuente: "Decreto 960 de 1970, art. 49; Código Civil, art. 1471 (2026-12-24)" } # al unir las dos listas aparece alguien más
+  - { id: revocacion-del-fideicomiso, mensaje: "La ley permite revocar el fideicomiso sin quien es fideicomisario(a) en las donaciones, y la Corte Suprema lo explica porque antes de aceptar solo tiene una expectativa. Ninguna norma lo dice de quien constituye y conserva la propiedad: decide el notario", si: "negocio.causa_cancelacion == 'Lo revoca quien lo constituyó y conserva la propiedad'", efecto: advierte, fuente: "Código Civil, arts. 820, 1470 y 1471; CSJ, SC2119-2025 (2026-12-24)" }
+  - { id: renuncian-todos, mensaje: "Verifica en el título que otorgan todos los fideicomisarios y todos los sustitutos: la renuncia de unos no quita su derecho a los demás", si: "negocio.causa_cancelacion == 'Renuncian todos los fideicomisarios y sus sustitutos'", efecto: advierte, fuente: "Código Civil, art. 822, num. 4 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se libera, tipo: inmueble, origen: [certificado-tradicion] }
+  derecho: { etiqueta: Título que constituyó el fideicomiso, tipo: titulo, origen: [negocio.titulo_derecho] }
+  titular: { etiqueta: Parte que cancela el fideicomiso, tipo: persona, origen: [negocio.titulares_derecho] }
+clausulas:
+  - { usar: fideicomiso-antecedente, cada: derecho }
+  - fideicomiso-cancelacion
+  - cancelacion-inscripcion

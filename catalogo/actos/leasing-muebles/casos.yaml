@@ -1,0 +1,34 @@
+simple:
+  actos: [leasing-muebles]
+  documentos: &todos
+    - &banco
+      tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-950745037, nombre: BANCO MUESTRA NACIONAL S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-2345679, nombre: DARÍO RINCÓN FICTICIO }
+    - &dario { tipo: identidad, entidades: { persona p1: { numero: cc-2345679, nombre: DARÍO RINCÓN FICTICIO } } }
+    - &alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+  datos:
+    negocio: &datos { entidad_leasing: "persona:nit-950745037", otra_parte: "persona:cc-51234567", leasing_bienes: "Una excavadora marca Muestra, modelo 2026, serie MX-4455, por $280.000.000.", leasing_canones: "Treinta y seis (36) cánones mensuales vencidos de $8.500.000, el día 5 de cada mes.", meses: "36", fecha_inicio: "2027-01-05", leasing_opcion: "$2.800.000", valor_acto: "306000000" }
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+para-una-empresa:
+  actos: [leasing-muebles]
+  documentos:
+    - *banco
+    - *dario
+    - &otra
+      tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900333444, nombre: TRANSMISIÓN FICTICIA S.A. E.S.P., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-51234569, nombre: ELENA MUESTRA FICTICIA }
+    - &elena { tipo: identidad, entidades: { persona p1: { numero: cc-51234569, nombre: ELENA MUESTRA FICTICIA } } }
+  datos:
+    negocio: { entidad_leasing: "persona:nit-950745037", otra_parte: "persona:nit-900333444", leasing_bienes: "Dos camiones de carga marca Muestra, placas AAA111 y BBB222.\nUn equipo de cómputo, serie Z-900.", leasing_canones: "Doce (12) cánones trimestrales de $20.000.000.", meses: "36", fecha_inicio: "2027-01-05", leasing_opcion: "el 5 % del valor de los bienes", valor_acto: "240000000", otras_estipulaciones: LA PARTE LOCATARIA asegura los bienes contra todo riesgo. }
+entrega-una-persona-natural:
+  actos: [leasing-muebles]
+  documentos: [*alba, *dario]
+  datos:
+    negocio: { entidad_leasing: "persona:cc-51234567", otra_parte: "persona:cc-2345679" }
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-2345679: { estado_civil: soltero, domicilio: CALI }
+faltan-datos: { actos: [leasing-muebles], documentos: [*banco] }

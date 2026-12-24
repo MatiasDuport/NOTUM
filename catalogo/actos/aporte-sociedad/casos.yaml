@@ -1,0 +1,67 @@
+# Una S.A.S. con acciones por suscribir.
+simple:
+  actos: [aporte-sociedad]
+  documentos:
+    - &certificado
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 LOTE 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 200 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: p1, cancela: "" }
+    - &predial { tipo: predial, entidades: { inmueble i1: { matricula: 370-555111, predial_numero: "555001", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA, predial_titular: ALBA RINCÓN MUESTRA, predial_vigencia: "2026", predial_avaluo: "45000000" } } }
+    - &redam { tipo: consulta-redam, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, redam_consulta: "2026-12-10" } } }
+    - &alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &sas
+      tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900123456, nombre: TALLERES FICTICIOS S.A.S., naturaleza: sociedad por acciones simplificada, domicilio: CALI, representante: p2 }
+        persona p2: { numero: cc-79123456, nombre: DARÍO PINZÓN EJEMPLO }
+    - &dario { tipo: identidad, entidades: { persona p1: { numero: cc-79123456, nombre: DARÍO PINZÓN EJEMPLO } } }
+  datos:
+    inmueble:370-555111: { rural: "false" }
+    persona:cc-51234567: &aporta { estado_civil: soltero, domicilio: CALI }
+    persona:cc-79123456: &firma { estado_civil: casado, domicilio: CALI }
+    persona:nit-900123456: &acta { acta_organo: asamblea de accionistas, acta_numero: "15", acta_fecha: "2026-12-10", acta_copia: "true" }
+    negocio: &aporte { sociedad: persona:nit-900123456, valor_transferencia: "60000000", aporte_participacion: "seis mil (6.000) acciones ordinarias, de diez mil pesos ($10.000) cada una." }
+# Una limitada aumenta el capital y el aumento se paga con el inmueble.
+con-la-reforma-que-aumenta-el-capital:
+  actos: [reforma-sociedad, aporte-sociedad]
+  documentos:
+    - *certificado
+    - *predial
+    - *redam
+    - *alba
+    - &limitada
+      tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900123456, nombre: TALLERES RINCÓN PINZÓN FICTICIA LTDA., naturaleza: sociedad de responsabilidad limitada, domicilio: CALI, representante: p2 }
+        persona p2: { numero: cc-79123456, nombre: DARÍO PINZÓN EJEMPLO }
+    - *dario
+  datos:
+    inmueble:370-555111: { rural: "true" }
+    persona:cc-51234567: { estado_civil: casado, domicilio: CALI, sociedad_conyugal: Es un bien propio y no hace parte de ella }
+    persona:cc-79123456: *firma
+    persona:nit-900123456: { acta_organo: junta de socios, acta_numero: "16", acta_fecha: "2026-12-11", acta_copia: "true", votos_reforma: Todos los socios o accionistas }
+    negocio:
+      sociedad: persona:nit-900123456
+      capital_reforma: Aumenta
+      aumento_capital: "60000000"
+      aumento_pagado: "true"
+      transfiere_inmuebles: "true"
+      reforma_texto: "ARTÍCULO 4. CAPITAL. Cien millones de pesos ($100.000.000), dividido en diez mil (10.000) cuotas de diez mil pesos ($10.000) cada una, pagadas en su totalidad."
+      valor_transferencia: "60000000"
+      aporte_participacion: "seis mil (6.000) cuotas, de diez mil pesos ($10.000) cada una."
+# La limitada recibe el aporte sin reformar los estatutos, vale menos que el avalúo y no hay copia del acta.
+limitada-sin-reforma:
+  actos: [aporte-sociedad]
+  documentos: [*certificado, *predial, *alba, *limitada, *dario]
+  datos:
+    inmueble:370-555111: { rural: "false" }
+    persona:cc-51234567: *aporta
+    persona:nit-900123456: { acta_organo: junta de socios, acta_numero: "16", acta_fecha: "2026-12-11", acta_copia: "false" }
+    negocio: { sociedad: persona:nit-900123456, valor_transferencia: "40000000", aporte_participacion: "cuatro mil (4.000) cuotas.", transfiere_inmuebles: "false" }
+faltan-datos: { actos: [aporte-sociedad], documentos: [*certificado, *alba] }
+la-duena-es-la-sociedad: { actos: [aporte-sociedad], documentos: [*certificado, *predial, *redam, *alba], datos: { inmueble:370-555111: { rural: "false" }, negocio: { sociedad: persona:cc-51234567, valor_transferencia: "60000000" } } }

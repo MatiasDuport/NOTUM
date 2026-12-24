@@ -1,0 +1,20 @@
+nombre: Cancelación de contrato o de escritura
+familia: "Aclaración, resciliación y ratificación"
+sinonimos: [cancelar escritura pública, dejar sin efecto una escritura, contrato sin inscribir]
+codigo: "0843" # Resolución SNR 0826 de 2018: 07210000 y los códigos vecinos. Sin cuantía: Decreto 1069 de 2015, art. 2.2.6.13.2.8.1, lit. a; Resolución SNR RES-2026-001726-6, art. 11
+orden: 15
+requisitos:
+  - { documento: escritura-anterior, efecto: bloquea, fuente: "Decreto 960 de 1970, arts. 46 y 52 (2026-12-24)" }
+  - { id: cancelar-transferencia, mensaje: "Esa escritura transfirió un inmueble, y cancelarla aquí no lo devuelve. Usa la resciliación o, si se cumplió una condición resolutoria, la resolución", si: "negocio.cancelacion_clase == 'Una transferencia de un inmueble'", efecto: bloquea, fuente: "Código Civil, arts. 740, 756 y 1602 (2026-12-24)" }
+  - { id: cancelar-con-acto-propio, mensaje: "Ese acto tiene su propia minuta. Búscala por su nombre: cancelación de arrendamiento, comodato, leasing, uso o habitación, servidumbre, fideicomiso, hipoteca, usufructo, afectación, patrimonio de familia o un pacto; restitución de fiducia; extinción de la propiedad horizontal, o revocatoria de poder", si: "negocio.cancelacion_clase contains 'cancelación propia'", efecto: bloquea, fuente: "Decreto 960 de 1970, arts. 46, 49 y 50 (2026-12-24)" }
+  - { id: cancelar-irrevocable, mensaje: "La ley no deja que los otorgantes revoquen ese acto: solo un juez puede dejarlo sin efecto", si: "negocio.cancelacion_clase contains 'no permite revocar'", efecto: bloquea, fuente: "Decreto 960 de 1970, art. 46 (2026-12-24)" }
+  - { id: cancelar-falta-otorgante, mensaje: "La escritura solo se cancela si están de acuerdo y firman todas las personas que la otorgaron. Sin alguna, lo decide un juez", si: "negocio.cancelacion_acuerdo == 'Falta alguna de ellas'", efecto: bloquea, fuente: "Decreto 960 de 1970, arts. 45 y 46 (2026-12-24)" }
+  - { id: cancelar-por-juez, mensaje: "La cancelación que ordena un juez no la declaran las partes: el interesado protocoliza el exhorto en la notaría que guarda la escritura", si: "negocio.cancelacion_acuerdo == 'La ordenó un juez'", efecto: bloquea, fuente: "Decreto 960 de 1970, art. 47 (2026-12-24)" }
+  - { id: cancelar-verifica-otorgantes, mensaje: "Compara quienes comparecen con quienes otorgaron la escritura. Si alguien murió o cedió su derecho, esta minuta no lo cubre", si: papeles.otorgante.size > 0, efecto: advierte, fuente: "Decreto 960 de 1970, art. 46 (2026-12-24)" }
+  - { documento: certificado-tradicion, si: negocio.inmuebles_masa.size > 0, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62 (2026-12-24)" }
+papeles:
+  otorgante: { etiqueta: Parte otorgante, tipo: persona, origen: [negocio.cancelacion_otorgantes] }
+clausulas:
+  - contrato-cancelado
+  - escritura-cancelacion
+  - contrato-cancelacion-registro

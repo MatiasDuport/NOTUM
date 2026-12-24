@@ -1,0 +1,52 @@
+# El lote está a nombre de una socia y queda para el otro.
+simple:
+  actos: [liquidacion-sociedad-hecho]
+  documentos:
+    - &certificado
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 LOTE 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 200 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: p1, cancela: "" }
+    - &predial { tipo: predial, entidades: { inmueble i1: { matricula: 370-555111, predial_numero: "555001", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA, predial_titular: ALBA RINCÓN MUESTRA, predial_vigencia: "2026", predial_avaluo: "45000000" } } }
+    - &redam { tipo: consulta-redam, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, redam_consulta: "2026-12-10" } } }
+    - &alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &bruno { tipo: identidad, entidades: { persona p1: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA } } }
+  datos:
+    persona:cc-51234567: &de-alba { estado_civil: soltero, domicilio: CALI }
+    persona:cc-51234568: &de-bruno { estado_civil: soltero, domicilio: PALMIRA }
+    negocio: &liquida
+      socios_hecho: "persona:cc-51234567 | persona:cc-51234568"
+      hecho_actividad: "la reparación de bicicletas, con el nombre TALLER FICTICIO"
+      valor_acto: "60000000"
+      pasivo_externo: Están pagadas
+      balance_listo: "true"
+      reparto: |-
+        PARA BRUNO RINCÓN MUESTRA: la totalidad del inmueble con matrícula 370-555111, por valor de $60.000.000.
+        PARA ALBA RINCÓN MUESTRA: la maquinaria del taller, que ya tiene en su poder, por valor de $60.000.000.
+# Queda en común entre los dos; la titular es casada y hay deudas cubiertas.
+queda-en-comun-con-deudas-cubiertas:
+  actos: [liquidacion-sociedad-hecho]
+  documentos: [*certificado, *predial, *redam, *alba, *bruno]
+  datos:
+    persona:cc-51234567: { estado_civil: casado, domicilio: CALI, sociedad_conyugal: Es un bien propio y no hace parte de ella }
+    persona:cc-51234568: *de-bruno
+    negocio:
+      socios_hecho: "persona:cc-51234567 | persona:cc-51234568"
+      hecho_actividad: la compra y venta de repuestos
+      valor_acto: "60000000"
+      pasivo_externo: Quedan deudas y solo se adjudica lo que excede del doble de ellas
+      balance_listo: "true"
+      reparto: "PARA ALBA RINCÓN MUESTRA y BRUNO RINCÓN MUESTRA, por mitades (1/2 para cada uno): el inmueble con matrícula 370-555111."
+faltan-datos: { actos: [liquidacion-sociedad-hecho], documentos: [*certificado, *alba] }
+# La dueña inscrita no es socia, quedan deudas, no hay balance y el reparto no nombra la matrícula.
+la-duena-no-es-socia:
+  actos: [liquidacion-sociedad-hecho]
+  documentos: [*certificado, *predial, *redam, *alba, *bruno]
+  datos:
+    persona:cc-51234567: *de-alba
+    persona:cc-51234568: *de-bruno
+    negocio: { socios_hecho: "persona:cc-51234568", hecho_actividad: la compra y venta de repuestos, valor_acto: "40000000", pasivo_externo: Quedan deudas sin cubrir, balance_listo: "false", reparto: "Todo queda para BRUNO RINCÓN MUESTRA." }

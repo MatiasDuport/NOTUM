@@ -1,0 +1,6 @@
+---
+titulo: OBJETO
+fuente: "Código Civil, arts. 750, 1849 y 1857; Código de Comercio, art. 952 (2026-12-24)"
+---
+LA PARTE VENDEDORA vende a LA PARTE COMPRADORA, que compra, el derecho de dominio y la posesión que tiene y ejerce sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}el inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}, y se reserva el dominio hasta que se le pague la totalidad del precio.
+{% if papeles.inmueble.size > 1 %}Las ventas se hacen como cuerpos ciertos{% else %}La venta se hace como cuerpo cierto{% endif %}, sin perjuicio de la cabida y los linderos expresados.

@@ -1,0 +1,6 @@
+---
+titulo: MUERTE Y EXTINCIÓN
+fuente: "Código Civil, arts. 865, 871 y 878; Ley 1579 de 2012, art. 62 (2026-12-24)"
+---
+{% for persona in negocio.titulares_derecho %}**{{ persona.nombre | mayusculas }}**, quien se identificaba con {{ persona.numero | documento }}, falleció el {{ persona.defuncion_fecha | fecha }}, según su registro civil de defunción ({{ persona.defuncion_registro }}), que se protocoliza con este instrumento. {% endfor %}
+LA PARTE PROPIETARIA declara que {% if negocio.titulares_derecho.size > 1 %}no vive ninguna otra persona con ese derecho y que, con la muerte de todas ellas,{% else %}con esa muerte{% endif %} el derecho de {% case negocio.derecho_cancelado %}{% when 'Uso' %}uso{% when 'Habitación' %}habitación{% else %}{{ negocio.derecho_cancelado }}{% endcase %} se extinguió en su totalidad, y que la propiedad queda libre de él.

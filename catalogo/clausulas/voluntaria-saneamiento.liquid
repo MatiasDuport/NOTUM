@@ -1,0 +1,6 @@
+---
+titulo: SANEAMIENTO AUTOMÁTICO
+fuente: "Ley 1682 de 2013, arts. 1 y 21 (2026-12-24)"
+---
+LA PARTE COMPRADORA invoca a su favor el saneamiento automático de los vicios relativos a la titulación y la tradición del inmueble, que la ley reconoce a la adquisición de inmuebles por motivos de utilidad pública e interés social, y solicita al Registrador de Instrumentos Públicos inscribirlo en el folio de matrícula {{ papeles.inmueble | map: "matricula" | lista }}.
+{% if negocio.tierras_despojadas == 'No hay ninguna anotación ni solicitud ni proceso' %}Declara que verificó que el inmueble no está inscrito en el Registro de Tierras Despojadas y Abandonadas Forzosamente, que no hay en curso un proceso judicial de restitución sobre él y que no hay medidas de protección inscritas a favor de quien es su propietario.{% else %}{{ negocio.tierras_despojadas }}{% endif %}

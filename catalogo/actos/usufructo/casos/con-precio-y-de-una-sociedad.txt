@@ -1,5 +1,5 @@
 PENDIENTES
-- bloquea: Si se paga un precio, es una compraventa de usufructo, con otro código y con cuantía, y esta minuta aún no la cubre.
+- bloquea: Si se paga un precio, corresponde la compraventa de usufructo, con otro código y con cuantía. Cambia el tipo de minuta.
 - bloquea: El derecho de una persona jurídica no puede ser vitalicio: escribe una fecha, a treinta años como máximo (SOCIEDAD DE MUESTRA S.A.S.).
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 

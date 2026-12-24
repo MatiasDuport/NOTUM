@@ -142,3 +142,40 @@ menor-que-vende-con-autorizacion-vencida:
     persona:cc-51234571: *compradora
     negocio: *venta
     persona:ti-1029384756: { estado_civil: soltero, domicilio: CALI, padres: "persona:cc-51234567 | persona:cc-79234568", autorizacion_venta: La dio el juez, autorizacion_venta_datos: "la sentencia del 1 de junio de 2026 del Juzgado 3 de Familia de Cali", autorizacion_venta_vence: "2026-12-01" }
+# El certificado no dice si es rural: la dirección o el área lo dejan ver, y se avisa.
+parece-rural:
+  actos: [compraventa]
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 375-444111, direccion: FINCA LA MUESTRA VEREDA EL EJEMPLO, municipio: CARTAGO, codigo_catastral: "761470001", linderos: "POR EL NORTE, EN 210 METROS, CON EL PREDIO EL SUPUESTO; POR EL SUR, EN 190 METROS, CON EL CAMINO VEREDAL", area: 4 HECTAREAS 5000 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 1 DE CARTAGO }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "90000000", de: p3, a: p1, cancela: "" }
+    - tipo: predial
+      entidades:
+        inmueble i1: { matricula: 375-444111, predial_numero: "555001", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA DE CARTAGO, predial_titular: ALBA RINCÓN MUESTRA, predial_vigencia: "2026", predial_avaluo: "120000000" }
+    - tipo: promesa-compraventa
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: soltero, domicilio: CARTAGO, sociedad_conyugal: null, apoderado: null }
+        persona p2: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO, estado_civil: soltero, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
+        inmueble i1: { matricula: 375-444111 }
+        negocio n: { vendedores: p1, compradores: p2, inmuebles: i1, precio: "150000000", forma_pago: "la suma de $100.000.000 a la firma de la escritura pública; la suma de $50.000.000 el 30 de junio de 2027" }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO } } }
+    - { tipo: consulta-redam, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, redam_consulta: "2026-12-10" } } }
+es-rural: { actos: [compraventa], expediente: 36, datos: { compraventa.inmueble: { rural: "true" } } }
+# Quien compra es una entidad pública: no tiene certificado de existencia y su nombre basta para preguntarlo.
+compra-un-municipio:
+  actos: [compraventa]
+  expediente: 51
+  sin: [promesa-compraventa]
+  documentos: [{ tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }]
+  datos:
+    persona:nit-900765432: { nombre: MUNICIPIO DE MUESTRA, entidad_publica: "true", domicilio: MUESTRA, representante: "persona:cc-51234567", cargo_publico: "alcaldesa, según el acta de posesión número 1 del 1 de enero de 2024, de la Notaría Única de Muestra" }
+    persona:cc-51234567: { nombre: ALBA RINCÓN MUESTRA }
+    persona:cc-1068880487: { estado_civil: divorciado, domicilio: BUCARAMANGA, sociedad_conyugal: Es un bien propio y no hace parte de ella }
+    inmueble:300-5126799: { linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2; POR EL SUR, EN 6 METROS, CON LA CALLE 97" }
+    negocio: { compradores: "persona:nit-900765432", precio: "289000000", forma_pago: "la suma de $289.000.000, de contado, a la firma de la escritura" }

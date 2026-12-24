@@ -1,0 +1,33 @@
+simple:
+  actos: [pacto-indivision]
+  documentos:
+    - &certificado
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 LOTE 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 200 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "90000000", de: p3, a: "p1 | p2", cancela: "" }
+    - &una { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &dos { tipo: identidad, entidades: { persona p1: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA } } }
+  datos:
+    negocio: { indivision_hasta: "2030-12-31" }
+    persona:cc-51234567: &alba { estado_civil: casado, domicilio: CALI, apoderado: null }
+    persona:cc-51234568: &bruno { estado_civil: soltero, domicilio: PALMIRA, apoderado: null }
+con-otras-estipulaciones:
+  actos: [pacto-indivision]
+  documentos: [*certificado, *una, *dos]
+  datos:
+    persona:cc-51234567: *alba
+    persona:cc-51234568: *bruno
+    negocio: { indivision_hasta: "2028-06-30", otras_estipulaciones: "ALBA RINCÓN MUESTRA administrará el inmueble mientras dure este pacto." }
+por-mas-de-cinco-anos-y-sin-un-dueno:
+  actos: [pacto-indivision]
+  documentos: [*certificado, *una, *dos]
+  datos: { persona:cc-51234567: *alba, negocio: { indivision_hasta: "2032-12-31" } }
+  papeles: { pacto-indivision: { propietario: ["persona:cc-51234567"] } }
+un-solo-dueno: { actos: [pacto-indivision], expediente: 36, sin: [promesa-compraventa], datos: { negocio: { indivision_hasta: "2028-06-30" } } }
+faltan-datos: { actos: [pacto-indivision], documentos: [*una, *dos] }

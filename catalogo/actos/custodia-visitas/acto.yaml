@@ -1,0 +1,16 @@
+nombre: Custodia y regulación de visitas
+familia: Familia y estado civil
+sinonimos: [hijos menores, cuidado personal, tenencia]
+orden: 68
+admite: []
+requisitos:
+  - { documento: solicitud-notarial, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.4.2 (2026-12-24)" }
+  - { documento: registro-civil, mensaje: "Falta el registro civil de nacimiento de los hijos, con notas marginales", inicial: true, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.4.3, num. 1 (2026-12-24)" }
+  - { id: custodia-dos-padres, mensaje: "El acuerdo lo otorgan los dos padres. Sin acuerdo, decide el juez o se concilia", si: papeles.progenitor.size != 2, efecto: bloquea, fuente: "Decreto 1069 de 2015, arts. 2.2.6.15.1.5 y 2.2.6.15.2.4.1 (2026-12-24)" }
+papeles:
+  progenitor: { etiqueta: Parte progenitora, tipo: persona, origen: [negocio.otorgantes] }
+clausulas:
+  - custodia-solicitud
+  - custodia-acuerdo
+  - visitas-acuerdo
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }

@@ -3,9 +3,9 @@ PENDIENTES
 - bloquea: Falta: valor del crédito.
 - bloquea: Falta: estado civil (SARA EJEMPLO RINCÓN).
 - bloquea: Falta: domicilio (SARA EJEMPLO RINCÓN).
+- bloquea: Falta: todas las personas que hipotecan son deudoras.
 - bloquea: Falta: documento de identidad (SARA EJEMPLO RINCÓN).
 - bloquea: Es menor de edad, y solo un juez puede autorizar que se hipotequen sus bienes. Esta minuta no lo cubre, tampoco para pagar el inmueble que compra (SARA EJEMPLO RINCÓN).
-- advierte: Verifica que quien hipoteca sea también quien debe. Garantizar una deuda ajena es posible, pero esta minuta aún no lo cubre.
 
 MINUTA
 

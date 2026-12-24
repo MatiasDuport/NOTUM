@@ -1,0 +1,51 @@
+simple: # cambia el plazo
+  actos: [modificacion-hipoteca]
+  expediente: 19
+  sin: &sobra [promesa-compraventa, cancelacion-banco, consulta-redam]
+  documentos: &banco
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-950745037, nombre: BANCO MUESTRA NACIONAL S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-1060454781, nombre: EDUARDO TOMÁS YEPES MONTOYA }
+  datos:
+    modificacion-hipoteca.hipotecante: &soltero { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio: { hipoteca_cambio: Cambian el plazo u otras condiciones de la obligación, hipoteca_condiciones_nuevas: "El plazo del crédito pasa a ciento ochenta (180) cuotas mensuales contadas desde el 1 de enero de 2027.\nLa tasa de interés no cambia.", deuda_de_hipotecante: "true" }
+las-dos-cosas-por-deuda-ajena:
+  actos: [modificacion-hipoteca]
+  expediente: 19
+  sin: *sobra
+  documentos:
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-950745037, nombre: BANCO MUESTRA NACIONAL S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-1060454781, nombre: EDUARDO TOMÁS YEPES MONTOYA }
+  datos:
+    modificacion-hipoteca.hipotecante: { estado_civil: soltero, domicilio: CALI, apoderado: null, garantiza_a: "persona:cc-79234568" }
+    persona:cc-79234568: { estado_civil: casado, domicilio: CALI, apoderado: null }
+    negocio: { hipoteca_cambio: Las dos cosas, hipoteca_reducida: "1000000", hipoteca_condiciones_nuevas: "El plazo del crédito pasa a ciento ochenta (180) cuotas mensuales contadas desde el 1 de enero de 2027.\nLa tasa de interés no cambia.", deuda_de_hipotecante: "false" }
+reduccion:
+  actos: [modificacion-hipoteca]
+  expediente: 19
+  sin: *sobra
+  documentos: *banco
+  datos:
+    modificacion-hipoteca.hipotecante: *soltero
+    negocio: { hipoteca_cambio: Se reduce la cuantía, hipoteca_reducida: "1000000" }
+reduccion-que-aumenta:
+  actos: [modificacion-hipoteca]
+  expediente: 19
+  sin: *sobra
+  documentos: *banco
+  datos:
+    modificacion-hipoteca.hipotecante: *soltero
+    negocio: { hipoteca_cambio: Se reduce la cuantía, hipoteca_reducida: "9000000000" }
+reduccion-que-aumenta-con-mas-cifras:
+  actos: [modificacion-hipoteca]
+  expediente: 19
+  sin: *sobra
+  documentos: *banco
+  datos:
+    modificacion-hipoteca.hipotecante: *soltero
+    negocio: { hipoteca_cambio: Se reduce la cuantía, hipoteca_reducida: "100000000" }
+faltan-datos: { actos: [modificacion-hipoteca], expediente: 36, sin: [promesa-compraventa] }

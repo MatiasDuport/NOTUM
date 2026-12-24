@@ -1,0 +1,32 @@
+simple:
+  actos: [ comparecencia-escritura ]
+  documentos: [ &dato1 { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }, &dato2 { tipo: promesa-compraventa, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } } ]
+  papeles: &dato5 { comparecencia-escritura: { concurre: [ persona:cc-51234567 ] } }
+  datos:
+    persona:cc-51234567: &dato3 { estado_civil: soltero, domicilio: CALI }
+    negocio: &dato4
+      concurre_fecha: 2026-12-23
+      concurre_hora: diez de la mañana
+      concurre_promesa: "Promesa de compraventa del 1 de octubre de 2026, en que Bruno Salas Ejemplo prometió vender a Alba Rincón Muestra el apartamento de la calle 1 # 2-34 de Cali. La escritura se fijó para el 23 de diciembre de 2026, a las 10 a. m., en esta notaría."
+      concurre_motivo: Bruno Salas Ejemplo no se presentó.
+      concurre_documentos: Cédula, promesa de compraventa y cheque de gerencia por $50.000.000 a favor de Bruno Salas Ejemplo.
+dos-personas:
+  actos: [ comparecencia-escritura ]
+  documentos: [ *dato1, *dato2, { tipo: identidad, entidades: { persona p1: { numero: cc-52345678, nombre: CLARA PINO SUPUESTO } } } ]
+  papeles: { comparecencia-escritura: { concurre: [ persona:cc-51234567, persona:cc-52345678 ] } }
+  datos:
+    comparecencia-escritura.concurre: *dato3
+    negocio: *dato4
+faltantes: { actos: [ comparecencia-escritura ], documentos: [ *dato1 ], papeles: *dato5 }
+fecha-futura:
+  actos: [ comparecencia-escritura ]
+  documentos: [ *dato1, *dato2 ]
+  papeles: *dato5
+  datos:
+    persona:cc-51234567: *dato3
+    negocio:
+      concurre_fecha: 2027-01-15
+      concurre_hora: diez de la mañana
+      concurre_promesa: "Promesa de compraventa del 1 de octubre de 2026, en que Bruno Salas Ejemplo prometió vender a Alba Rincón Muestra el apartamento de la calle 1 # 2-34 de Cali. La escritura se fijó para el 23 de diciembre de 2026, a las 10 a. m., en esta notaría."
+      concurre_motivo: Bruno Salas Ejemplo no se presentó.
+      concurre_documentos: Cédula, promesa de compraventa y cheque de gerencia por $50.000.000 a favor de Bruno Salas Ejemplo.

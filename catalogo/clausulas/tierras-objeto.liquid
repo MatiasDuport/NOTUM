@@ -1,0 +1,7 @@
+---
+titulo: OBJETO
+fuente: "Ley 1448 de 2011, art. 91, lit. k; Decreto 1069 de 2015, art. 2.2.6.13.2.9.1, lit. u; Código Civil, art. 740 (2026-12-24)"
+---
+En cumplimiento de la sentencia de restitución de tierras que dictó {{ negocio.restitucion_sentencia }}, LA PARTE COMPENSADA transfiere el derecho de dominio que tiene sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}el inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }} al Fondo de la Unidad Administrativa Especial de Gestión de Restitución de Tierras Despojadas, representado por LA PARTE QUE RECIBE.
+
+La sentencia ordenó esta transferencia porque fue imposible restituir {% if papeles.inmueble.size > 1 %}esos inmuebles{% else %}ese inmueble{% endif %} a LA PARTE COMPENSADA, que recibió una compensación. La copia de la sentencia se protocoliza con este instrumento.

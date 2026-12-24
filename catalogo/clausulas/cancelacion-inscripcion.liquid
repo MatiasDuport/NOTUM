@@ -1,0 +1,6 @@
+---
+titulo: REGISTRO
+fuente: "Decreto 960 de 1970, arts. 53 y 54; Ley 1579 de 2012, arts. 61 y 62 (2026-12-24)"
+---
+{% assign folios = papeles.inmueble | map: "matricula" %}{% if actos contains 'cancelacion-servidumbre' %}{% assign otros = papeles.dominante | map: "matricula" %}{% assign folios = folios | concat: otros %}{% endif %}
+Se solicita al Registrador de Instrumentos Públicos cancelar la inscripción {% case actos[0] %}{% when 'cancelacion-servidumbre' %}de la servidumbre{% when 'cancelacion-fideicomiso' %}del fideicomiso civil{% when 'cancelacion-uso-habitacion', 'cancelacion-uso-muerte' %}del derecho de {% case negocio.derecho_cancelado %}{% when 'Uso' %}uso{% when 'Habitación' %}habitación{% else %}{{ negocio.derecho_cancelado }}{% endcase %}{% when 'cancelacion-arrendamiento' %}del arrendamiento{% when 'cancelacion-comodato' %}del comodato{% when 'cancelacion-leasing' %}del leasing{% endcase %} en {% if folios.size > 1 %}los folios{% else %}el folio{% endif %} de matrícula {{ folios | lista }}.

@@ -5,7 +5,7 @@ codigo: "0163"
 valor: negocio.valor_transferencia
 orden: 26
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
-incluye: [disposicion, enajenacion-sin-precio, dominio]
+incluye: [disposicion, enajenacion-sin-precio, dominio, rural]
 requisitos:
   - { id: transaccion-materia, mensaje: "Verifica que el acuerdo no trate del estado civil de las personas, sobre el que no se puede transigir, ni de alimentos futuros debidos por ley, que necesitan aprobación judicial", si: papeles.inmueble.size > 0, efecto: advierte, fuente: "Código Civil, arts. 2473 y 2474 (2026-12-23)" }
   - { id: transaccion-proceso, mensaje: "Verifica que el proceso no haya terminado ya con una sentencia en firme: si alguna de las partes no lo sabe, la transacción es nula", si: "negocio.controversia_estado == 'Ya hay un proceso judicial'", efecto: advierte, fuente: "Código Civil, art. 2478 (2026-12-23)" }

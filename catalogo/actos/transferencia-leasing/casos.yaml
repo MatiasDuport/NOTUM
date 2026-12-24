@@ -24,5 +24,13 @@ cesionaria-casada-que-lo-afecta:
   datos:
     negocio: { otra_parte: "persona:cc-1056422013", contrato_leasing: "número 1234 del 5 de marzo de 2015", leasing_familiar: "true", calidad_adquirente: "Como cesionaria de la opción, aceptada por la entidad", precio: "194000000", forma_pago: "la suma de $190.000.000 con los cánones pagados en desarrollo del contrato; la suma de $4.000.000 con la opción de adquisición, ya pagada", vivienda_familiar: Queda afectado }
     persona:cc-1056422013: { estado_civil: casado, domicilio: BOGOTÁ D.C. }
-no-familiar: { actos: [transferencia-leasing], expediente: 10, sin: [promesa-compraventa], datos: { negocio: { leasing_familiar: "false" } } }
+no-familiar:
+  actos: [transferencia-leasing]
+  expediente: 10
+  sin: [promesa-compraventa, existencia-representacion]
+  documentos: *banco
+  papeles: { transferencia-leasing: { transferente: ["persona:nit-950745037"] } }
+  datos:
+    negocio: { otra_parte: "persona:cc-1056422013", contrato_leasing: "número 1234 del 5 de marzo de 2015", leasing_familiar: "false", calidad_adquirente: Como locataria del contrato, precio: "194000000", forma_pago: "la suma de $190.000.000 con los cánones pagados en desarrollo del contrato; la suma de $4.000.000 con la opción de adquisición, ya pagada" }
+    persona:cc-1056422013: { estado_civil: soltero, domicilio: BOGOTÁ D.C. }
 transfiere-una-persona-natural: { actos: [transferencia-leasing], expediente: 36, datos: { negocio: { leasing_familiar: "true" } } }

@@ -1,0 +1,34 @@
+nombre: Transferencia de vivienda gratuita
+familia: Compraventas
+sinonimos: [subsidio familiar de vivienda en especie, SFVE, vivienda de interés prioritario, VIP, programa de vivienda gratuita, Fonvivienda, prohibición de transferencia]
+codigo: "0186"
+valor: negocio.valor_acto
+orden: 20
+admite: [patrimonio-familia]
+incluye: [disposicion, traspaso, dominio]
+requisitos:
+  - { id: subsidio-entidad-publica, mensaje: "Una entidad pública transfiere la vivienda con una resolución, que se inscribe en el registro, y no con esta escritura", cada: transferente, si: ["persona.tipo == 'juridica'", "not persona.documentos contains 'existencia-representacion'", persona.entidad_publica], efecto: bloquea, fuente: "Ley 1537 de 2012, art. 43 (2026-12-24)" }
+  - { id: subsidio-natural, mensaje: "Quien transfiere debe ser la fiduciaria vocera del patrimonio autónomo del programa, no una persona natural", cada: transferente, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: &programa "Decreto 1077 de 2015, arts. 2.1.1.2.5.1 y 2.1.1.2.6.2.3 (2026-12-24)" }
+  - { id: subsidio-beneficiario-juridica, mensaje: Quien recibe la vivienda debe ser una persona natural del hogar beneficiario, cada: adquirente, si: "persona.tipo == 'juridica'", efecto: bloquea, fuente: *programa }
+  - { id: subsidio-apoderada-fiduciaria, mensaje: "Si el hogar dio poder a la fiduciaria, pon como apoderado a la persona natural que firma por ella y dilo en los datos del poder", cada: adquirente, si: [persona.apoderado, "persona.apoderado.tipo == 'juridica'"], efecto: bloquea, fuente: *programa }
+  - { id: subsidio-hogar, mensaje: "Verifica en la resolución que comparezcan, en persona o por apoderado, todas las personas del hogar a quienes se asignó la vivienda", si: negocio.conocido.subsidio_asignacion, efecto: advierte, fuente: *programa }
+papeles:
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [certificado-tradicion] }
+  transferente: { etiqueta: Parte que transfiere, tipo: persona, origen: [inmueble.propietarios] }
+  adquirente: { etiqueta: Parte beneficiaria, tipo: persona, origen: [negocio.otra_parte] }
+  conyuge: { etiqueta: Parte que consiente, tipo: persona, origen: [adquirente.conyuge], si: ["persona.tipo == 'natural'", "persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho'", "negocio.vivienda_familiar == 'Los cónyuges o compañeros acuerdan no afectarlo'"] } # Ley 258 de 1996, art. 6
+sugiere:
+  - { acto: patrimonio-familia, cada: inmueble, si: papeles.inmueble.size > 0, efecto: bloquea, mensaje: El hogar beneficiario debe constituir patrimonio de familia sobre la vivienda, fuente: "Decreto 1077 de 2015, art. 2.1.1.2.5.1; Ley 1537 de 2012, art. 9 (2026-12-24)" }
+clausulas:
+  - subsidio-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: transferencia-tradicion, cada: inmueble }
+  - { usar: transferencia-libertad, cada: inmueble }
+  - subsidio-valor
+  - transferencia-entrega
+  - subsidio-prohibicion
+  - subsidio-restitucion
+  - transferencia-vivienda-familiar
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - subsidio-aceptacion

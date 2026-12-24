@@ -47,6 +47,21 @@ compra-el-otro-dueno:
     persona:cc-51234568: { estado_civil: casado, domicilio: CALI }
     negocio: { completa_dominio: "true", vivienda_familiar: Queda afectado, precio: "80000000", forma_pago: "de contado, a la firma de la escritura pública" }
   papeles: { venta-cuota: { transferente: ["persona:cc-51234567"], adquirente: ["persona:cc-51234568"] } }
+# La dirección y el área dejan ver que es rural, y esta minuta no revisa si viene de tierras del Estado.
+parece-rural:
+  actos: [venta-cuota]
+  expediente: 36
+  sin: [certificado-tradicion]
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 300-3174379, direccion: LOTE LA MUESTRA VEREDA EL EJEMPLO, municipio: BUCARAMANGA, codigo_catastral: "680010001", linderos: "POR EL NORTE, EN 210 METROS, CON EL PREDIO EL SUPUESTO", area: 4 HECTAREAS, total_anotaciones: "1" }
+        persona p1: { numero: cc-28553605, nombre: BERNARDO IVÁN CIFUENTES QUINTERO }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE BUCARAMANGA }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "9000000", de: p2, a: p1, cancela: "" }
+  datos: { venta-cuota.transferente: { cuota_vendida: CINCUENTA POR CIENTO (50%) }, negocio: { completa_dominio: "false" } }
 faltan-documentos: { actos: [venta-cuota], expediente: 36, sin: [certificado-tradicion, predial, paz-y-salvo-municipal, promesa-compraventa] }
 vende-quien-no-es-dueno:
   actos: [venta-cuota]

@@ -1,0 +1,50 @@
+simple:
+  actos: [adicion-ph]
+  documentos:
+    - &certificado
+      tipo: certificado-tradicion
+      entidades:
+        inmueble i1: { matricula: 300-888888, direccion: KR 10 20 30 EDIFICIO LOS SAUCES MUESTRA, municipio: BUCARAMANGA, codigo_catastral: "680010002", linderos: "POR EL NORTE, CON EL LOTE 3", area: 500.00 M2, total_anotaciones: "2" }
+        persona p1: { numero: nit-900123456, nombre: CONSTRUCTORA FICTICIA S.A.S. }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE BUCARAMANGA }
+        titulo t2: { numero: "1450", fecha: "2014-08-20", despacho: NOTARIA 2 DE BUCARAMANGA }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "900000000", de: p2, a: p1, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0317", nombre: CONSTITUCION REGLAMENTO DE PROPIEDAD HORIZONTAL, titulo: t2, valor: null, de: "", a: p1, cancela: "" }
+    - &existencia
+      tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900123456, nombre: CONSTRUCTORA FICTICIA S.A.S., naturaleza: sociedad por acciones simplificada, domicilio: BUCARAMANGA, representante: p2 }
+        persona p2: { numero: cc-52345678, nombre: CARLOS PRUEBA MUESTRA }
+    - &cedula { tipo: identidad, entidades: { persona p1: { numero: cc-52345678, nombre: CARLOS PRUEBA MUESTRA } } }
+    - &licencia { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de construcción en la modalidad de obra nueva, licencia_numero: 68001-1-26-0101, licencia_fecha: "2026-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: null } } }
+    - &planos { tipo: planos, entidades: { inmueble i1: { matricula: 300-888888 } } }
+  datos:
+    negocio:
+      ph_nombre: Conjunto Los Sauces Muestra
+      etapas_previstas: "true"
+      propietario_inicial: "true"
+      etapa_nombre: "2, Torre B"
+      etapa_ultima: "false"
+      ph_unidades: |-
+        TORRE B, APARTAMENTO 101. Área privada: 80,00 M2. Linderos: por el norte, con la zona verde; por el sur, con el hall común; por el nadir, con el terreno; por el cenit, con el apartamento 201.
+        TORRE B, APARTAMENTO 201. Área privada: 80,00 M2. Linderos: por el norte, con vacío sobre la zona verde; por el sur, con el hall común; por el nadir, con el apartamento 101; por el cenit, con la cubierta.
+      etapa_comunes: "El terreno, los cimientos, la estructura, las fachadas, la cubierta, el hall y las escaleras de la Torre B, que son esenciales."
+      etapa_coeficientes: |-
+        Torre A, apartamento 101: 25 %. Torre A, apartamento 201: 25 %.
+        Torre B, apartamento 101: 25 %. Torre B, apartamento 201: 25 %.
+ultima-etapa:
+  actos: [adicion-ph]
+  documentos: [*certificado, *existencia, *cedula, *licencia, *planos]
+  datos: { negocio: { ph_nombre: Conjunto Los Sauces Muestra, etapas_previstas: "true", propietario_inicial: "true", etapa_nombre: Final, etapa_ultima: "true", ph_unidades: "LOCAL 1. Área privada: 60,00 M2.", etapa_comunes: El andén del local 1., etapa_coeficientes: "Torre A: 90 %. Local 1: 10 %." } }
+faltan-documentos: { actos: [adicion-ph], documentos: [*certificado] }
+no-prevista-y-por-otra-persona:
+  actos: [adicion-ph]
+  documentos:
+    - *certificado
+    - *existencia
+    - *cedula
+    - *planos
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de subdivisión urbana, licencia_numero: 68001-1-26-0102, licencia_fecha: "2026-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: null } } }
+  datos: { negocio: { ph_nombre: Conjunto Los Sauces Muestra, etapas_previstas: "false", propietario_inicial: "false", etapa_nombre: "3", etapa_ultima: "false" } }
+sin-propiedad-horizontal: { actos: [adicion-ph], expediente: 51, sin: [identidad, promesa-compraventa, predial, paz-y-salvo-municipal, consulta-redam] }

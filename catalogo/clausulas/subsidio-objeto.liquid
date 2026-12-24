@@ -1,0 +1,7 @@
+---
+titulo: TRANSFERENCIA DEL SUBSIDIO EN ESPECIE
+fuente: "Decreto 1077 de 2015, arts. 2.1.1.2.5.1 y 2.1.1.2.6.2.3; Ley 1537 de 2012, art. 12; Código Civil, art. 740 (2026-12-24)"
+---
+LA PARTE QUE TRANSFIERE, como vocera y administradora del patrimonio autónomo {{ negocio.patrimonio_autonomo }}, constituido por el contrato de fiducia mercantil {{ negocio.contrato_fiducia }}, transfiere a título de subsidio familiar de vivienda en especie, a favor de LA PARTE BENEFICIARIA, que adquiere al mismo título, el derecho de dominio y la posesión sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}el inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}.
+
+La vivienda se asignó a LA PARTE BENEFICIARIA por {{ negocio.subsidio_asignacion }}, y se ejecutó en el marco del Programa de Vivienda Gratuita.

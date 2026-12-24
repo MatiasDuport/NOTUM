@@ -1,0 +1,36 @@
+simple:
+  actos: [cesion-obligatoria]
+  expediente: 51
+  sin: [identidad, promesa-compraventa, consulta-redam]
+  documentos:
+    - &cedula { tipo: identidad, entidades: { persona p1: { numero: cc-1068880487, nombre: OSCAR BARRERA CÁRDENAS } } }
+    - &licencia { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de construcción en la modalidad de obra nueva, licencia_numero: 68001-1-26-0202, licencia_fecha: "2026-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: "2029-03-10" } } }
+    - &planos { tipo: planos, entidades: { inmueble i1: { matricula: 300-5126799 } } }
+  datos: &datos
+    cesion-obligatoria.propietario: { estado_civil: divorciado, domicilio: BUCARAMANGA }
+    cesion-obligatoria.inmueble: { rural: "false", linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2; POR EL SUR, EN 6 METROS, CON LA CALLE 97" }
+    negocio:
+      cesiones: "ZONA 1. Andén sobre la calle 97, con un área de 14,36 M2. Linderos: por el norte, en 6 metros, con la parte restante; por el sur, en 6 metros, con la calle 97."
+      restante_area: 100,00 M2
+      restante_linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2; POR EL SUR, EN 6 METROS, CON LA ZONA 1"
+varios-propietarios-licencia-vencida:
+  actos: [cesion-obligatoria]
+  expediente: 60
+  sin: [promesa-compraventa, consulta-redam]
+  documentos:
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de construcción en la modalidad de obra nueva, licencia_numero: 11001-1-22-0303, licencia_fecha: "2022-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE BOGOTÁ, licencia_vence: "2025-03-10" } } }
+    - { tipo: planos, entidades: { inmueble i1: { matricula: 50N-111744 } } }
+  datos:
+    cesion-obligatoria.propietario: { estado_civil: soltero, domicilio: BOGOTÁ D.C. }
+    cesion-obligatoria.inmueble: { rural: "false" }
+    negocio:
+      cesiones: "ZONA VERDE con un área de 20 M2, junto a la vía."
+      restante_area: 81,62 M2
+      restante_linderos: "POR EL NORTE, EN 8 METROS, CON LA ZONA VERDE; POR EL SUR, EN 8 METROS, CON EL LOTE 5"
+faltan-datos: { actos: [cesion-obligatoria], expediente: 51, sin: [promesa-compraventa, consulta-redam] }
+licencia-de-otra-clase:
+  actos: [cesion-obligatoria]
+  expediente: 31
+  sin: [promesa-compraventa, consulta-redam, autorizacion-embargo]
+  documentos: [{ tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de subdivisión urbana, licencia_numero: 68001-1-26-0404, licencia_fecha: "2026-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: null } } }]
+  datos: { cesion-obligatoria.inmueble: { rural: "true" } }

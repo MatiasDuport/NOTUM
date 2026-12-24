@@ -1,0 +1,9 @@
+---
+titulo: BIENES Y DEUDAS
+fuente: "Ley 54 de 1990, art. 7; Código Civil, art. 1780 (2026-12-24)"
+---
+{% for persona in papeles.pareja %}**{{ persona.nombre | mayusculas }}** declara lo siguiente sobre sus bienes, el valor de ellos y sus deudas:
+
+{{ persona.union_bienes_propios | parrafos }}
+
+{% endfor %}

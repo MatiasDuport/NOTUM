@@ -1,0 +1,40 @@
+simple:
+  actos: [cesion-fiduciario]
+  expediente: 10
+  sin: &sin [promesa-compraventa, existencia-representacion, predial, paz-y-salvo-municipal, paz-y-salvo-administracion]
+  documentos: &partes
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900654321, nombre: FIDUCIARIA DE MUESTRA S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900333444, nombre: FIDUCIARIA EJEMPLO S.A., naturaleza: sociedad anónima, domicilio: MEDELLÍN, representante: p2 }
+        persona p2: { numero: cc-52345678, nombre: CARLOS PRUEBA MUESTRA }
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-52345678, nombre: CARLOS PRUEBA MUESTRA }
+  papeles: &fid { cesion-fiduciario: { cedente: ["persona:nit-900654321"] } }
+  datos:
+    negocio: { otra_parte: "persona:nit-900333444", fideicomitentes: "persona:cc-1056422013", patrimonio_autonomo: Fideicomiso Muestra, fideicomiso_nit: nit-900555666, contrato_fiducia: "número 55 del 2 de mayo de 2010" }
+    persona:cc-1056422013: { estado_civil: soltero, domicilio: BOGOTÁ D.C. }
+con-reserva:
+  actos: [cesion-fiduciario]
+  expediente: 10
+  sin: *sin
+  documentos: *partes
+  papeles: *fid
+  datos:
+    negocio: { otra_parte: "persona:nit-900333444", fideicomitentes: "persona:cc-1056422013", patrimonio_autonomo: Fideicomiso Muestra, fideicomiso_nit: nit-900555666, contrato_fiducia: "número 55 del 2 de mayo de 2010", otras_estipulaciones: LA PARTE FIDEICOMITENTE no libera a LA PARTE FIDUCIARIA QUE CEDE de las obligaciones del contrato. }
+    persona:cc-1056422013: { estado_civil: casado, domicilio: BOGOTÁ D.C. }
+a-si-misma-y-con-su-nit:
+  actos: [cesion-fiduciario]
+  expediente: 10
+  sin: *sin
+  documentos: *partes
+  papeles: *fid
+  datos: { negocio: { otra_parte: "persona:nit-900654321", fideicomitentes: "persona:cc-1056422013", patrimonio_autonomo: Fideicomiso Muestra, fideicomiso_nit: nit-900654321, contrato_fiducia: "número 55 del 2 de mayo de 2010" } }
+cede-una-persona-natural: { actos: [cesion-fiduciario], expediente: 36, sin: [promesa-compraventa] }

@@ -1,0 +1,29 @@
+nombre: Entrega anticipada de cesiones
+familia: Englobe, desenglobe y loteo
+sinonimos: [cesión anticipada, cesión urbanística, equipamiento público, cesión al municipio]
+codigo: "0171"
+orden: 54
+incluye: [predio, cesion-publica]
+requisitos:
+  - { documento: planos, inicial: true, efecto: advierte, fuente: &anticipada "Decreto 1077 de 2015, art. 2.2.6.1.4.8 (2026-12-24)" }
+  - { id: anticipada-predio, mensaje: "La entrega anticipada solo procede en un predio urbanizable no urbanizado, dentro del perímetro urbano y que no se haya incorporado a él por la Ley 1537 de 2012, art. 47", si: negocio.anticipada_predio == false, efecto: bloquea, fuente: *anticipada }
+  - { id: anticipada-sin-acta, mensaje: "Falta el acta en que el municipio o distrito recibe la zona, indica su destino y la identifica", si: negocio.anticipada_acta_lista == false, efecto: bloquea, fuente: *anticipada }
+  - { id: anticipada-pot, mensaje: "Verifica que la zona sirva a un proyecto de utilidad pública o interés social previsto en el plan de ordenamiento territorial", si: negocio.conocido.anticipada_proyecto, efecto: advierte, fuente: *anticipada }
+  - { id: cesiones-sin-linderos, mensaje: La descripción de las áreas de cesión no menciona sus linderos, si: "negocio.cesiones | no_dice: 'linder'", efecto: advierte, fuente: *anticipada }
+  - { id: cesion-un-inmueble, mensaje: "Esta minuta cede áreas de un solo inmueble. Deja solo ese", si: papeles.inmueble.size > 1, efecto: bloquea, fuente: "Ley 1579 de 2012, art. 16, par. 1 (2026-12-23)" }
+  - { id: cesion-propiedad-horizontal, mensaje: "El inmueble está en propiedad horizontal: segregarle un área exige reformar el reglamento, y esta minuta no lo cubre", cada: inmueble, si: inmueble.propiedad_horizontal, efecto: bloquea, fuente: "Ley 675 de 2001, arts. 4 y 5 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble del que se ceden áreas, tipo: inmueble, origen: [certificado-tradicion] }
+  propietario: { etiqueta: Parte propietaria, tipo: persona, origen: [inmueble.propietarios] }
+clausulas:
+  - anticipada-objeto
+  - { usar: identificacion-inmueble, cada: inmueble }
+  - { usar: predio-tradicion, cada: inmueble }
+  - { usar: predio-libertad, cada: inmueble }
+  - { usar: predio-planos, si: "documentos contains 'planos'" }
+  - urbanizacion-cesiones
+  - parte-restante
+  - anticipada-recibo
+  - anticipada-cargas
+  - cesion-registro
+  - { usar: comprobantes-fiscales, cada: inmueble, si: "inmueble.documentos contains 'predial' or inmueble.documentos contains 'paz-y-salvo-municipal'" }

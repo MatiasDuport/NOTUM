@@ -1,0 +1,38 @@
+simple:
+  actos: [cancelacion-anticresis]
+  documentos:
+    - &certificado
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 CASA 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 200 M2, total_anotaciones: "2" }
+        persona p1: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        persona p3: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        titulo t2: { numero: "930", fecha: "2015-08-20", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p2, a: p1, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0501", nombre: ADMINISTRACION ANTICRETICA, titulo: t2, valor: null, de: p1, a: p3, cancela: "" }
+    - &alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+  datos:
+    "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio: { escritura_anticresis: "titulo:930-2015-08-20", credito_banco: "persona:cc-51234567", anticresis_fin: La deuda se extinguió en su totalidad }
+restituye-antes:
+  actos: [cancelacion-anticresis]
+  documentos: [*certificado, *alba]
+  datos:
+    "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio: { escritura_anticresis: "titulo:930-2015-08-20", credito_banco: "persona:cc-51234567", anticresis_fin: La parte acreedora restituye antes de que se le pague }
+sin-anticresis-inscrita: { actos: [cancelacion-anticresis], expediente: 36, sin: [promesa-compraventa] }
+faltan-datos: { actos: [cancelacion-anticresis], documentos: [*certificado] }
+otra-carga:
+  actos: [cancelacion-anticresis]
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: LOTE 2 VEREDA EL EJEMPLO, municipio: CALI, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234568, nombre: BRUNO EJEMPLO FICTICIO }
+        titulo t1: { numero: "915", fecha: "2013-06-07", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0502", nombre: ARRENDAMIENTO, titulo: t1, valor: null, de: p1, a: p2, cancela: "" }

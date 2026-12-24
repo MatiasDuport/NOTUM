@@ -1,0 +1,82 @@
+PENDIENTES
+- bloquea: Falta: valor líquido de lo que se adjudica (bienes menos deudas).
+- bloquea: Falta: nombre (CC-79234568).
+- bloquea: Falta: documento de identidad (CC-79234568).
+- bloquea: Falta: estado civil (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: domicilio (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: estado civil (CC-79234568).
+- bloquea: Falta: domicilio (CC-79234568).
+- bloquea: Falta: sociedad que se liquida.
+- bloquea: Falta: escritura con que ya se liquidó la sociedad.
+- bloquea: Falta: por qué hace falta otra partición.
+- bloquea: Falta: inmuebles de los que trata la escritura.
+- bloquea: Falta: inventario de los bienes y deudas de la sociedad.
+- bloquea: Falta: liquidación y adjudicación a cada uno, con el número de matrícula de cada inmueble.
+- bloquea: Falta la escritura con que se liquidó la sociedad. Si la liquidó un juez, la partición adicional se le pide a ese mismo juez.
+- advierte: Verifica en la escritura anterior que esos bienes no se hayan adjudicado ya y que sean de la sociedad.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO UNO UNO DOS (0112) PARTICIÓN ADICIONAL CONYUGAL O PATRIMONIAL. **VALOR:** [PENDIENTE: Valor líquido de lo que se adjudica (bienes menos deudas)]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE QUE ADICIONA LA LIQUIDACIÓN: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+PARTE QUE ADICIONA LA LIQUIDACIÓN: **[PENDIENTE: Nombre]**, [PENDIENTE: Documento de identidad]
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y obra en nombre propio. En este instrumento se denomina **LA PARTE QUE ADICIONA LA LIQUIDACIÓN**.
+
+Comparece **[PENDIENTE: Nombre]**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con [PENDIENTE: Documento de identidad] y obra en nombre propio. En este instrumento se denomina **LA PARTE QUE ADICIONA LA LIQUIDACIÓN**.
+
+**PARTICIÓN ADICIONAL CONYUGAL O PATRIMONIAL**
+
+PRIMERA. **LIQUIDACIÓN ANTERIOR:** La sociedad [PENDIENTE: Sociedad que se liquida] de **ALBA RINCÓN MUESTRA Y [PENDIENTE: NOMBRE]** se disolvió y se liquidó, según la escritura pública número [PENDIENTE: Escritura con que ya se liquidó la sociedad] del [PENDIENTE: Escritura con que ya se liquidó la sociedad], de [PENDIENTE: Escritura con que ya se liquidó la sociedad]. [PENDIENTE: Por qué hace falta otra partición], y por eso se hace esta adición.
+
+SEGUNDA. **INVENTARIO Y LIQUIDACIÓN ADICIONAL:** LA PARTE QUE ADICIONA LA LIQUIDACIÓN presenta este inventario adicional de la sociedad:
+
+[PENDIENTE: Inventario de los bienes y deudas de la sociedad]
+
+De común acuerdo, liquida esos bienes y deudas por un valor líquido de [PENDIENTE: Valor líquido de lo que se adjudica (bienes menos deudas)], y los adjudica así:
+
+[PENDIENTE: Liquidación y adjudicación a cada uno, con el número de matrícula de cada inmueble].
+
+TERCERA. **EFECTOS Y REGISTRO:** Esta adición completa la liquidación que consta en la escritura pública anterior, que en lo demás no cambia. No perjudica a los acreedores con título anterior al registro de esta escritura, ante quienes las dos personas responden solidariamente. Para que sea oponible a terceros, la escritura debe registrarse conforme a la ley. Se solicita al Registrador de Instrumentos Públicos inscribir la adjudicación en el folio de matrícula [PENDIENTE: Inmuebles de los que trata la escritura].
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**[PENDIENTE: Nombre]**
+
+[PENDIENTE: Documento de identidad]
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

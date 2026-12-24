@@ -3,6 +3,7 @@ PENDIENTES
 - bloquea: Falta: registro civil (ELENA SALAS RINCÓN).
 - bloquea: Cada persona cambia su nombre en su propia escritura.
 - bloquea: El nombre nuevo es igual al que ya tiene (ALBA RINCÓN MUESTRA).
+- advierte: Si el registro está en una notaría del lugar donde reside, la escritura debe otorgarse en esa misma notaría. Verifícalo.
 
 MINUTA
 

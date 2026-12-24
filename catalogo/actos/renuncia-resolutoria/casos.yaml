@@ -1,0 +1,14 @@
+simple:
+  actos: [compraventa, renuncia-resolutoria]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos:
+    - tipo: promesa-compraventa
+      entidades:
+        persona p1: { numero: cc-28553605, nombre: BERNARDO IVÁN CIFUENTES QUINTERO, estado_civil: soltero, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
+        persona p2: { numero: cc-42177389, nombre: BERNARDO VÍCTOR ACOSTA CIFUENTES, estado_civil: divorciado, domicilio: BOGOTÁ D.C., sociedad_conyugal: null, apoderado: null }
+        inmueble i1: { matricula: 300-3174379 }
+        negocio n: { vendedores: p1, compradores: p2, inmuebles: i1, precio: "389000000", forma_pago: "la suma de $189.000.000 a la firma de la escritura pública; la suma de $200.000.000 el 30 de junio de 2027" }
+con-hipoteca: { actos: [compraventa, hipoteca-abierta, renuncia-resolutoria], expediente: 10, datos: { negocio: { interes_social: "false" } } }
+tambien-se-pacta: { actos: [compraventa, renuncia-resolutoria, pacto-comisorio], expediente: 36, datos: { negocio: { comisorio_inmediato: "false", comisorio_meses: "12" } } }
+faltan-datos: { actos: [compraventa, renuncia-resolutoria], expediente: 36, sin: [promesa-compraventa, certificado-tradicion] }

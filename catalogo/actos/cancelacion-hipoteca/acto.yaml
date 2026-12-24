@@ -5,10 +5,11 @@ codigo: "0843"
 valor: hipoteca.cuantia
 sin_cuantia: titulo.credito_vivienda # Ley 546 de 1999, art. 23
 orden: 10
-admite: [compraventa, permuta, hipoteca-abierta, patrimonio-familia, cancelacion-afectacion, cancelacion-patrimonio]
+admite: [compraventa, permuta, hipoteca-abierta, hipoteca-cerrada, patrimonio-familia, cancelacion-afectacion, cancelacion-patrimonio]
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62 (2026-12-23)" }
   - { documento: cancelacion-banco, inicial: true, efecto: apoya, fuente: "Decreto 960 de 1970, art. 50 (2026-12-23)" }
+  - { id: sustitucion-de-garantia, mensaje: "Si la hipoteca nueva reemplaza a esta, entre las mismas partes y por el mismo crédito, la escritura debe decirlo para que el registro liquide las dos sin cuantía: escríbelo en las condiciones de la deuda o en las cláusulas del banco. Confirma también qué inmueble va en cada acto", cada: hipoteca, si: ["actos contains 'hipoteca-abierta' or actos contains 'hipoteca-cerrada'", "not actos contains 'compraventa'", "negocio.credito_banco.id == titulo.acreedor[0].id"], efecto: advierte, fuente: "Resolución SNR RES-2026-001726-6, art. 9 (2026-12-24)" }
 papeles:
   inmueble: { etiqueta: Inmueble que se libera, tipo: inmueble, origen: [compraventa.inmueble, certificado-tradicion] }
   hipoteca: { etiqueta: Hipoteca que se cancela, tipo: titulo, origen: [inmueble.hipotecas] }

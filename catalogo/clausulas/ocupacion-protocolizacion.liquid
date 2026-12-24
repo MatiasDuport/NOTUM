@@ -1,0 +1,7 @@
+---
+titulo: CERTIFICACIÓN TÉCNICA DE OCUPACIÓN
+fuente: "Ley 1796 de 2016, art. 6 y par. 1 (2026-12-24)"
+---
+LA PARTE ENAJENADORA protocoliza con este instrumento la certificación técnica de ocupación del {{ negocio.ocupacion_fecha | fecha }}, expedida bajo la gravedad de juramento por este supervisor técnico independiente: {{ negocio.ocupacion_supervisor }}. En ella consta que la obra contó con la supervisión correspondiente y se ejecutó conforme a los planos, diseños y especificaciones técnicas, estructurales y geotécnicas que exige el Reglamento Colombiano de Construcciones Sismorresistentes y aprobó la licencia.
+
+La certificación cubre {% case negocio.ocupacion_alcance %}{% when 'Toda la edificación' %}toda la edificación{% when 'Una etapa' %}una etapa de la edificación{% when 'Una unidad estructuralmente independiente' %}una unidad estructuralmente independiente de la edificación{% else %}{{ negocio.ocupacion_alcance }}{% endcase %}: {{ negocio.ocupacion_obra }}.

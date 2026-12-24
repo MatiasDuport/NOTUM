@@ -1,0 +1,112 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: parte administradora (declaración de mera ausencia).
+- bloquea: Falta: nombre de la persona ausente.
+- bloquea: Falta: datos del ausente: documento, sexo, estado civil, nacionalidad, último domicilio, su dirección y correo electrónico.
+- bloquea: Falta: edad en años cumplidos (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: nacionalidad, en femenino: colombiana, española (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: interés de cada solicitante: parentesco u otro, y documento que lo prueba.
+- bloquea: Falta: hechos de la desaparición: fecha, lugar y circunstancias en que se vio al ausente por última vez.
+- bloquea: Falta: medios usados para buscarlo y autoridades a las que se acudió, con la denuncia.
+- bloquea: Falta: bienes y deudas del ausente.
+- bloquea: Falta: fecha en que se fijó el edicto.
+- bloquea: Falta: fecha en que se desfijó el edicto.
+- bloquea: Falta: publicaciones del edicto: periódico de la capital, periódico y emisora del último domicilio, con sus fechas.
+- bloquea: Falta: respuesta del Ministerio Público, Migración, Policía, Registraduría y Medicina Legal.
+- bloquea: Falta: clase de administración, con sus facultades y obligaciones.
+- bloquea: Falta: remuneración del administrador, o que no la tiene.
+- bloquea: Falta: caución del administrador: póliza (número, aseguradora, valor y vigencia), hipoteca o prenda.
+- bloquea: Falta: el ausente dejó un apoderado o tiene representante legal.
+- bloquea: Falta: el edicto estuvo fijado diez días hábiles, y pasaron otros diez desde que se desfijó y se publicó.
+- bloquea: Falta: resultado del trámite.
+- bloquea: Falta: solicitud al notario.
+- bloquea: Falta el registro civil de nacimiento del ausente.
+- bloquea: Falta: edicto.
+- advierte: Verifica la denuncia, la vigencia de la cédula del ausente, las pruebas del interés y de los bienes, y que este sea el círculo de su último domicilio. La caución cubre el 20 % de los bienes y 200 salarios mínimos mensuales por perjuicios morales.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** DECLARACIÓN DE MERA AUSENCIA. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE SOLICITANTE: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y obra en nombre propio. En este instrumento se denomina **LA PARTE SOLICITANTE**.
+
+**DECLARACIÓN DE MERA AUSENCIA**
+
+PRIMERA. **SOLICITUD:** LA PARTE SOLICITANTE pidió al notario declarar la mera ausencia de **[PENDIENTE: Nombre de la persona ausente]**, de quien informa estos datos:
+
+[PENDIENTE: Datos del ausente: documento, sexo, estado civil, nacionalidad, último domicilio, su dirección y correo electrónico]
+
+LA PARTE SOLICITANTE está formada por **ALBA RINCÓN MUESTRA**, de [PENDIENTE: Edad en años cumplidos] años y nacionalidad [PENDIENTE: Nacionalidad, en femenino: colombiana, española]. Su interés legítimo es el siguiente:
+
+[PENDIENTE: Interés de cada solicitante: parentesco u otro, y documento que lo prueba]
+
+LA PARTE SOLICITANTE declara, bajo la gravedad del juramento, que no conoce a otras personas con igual o mejor derecho.
+
+SEGUNDA. **DESAPARICIÓN Y BÚSQUEDA:** LA PARTE SOLICITANTE declara, bajo la gravedad del juramento, estos hechos de la desaparición:
+
+[PENDIENTE: Hechos de la desaparición: fecha, lugar y circunstancias en que se vio al ausente por última vez]
+
+Estos son los medios usados para buscar a la persona ausente y las autoridades a las que se acudió:
+
+[PENDIENTE: Medios usados para buscarlo y autoridades a las que se acudió, con la denuncia].
+
+TERCERA. **BIENES Y DEUDAS:** Estos son los bienes y las deudas de la persona ausente, según LA PARTE SOLICITANTE:
+
+[PENDIENTE: Bienes y deudas del ausente].
+
+CUARTA. **TRÁMITE:** El notario fijó un edicto en la notaría por diez (10) días hábiles, del [PENDIENTE: Fecha en que se fijó el edicto] al [PENDIENTE: Fecha en que se desfijó el edicto], que se publicó así:
+
+[PENDIENTE: Publicaciones del edicto: periódico de la capital, periódico y emisora del último domicilio, con sus fechas]
+
+También informó del trámite a las autoridades que señala la ley, con este resultado:
+
+[PENDIENTE: Respuesta del Ministerio Público, Migración, Policía, Registraduría y Medicina Legal]
+
+Los términos de ley vencieron sin novedad que impidiera continuar.
+
+QUINTA. **DECLARACIÓN DE MERA AUSENCIA:** El notario deja constancia de que, surtidos los trámites, no fue posible determinar el paradero de **[PENDIENTE: Nombre de la persona ausente]**, y con esta escritura queda declarada su mera ausencia. Si aparece, esta escritura se cancelará.
+
+SEXTA. **ADMINISTRADOR:** LA PARTE SOLICITANTE designa como administrador(a) de los bienes de la persona ausente a **[PENDIENTE: Parte administradora]**, [PENDIENTE: Parte administradora], de [PENDIENTE: Parte administradora] años y nacionalidad [PENDIENTE: Parte administradora], con domicilio en [PENDIENTE: Parte administradora]. Su administración es la siguiente:
+
+[PENDIENTE: Clase de administración, con sus facultades y obligaciones]
+
+Su remuneración es: [PENDIENTE: Remuneración del administrador, o que no la tiene]. LA PARTE ADMINISTRADORA recibe los bienes relacionados y acepta el encargo con la firma de esta escritura. Cada tres meses y al terminar entregará a LA PARTE SOLICITANTE un informe escrito de su gestión. A esta administración se aplican, en lo pertinente, las normas de la Ley MIL TRESCIENTOS SEIS (1306) de DOS MIL NUEVE (2009) sobre administración de bienes.
+
+SÉPTIMA. **CAUCIÓN:** LA PARTE ADMINISTRADORA garantiza los perjuicios que pueda causar su gestión con esta caución, cuyo original queda en poder del notario:
+
+[PENDIENTE: Caución del administrador: póliza (número, aseguradora, valor y vigencia), hipoteca o prenda]
+
+LA PARTE ADMINISTRADORA debe mantenerla vigente mientras dure el encargo.
+
+OCTAVA. **ANEXOS E INSCRIPCIÓN:** Se protocolizan la solicitud, sus anexos y lo actuado. El notario dispone inscribir esta escritura en el Libro de Varios y poner la nota correspondiente en el registro civil de nacimiento de la persona ausente.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad y los demás datos.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

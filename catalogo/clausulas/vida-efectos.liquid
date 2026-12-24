@@ -1,0 +1,5 @@
+---
+titulo: ADVERTENCIA Y REGISTRO
+fuente: "Código General del Proceso, art. 487, par.; Ley 1579 de 2012, art. 4 (2026-12-24)"
+---
+El notario advirtió a los comparecientes que los herederos, el cónyuge o compañero(a) permanente y los terceros con interés legítimo pueden pedir la rescisión de esta partición dentro de los dos (2) años siguientes a la fecha en que tuvieron o debieron tener conocimiento de ella, y que la partición no requiere proceso de sucesión.{% if negocio.inmuebles_masa.size > 0 %} Se solicita al Registrador de Instrumentos Públicos inscribir la adjudicación en {% if negocio.inmuebles_masa.size > 1 %}los folios{% else %}el folio{% endif %} de matrícula {{ negocio.inmuebles_masa | map: "matricula" | lista }}.{% endif %}

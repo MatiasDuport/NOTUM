@@ -1,0 +1,93 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: sociedad anterior (reconstitución de sociedad).
+- bloquea: Falta: capital social; en una sociedad por acciones, el autorizado.
+- bloquea: Falta: estado civil (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: domicilio (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: estado civil (DARÍO PINZÓN EJEMPLO).
+- bloquea: Falta: domicilio (DARÍO PINZÓN EJEMPLO).
+- bloquea: Falta: con este acto se transfieren inmuebles o derechos sobre ellos.
+- bloquea: Falta: clase de sociedad que resulta (una S.A.S. solo exige escritura si recibe un inmueble).
+- bloquea: Falta: nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.).
+- bloquea: Falta: domicilio principal de la sociedad que resulta.
+- bloquea: Falta: nacionalidad, en femenino: colombiana, española (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: nacionalidad, en femenino: colombiana, española (DARÍO PINZÓN EJEMPLO).
+- bloquea: Falta: estatutos completos.
+- bloquea: Falta: avisos del acuerdo: cada diario y su fecha (en una escisión, uno nacional y uno del domicilio de cada sociedad).
+- bloquea: Falta: además del aviso, el acuerdo se comunicó a los acreedores de cada sociedad.
+- bloquea: Falta: acreedores: qué pasó en los treinta días hábiles siguientes al último aviso.
+- bloquea: Falta: fecha de corte del balance o de los estados financieros.
+- bloquea: Falta: permiso de la autoridad de competencia.
+- bloquea: Falta: están el balance o los estados financieros que sirven de base, certificados y aprobados; en una escisión, con su dictamen; en una liquidación, con el pasivo y la firma del contador.
+- advierte: Verifica que comparezcan todos los socios de la sociedad anterior: son ellos quienes constituyen la nueva.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** RECONSTITUCIÓN DE SOCIEDAD. **VALOR:** [PENDIENTE: Capital social; en una sociedad por acciones, el autorizado]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE CONSTITUYENTE: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+PARTE CONSTITUYENTE: **DARÍO PINZÓN EJEMPLO**, cédula de ciudadanía número SETENTA Y NUEVE MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS (79.123.456)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y obra en nombre propio. En este instrumento se denomina **LA PARTE CONSTITUYENTE**.
+
+Comparece **DARÍO PINZÓN EJEMPLO**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número SETENTA Y NUEVE MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS (79.123.456) y obra en nombre propio. En este instrumento se denomina **LA PARTE CONSTITUYENTE**.
+
+**RECONSTITUCIÓN DE SOCIEDAD**
+
+PRIMERA. **RECONSTITUCIÓN:** LA SOCIEDAD ANTERIOR está disuelta. Por acuerdo de todos sus socios no se liquida: la sociedad que se constituye en este instrumento continúa su empresa, recibe sus bienes y derechos y la sustituye en todas sus obligaciones, con todos sus privilegios y garantías. La tradición de los inmuebles se hará por escritura separada, que debe inscribirse en la Oficina de Registro de Instrumentos Públicos.
+
+SEGUNDA. **CONSTITUCIÓN:** LA PARTE CONSTITUYENTE constituye una [PENDIENTE: Clase de sociedad que resulta (una S.A.S. solo exige escritura si recibe un inmueble)], de carácter comercial, denominada **[PENDIENTE: Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)]**, con domicilio principal en [PENDIENTE: Domicilio principal de la sociedad que resulta]. La sociedad se rige por los estatutos que contiene este instrumento y, en lo que no prevean, por la ley.
+
+TERCERA. **SOCIOS:** Constituyen la sociedad: **ALBA RINCÓN MUESTRA**, de nacionalidad [PENDIENTE: Nacionalidad, en femenino: colombiana, española], cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567), con domicilio en [PENDIENTE: Domicilio]; **DARÍO PINZÓN EJEMPLO**, de nacionalidad [PENDIENTE: Nacionalidad, en femenino: colombiana, española], cédula de ciudadanía número SETENTA Y NUEVE MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS (79.123.456), con domicilio en [PENDIENTE: Domicilio].
+
+CUARTA. **CAPITAL:** El capital social es [PENDIENTE: Capital social; en una sociedad por acciones, el autorizado]. El aporte de cada socio y la forma de pagarlo constan en los estatutos.
+
+QUINTA. **ESTATUTOS:** Los estatutos de **[PENDIENTE: Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)]** son los siguientes:
+
+[PENDIENTE: Estatutos completos].
+
+SEXTA. **AVISO Y ACREEDORES:** El acuerdo se dio a conocer al público por aviso en [PENDIENTE: Avisos del acuerdo: cada diario y su fecha (en una escisión, uno nacional y uno del domicilio de cada sociedad)] [PENDIENTE: Además del aviso, el acuerdo se comunicó a los acreedores de cada sociedad]. Los comparecientes, en la representación en que obran, declaran que [PENDIENTE: Acreedores: qué pasó en los treinta días hábiles siguientes al último aviso].
+
+SÉPTIMA. **ANEXOS:** Se protocoliza con este instrumento el balance general de LA SOCIEDAD ANTERIOR, con corte al [PENDIENTE: Fecha de corte del balance o de los estados financieros].
+
+OCTAVA. **REGISTRO MERCANTIL:** Una copia de esta escritura debe inscribirse en el registro mercantil de la cámara de comercio con jurisdicción en [PENDIENTE: Domicilio principal de la sociedad que resulta] y, si se abren sucursales en otros lugares, también en las cámaras de esos lugares. Antes de esa inscripción la sociedad no puede iniciar actividades y el contrato no es oponible a terceros.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, los datos de la sociedad y los demás datos, y que deben inscribirla en el registro mercantil, en la cámara de comercio del domicilio social.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**DARÍO PINZÓN EJEMPLO**
+
+cédula de ciudadanía número SETENTA Y NUEVE MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS (79.123.456)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

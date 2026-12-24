@@ -1,0 +1,23 @@
+nombre: Cancelación de uso o habitación por muerte
+familia: Usufructo, fideicomiso civil y servidumbres
+sinonimos: [murió quien tenía la habitación, murió quien tenía el uso, extinción del derecho de habitación]
+codigo: "0857" # lo extingue la ley, no la voluntad de las partes (0843); sin cuantía: Resolución SNR RES-2026-001726-6, art. 11
+orden: 13
+requisitos:
+  - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62 (2026-12-24)" }
+  - { documento: registro-civil, mensaje: Falta el registro civil de defunción de quien tenía el derecho, inicial: true, efecto: bloquea, fuente: &defuncion "Código Civil, arts. 865, 871 y 878; Ley 1579 de 2012, art. 62 (2026-12-24)" }
+  - { id: sin-uso, mensaje: "El certificado no muestra un derecho de uso o habitación vigente. Carga un certificado reciente o cambia el tipo de minuta", cada: inmueble, si: inmueble.otras_cargas.size == 0, efecto: bloquea, fuente: "Ley 1579 de 2012, art. 62 (2026-12-24)" }
+  - { id: otra-carga, mensaje: "El certificado muestra otras cargas, pero ninguna dice que sea un derecho de uso o habitación. Verifica que lo que se cancela esté inscrito", cada: inmueble, si: [inmueble.otras_cargas.size > 0, "inmueble.otras_cargas | join: ' ' | no_dice: 'uso'", "inmueble.otras_cargas | join: ' ' | no_dice: 'habitaci'"], efecto: advierte, fuente: "Ley 1579 de 2012, art. 62 (2026-12-24)" }
+  - { id: titular-sin-registro, mensaje: Falta el registro civil de defunción de alguno de los que tenían el derecho, si: ["documentos contains 'registro-civil'", "negocio.titulares_derecho | reject_exp: 'p', \"p.documentos contains 'registro-civil'\" | size"], efecto: bloquea, fuente: *defuncion }
+  - { id: titular-vivo, mensaje: "Mientras viva uno de los que tienen el derecho, no se cancela por muerte", si: negocio.titular_vivo, efecto: bloquea, fuente: "Código Civil, arts. 839 y 871 (2026-12-24)" }
+  - { id: titular-otorga, mensaje: "Figura como quien tenía el derecho y como propietario(a). Corrige una de las dos", cada: propietario, si: "negocio.titulares_derecho contains persona", efecto: bloquea, fuente: "Código Civil, arts. 865 y 871 (2026-12-24)" }
+  - { id: defuncion-futura, mensaje: La fecha de la muerte es posterior a hoy. Corrígela, si: "negocio.titulares_derecho | where_exp: 'p', 'p.defuncion_fecha > hoy' | size", efecto: bloquea, fuente: *defuncion }
+  - { id: codigo-por-confirmar, mensaje: "Confirma el código con la oficina de registro: la minuta usa el 0857, cancelación por mandato legal, y podría ir con el 0843, por voluntad de las partes", si: papeles.inmueble.size > 0, efecto: advierte, fuente: "Resolución SNR 07448 de 2021, art. 6 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se libera, tipo: inmueble, origen: [certificado-tradicion] }
+  derecho: { etiqueta: Título que constituyó el derecho, tipo: titulo, origen: [negocio.titulo_derecho] }
+  propietario: { etiqueta: Parte propietaria, tipo: persona, origen: [inmueble.propietarios] }
+clausulas:
+  - { usar: uso-antecedente, cada: derecho }
+  - uso-muerte
+  - cancelacion-inscripcion

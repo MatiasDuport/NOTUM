@@ -1,0 +1,17 @@
+nombre: Legitimación de hijos
+familia: Familia y estado civil
+sinonimos: [matrimonio posterior, filiación]
+orden: 67
+admite: []
+requisitos:
+  - { documento: registro-civil, mensaje: Faltan los registros civiles del matrimonio y del nacimiento de los hijos, inicial: true, efecto: bloquea, fuente: "Código Civil, art. 239; Decreto 1260 de 1970, arts. 22 y 105 (2026-12-24)" }
+  - { id: legitimacion-pareja, mensaje: La legitimación la otorgan los dos padres, si: papeles.padres.size != 2, efecto: bloquea, fuente: "Código Civil, art. 239 (2026-12-24)" }
+  - { id: legitimacion-de-derecho, mensaje: "La ley ya legitimó a esos hijos con el matrimonio: no hace falta esta escritura", si: "negocio.legitimacion_caso == 'Aún no habían nacido' or negocio.legitimacion_caso contains 'ambos padres los habían reconocido'", efecto: bloquea, fuente: "Código Civil, arts. 237 y 238 (2026-12-24)" }
+  - { id: legitimacion-otro-padre, mensaje: "La ley ya le atribuye otro padre a ese hijo. Primero debe resolverse ante el juez", si: negocio.hijo_otro_padre, efecto: bloquea, fuente: "Código Civil, arts. 213 y 214 (Ley 1060 de 2006, arts. 1 y 2) (2026-12-24)" }
+papeles:
+  padres: { etiqueta: Parte que legitima, tipo: persona, origen: [negocio.pareja] }
+clausulas:
+  - legitimacion-matrimonio
+  - legitimacion-declaracion
+  - legitimacion-notificacion
+  - legitimacion-registro

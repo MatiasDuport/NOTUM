@@ -1,0 +1,56 @@
+simple:
+  actos: [cancelacion-fideicomiso]
+  documentos:
+    - &fideicomiso
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: LOTE 2 VEREDA EL EJEMPLO, municipio: CALI, codigo_catastral: "760010001", linderos: "POR EL NORTE, EN 20 METROS, CON LA VÍA PÚBLICA; POR EL SUR, EN 20 METROS, CON EL LOTE 1", area: 400 M2, total_anotaciones: "2" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234568, nombre: BRUNO EJEMPLO FICTICIO }
+        persona p3: { numero: cc-2345678, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        titulo t2: { numero: "915", fecha: "2013-06-07", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: p1, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0313", nombre: CONSTITUCION DE FIDEICOMISO CIVIL, titulo: t2, valor: null, de: p1, a: p2, cancela: "" }
+    - &alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+  datos:
+    inmueble:370-555111: &dueno { propietarios: "persona:cc-51234567" }
+    negocio: { causa_cancelacion: Lo revoca quien lo constituyó y conserva la propiedad, fideicomiso_cumplido: "false", fideicomiso_aceptado: "false", titulares_derecho: "persona:cc-51234567", titulo_derecho: "titulo:915-2013-06-07" }
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+# Que ya hayan aceptado no les impide renunciar.
+renuncian-dos:
+  actos: [cancelacion-fideicomiso]
+  documentos:
+    - *fideicomiso
+    - &bruno { tipo: identidad, entidades: { persona p1: { numero: cc-51234568, nombre: BRUNO EJEMPLO FICTICIO } } }
+    - &dario { tipo: identidad, entidades: { persona p1: { numero: cc-2345679, nombre: DARÍO RINCÓN FICTICIO } } }
+  datos:
+    inmueble:370-555111: *dueno
+    negocio: { causa_cancelacion: Renuncian todos los fideicomisarios y sus sustitutos, fideicomiso_cumplido: "false", fideicomiso_aceptado: "true", titulares_derecho: "persona:cc-51234568 | persona:cc-2345679", titulo_derecho: "titulo:915-2013-06-07" }
+    persona:cc-51234568: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-2345679: { estado_civil: casado, domicilio: CALI }
+revoca-quien-no-es-dueno:
+  actos: [cancelacion-fideicomiso]
+  documentos: [*fideicomiso, *bruno]
+  datos:
+    inmueble:370-555111: *dueno
+    negocio: { causa_cancelacion: Lo revoca quien lo constituyó y conserva la propiedad, fideicomiso_cumplido: "true", fideicomiso_aceptado: "true", titulares_derecho: "persona:cc-51234568", titulo_derecho: "titulo:915-2013-06-07" }
+    persona:cc-51234568: { estado_civil: soltero, domicilio: CALI }
+otro-motivo:
+  actos: [cancelacion-fideicomiso]
+  documentos: [*fideicomiso, *alba]
+  datos: { negocio: { causa_cancelacion: Otro motivo } }
+# El certificado muestra una carga, pero de otra clase.
+otra-carga:
+  actos: [cancelacion-fideicomiso]
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: LOTE 2 VEREDA EL EJEMPLO, municipio: CALI, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234568, nombre: BRUNO EJEMPLO FICTICIO }
+        titulo t1: { numero: "915", fecha: "2013-06-07", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0344", nombre: SERVIDUMBRE DE TRANSITO PASIVA, titulo: t1, valor: null, de: p1, a: p2, cancela: "" }
+faltan-datos: { actos: [cancelacion-fideicomiso], documentos: [*fideicomiso] }

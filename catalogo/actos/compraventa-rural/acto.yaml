@@ -1,0 +1,37 @@
+nombre: Compraventa de predio rural
+familia: Compraventas
+sinonimos: [finca, parcela, vereda, hectáreas, unidad agrícola familiar, UAF, baldío adjudicado]
+codigo: "0125"
+valor: negocio.precio
+orden: 20
+admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio, hipoteca-cerrada, hipoteca-abierta, condicion-resolutoria, pacto-comisorio, renuncia-resolutoria]
+incluye: [disposicion, enajenacion, dominio]
+requisitos:
+  - { documento: promesa-compraventa, inicial: true, efecto: apoya, fuente: "Decreto 960 de 1970, arts. 25, 27 y 34 (2026-12-24)" }
+  - { id: rural-sin-autorizacion, mensaje: "El predio viene de tierras del Estado y falta la autorización de la autoridad de tierras, o la prueba de que se le ofreció primero. Sin ella el notario no puede autorizar la venta. Si se pidió y no hubo respuesta, esta minuta no lo cubre", cada: inmueble, si: ["inmueble.origen_rural != 'No viene de tierras ni de subsidios del Estado'", "inmueble.autorizacion_tierras == 'Todavía no se tiene'"], efecto: bloquea, fuente: &tierras "Ley 160 de 1994, art. 39; Decreto Ley 902 de 2017, arts. 8 y 21 (2026-12-24)" }
+  - { id: rural-autorizacion-alcance, mensaje: "Verifica que la autorización sea para esta venta y para quien compra, que debe reunir las condiciones de los programas de tierras", cada: inmueble, si: ["inmueble.origen_rural != 'No viene de tierras ni de subsidios del Estado'", "inmueble.autorizacion_tierras == 'La autoridad de tierras autorizó la venta'"], efecto: advierte, fuente: *tierras }
+  - { id: rural-plazo-vencido, mensaje: "Verifica en los títulos que la autorización ya no se necesita: se exige por 7 años si el predio se entregó desde el 29 de mayo de 2017, por 12 si se compró con un subsidio anterior a esa fecha y por 15 en las parcelas del INCORA anteriores a la Ley 160 de 1994, que después se le ofrecen primero", cada: inmueble, si: ["inmueble.origen_rural != 'No viene de tierras ni de subsidios del Estado'", "inmueble.autorizacion_tierras == 'No se necesita: la ley no la exige o ya pasó el plazo'"], efecto: advierte, fuente: "Ley 160 de 1994, art. 39, y art. 25, que derogó el Decreto Ley 902 de 2017, art. 82; Decreto Ley 902 de 2017, arts. 8 y 21 (2026-12-24)" }
+  - { id: rural-mas-de-una-unidad, mensaje: "Nadie puede adquirir más de una Unidad Agrícola Familiar en tierras que adjudicó el Estado", cada: inmueble, si: ["inmueble.origen_rural != 'No viene de tierras ni de subsidios del Estado'", inmueble.supera_unidad], efecto: bloquea, fuente: "Ley 160 de 1994, arts. 40, num. 5, y 72 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [negocio.inmuebles, certificado-tradicion] }
+  transferente: { etiqueta: Parte vendedora, tipo: persona, origen: [inmueble.propietarios], coincide: [negocio.vendedores] }
+  adquirente: { etiqueta: Parte compradora, tipo: persona, origen: [negocio.compradores] }
+  conyuge: { etiqueta: Parte que consiente, tipo: persona, origen: [adquirente.conyuge], si: ["persona.tipo == 'natural'", "persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho'", "negocio.vivienda_familiar == 'Los cónyuges o compañeros acuerdan no afectarlo' or negocio.vivienda_familiar == 'Queda afectado'", "negocio.vivienda_familiar != 'Queda afectado' or actos contains 'hipoteca-abierta' or actos contains 'hipoteca-cerrada'"] } # Ley 258 de 1996, arts. 3 y 6
+sugiere:
+  - { acto: cancelacion-hipoteca, cada: inmueble, si: "inmueble.hipotecas.size > 0", mensaje: El inmueble tiene una hipoteca vigente, fuente: "Decreto 960 de 1970, art. 33 (2026-12-24)" }
+  - { acto: cancelacion-afectacion, cada: inmueble, si: inmueble.afectacion_vivienda, efecto: bloquea, mensaje: El inmueble está afectado a vivienda familiar, fuente: "Ley 258 de 1996, arts. 3 y 6 (2026-12-24)" }
+  - { acto: cancelacion-patrimonio, cada: inmueble, si: inmueble.patrimonio_familia, efecto: bloquea, mensaje: El inmueble tiene patrimonio de familia y esta minuta solo cubre cancelarlo en la misma escritura, fuente: "Ley 70 de 1931, art. 23 (2026-12-23)" }
+clausulas:
+  - compraventa-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: tradicion, cada: inmueble, una_vez: true }
+  - { usar: rural-tierras, cada: inmueble }
+  - { usar: compraventa-libertad, cada: inmueble }
+  - precio
+  - precio-real
+  - entrega
+  - saneamiento
+  - { usar: sociedad-conyugal, cada: transferente, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - compraventa-vivienda-familiar
+  - compraventa-aceptacion

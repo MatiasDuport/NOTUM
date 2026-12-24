@@ -4,6 +4,8 @@ PENDIENTES
 - bloquea: Falta: estado civil (BERNARDO VÍCTOR ACOSTA CIFUENTES).
 - bloquea: Falta: domicilio (BERNARDO VÍCTOR ACOSTA CIFUENTES).
 - bloquea: Solo una entidad autorizada puede ser fiduciaria y aquí es una persona natural (BERNARDO VÍCTOR ACOSTA CIFUENTES).
+- advierte: El contrato también debe decir a quién y cómo se informa, qué riesgos tiene, y cómo se tratan los conflictos de interés, la valoración de los bienes, las inversiones y la liquidación. Escríbelo en las otras estipulaciones.
+- advierte: El registro identifica el patrimonio autónomo con el NIT que la fiduciaria usa para sus fideicomisos, distinto del propio. Escríbelo en las otras estipulaciones.
 
 MINUTA
 

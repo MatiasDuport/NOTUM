@@ -1,0 +1,5 @@
+---
+titulo: RESPONSABILIDAD Y REGISTRO
+fuente: "Código de Comercio, arts. 501 y 504; Ley 1579 de 2012, art. 4 (2026-12-24)"
+---
+La liquidación no limita la responsabilidad solidaria de quienes integran LA PARTE ASOCIADA por las operaciones de la sociedad. Se solicita al Registrador de Instrumentos Públicos inscribir la adjudicación en {% if papeles.inmueble.size > 1 %}los folios{% else %}el folio{% endif %} de matrícula {{ papeles.inmueble | map: "matricula" | lista }}.

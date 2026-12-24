@@ -1,0 +1,21 @@
+nombre: Partición adicional conyugal o patrimonial
+familia: Familia y estado civil
+sinonimos: [adición a la liquidación de la sociedad conyugal, liquidación adicional, bienes nuevos, compañeros permanentes, gananciales]
+codigo: "0112" # 0113 si es patrimonial
+valor: negocio.sucesion_valor
+orden: 63
+admite: []
+incluye: [adjudicacion]
+requisitos:
+  - { documento: escritura-anterior, mensaje: "Falta la escritura con que se liquidó la sociedad. Si la liquidó un juez, la partición adicional se le pide a ese mismo juez", efecto: bloquea, fuente: "Código General del Proceso, art. 518 (2026-12-24)" }
+  - { id: adicion-dos-personas, mensaje: "La adición la otorgan las dos personas que liquidaron la sociedad. Si una murió, esta minuta no lo cubre", si: papeles.pareja.size != 2, efecto: bloquea, fuente: &adicion "Código Civil, arts. 1820, num. 5, y 1836 (2026-12-24)" }
+  - { id: adicion-todos-los-bienes, mensaje: "Verifica en la escritura anterior que esos bienes no se hayan adjudicado ya y que sean de la sociedad", si: papeles.pareja.size == 2, efecto: advierte, fuente: "Código General del Proceso, art. 518 (2026-12-24)" }
+  - { id: adicion-ajena, mensaje: "Ninguno de los dos figura como propietario de alguno de los inmuebles", si: [papeles.pareja.size == 2, "negocio.inmuebles_masa | reject_exp: 'i', 'i.propietarios contains papeles.pareja[0] or i.propietarios contains papeles.pareja[1]' | size"], efecto: bloquea, fuente: "Código Civil, art. 1821 (2026-12-24)" }
+  - { id: adicion-sin-adjudicar, mensaje: La adjudicación no nombra la matrícula de alguno de los inmuebles, si: [negocio.inmuebles_masa.size > 0, "negocio.inmuebles_masa | reject_exp: 'i', 'negocio.sociedad_adjudicacion contains i.matricula' | size"], efecto: bloquea, fuente: "Ley 1579 de 2012, art. 16, par. 1 (2026-12-24)" }
+papeles:
+  pareja: { etiqueta: Parte que adiciona la liquidación, tipo: persona, origen: [negocio.pareja] }
+clausulas:
+  - adicion-antecedente
+  - { usar: masa-inmuebles, si: negocio.inmuebles_masa.size > 0 }
+  - adicion-liquidacion
+  - adicion-efectos

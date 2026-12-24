@@ -2,4 +2,4 @@
 titulo: OBLIGACIÓN GARANTIZADA
 fuente: "Código Civil, arts. 2432, 2433 y 2455 (2026-12-23)"
 ---
-La hipoteca garantiza solo la obligación principal de {{ negocio.credito_valor | pesos }} a cargo de LA PARTE HIPOTECANTE y a favor de LA PARTE ACREEDORA, con sus intereses, si se pactan, y los gastos de su cobranza, sin que la garantía exceda del doble de esa obligación principal. No garantiza otras obligaciones, presentes ni futuras.
+La hipoteca garantiza solo la obligación principal de {{ negocio.credito_valor | pesos }} a cargo de {% if negocio.deuda_de_hipotecante == false %}LA PARTE DEUDORA{% else %}LA PARTE HIPOTECANTE{% endif %} y a favor de LA PARTE ACREEDORA, con sus intereses, si se pactan, y los gastos de su cobranza, sin que la garantía exceda del doble de esa obligación principal. No garantiza otras obligaciones, presentes ni futuras.

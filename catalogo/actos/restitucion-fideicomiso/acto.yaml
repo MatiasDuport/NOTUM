@@ -1,0 +1,36 @@
+nombre: Restitución de fideicomiso civil
+familia: Usufructo, fideicomiso civil y servidumbres
+sinonimos: [se cumplió la condición, traslado al fideicomisario, propiedad fiduciaria]
+# Sin código: la tabla registral no trae uno para este acto. El 0155 es de la fiducia mercantil.
+valor: inmueble.predial_avaluo # Resolución SNR RES-2026-001726-6, art. 5
+orden: 23
+incluye: [disposicion, enajenacion-sin-avaluo, dominio]
+requisitos:
+  - { id: restitucion-fiduciario-muerto, mensaje: "La restitución la otorga quien tiene la propiedad fiduciaria. Si la condición incluía su muerte, usa la restitución por muerte. Si no, la propiedad fiduciaria pasó a sus herederos y esta minuta no lo cubre", si: negocio.fiduciario_vivo == false, efecto: bloquea, fuente: "Código Civil, arts. 794, 807 y 810 (2026-12-24)" }
+  - { id: restitucion-sola-muerte, mensaje: "La sola muerte de una persona es un plazo, no una condición. Para la Corte Suprema ese fideicomiso es inexistente, y otros pueden reclamar el inmueble. Decide el notario: si quienes otorgan insisten, la minuta deja constancia de la advertencia", si: negocio.condicion_incierta == false, efecto: advierte, fuente: "Código Civil, arts. 794 y 801; CSJ, SC2119-2025; Decreto 960 de 1970, art. 6 (2026-12-24)" }
+  - { id: restitucion-sin-carga, mensaje: "El certificado no muestra un fideicomiso civil vigente. Verifícalo antes de restituir", cada: inmueble, si: "inmueble.otras_cargas | push: '-' | join: ' ' | no_dice: 'fideicomiso'", efecto: advierte, fuente: "Código Civil, art. 794; Ley 1579 de 2012, art. 62 (2026-12-24)" } # con el guion, también avisa si no hay ninguna carga
+  - { id: restitucion-fideicomisarios, mensaje: "Verifica en el título que reciben todos los fideicomisarios y que viven. El derecho de quien murió antes no pasa a sus herederos, sino al sustituto si lo hay", si: negocio.condicion, efecto: advierte, fuente: "Código Civil, arts. 799, 804 y 821 (2026-12-24)" }
+  - { id: restitucion-treinta-anos, mensaje: "La condición que tardó más de treinta años en cumplirse se tiene por fallida, salvo que sea la muerte de quien tiene la propiedad fiduciaria. Verifícala", si: negocio.condicion, efecto: advierte, fuente: "Código Civil, art. 800 (2026-12-24)" }
+  - { id: restitucion-con-insinuacion, mensaje: "Si el fideicomiso fue gratuito y el inmueble valía más de 50 salarios mínimos mensuales, verifica si se insinuó. La ley lo pide en las donaciones fideicomisarias", si: negocio.condicion, efecto: advierte, fuente: "Código Civil, arts. 1458, 1460 y 1467 (2026-12-24)" }
+  - { id: restitucion-vivienda-familiar, mensaje: El inmueble está afectado a vivienda familiar o tiene patrimonio de familia. Cancélalo antes en otra escritura, cada: inmueble, si: inmueble.afectacion_vivienda or inmueble.patrimonio_familia, efecto: bloquea, fuente: "Ley 258 de 1996, art. 3; Ley 70 de 1931, art. 23 (2026-12-23)" }
+  - { id: restitucion-sin-codigo, mensaje: "La tabla de códigos registrales no trae uno para restituir el fideicomiso civil. Confirma con la oficina de registro con cuál lo inscribe", si: papeles.inmueble.size > 0, efecto: advierte, fuente: "Resolución SNR 07448 de 2021, art. 6 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se restituye, tipo: inmueble, origen: [certificado-tradicion] }
+  derecho: { etiqueta: Título que constituyó el fideicomiso, tipo: titulo, origen: [negocio.titulo_derecho] }
+  transferente: { etiqueta: Parte fiduciaria, tipo: persona, origen: [inmueble.propietarios] }
+  adquirente: { etiqueta: Parte fideicomisaria, tipo: persona, origen: [negocio.beneficiarios] }
+  conyuge: { etiqueta: Parte que consiente, tipo: persona, origen: [adquirente.conyuge], si: ["persona.tipo == 'natural'", "persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho'", "negocio.vivienda_familiar == 'Los cónyuges o compañeros acuerdan no afectarlo'"] } # Ley 258 de 1996, art. 6
+clausulas:
+  - { usar: fideicomiso-antecedente, cada: derecho }
+  - restitucion-condicion
+  - restitucion-civil-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: transferencia-tradicion, cada: inmueble }
+  - { usar: transferencia-libertad, cada: inmueble }
+  - transferencia-entrega
+  - { usar: sociedad-conyugal, cada: transferente, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - transferencia-vivienda-familiar
+  - restitucion-civil-registro
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - aceptacion

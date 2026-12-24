@@ -367,6 +367,10 @@ describe("lo que exige la ley y no se puede dejar pasar", () => {
       expect(con([{ n: 1, texto: false }])).toEqual(["otro/z/1"]);
       expect(con([])).toEqual([]);
     });
+    test("un comprobante cuya matrícula no es la de ningún inmueble de la minuta", () => {
+      const c = cambiar(armar(), "paz-y-salvo-municipal", "inmueble.matricula", Array(5).fill("300-3174370"));
+      expect(ids(c)).toContain("sin-papel/inmueble:300-3174370");
+    });
     const predial = (campo: string, valor: string) =>
       cambiar(armar(), "predial", `inmueble.${campo}`, Array(5).fill(valor));
     test("los pagos que no pueden sumar el precio", () => {

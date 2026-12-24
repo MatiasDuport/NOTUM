@@ -1,0 +1,95 @@
+PENDIENTES
+- bloquea: Falta: capital social; en una sociedad por acciones, el autorizado.
+- bloquea: Falta: representante (MUNICIPIO DE MUESTRA).
+- bloquea: Falta: domicilio (MUNICIPIO DE MUESTRA).
+- bloquea: Falta: cargo de quien firma por la entidad pública y documentos que lo prueban, con su artículo: alcaldesa, según el acta de posesión número…, del… (MUNICIPIO DE MUESTRA).
+- bloquea: Falta: representante (DEPARTAMENTO DE MUESTRA).
+- bloquea: Falta: domicilio (DEPARTAMENTO DE MUESTRA).
+- bloquea: Falta: cargo de quien firma por la entidad pública y documentos que lo prueban, con su artículo: alcaldesa, según el acta de posesión número…, del… (DEPARTAMENTO DE MUESTRA).
+- bloquea: Falta: clase de sociedad que resulta (una S.A.S. solo exige escritura si recibe un inmueble).
+- bloquea: Falta: nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.).
+- bloquea: Falta: domicilio principal de la sociedad que resulta.
+- bloquea: Falta: ley, decreto, escritura o documento que le dio existencia (MUNICIPIO DE MUESTRA).
+- bloquea: Falta: ley, decreto, escritura o documento que le dio existencia (DEPARTAMENTO DE MUESTRA).
+- bloquea: Falta: carácter de la sociedad de economía mixta.
+- bloquea: Falta: organismo al que queda vinculada la sociedad, con su preposición: al Ministerio de…, a la Secretaría de….
+- bloquea: Falta: ley, ordenanza o acuerdo que autoriza crear la sociedad de economía mixta, con su artículo.
+- bloquea: Falta: condiciones de esa norma para la participación del Estado.
+- bloquea: Falta: estatutos completos.
+- bloquea: Falta: con este acto se transfieren inmuebles o derechos sobre ellos.
+- advierte: Verifica y protocoliza los documentos de quien firma por la entidad pública: su nombramiento, su posesión y, si obra por delegación, el acto que la contiene (MUNICIPIO DE MUESTRA).
+- advierte: Verifica y protocoliza los documentos de quien firma por la entidad pública: su nombramiento, su posesión y, si obra por delegación, el acto que la contiene (DEPARTAMENTO DE MUESTRA).
+- advierte: Con una entidad pública entre los socios la sociedad es de economía mixta. Verifica que también haya aportes privados y, si es anónima, que las acciones sean nominativas y de series distintas para particulares y autoridades públicas.
+- bloquea: Todos los socios son entidades públicas: sin capital privado no es una sociedad de economía mixta, y esta minuta no cubre la sociedad entre entidades públicas.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** CONSTITUCIÓN DE SOCIEDAD. **VALOR:** [PENDIENTE: Capital social; en una sociedad por acciones, el autorizado]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE CONSTITUYENTE: **MUNICIPIO DE MUESTRA**, NIT NOVECIENTOS MILLONES SETECIENTOS SESENTA Y CINCO MIL CUATROCIENTOS TREINTA Y DOS GUION SEIS (900.765.432-6)
+
+PARTE CONSTITUYENTE: **DEPARTAMENTO DE MUESTRA**, NIT NOVECIENTOS MILLONES SETECIENTOS SESENTA Y CINCO MIL CUATROCIENTOS TREINTA Y UNO GUION NUEVE (900.765.431-9)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **[PENDIENTE: Representante]**, mayor de edad, de estado civil [pendiente: representante], con domicilio en [PENDIENTE: Representante], quien se identifica con [PENDIENTE: Representante], y obra en representación de **MUNICIPIO DE MUESTRA**, persona jurídica de derecho público, NIT NOVECIENTOS MILLONES SETECIENTOS SESENTA Y CINCO MIL CUATROCIENTOS TREINTA Y DOS GUION SEIS (900.765.432-6), con domicilio en [PENDIENTE: Domicilio], en calidad de [PENDIENTE: Cargo de quien firma por la entidad pública y documentos que lo prueban, con su artículo: alcaldesa, según el acta de posesión número…, del…]. Los documentos que prueban esa representación se protocolizan con este instrumento. En este instrumento se denomina **LA PARTE CONSTITUYENTE**.
+
+Comparece **[PENDIENTE: Representante]**, mayor de edad, de estado civil [pendiente: representante], con domicilio en [PENDIENTE: Representante], quien se identifica con [PENDIENTE: Representante], y obra en representación de **DEPARTAMENTO DE MUESTRA**, persona jurídica de derecho público, NIT NOVECIENTOS MILLONES SETECIENTOS SESENTA Y CINCO MIL CUATROCIENTOS TREINTA Y UNO GUION NUEVE (900.765.431-9), con domicilio en [PENDIENTE: Domicilio], en calidad de [PENDIENTE: Cargo de quien firma por la entidad pública y documentos que lo prueban, con su artículo: alcaldesa, según el acta de posesión número…, del…]. Los documentos que prueban esa representación se protocolizan con este instrumento. En este instrumento se denomina **LA PARTE CONSTITUYENTE**.
+
+**CONSTITUCIÓN DE SOCIEDAD**
+
+PRIMERA. **CONSTITUCIÓN:** LA PARTE CONSTITUYENTE constituye una [PENDIENTE: Clase de sociedad que resulta (una S.A.S. solo exige escritura si recibe un inmueble)], de carácter comercial, denominada **[PENDIENTE: Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)]**, con domicilio principal en [PENDIENTE: Domicilio principal de la sociedad que resulta]. La sociedad se rige por los estatutos que contiene este instrumento y, en lo que no prevean, por la ley.
+
+SEGUNDA. **SOCIOS:** Constituyen la sociedad: **MUNICIPIO DE MUESTRA**, persona jurídica creada por [PENDIENTE: Ley, decreto, escritura o documento que le dio existencia], NIT NOVECIENTOS MILLONES SETECIENTOS SESENTA Y CINCO MIL CUATROCIENTOS TREINTA Y DOS GUION SEIS (900.765.432-6), con domicilio en [PENDIENTE: Domicilio]; **DEPARTAMENTO DE MUESTRA**, persona jurídica creada por [PENDIENTE: Ley, decreto, escritura o documento que le dio existencia], NIT NOVECIENTOS MILLONES SETECIENTOS SESENTA Y CINCO MIL CUATROCIENTOS TREINTA Y UNO GUION NUEVE (900.765.431-9), con domicilio en [PENDIENTE: Domicilio].
+
+TERCERA. **SOCIEDAD DE ECONOMÍA MIXTA:** **[PENDIENTE: Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)]** es una sociedad de economía mixta, de carácter [PENDIENTE: Carácter de la sociedad de economía mixta], constituida con aportes estatales y de capital privado. Está vinculada [PENDIENTE: Organismo al que queda vinculada la sociedad, con su preposición: al Ministerio de…, a la Secretaría de…]. Su creación está autorizada por [PENDIENTE: Ley, ordenanza o acuerdo que autoriza crear la sociedad de economía mixta, con su artículo], que se protocoliza con este instrumento.
+
+Las condiciones de esa norma para la participación del Estado son las siguientes:
+
+[PENDIENTE: Condiciones de esa norma para la participación del Estado].
+
+CUARTA. **CAPITAL:** El capital social es [PENDIENTE: Capital social; en una sociedad por acciones, el autorizado]. El aporte de cada socio y la forma de pagarlo constan en los estatutos.
+
+QUINTA. **ESTATUTOS:** Los estatutos de **[PENDIENTE: Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)]** son los siguientes:
+
+[PENDIENTE: Estatutos completos].
+
+SEXTA. **REGISTRO MERCANTIL:** Una copia de esta escritura debe inscribirse en el registro mercantil de la cámara de comercio con jurisdicción en [PENDIENTE: Domicilio principal de la sociedad que resulta] y, si se abren sucursales en otros lugares, también en las cámaras de esos lugares. Antes de esa inscripción la sociedad no puede iniciar actividades y el contrato no es oponible a terceros.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, los datos de la sociedad y los demás datos, y que deben inscribirla en el registro mercantil, en la cámara de comercio del domicilio social.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**MUNICIPIO DE MUESTRA**
+
+NIT NOVECIENTOS MILLONES SETECIENTOS SESENTA Y CINCO MIL CUATROCIENTOS TREINTA Y DOS GUION SEIS (900.765.432-6)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**DEPARTAMENTO DE MUESTRA**
+
+NIT NOVECIENTOS MILLONES SETECIENTOS SESENTA Y CINCO MIL CUATROCIENTOS TREINTA Y UNO GUION NUEVE (900.765.431-9)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

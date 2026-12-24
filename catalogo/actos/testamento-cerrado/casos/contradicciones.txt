@@ -1,0 +1,96 @@
+PENDIENTES
+- bloquea: Falta: persona a quien ruega que firme (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: huella que imprime (ALBA RINCÓN MUESTRA).
+- bloquea: Se necesitan cinco testigos.
+- bloquea: Quien otorga el testamento no puede ser su testigo (ALBA RINCÓN MUESTRA).
+- advierte: Verifica que ningún testigo esté inhabilitado: menores de edad, extranjeros sin domicilio en Colombia, quienes no entienden el idioma del testador, su confesor, parientes cercanos, cónyuge o empleados del testador o del notario, herederos o legatarios, ni parientes entre sí. Dos deben vivir en este municipio y dos deben saber leer y escribir.
+- bloquea: La edad no corresponde a la fecha de nacimiento (ALBA RINCÓN MUESTRA).
+- bloquea: El testamento cerrado de quien no puede leer o firmar, o con un testigo así, tiene reglas propias y esta minuta no las cubre (ALBA RINCÓN MUESTRA).
+- advierte: Esta minuta supone que el testador declara de viva voz. Si no puede entender o ser entendido así, debe escribir de su letra sobre la cubierta y la minuta no lo cubre.
+- advierte: HUGO PRUEBA MODELO tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** TESTAMENTO CERRADO. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE TESTADORA: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+PARTE TESTIGO: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+PARTE TESTIGO: **BRUNO SALAS EJEMPLO**, cédula de ciudadanía número SETENTA Y NUEVE MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (79.234.568)
+
+PARTE TESTIGO: **CLARA PINO SUPUESTO**, cédula de ciudadanía número CINCUENTA Y DOS MILLONES TRESCIENTOS CUARENTA Y CINCO MIL SEISCIENTOS SETENTA Y OCHO (52.345.678)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil viudo(a), con domicilio en CALI, quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y obra en nombre propio. En este instrumento se denomina **LA PARTE TESTADORA** y **LA PARTE TESTIGO**.
+
+Comparece **BRUNO SALAS EJEMPLO**, mayor de edad, de estado civil soltero(a), con domicilio en CALI, quien se identifica con cédula de ciudadanía número SETENTA Y NUEVE MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (79.234.568) y obra en nombre propio. En este instrumento se denomina **LA PARTE TESTIGO**.
+
+Comparece **CLARA PINO SUPUESTO**, mayor de edad, de estado civil soltero(a), con domicilio en CALI, quien se identifica con cédula de ciudadanía número CINCUENTA Y DOS MILLONES TRESCIENTOS CUARENTA Y CINCO MIL SEISCIENTOS SETENTA Y OCHO (52.345.678) y obra en nombre propio. En este instrumento se denomina **LA PARTE TESTIGO**.
+
+**TESTAMENTO CERRADO**
+
+PRIMERA. **DATOS PERSONALES:** **ALBA RINCÓN MUESTRA** declara que nació en Palmira, Valle del Cauca el doce (12) de abril de mil novecientos cincuenta (1950), que tiene SESENTA (60) años, que es de nacionalidad colombiana y que tiene su domicilio y vecindad en CALI. LA PARTE TESTADORA se halla en su entero y cabal juicio.
+
+SEGUNDA. **CONSTITUCIÓN DEL TESTAMENTO:** En esta notaría, en la misma fecha de esta escritura e inmediatamente antes de extenderla, LA PARTE TESTADORA presentó al notario y a los testigos una escritura cerrada y declaró de viva voz, de manera que todos la vieron, oyeron y entendieron, que en ella se contiene su testamento, firmado por ella. Sobre la cubierta, bajo el epígrafe «testamento», el notario dejó las constancias que exige la ley, y la firmaron LA PARTE TESTADORA, los testigos y el notario.
+
+TERCERA. **CUBIERTA:** La cubierta está cerrada, de manera que no puede extraerse el testamento sin romperla. Esta es la relación de sus sellos, marcas y señales de seguridad:
+
+Sobre blanco con un sello de lacre.
+
+CUARTA. **TESTIGOS:** Son testigos **ALBA RINCÓN MUESTRA**, con domicilio y vecindad en CALI; **BRUNO SALAS EJEMPLO**, con domicilio y vecindad en CALI; **CLARA PINO SUPUESTO**, con domicilio y vecindad en CALI. Los mismos testigos y el mismo notario estuvieron presentes durante todo el acto, y firman esta escritura con LA PARTE TESTADORA.
+
+QUINTA. **CUSTODIA Y APERTURA:** El testamento queda bajo la custodia del notario, que lo anota en la relación de testamentos cerrados con el lugar donde está guardado. Después de la muerte de LA PARTE TESTADORA, cualquier interesado puede pedir a esta notaría su apertura y publicación, con la prueba de la muerte y copia de esta escritura.
+
+**FIRMA A RUEGO:** **ALBA RINCÓN MUESTRA** manifestó que no puede firmar. Por ello rogó a **[PENDIENTE: Persona a quien ruega que firme]**, mayor de edad, con domicilio en [PENDIENTE: Persona a quien ruega que firme], quien se identifica con [PENDIENTE: Persona a quien ruega que firme], que suscriba esta escritura en su nombre. **[PENDIENTE: Persona a quien ruega que firme]** la suscribe y, a continuación, **ALBA RINCÓN MUESTRA** imprime la huella de su [PENDIENTE: Huella que imprime], de lo cual el notario deja testimonio.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman, o firma en su nombre la persona a quien rogaron, con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad y los demás datos.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**[PENDIENTE: Persona a quien ruega que firme]**
+
+[PENDIENTE: Persona a quien ruega que firme]
+
+Firma a ruego de **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567), quien obra en nombre propio
+
+Huella del [PENDIENTE: Huella que imprime] de ALBA RINCÓN MUESTRA: ________
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**BRUNO SALAS EJEMPLO**
+
+cédula de ciudadanía número SETENTA Y NUEVE MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (79.234.568)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**CLARA PINO SUPUESTO**
+
+cédula de ciudadanía número CINCUENTA Y DOS MILLONES TRESCIENTOS CUARENTA Y CINCO MIL SEISCIENTOS SETENTA Y OCHO (52.345.678)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

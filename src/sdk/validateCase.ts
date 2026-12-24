@@ -59,6 +59,13 @@ function revisar(ctx: Contexto): Requisito[] {
 }
 
 /** Cómo se nombra una entidad ante una persona. */
+const DE_INMUEBLE = [
+  "certificado-tradicion",
+  "predial",
+  "paz-y-salvo-municipal",
+  "paz-y-salvo-administracion",
+];
+
 export function nombrar(ctx: Contexto, entidad: string): string {
   const v = (campo: string) => ctx.hecho(entidad, campo)?.valores[0];
   const [clase, resto = ""] = [claseDeEntidad(entidad), entidad.slice(entidad.indexOf(":") + 1)];
@@ -484,5 +491,17 @@ function advertencias(ctx: Contexto, dicho: Dicho[], caso: Caso): Pendiente[] {
           entidad: e,
         },
       );
+  // Con la matrícula mal leída, un comprobante parece de otro inmueble y no saldría en la minuta.
+  const inmuebles = new Set(ctx.cada("inmueble"));
+  if (inmuebles.size)
+    for (const e of de("inmueble")) {
+      const tipo = DE_INMUEBLE.find((t) => ctx.tiposDe(e).has(t));
+      if (tipo && !inmuebles.has(e) && !usados.has(e))
+        advierte(
+          `sin-papel/${e}`,
+          `${ctx.catalogo.documentos[tipo]?.nombre}: es de ${nombrar(ctx, e)}, que no interviene en la minuta. Compara la matrícula.`,
+          { entidad: e },
+        );
+    }
   return salida;
 }

@@ -1,0 +1,25 @@
+nombre: Modificación de hipoteca
+familia: Hipotecas y cancelaciones
+sinonimos: [reducir la hipoteca, ampliar el plazo, cambiar condiciones del crédito, novación]
+# Sin código: la tabla registral no trae uno para modificar una hipoteca. Aumentar la cuantía es la ampliación (0201).
+orden: 32
+admite: []
+requisitos:
+  - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Decreto 960 de 1970, arts. 32 y 33 (2026-12-23)" }
+  - { id: modificar-varias, mensaje: "Se modifica una sola hipoteca. Deja solo esa en hipoteca que se modifica", si: papeles.hipoteca.size > 1, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 30 (2026-12-24)" }
+  - { id: reduccion-no-reduce, mensaje: "La cuantía nueva no es menor que la actual. Para aumentarla, usa la ampliación de hipoteca", si: ["negocio.hipoteca_cambio != 'Cambian el plazo u otras condiciones de la obligación'", "papeles.hipoteca[0].cuantia", "negocio.hipoteca_reducida | plus: 1 | mayor_que: papeles.hipoteca[0].cuantia"], efecto: bloquea, fuente: "Código Civil, art. 2455 (2026-12-24)" }
+  - { id: modificacion-fiadores, mensaje: "Si la obligación tiene fiadores u otras garantías de terceros, ampliar el plazo las extingue, salvo que ellos accedan expresamente. Esta minuta no recoge su consentimiento", si: "negocio.hipoteca_cambio != 'Se reduce la cuantía'", efecto: advierte, fuente: "Código Civil, art. 1708 (2026-12-24)" }
+  - { id: modificacion-otros-deudores, mensaje: "Esta minuta nombra una persona deudora por cada persona que hipoteca. Si hay más, deben consentir también en las nuevas condiciones", si: ["negocio.hipoteca_cambio != 'Se reduce la cuantía'", negocio.deuda_de_hipotecante == false], efecto: advierte, fuente: "Código Civil, art. 1602 (2026-12-24)" }
+  - { id: modificacion-sin-codigo, mensaje: "La tabla registral no trae un código para modificar una hipoteca. Verifica con la Oficina de Registro cómo la inscribe y cómo la liquida", si: hoy, efecto: advierte, fuente: "Resolución SNR RES-2026-001726-6, arts. 9 y 10 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble hipotecado, tipo: inmueble, origen: [certificado-tradicion] }
+  hipoteca: { etiqueta: Hipoteca que se modifica, tipo: titulo, origen: [inmueble.hipotecas] }
+  hipotecante: { etiqueta: Parte hipotecante, tipo: persona, origen: [inmueble.propietarios] }
+  deudor: { etiqueta: Parte deudora, tipo: persona, origen: [hipotecante.garantiza_a], si: ["negocio.hipoteca_cambio != 'Se reduce la cuantía'", negocio.deuda_de_hipotecante == false] }
+  acreedor: { etiqueta: Parte acreedora, tipo: persona, origen: [hipoteca.acreedor] }
+clausulas:
+  - { usar: cancelacion-antecedente, cada: hipoteca }
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - modificacion-objeto
+  - modificacion-efectos
+  - modificacion-registro

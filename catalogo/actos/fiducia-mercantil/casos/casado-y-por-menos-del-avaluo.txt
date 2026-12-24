@@ -1,6 +1,8 @@
 PENDIENTES
 - advierte: El valor del acto es menor que el avalúo catastral, y el registro liquida sobre el mayor (300-3174379).
 - advierte: Verifica que la fiduciaria esté autorizada por la Superintendencia Financiera (FIDUCIARIA DE MUESTRA S.A.).
+- advierte: El contrato también debe decir a quién y cómo se informa, qué riesgos tiene, y cómo se tratan los conflictos de interés, la valoración de los bienes, las inversiones y la liquidación. Escríbelo en las otras estipulaciones.
+- advierte: El registro identifica el patrimonio autónomo con el NIT que la fiduciaria usa para sus fideicomisos, distinto del propio. Escríbelo en las otras estipulaciones.
 
 MINUTA
 

@@ -1,0 +1,9 @@
+---
+titulo: INVENTARIO
+fuente: "Decreto 1069 de 2015, arts. 2.2.6.15.2.3.4 a 2.2.6.15.2.3.6 (2026-12-24)"
+---
+El notario designó curador(a) especial a **{{ papeles.curador | map: "nombre" | lista | mayusculas }}**, de la lista oficial de auxiliares de la justicia. LA PARTE CURADORA ESPECIAL le presentó personalmente este inventario, por escrito y bajo la gravedad del juramento, y el notario lo aprobó:
+
+{{ negocio.inventario_bienes | parrafos }}
+
+El valor total de los bienes inventariados es de {{ negocio.inventario_valor | pesos }}.

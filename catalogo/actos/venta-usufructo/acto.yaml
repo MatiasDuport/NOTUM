@@ -1,0 +1,49 @@
+nombre: Compraventa de usufructo
+familia: Usufructo, fideicomiso civil y servidumbres
+sinonimos: [vender el usufructo, cesión de usufructo, usufructuario]
+codigo: "0310"
+valor: negocio.precio
+orden: 21
+admite: [cancelacion-afectacion, cancelacion-patrimonio]
+incluye: [disposicion, enajenacion-sin-avaluo, rural]
+requisitos:
+  # Si el certificado muestra un usufructo vigente, lo vende quien lo tiene; si no, el dueño lo constituye al venderlo.
+  - { documento: promesa-compraventa, inicial: true, efecto: apoya, fuente: "Decreto 960 de 1970, arts. 25, 27 y 34 (2026-12-24)" }
+  - { id: usufructo-un-inmueble, mensaje: Esta minuta vende el usufructo de un solo inmueble. Deja solo ese, si: papeles.inmueble.size > 1, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 32 (2026-12-24)" }
+  - { id: usufructo-vende-quien-no-es-dueno, mensaje: "El inmueble no tiene usufructo inscrito, y quien vende no aparece como propietario en el certificado de tradición", cada: transferente, si: ["papeles.inmueble[0].usufructo == false", "not papeles.inmueble[0].propietarios contains persona"], efecto: bloquea, fuente: "Decreto 960 de 1970, art. 32; Código Civil, art. 825 (2026-12-24)" }
+  - { id: usufructo-falta-un-dueno, mensaje: "No venden todos los dueños del inmueble: esta minuta no cubre el usufructo de una cuota", cada: inmueble, si: [inmueble.usufructo == false, inmueble.propietarios.size > papeles.transferente.size], efecto: bloquea, fuente: "Decreto 960 de 1970, art. 32; Código Civil, art. 1868 (2026-12-24)" }
+  - { id: usufructo-vende-quien-no-lo-tiene, mensaje: "El inmueble ya tiene un usufructo inscrito, y quien vende no es quien lo tiene", cada: transferente, si: ["papeles.inmueble[0].usufructo", "not papeles.inmueble[0].usufructuarios contains persona"], efecto: bloquea, fuente: "Código Civil, arts. 828 y 852 (2026-12-24)" }
+  - { id: usufructo-falta-un-usufructuario, mensaje: "No venden todos los que tienen el usufructo: esta minuta no cubre la venta de una parte", cada: inmueble, si: [inmueble.usufructo, inmueble.usufructuarios.size > papeles.transferente.size], efecto: bloquea, fuente: "Decreto 960 de 1970, art. 32; Código Civil, art. 1868 (2026-12-24)" }
+  - { id: usufructo-cesion-prohibida, mensaje: "Verifica en el título del usufructo que no se haya prohibido cederlo: quien lo cede contra la prohibición lo pierde", cada: inmueble, si: inmueble.usufructo, efecto: advierte, fuente: "Código Civil, art. 852 (2026-12-24)" }
+  - { id: derecho-de-persona-juridica, mensaje: "El derecho de una persona jurídica no puede ser vitalicio: escribe una fecha, a treinta años como máximo", cada: titular, si: ["papeles.inmueble[0].usufructo == false", "persona.tipo == 'juridica'", "negocio.duracion_derecho == 'Por toda la vida de quien lo recibe'"], efecto: bloquea, fuente: &duracion "Código Civil, art. 829 (2026-12-24)" }
+  - { id: derecho-de-mas-de-treinta-anos, mensaje: El derecho de una persona jurídica no puede pasar de treinta años, cada: titular, si: ["papeles.inmueble[0].usufructo == false", "persona.tipo == 'juridica'", "negocio.duracion_derecho == 'Hasta una fecha'", "negocio.fecha_terminacion | despues_de: hoy, 30"], efecto: bloquea, fuente: *duracion }
+  - { id: derecho-vencido, mensaje: La fecha en que termina el derecho ya pasó, cada: inmueble, si: [inmueble.usufructo == false, "negocio.duracion_derecho == 'Hasta una fecha'", negocio.fecha_terminacion <= hoy], efecto: bloquea, fuente: *duracion }
+  - { id: hipoteca-vigente, mensaje: "El folio tiene una hipoteca vigente. La minuta la menciona, pero no la cancela: verifica que quien compra lo sepa", cada: inmueble, si: "inmueble.hipotecas.size > 0", efecto: advierte, fuente: "Decreto 960 de 1970, art. 33 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [negocio.inmuebles, certificado-tradicion] }
+  # Solo de la promesa: puede vender el dueño o quien ya tiene el usufructo.
+  transferente: { etiqueta: Parte vendedora, tipo: persona, origen: [negocio.vendedores] }
+  titular: { etiqueta: Parte compradora, tipo: persona, origen: [negocio.compradores] }
+sugiere:
+  - { acto: cancelacion-afectacion, cada: inmueble, si: [inmueble.usufructo == false, inmueble.afectacion_vivienda], efecto: bloquea, mensaje: "El inmueble está afectado a vivienda familiar, y otro derecho real sobre él exige la firma de los dos cónyuges o compañeros", fuente: "Ley 258 de 1996, art. 3 (2026-12-24)" }
+  - { acto: cancelacion-patrimonio, cada: inmueble, si: [inmueble.usufructo == false, inmueble.patrimonio_familia], efecto: bloquea, mensaje: El inmueble tiene patrimonio de familia y esta minuta no cubre los consentimientos para disponer de él, fuente: "Ley 70 de 1931, art. 23 (2026-12-23)" }
+clausulas:
+  - { usar: venta-usufructo-objeto, cada: inmueble }
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: tradicion, cada: inmueble, si: inmueble.usufructo == false }
+  - { usar: compraventa-libertad, cada: inmueble, si: inmueble.usufructo == false }
+  - { usar: venta-usufructo-tradicion, cada: inmueble, si: inmueble.usufructo }
+  - { usar: venta-usufructo-libertad, cada: inmueble, si: inmueble.usufructo }
+  - precio
+  - precio-real
+  - { usar: derecho-duracion, si: "papeles.inmueble[0].usufructo == false" }
+  - { usar: usufructo-caucion, si: "papeles.inmueble[0].usufructo == false" }
+  - { usar: usufructo-gastos, si: "papeles.inmueble[0].usufructo == false" }
+  - { usar: venta-usufructo-cesion, cada: inmueble, si: inmueble.usufructo }
+  - entrega
+  - saneamiento
+  - { usar: sociedad-conyugal, cada: transferente, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - { usar: dominio-vivienda-familiar, cada: transferente, si: ["papeles.inmueble[0].usufructo == false", "persona.tipo == 'natural'"] }
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - compraventa-aceptacion

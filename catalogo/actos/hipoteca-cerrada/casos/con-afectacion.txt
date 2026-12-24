@@ -1,8 +1,8 @@
 PENDIENTES
 - bloquea: Falta: estado civil (CLARA NATALIA RESTREPO VILLAMIZAR).
 - bloquea: Falta: domicilio (CLARA NATALIA RESTREPO VILLAMIZAR).
-- bloquea: Falta: origen, plazo, intereses y forma de pago de la deuda.
 - bloquea: Falta: todas las personas que hipotecan son deudoras.
+- bloquea: Falta: origen, plazo, intereses y forma de pago de la deuda.
 - bloquea: Falta: existencia y representación legal (BANCO EJEMPLO DEL CENTRO S.A.).
 - advierte: El inmueble tiene otra hipoteca vigente (50C-225537). Marca cancelación de hipoteca.
 - bloquea: El inmueble está afectado a vivienda familiar. La ley permite este acto si firman ambos cónyuges o compañeros, pero esta minuta aún no lo cubre (50C-225537). Marca cancelación de afectación a vivienda familiar.

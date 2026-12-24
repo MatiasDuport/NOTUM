@@ -1,0 +1,88 @@
+PENDIENTES
+- bloquea: Falta: estado civil (BRUNO RINCÓN MUESTRA).
+- bloquea: Falta: domicilio (BRUNO RINCÓN MUESTRA).
+- bloquea: Falta: estado civil (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: domicilio (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: título que reconoce la mina como propiedad privada y su inscripción en el Registro Minero Nacional (370-555222).
+- bloquea: Quien debe es la misma persona que hipoteca, así que la deuda no es ajena. Corrige una de las dos respuestas.
+- advierte: Verifica que la mina esté reconocida como de propiedad privada. Los derechos de un contrato de concesión no se hipotecan: se dan en prenda minera.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL DOSCIENTOS VEINTIDÓS (370-555222)
+
+**UBICACIÓN DEL INMUEBLE:** MINA LA MUESTRA VEREDA EL EJEMPLO, JAMUNDÍ
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO DOS CERO NUEVE (0209) HIPOTECA DE MINA DE PROPIEDAD PRIVADA. **VALOR:** TRESCIENTOS MILLONES DE PESOS ($300.000.000) MONEDA CORRIENTE
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE HIPOTECANTE: **BRUNO RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (51.234.568)
+
+PARTE ACREEDORA: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **BRUNO RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (51.234.568) y obra en nombre propio. En este instrumento se denomina **LA PARTE HIPOTECANTE**.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y obra en nombre propio. En este instrumento se denomina **LA PARTE ACREEDORA**.
+
+**HIPOTECA DE MINA DE PROPIEDAD PRIVADA**
+
+PRIMERA. **CONSTITUCIÓN DE LA HIPOTECA:** LA PARTE HIPOTECANTE constituye a favor de LA PARTE ACREEDORA hipoteca de primer grado, abierta y con límite de cuantía, hasta por TRESCIENTOS MILLONES DE PESOS ($300.000.000) MONEDA CORRIENTE, sobre la mina de propiedad privada ubicada en MINA LA MUESTRA VEREDA EL EJEMPLO, municipio de JAMUNDÍ, con matrícula inmobiliaria TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL DOSCIENTOS VEINTIDÓS (370-555222).
+
+SEGUNDA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en MINA LA MUESTRA VEREDA EL EJEMPLO, municipio de JAMUNDÍ, identificado con la matrícula inmobiliaria TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL DOSCIENTOS VEINTIDÓS (370-555222), con un área de CUARENTA (40) HAS. Sus linderos son: POR EL NORTE, EN NOVECIENTOS (900) METROS, CON EL RÍO; POR EL SUR, EN NOVECIENTOS (900) METROS, CON EL PREDIO EL EJEMPLO.
+
+TERCERA. **TRADICIÓN:** LA PARTE HIPOTECANTE adquirió el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL DOSCIENTOS VEINTIDÓS (370-555222) por el título número OCHOCIENTOS DOCE (812) del cuatro (4) de mayo de dos mil doce (2012), de NOTARIA DOS (2) DE CALI, inscrito en ese folio de matrícula inmobiliaria.
+
+CUARTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE HIPOTECANTE declara que el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL DOSCIENTOS VEINTIDÓS (370-555222) está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio. Declara también que lo posee materialmente y que no lo ha enajenado antes.
+
+QUINTA. **ALCANCE DE LA HIPOTECA:** LA PARTE HIPOTECANTE declara que la mina está reconocida como de propiedad privada, así: [PENDIENTE: Título que reconoce la mina como propiedad privada y su inscripción en el Registro Minero Nacional]. La hipoteca no se extiende a los minerales una vez separados del suelo. Además de inscribirse en el folio de matrícula, se solicita su inscripción en el Registro Minero Nacional.
+
+SEXTA. **DEUDA AJENA:** Las obligaciones que garantiza la hipoteca son a cargo de **BRUNO RINCÓN MUESTRA**, con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (51.234.568), en adelante LA PARTE DEUDORA. Quien hipoteca sin ser parte deudora grava lo suyo por una deuda ajena: responde solo con lo hipotecado y no se obliga personalmente a pagarla.
+
+SÉPTIMA. **OBLIGACIONES GARANTIZADAS:** La hipoteca garantiza las obligaciones que LA PARTE DEUDORA tenga o llegue a contraer con LA PARTE ACREEDORA, por capital, intereses y gastos de cobranza, en los términos de los documentos en que consten, hasta por TRESCIENTOS MILLONES DE PESOS ($300.000.000) MONEDA CORRIENTE en total. La garantía no cubre lo que pase de esa suma ni, en ningún caso, del doble del importe conocido o presunto de la obligación principal.
+
+OCTAVA. **EXTENSIÓN:** La hipoteca se extiende a los aumentos y mejoras que reciba el inmueble.
+
+NOVENA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE HIPOTECANTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de BRUNO RINCÓN MUESTRA es [PENDIENTE: Estado civil], y que el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL DOSCIENTOS VEINTIDÓS (370-555222) no está afectado a vivienda familiar.
+
+DÉCIMA. **REGISTRO:** La hipoteca solo vale si se inscribe en el registro de instrumentos públicos, y solo puede inscribirse dentro de los noventa (90) días hábiles siguientes al otorgamiento de esta escritura. Su fecha se cuenta desde la inscripción.
+
+UNDÉCIMA. **ACEPTACIÓN:** LA PARTE ACREEDORA acepta la hipoteca que se constituye a su favor.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**BRUNO RINCÓN MUESTRA**
+
+cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (51.234.568)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

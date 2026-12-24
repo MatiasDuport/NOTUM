@@ -1,0 +1,5 @@
+---
+titulo: ACEPTACIÓN Y REGISTRO
+fuente: "Código de Comercio, art. 111; Código Civil, art. 756 (2026-12-24)"
+---
+{% if actos contains 'aporte-constitucion' %}Quienes constituyen la sociedad aceptan{% else %}LA SOCIEDAD RECEPTORA acepta{% endif %} el aporte. Se solicita al Registrador de Instrumentos Públicos inscribirlo en {% if papeles.inmueble.size > 1 %}los folios{% else %}el folio{% endif %} de matrícula {{ papeles.inmueble | map: "matricula" | lista }}.{% if actos contains 'aporte-constitucion' or actos contains 'reforma-sociedad' %} Este registro se suma al del registro mercantil.{% endif %}

@@ -1,7 +1,7 @@
 nombre: Reglamento de propiedad horizontal
 familia: Propiedad horizontal
-sinonimos: [constitución de propiedad horizontal, edificio, conjunto, copropiedad]
-codigo: "0317"
+sinonimos: [constitución de propiedad horizontal, edificio, conjunto, copropiedad, condominio, unidad inmobiliaria cerrada]
+codigo: "0317" # un condominio nuevo (0316) también se constituye así: Ley 675 de 2001, arts. 63 a 66, 85 y 87
 orden: 55
 incluye: [predio]
 requisitos:

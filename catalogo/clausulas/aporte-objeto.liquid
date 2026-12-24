@@ -1,0 +1,5 @@
+---
+titulo: APORTE
+fuente: "Código de Comercio, arts. 98, 110, num. 5, y 111; Código Civil, arts. 740 y 756 (2026-12-24)"
+---
+LA PARTE APORTANTE transfiere a título de aporte a favor de {% if actos contains 'aporte-constitucion' %}**{{ negocio.sociedad_nombre | mayusculas }}**, la sociedad que se constituye en este mismo instrumento{% else %}LA SOCIEDAD RECEPTORA{% endif %}, que adquiere al mismo título, el derecho de dominio y la posesión que tiene y ejerce sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}el inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}.

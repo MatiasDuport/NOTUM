@@ -1,6 +1,6 @@
 nombre: Constitución de servidumbre
 familia: Usufructo, fideicomiso civil y servidumbres
-sinonimos: [servidumbre de tránsito, servidumbre de acueducto, paso, predio sirviente, predio dominante]
+sinonimos: [servidumbre de tránsito, servidumbre de acueducto, servidumbre de luz, servidumbre de aire, servidumbre de energía eléctrica, paso, predio sirviente, predio dominante]
 # Sin código en el encabezado: cada folio lleva el suyo, activa o pasiva, según la clase. Los dice la cláusula de registro.
 valor: negocio.valor_acto # Resolución SNR RES-2026-001726-6, art. 1, par. 7
 orden: 44
@@ -12,6 +12,7 @@ requisitos:
   - { id: mismo-dueno, mensaje: Los dos predios son de los mismos dueños y la servidumbre exige dueños distintos, si: ["papeles.transferente.size == papeles.beneficiario.size", "papeles.transferente | concat: papeles.beneficiario | map: 'numero' | join: ' ' | split: ' ' | uniq | size | dice: papeles.transferente.size"], efecto: bloquea, fuente: "Código Civil, art. 879 (2026-12-23)" } # al unir las dos listas no aparece nadie nuevo
   - { id: servidumbre-con-usufructo, mensaje: "El predio sirviente tiene usufructo inscrito, y la servidumbre no puede perjudicarlo. Verifica si debe comparecer quien tiene el usufructo", cada: inmueble, si: inmueble.usufructo, efecto: advierte, fuente: "Código Civil, art. 855 (2026-12-23)" }
   - { id: servidumbre-con-insinuacion, mensaje: "Lo que se da gratis y vale más de 50 salarios mínimos mensuales necesita insinuación ante notario, y esta minuta aún no la cubre", si: ["negocio.contraprestacion == 'No se paga nada'", negocio.supera_insinuacion], efecto: bloquea, fuente: "Código Civil, art. 1458; Decreto 1712 de 1989, art. 1 (2026-12-23)" }
+  - { id: servidumbre-de-luz, mensaje: "La servidumbre de luz no impide por ley que el vecino levante una pared que la quite. Si las partes quieren impedirlo, escríbelo al decir en qué consiste", si: "negocio.clase_servidumbre == 'Luz'", efecto: advierte, fuente: "Código Civil, arts. 934 y 937 (2026-12-24)" }
 papeles:
   inmueble: { etiqueta: Predio sirviente, tipo: inmueble, origen: [negocio.predio_sirviente] }
   dominante: { etiqueta: Predio dominante, tipo: inmueble, origen: [negocio.predio_dominante] }
@@ -27,7 +28,9 @@ clausulas:
   - { usar: identificacion-inmueble, cada: dominante, una_vez: true }
   - { usar: dominio-tradicion, cada: inmueble }
   - { usar: dominio-libertad, cada: inmueble }
-  - servidumbre-trazado
+  # Sin saber la clase se pide el recorrido, que es lo usual.
+  - { usar: servidumbre-trazado, si: ["negocio.conocido.clase_servidumbre != 'Luz'", "negocio.conocido.clase_servidumbre != 'Aire'"] }
+  - { usar: servidumbre-contenido, si: "negocio.clase_servidumbre == 'Luz' or negocio.clase_servidumbre == 'Aire'" }
   - servidumbre-ejercicio
   - servidumbre-pago
   - valor-acto

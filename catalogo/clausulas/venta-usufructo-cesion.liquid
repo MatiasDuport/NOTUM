@@ -1,0 +1,8 @@
+---
+titulo: ALCANCE DE LA VENTA
+fuente: "Código Civil, arts. 852, 853 y 865 (2026-12-24)"
+---
+{% assign consolida = false %}{% if papeles.titular.size == 1 and inmueble.propietarios.size == 1 and inmueble.propietarios contains papeles.titular[0] %}{% assign consolida = true %}{% endif %}
+{% if consolida %}LA PARTE COMPRADORA tiene la nuda propiedad del inmueble. Con esta compra el usufructo se consolida con ella y se extingue.
+{% else %}LA PARTE COMPRADORA adquiere el usufructo con las condiciones del título que lo constituyó, y lo tiene solo hasta que habría terminado para LA PARTE VENDEDORA{% if papeles.transferente[0].tipo == 'natural' %}, incluso por su muerte{% endif %}. LA PARTE VENDEDORA sigue siendo responsable ante quien tenga la nuda propiedad.
+{% endif %}

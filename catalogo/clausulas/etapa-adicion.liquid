@@ -1,0 +1,6 @@
+---
+titulo: ADICIÓN
+fuente: "Ley 675 de 2001, arts. 4 y 7 (2026-12-24)"
+---
+{% for inmueble in papeles.inmueble %}El inmueble con matrícula inmobiliaria {{ inmueble.matricula }} está sometido al régimen de propiedad horizontal, según {% for titulo in inmueble.reglamento %}{% unless forloop.first %} y {% endunless %}la escritura pública número {{ titulo.numero | numero }} del {{ titulo.fecha | fecha }}, de {{ titulo.despacho }}{% endfor %}, con inscripción en ese folio. {% endfor %}
+LA PARTE PROPIETARIA, como propietaria inicial, declara que la escritura de constitución del conjunto **{{ negocio.ph_nombre | mayusculas }}** previó su desarrollo por etapas y la forma de integrarlas, y en cumplimiento de ella adiciona al régimen de propiedad horizontal la etapa {{ negocio.etapa_nombre }}.

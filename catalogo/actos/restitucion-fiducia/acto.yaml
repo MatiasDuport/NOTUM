@@ -1,13 +1,14 @@
 nombre: Restitución de fiducia mercantil
 familia: Leasing, comodato y fiducia
-sinonimos: [restitución fiduciaria, terminación de fiducia, patrimonio autónomo]
-codigo: "0155"
+sinonimos: [restitución fiduciaria, terminación de fiducia, cancelación de fiducia, patrimonio autónomo]
+codigo: "0155" # la cancelación (0717 de la tabla del notariado) no tiene código en el registro: el inmueble sale al restituirlo
 valor: negocio.valor_acto
 orden: 23
 incluye: [disposicion, traspaso]
 requisitos:
   - { id: restituye-persona-natural, mensaje: "Restituye una fiduciaria, y quien aparece como dueño es una persona natural", cada: transferente, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: "Código de Comercio, art. 1226 (2026-12-23)" }
-  - { id: recibe-fideicomitente, mensaje: "Verifica que quien recibe sea el fideicomitente o sus herederos. Si es otro beneficiario, el acto es transferencia a título de beneficio, código 0164, y esta minuta no lo cubre", si: negocio.causa_restitucion, efecto: advierte, fuente: "Código de Comercio, arts. 1236 y 1242 (2026-12-23)" }
+  - { id: recibe-fideicomitente, mensaje: "Verifica que quien recibe sea el fideicomitente o sus herederos. Si es otro beneficiario, usa la transferencia a título de beneficio", si: negocio.causa_restitucion, efecto: advierte, fuente: "Código de Comercio, arts. 1236 y 1242 (2026-12-23)" }
+  - { id: nit-del-fideicomiso, mensaje: "El registro identifica el patrimonio autónomo con el NIT que la fiduciaria usa para sus fideicomisos, distinto del propio. Escríbelo en las otras estipulaciones", si: negocio.conocido.patrimonio_autonomo, efecto: advierte, fuente: "Instrucción SNR 12 de 2014; Estatuto Tributario, art. 102, num. 5 (2026-12-24)" }
 papeles:
   inmueble: { etiqueta: Inmueble que se restituye, tipo: inmueble, origen: [certificado-tradicion] }
   transferente: { etiqueta: Parte fiduciaria, tipo: persona, origen: [inmueble.propietarios] }

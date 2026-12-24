@@ -1,0 +1,83 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: parte compradora (venta de inmueble de una entidad pública).
+- bloquea: Falta: precio.
+- bloquea: Falta: qué clase de bien vende la entidad.
+- bloquea: Falta: norma o acto que autoriza la venta, con su artículo: el Acuerdo número…, del…, del Concejo Municipal de….
+- bloquea: Falta: cómo se escogió a quien compra, con su artículo: la subasta pública adjudicada por la Resolución número…, del….
+- bloquea: Falta: derecho de los propietarios anteriores a comprar primero.
+- bloquea: Falta: forma de pago.
+- bloquea: Falta: es una entidad pública, un Estado extranjero u otra persona que no tiene certificado de existencia y representación (MUNICIPIO DE MUESTRA).
+- bloquea: Falta: existencia y representación legal (MUNICIPIO DE MUESTRA).
+- bloquea: Falta: impuesto predial o Paz y salvo municipal (370-555222).
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL DOSCIENTOS VEINTIDÓS (370-555222)
+
+**CÓDIGO CATASTRAL:** SETECIENTOS SESENTA MILLONES DIEZ MIL TRES (760010003)
+
+**UBICACIÓN DEL INMUEBLE:** LOTE SIETE (7) BARRIO LA MUESTRA, CALI
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO UNO DOS CINCO (0125) VENTA DE INMUEBLE DE UNA ENTIDAD PÚBLICA. **VALOR:** [PENDIENTE: Precio]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE VENDEDORA: **MUNICIPIO DE MUESTRA**, NIT NOVECIENTOS MILLONES SETECIENTOS SESENTA Y CINCO MIL CUATROCIENTOS TREINTA Y DOS GUION SEIS (900.765.432-6)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **[PENDIENTE: Representante]**, mayor de edad, de estado civil [pendiente: representante], con domicilio en [PENDIENTE: Representante], quien se identifica con [PENDIENTE: Representante], y obra como representante legal de **MUNICIPIO DE MUESTRA**, persona jurídica, NIT NOVECIENTOS MILLONES SETECIENTOS SESENTA Y CINCO MIL CUATROCIENTOS TREINTA Y DOS GUION SEIS (900.765.432-6), con domicilio en [PENDIENTE: Domicilio], según certificado de existencia y representación legal que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE VENDEDORA**.
+
+**VENTA DE INMUEBLE DE UNA ENTIDAD PÚBLICA**
+
+PRIMERA. **AUTORIZACIÓN PARA VENDER:** El inmueble es [PENDIENTE: Qué clase de bien vende la entidad] de LA PARTE VENDEDORA. La venta está autorizada por [PENDIENTE: Norma o acto que autoriza la venta, con su artículo: el Acuerdo número…, del…, del Concejo Municipal de…], y LA PARTE COMPRADORA se escogió por [PENDIENTE: Cómo se escogió a quien compra, con su artículo: la subasta pública adjudicada por la Resolución número…, del…]. La copia de esos actos se protocoliza con este instrumento.
+
+SEGUNDA. **OBJETO:** LA PARTE VENDEDORA transfiere a título de compraventa a favor de LA PARTE COMPRADORA, que adquiere al mismo título, el derecho de dominio y la posesión que tiene y ejerce sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL DOSCIENTOS VEINTIDÓS (370-555222). La venta se hace como cuerpo cierto, sin perjuicio de la cabida y los linderos expresados.
+
+TERCERA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en LOTE SIETE (7) BARRIO LA MUESTRA, municipio de CALI, identificado con la matrícula inmobiliaria TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL DOSCIENTOS VEINTIDÓS (370-555222) y con el código catastral SETECIENTOS SESENTA MILLONES DIEZ MIL TRES (760010003), con un área de CIENTO VEINTE METROS CUADRADOS (120 M2). Sus linderos son: POR EL NORTE, EN DIEZ (10) METROS, CON LA VÍA; POR EL SUR, EN DIEZ (10) METROS, CON EL LOTE OCHO (8).
+
+CUARTA. **TRADICIÓN:** LA PARTE VENDEDORA adquirió el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL DOSCIENTOS VEINTIDÓS (370-555222) por el título número OCHOCIENTOS DOCE (812) del cuatro (4) de mayo de dos mil dos (2002), de NOTARIA DOS (2) DE CALI, inscrito en ese folio de matrícula inmobiliaria.
+
+QUINTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE VENDEDORA declara que el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL DOSCIENTOS VEINTIDÓS (370-555222) está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio. Declara también que lo posee materialmente y que no lo ha enajenado antes.
+
+SEXTA. **PROPIETARIOS ANTERIORES:** [PENDIENTE: Derecho de los propietarios anteriores a comprar primero].
+
+SÉPTIMA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es [PENDIENTE: Precio], que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: [PENDIENTE: Forma de pago].
+
+OCTAVA. **DECLARACIÓN SOBRE EL PRECIO:** Las partes declaran, bajo la gravedad de juramento, que el precio incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale un valor diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
+
+NOVENA. **ENTREGA:** LA PARTE VENDEDORA entrega real y materialmente lo vendido a LA PARTE COMPRADORA, con sus usos, costumbres y servidumbres, el día ________.
+
+DÉCIMA. **SANEAMIENTO:** LA PARTE VENDEDORA se obliga al saneamiento por evicción y por vicios redhibitorios en los términos de la ley.
+
+UNDÉCIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE VENDEDORA sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL DOSCIENTOS VEINTIDÓS (370-555222) no está afectado a vivienda familiar.
+
+DUODÉCIMA. **ACEPTACIÓN:** LA PARTE COMPRADORA acepta esta escritura y la venta que contiene, y recibirá lo vendido en la fecha de entrega.
+
+**COMPROBANTES FISCALES:** Sobre el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL DOSCIENTOS VEINTIDÓS (370-555222) se protocolizan estos comprobantes fiscales:
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**MUNICIPIO DE MUESTRA**
+
+NIT NOVECIENTOS MILLONES SETECIENTOS SESENTA Y CINCO MIL CUATROCIENTOS TREINTA Y DOS GUION SEIS (900.765.432-6)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

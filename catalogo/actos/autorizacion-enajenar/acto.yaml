@@ -1,0 +1,22 @@
+nombre: Autorización para enajenar bienes de menores
+familia: Familia y estado civil
+sinonimos: [incapaces, vender bienes de un hijo, licencia, guardador]
+orden: 58
+admite: []
+requisitos:
+  - { documento: solicitud-notarial, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.1.2 (2026-12-24)" }
+  - { documento: registro-civil, mensaje: Falta el registro civil de nacimiento del menor, inicial: true, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.1.3, num. 1 (2026-12-24)" }
+  - { documento: certificado-tradicion, si: negocio.enajena_inmueble, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.1.3, num. 3 (2026-12-24)" }
+  - { documento: concepto-defensor, si: "negocio.enajena_defensor != 'No se pronunció dentro de los quince días hábiles'", efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.1.4 (2026-12-24)" }
+  - { id: enajenar-negada, mensaje: "El Defensor de Familia la negó: el notario debe enviar el trámite al juez", si: "negocio.enajena_defensor == 'La negó'", efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.1.4 (2026-12-24)" }
+  - { id: enajenar-cuantos, mensaje: "Se respondió que la piden los padres, y deben otorgar los dos", si: ["negocio.representacion_menor == 'Los padres'", papeles.solicitante.size != 2], efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.1.1; Código Civil, art. 307 (2026-12-24)" }
+  - { id: enajenar-cuantos, mensaje: "Se respondió que la pide una sola persona, y hay varias. Corrige uno de los dos datos", si: ["negocio.representacion_menor != 'Los padres'", papeles.solicitante.size > 1], efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.15.2.1.1; Código Civil, art. 307 (2026-12-24)" }
+  - { id: enajenar-limites, mensaje: "Verifica que el menor tenga su domicilio en este círculo notarial y que no se pida enajenar todos sus bienes como un conjunto", si: papeles.solicitante.size > 0, efecto: advierte, fuente: "Decreto 1069 de 2015, arts. 2.2.6.15.2.1.1, par., y 2.2.6.15.2.1.2, num. 1 (2026-12-24)" }
+papeles:
+  solicitante: { etiqueta: Parte solicitante, tipo: persona, origen: [negocio.otorgantes] }
+clausulas:
+  - enajenar-solicitud
+  - enajenar-bienes
+  - enajenar-razones
+  - enajenar-defensor
+  - enajenar-autorizacion

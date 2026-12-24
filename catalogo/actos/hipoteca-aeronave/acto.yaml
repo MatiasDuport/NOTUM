@@ -1,0 +1,26 @@
+nombre: Hipoteca de aeronave
+familia: Hipotecas y cancelaciones
+sinonimos: [avión, helicóptero, avioneta, registro aeronáutico]
+# Sin código: se inscribe en el registro aeronáutico nacional y no en la Oficina de Registro (Código de Comercio, art. 1427).
+valor: negocio.hipoteca_valor
+orden: 38
+admite: []
+incluye: [deuda-ajena]
+requisitos:
+  - { documento: carta-banco, mensaje: "La hipoteca abierta sin límite necesita la carta de la parte acreedora con el cupo o el monto aprobado, que se protocoliza", si: "negocio.conocido.hipoteca_clase == 'Abierta sin límite de cuantía'", efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.13.2.6.2 (2026-12-24)" }
+  - { id: aeronave-certificado, mensaje: "Verifica en un certificado reciente del registro aeronáutico la matrícula, quién es propietario y los gravámenes. Esta minuta no cubre una aeronave en construcción", si: hoy, efecto: advierte, fuente: "Código de Comercio, arts. 1427 y 1904 (2026-12-24)" }
+  - { id: aeronave-garantia-internacional, mensaje: "La Ley 967 de 2005 regula aparte las garantías sobre algunas aeronaves, motores y helicópteros. Verifica si esta es una de ellas", si: hoy, efecto: advierte, fuente: "Ley 1676 de 2013, art. 4, num. 1 (2026-12-24)" }
+papeles:
+  hipotecante: { etiqueta: Parte hipotecante, tipo: persona, origen: [negocio.hipotecantes] }
+  acreedor: { etiqueta: Parte acreedora, tipo: persona, origen: [negocio.credito_banco] }
+clausulas:
+  - aeronave-constitucion
+  - aeronave-descripcion
+  - aeronave-titulo
+  - { usar: hipoteca-deuda-ajena, si: negocio.deuda_de_hipotecante == false }
+  - hipoteca-especial-garantia
+  - { usar: hipoteca-cerrada-condiciones, si: "negocio.hipoteca_clase == 'De cuantía determinada'" }
+  - aeronave-extension
+  - { usar: clausulas-banco, si: negocio.clausulas_banco }
+  - aeronave-registro
+  - hipoteca-aceptacion

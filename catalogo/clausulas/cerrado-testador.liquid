@@ -1,0 +1,5 @@
+---
+titulo: DATOS PERSONALES
+fuente: "Ley 36 de 1931, art. 1 (Código Civil, art. 1080) (2026-12-24)"
+---
+{% for persona in papeles.testador %}**{{ persona.nombre | mayusculas }}** declara que nació en {{ persona.nacimiento_lugar }} el {{ persona.nacimiento_fecha | fecha }}, que tiene {{ persona.edad | numero }} años, que es de nacionalidad {{ persona.nacionalidad }} y que tiene su domicilio y vecindad en {{ persona.domicilio }}. {% endfor %}LA PARTE TESTADORA se halla en su entero y cabal juicio.

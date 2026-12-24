@@ -1,0 +1,49 @@
+simple:
+  actos: [ingreso-bienes-union]
+  documentos:
+    - &solicitud
+      tipo: solicitud-notarial
+      entidades:
+        negocio n1: { pareja: p1 | p2 }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: soltero, domicilio: CALI }
+        persona p2: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO, estado_civil: soltero, domicilio: CALI }
+    - &cedula1 { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &cedula2 { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }
+  datos:
+    ingreso-bienes-union.pareja: { impedimento: No tiene impedimento para casarse, hijos_otra_pareja: "false" }
+    negocio: &bienes
+      union_desde: "2019-02-15"
+      union_sin_declarar: "true"
+      union_bienes: |-
+        1. Automóvil de placas AAA000, a nombre de Alba Rincón Muestra.
+        2. Apartamento 101 de la calle 1 # 2-3 de Cali, con matrícula inmobiliaria 370-000001, a nombre de los dos.
+divorciado-con-hijos-de-otra-pareja:
+  actos: [ingreso-bienes-union]
+  documentos:
+    - tipo: solicitud-notarial
+      entidades:
+        negocio n1: { pareja: p1 | p2 }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: soltero, domicilio: CALI }
+        persona p2: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO, estado_civil: divorciado, domicilio: CALI }
+    - *cedula1
+    - *cedula2
+    - { tipo: inventario-hijos, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }
+  datos:
+    persona:cc-51234567: { impedimento: No tiene impedimento para casarse, hijos_otra_pareja: "false" }
+    persona:cc-79234568: { impedimento: No tiene impedimento para casarse, hijos_otra_pareja: "true" }
+    negocio: *bienes
+faltantes: { actos: [ingreso-bienes-union], documentos: [*solicitud, *cedula1] }
+contradicciones: # uno sigue casado con otra persona, la unión es reciente y ya se había declarado
+  actos: [ingreso-bienes-union]
+  documentos:
+    - tipo: solicitud-notarial
+      entidades:
+        negocio n1: { pareja: p1 | p2 }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: soltero, domicilio: CALI }
+        persona p2: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO, estado_civil: casado, domicilio: CALI }
+    - *cedula1
+    - *cedula2
+  datos:
+    persona:cc-51234567: { impedimento: No tiene impedimento para casarse, hijos_otra_pareja: "false" }
+    persona:cc-79234568: { impedimento: Su sociedad conyugal anterior sigue vigente, hijos_otra_pareja: "true" }
+    negocio: { union_desde: "2025-06-01", union_sin_declarar: "false", union_bienes: Automóvil de placas AAA000. }

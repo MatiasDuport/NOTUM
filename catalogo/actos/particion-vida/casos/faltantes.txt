@@ -1,0 +1,73 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: parte adjudicataria (partición del patrimonio en vida).
+- bloquea: Falta: estado civil (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: valor líquido de lo que se adjudica (bienes menos deudas).
+- bloquea: Falta: domicilio (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: sentencia que dio la licencia: juzgado, fecha y radicado.
+- bloquea: Falta: inmuebles de los que trata la escritura.
+- bloquea: Falta: inventario y avalúo de los bienes y relación de las deudas.
+- bloquea: Falta: trabajo de partición o adjudicación, con el número de matrícula de cada inmueble.
+- bloquea: Falta: qué se reserva quien reparte sus bienes.
+- advierte: Falta: solicitud al notario.
+- bloquea: Falta la partición o adjudicación que aprobó el juez.
+- constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla (ALBA RINCÓN MUESTRA).
+- advierte: Verifica que la sentencia tenga nota de ejecutoria y que la escritura reparta los bienes igual que la partición que aprobó el juez.
+- advierte: Solo es competente el notario del domicilio de quien reparte sus bienes. Verifica que sea esta notaría.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO UNO CERO CERO CUATRO (01004) PARTICIÓN DEL PATRIMONIO EN VIDA. **VALOR:** [PENDIENTE: Valor líquido de lo que se adjudica (bienes menos deudas)]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE ADJUDICANTE: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y obra en nombre propio. En este instrumento se denomina **LA PARTE ADJUDICANTE**.
+
+**PARTICIÓN DEL PATRIMONIO EN VIDA**
+
+PRIMERA. **LICENCIA JUDICIAL:** LA PARTE ADJUDICANTE reparte en vida, por su propia voluntad, los bienes que se indican en este instrumento. Para hacerlo obtuvo licencia judicial previa, con base en la partición que aprobó el juez, según esta sentencia: [PENDIENTE: Sentencia que dio la licencia: juzgado, fecha y radicado]. Se protocolizan la copia de la sentencia, con nota de ejecutoria, y la partición aprobada.
+
+SEGUNDA. **BIENES Y DEUDAS:** Estos son los bienes que se reparten y las deudas que se tienen en cuenta:
+
+[PENDIENTE: Inventario y avalúo de los bienes y relación de las deudas].
+
+TERCERA. **PARTICIÓN Y ADJUDICACIÓN:** LA PARTE ADJUDICANTE adjudica a LA PARTE ADJUDICATARIA, que acepta, los bienes conforme a la partición aprobada por el juez, por un valor líquido de [PENDIENTE: Valor líquido de lo que se adjudica (bienes menos deudas)], así:
+
+[PENDIENTE: Trabajo de partición o adjudicación, con el número de matrícula de cada inmueble]
+
+LA PARTE ADJUDICANTE declara que la partición respeta las asignaciones forzosas, los derechos de terceros y los gananciales.
+
+CUARTA. **GANANCIALES:** LA PARTE ADJUDICANTE declara que no tiene cónyuge ni compañero(a) permanente cuyo consentimiento deba aportarse por gananciales.
+
+QUINTA. **ADVERTENCIA Y REGISTRO:** El notario advirtió a los comparecientes que los herederos, el cónyuge o compañero(a) permanente y los terceros con interés legítimo pueden pedir la rescisión de esta partición dentro de los dos (2) años siguientes a la fecha en que tuvieron o debieron tener conocimiento de ella, y que la partición no requiere proceso de sucesión. Se solicita al Registrador de Instrumentos Públicos inscribir la adjudicación en el folio de matrícula [PENDIENTE: Inmuebles de los que trata la escritura].
+
+**REGISTRO DE DEUDORES ALIMENTARIOS MOROSOS:** No fue posible verificar el Registro de Deudores Alimentarios Morosos respecto de **ALBA RINCÓN MUESTRA**, de lo cual se deja constancia.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

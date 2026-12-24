@@ -1,0 +1,107 @@
+PENDIENTES
+- advierte: Verifica que los estatutos digan: objeto, capital y aporte de cada socio, administración, reuniones y mayorías, balances y utilidades, duración, causales de disolución, liquidación, solución de diferencias, representante legal con su nombre y facultades, y revisor fiscal si lo hay.
+- advierte: El nombre no lleva «limitada» o «Ltda.», y sin eso los socios responden sin límite.
+- bloquea: Esta clase de sociedad necesita al menos dos socios. Agrega a quien falta.
+- bloquea: Quien aporta el inmueble no figura entre los socios que constituyen la sociedad. Agrégalo (ALBA RINCÓN MUESTRA).
+- advierte: Verifica que todos los socios aprobaron el avalúo del aporte. Pregunta también si la Superintendencia de Sociedades debe aprobarlo: si es así, sin esa aprobación no puede otorgarse la escritura.
+- bloquea: Se respondió que con la sociedad no se transfieren inmuebles, y aquí se aporta uno. Corrige esa respuesta o quita el aporte.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111)
+
+**CÓDIGO CATASTRAL:** SETECIENTOS SESENTA MILLONES DIEZ MIL DOS (760010002)
+
+**UBICACIÓN DEL INMUEBLE:** CL OCHO (8) NUEVE (9) DIEZ (10) LOTE CUATRO (4), CALI
+
+**NATURALEZA JURÍDICA DEL ACTO:** CONSTITUCIÓN DE SOCIEDAD. **VALOR:** SESENTA MILLONES DE PESOS ($60.000.000) MONEDA CORRIENTE
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO UNO UNO OCHO (0118) APORTE DE UN INMUEBLE A LA SOCIEDAD QUE NACE. **VALOR:** SESENTA MILLONES DE PESOS ($60.000.000) MONEDA CORRIENTE
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE CONSTITUYENTE: **DARÍO PINZÓN EJEMPLO**, cédula de ciudadanía número SETENTA Y NUEVE MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS (79.123.456)
+
+PARTE APORTANTE: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **DARÍO PINZÓN EJEMPLO**, mayor de edad, de estado civil casado(a), con domicilio en PALMIRA, quien se identifica con cédula de ciudadanía número SETENTA Y NUEVE MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS (79.123.456) y obra en nombre propio. En este instrumento se denomina **LA PARTE CONSTITUYENTE**.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil soltero(a), con domicilio en CALI, quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y obra en nombre propio. En este instrumento se denomina **LA PARTE APORTANTE**.
+
+**CONSTITUCIÓN DE SOCIEDAD**
+
+PRIMERA. **CONSTITUCIÓN:** LA PARTE CONSTITUYENTE constituye una sociedad de responsabilidad limitada, de carácter comercial, denominada **TALLERES FICTICIOS**, con domicilio principal en CALI. La sociedad se rige por los estatutos que contiene este instrumento y, en lo que no prevean, por la ley.
+
+SEGUNDA. **SOCIOS:** Constituyen la sociedad: **DARÍO PINZÓN EJEMPLO**, de nacionalidad colombiana, cédula de ciudadanía número SETENTA Y NUEVE MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS (79.123.456), con domicilio en PALMIRA.
+
+TERCERA. **CAPITAL:** El capital social es SESENTA MILLONES DE PESOS ($60.000.000) MONEDA CORRIENTE. LA PARTE CONSTITUYENTE declara que está pagado en su totalidad. Las cuotas en que se divide y las que corresponden a cada socio constan en los estatutos.
+
+CUARTA. **ESTATUTOS:** Los estatutos de **TALLERES FICTICIOS** son los siguientes:
+
+ARTÍCULO 1. Siguen aquí los estatutos completos.
+
+QUINTA. **REGISTRO MERCANTIL:** Una copia de esta escritura debe inscribirse en el registro mercantil de la cámara de comercio con jurisdicción en CALI y, si se abren sucursales en otros lugares, también en las cámaras de esos lugares. Antes de esa inscripción la sociedad no puede iniciar actividades y el contrato no es oponible a terceros.
+
+**APORTE DE UN INMUEBLE A LA SOCIEDAD QUE NACE**
+
+PRIMERA. **APORTE:** LA PARTE APORTANTE transfiere a título de aporte a favor de **TALLERES FICTICIOS**, la sociedad que se constituye en este mismo instrumento, que adquiere al mismo título, el derecho de dominio y la posesión que tiene y ejerce sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111).
+
+SEGUNDA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en CL OCHO (8) NUEVE (9) DIEZ (10) LOTE CUATRO (4), municipio de CALI, identificado con la matrícula inmobiliaria TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111) y con el código catastral SETECIENTOS SESENTA MILLONES DIEZ MIL DOS (760010002), con un área de DOSCIENTOS METROS CUADRADOS (200 M2). Sus linderos son: POR EL NORTE, EN DIEZ (10) METROS, CON EL LOTE CINCO (5); POR EL SUR, EN DIEZ (10) METROS, CON LA CALLE OCHO (8).
+
+TERCERA. **TRADICIÓN:** ALBA RINCÓN MUESTRA adquirió el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111) por el título número OCHOCIENTOS DOCE (812) del cuatro (4) de mayo de dos mil doce (2012), de NOTARIA DOS (2) DE CALI, inscrito en ese folio de matrícula inmobiliaria.
+
+CUARTA. **LIBERTAD Y GRAVÁMENES:** **ALBA RINCÓN MUESTRA** declara que el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111) está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio. Declara también que no lo ha enajenado antes y que lo posee materialmente.
+
+QUINTA. **VALOR DEL APORTE:** El aporte se avalúa en SESENTA MILLONES DE PESOS ($60.000.000) MONEDA CORRIENTE. A cambio, LA PARTE APORTANTE recibe: todas las cuotas.
+
+SEXTA. **DECLARACIÓN SOBRE EL VALOR:** Las partes declaran, bajo la gravedad de juramento, que el valor incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale uno diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
+
+SÉPTIMA. **ENTREGA:** El inmueble se entrega real y materialmente a quien lo recibe, con sus usos, costumbres y servidumbres, el día ________.
+
+OCTAVA. **SANEAMIENTO:** Quien transfiere el inmueble se obliga al saneamiento por evicción y por vicios redhibitorios en los términos de la ley.
+
+NOVENA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a **ALBA RINCÓN MUESTRA** sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y declaró bajo la gravedad de juramento que su estado civil es soltero(a) y que el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111) no está afectado a vivienda familiar.
+
+DÉCIMA. **ACEPTACIÓN Y REGISTRO:** Quienes constituyen la sociedad aceptan el aporte. Se solicita al Registrador de Instrumentos Públicos inscribirlo en el folio de matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111). Este registro se suma al del registro mercantil.
+
+**COMPROBANTES FISCALES:** Sobre el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111) se protocolizan estos comprobantes fiscales: impuesto predial, documento número QUINIENTOS CINCUENTA Y CINCO MIL UNO (555001), pagado el dos (2) de marzo de dos mil veintiséis (2026) ante SECRETARÍA DE HACIENDA, a nombre de ALBA RINCÓN MUESTRA, vigencia DOS MIL VEINTISÉIS (2026), avalúo catastral CUARENTA Y CINCO MILLONES DE PESOS ($45.000.000) MONEDA CORRIENTE.
+
+**REGISTRO DE DEUDORES ALIMENTARIOS MOROSOS:** Se protocoliza la consulta del Registro de Deudores Alimentarios Morosos de **ALBA RINCÓN MUESTRA**, hecha el diez (10) de diciembre de dos mil veintiséis (2026).
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, los datos de la sociedad y los demás datos, y que deben inscribirla en el registro mercantil, en la cámara de comercio del domicilio social, y en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**DARÍO PINZÓN EJEMPLO**
+
+cédula de ciudadanía número SETENTA Y NUEVE MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS (79.123.456)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

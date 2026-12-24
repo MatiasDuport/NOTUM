@@ -1,0 +1,9 @@
+---
+titulo: SOLICITUD
+fuente: "Decreto 1069 de 2015, arts. 2.2.6.15.2.1.1 a 2.2.6.15.2.1.3 (2026-12-24)"
+---
+LA PARTE SOLICITANTE pidió al notario, por escrito y bajo la gravedad del juramento, autorización para enajenar bienes de quien es menor de edad:
+
+{{ negocio.menores | parrafos }}
+
+LA PARTE SOLICITANTE actúa {% case negocio.representacion_menor %}{% when 'Los padres' %}en ejercicio de la patria potestad, como padres, según las copias de los registros civiles de nacimiento{% when 'Un solo padre o madre' %}en ejercicio de la patria potestad, como padre o madre, según la copia del registro civil de nacimiento. Interviene por sí solo(a) según {{ negocio.representacion_prueba }}{% when 'Un guardador nombrado por el juez' %}como guardador(a), según {{ negocio.representacion_prueba }}{% else %}{{ negocio.representacion_menor }}{% endcase %}.

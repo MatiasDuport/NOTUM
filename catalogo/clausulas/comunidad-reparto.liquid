@@ -1,0 +1,7 @@
+---
+titulo: DIVISIÓN Y ADJUDICACIÓN
+fuente: "Texto que acuerdan las partes; Código Civil, arts. 1374, 1382, 1394, 2334, 2335 y 2340 (2026-12-24)"
+---
+LA PARTE COMUNERA, de común acuerdo, pone fin a la comunidad, fija el valor de lo que se reparte en {{ negocio.valor_acto | pesos }} y adjudica {% if negocio.conocido.lotes_titularidad %}los lotes que resultan de la división que contiene este mismo instrumento{% elsif papeles.inmueble.size > 1 %}los inmuebles{% else %}el inmueble{% endif %} así:
+
+{{ negocio.reparto | parrafos }}

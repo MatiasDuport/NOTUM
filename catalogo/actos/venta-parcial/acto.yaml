@@ -5,7 +5,7 @@ codigo: "0126"
 valor: negocio.precio
 orden: 21
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
-incluye: [disposicion, enajenacion-sin-avaluo, dominio]
+incluye: [disposicion, enajenacion-sin-avaluo, dominio, rural]
 requisitos:
   - { documento: promesa-compraventa, inicial: true, efecto: apoya, fuente: "Decreto 960 de 1970, arts. 25, 27 y 34 (2026-12-23)" }
   - { id: parcial-un-inmueble, mensaje: Esta minuta vende parte de un solo inmueble. Deja solo ese, si: papeles.inmueble.size > 1, efecto: bloquea, fuente: "Ley 1579 de 2012, art. 16, par. 1 (2026-12-23)" }

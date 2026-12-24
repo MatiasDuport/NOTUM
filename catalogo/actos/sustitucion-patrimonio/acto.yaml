@@ -1,0 +1,46 @@
+# Solo el patrimonio voluntario de la Ley 70 de 1931. Aun con hijos menores se hace ante notario y sin curador, con el
+# concepto del Defensor de Familia: Consejo de Estado, concepto 2151 de 2013.
+nombre: Sustitución de patrimonio de familia
+familia: Vivienda familiar y patrimonio de familia
+sinonimos: [pasar el patrimonio a otra casa, cambiar el inmueble protegido, reemplazar, inembargable, Ley 70]
+codigo: "0843" # el encabezado agrega la constitución sobre el inmueble nuevo, 0315
+orden: 43
+admite: []
+requisitos:
+  - { documento: solicitud-notarial, efecto: bloquea, fuente: "Decreto 19 de 2012, art. 85 (2026-12-24)" }
+  - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Decreto 19 de 2012, art. 86, lit. c (2026-12-24)" }
+  - { documento: predial, cada: inmueble_nuevo, inicial: true, efecto: bloquea, fuente: "Decreto 19 de 2012, arts. 85, lit. i, y 86, lit. d (2026-12-24)" }
+  - { documento: concepto-defensor, si: "negocio.sustitucion_defensor != 'No se pronunció dentro del plazo'", efecto: bloquea, fuente: &defensor "Decreto 19 de 2012, art. 87; Consejo de Estado, concepto 2151 de 2013 (2026-12-24)" }
+  - { id: sustitucion-un-inmueble, mensaje: "Esta minuta pasa el patrimonio de un solo inmueble a otro. Deja uno de cada lado", si: papeles.inmueble_actual.size > 1 or papeles.inmueble_nuevo.size > 1, efecto: bloquea, fuente: "Decreto 19 de 2012, art. 85, lits. f y g (2026-12-24)" }
+  - { id: sustitucion-mismo-inmueble, mensaje: Es el mismo inmueble en los dos lados. Corrige cuál se libera y cuál queda protegido, cada: inmueble_nuevo, si: papeles.inmueble_actual contains inmueble, efecto: bloquea, fuente: "Decreto 19 de 2012, art. 85, lits. f y g (2026-12-24)" }
+  - { id: sin-patrimonio, mensaje: El certificado no muestra un patrimonio de familia vigente que se pueda sustituir, cada: inmueble_actual, si: inmueble.patrimonio_familia == false, efecto: bloquea, fuente: "Decreto 19 de 2012, art. 84 (2026-12-24)" }
+  - { id: sustitucion-de-vivienda, mensaje: "Verifica en la escritura de constitución que sea el patrimonio voluntario de la Ley 70 de 1931. El que la ley ordena al comprar vivienda no se sustituye con esta minuta", si: papeles.inmueble_actual.size > 0, efecto: advierte, fuente: &voluntario "Consejo de Estado, concepto 2151 de 2013 (2026-12-24)" }
+  - { id: sustitucion-actual-hipotecado, mensaje: "El inmueble que se libera tiene hipoteca. Su patrimonio puede ser el que la ley ordena al comprar vivienda con crédito, y esta minuta no lo cubre", cada: inmueble_actual, si: inmueble.hipotecas.size > 0, efecto: bloquea, fuente: *voluntario }
+  - { id: sustitucion-ya-tiene, mensaje: El inmueble nuevo ya tiene patrimonio de familia, cada: inmueble_nuevo, si: inmueble.patrimonio_familia, efecto: bloquea, fuente: "Ley 70 de 1931, art. 8 (2026-12-23)" }
+  - { id: sustitucion-no-es-dueno, mensaje: "No es propietario del inmueble nuevo, y debe serlo antes de esta escritura", cada: constituyente, si: "papeles.inmueble_nuevo | reject_exp: 'i', 'i.propietarios contains persona' | size", efecto: bloquea, fuente: &dueno "Decreto 19 de 2012, art. 85, lit. h; Ley 70 de 1931, art. 3 (2026-12-24)" }
+  - { id: sustitucion-otro-dueno, mensaje: "Tiene un propietario que no lo es del inmueble que se libera, y esta minuta solo cubre que ambos sean de los mismos dueños", cada: inmueble_nuevo, si: "inmueble.propietarios | reject_exp: 'p', 'papeles.constituyente contains p' | size", efecto: bloquea, fuente: *dueno }
+  - { id: sustitucion-en-comun, mensaje: &comun El inmueble nuevo no se puede tener en común con quien no es cónyuge ni compañero, si: papeles.constituyente.size > 2, efecto: bloquea, fuente: *dueno }
+  - { id: sustitucion-en-comun, mensaje: *comun, si: [papeles.constituyente.size == 2, "papeles.constituyente[0].conyuge.numero != papeles.constituyente[1].numero"], efecto: bloquea, fuente: *dueno }
+  - { id: sustitucion-tope, mensaje: El avalúo catastral del inmueble nuevo pasa de 500 salarios mínimos mensuales, cada: inmueble_nuevo, si: "inmueble.predial_avaluo | divided_by: 500 | mayor_que: negocio.salario_minimo", efecto: bloquea, fuente: "Decreto 19 de 2012, art. 85, lit. i (2026-12-24)" }
+  - { id: sustitucion-hipotecado, mensaje: "El inmueble nuevo tiene hipoteca. La ley solo admite la que se constituye para comprarlo, y esta minuta no cubre ese caso", cada: inmueble_nuevo, si: inmueble.hipotecas.size > 0, efecto: bloquea, fuente: "Decreto 19 de 2012, art. 85, lit. j (2026-12-24)" }
+  - { id: sustitucion-embargado, mensaje: El inmueble nuevo tiene un embargo vigente y debe estar libre de él, cada: inmueble_nuevo, si: inmueble.embargo, efecto: bloquea, fuente: "Decreto 19 de 2012, art. 85, lit. k (2026-12-24)" }
+  - { id: sustitucion-usufructo, mensaje: "El inmueble nuevo tiene usufructo, y el patrimonio de familia exige el dominio pleno", cada: inmueble_nuevo, si: inmueble.usufructo, efecto: bloquea, fuente: "Ley 70 de 1931, art. 3 (Ley 495 de 1999, art. 1) (2026-12-24)" }
+  - { id: sustitucion-otras-cargas, mensaje: "El inmueble nuevo tiene otras cargas inscritas. Verifica que ninguna sea un censo o una anticresis", cada: inmueble_nuevo, si: inmueble.otras_cargas.size > 0, efecto: advierte, fuente: "Decreto 19 de 2012, art. 85, lit. j (2026-12-24)" }
+  - { id: sustitucion-negada, mensaje: "El Defensor de Familia negó la sustitución, y sin su aceptación el notario no puede autorizarla", si: "negocio.sustitucion_defensor == 'La negó'", efecto: bloquea, fuente: *defensor }
+  - { id: sustitucion-beneficiarios, mensaje: "Verifica en la escritura de constitución que los beneficiarios sean los mismos y que la solicitud diga quiénes son los padres del menor", si: papeles.constituyente.size > 0, efecto: advierte, fuente: "Decreto 19 de 2012, art. 85, lit. e; Ley 70 de 1931, arts. 4 a 7 (2026-12-24)" }
+  - { id: sustitucion-anexos, mensaje: "Se protocolizan la solicitud, el registro civil del menor beneficiario, la escritura que constituyó el patrimonio, los certificados de tradición, el avalúo catastral y la actuación. Verifica que estén", si: papeles.constituyente.size > 0, efecto: advierte, fuente: "Decreto 19 de 2012, arts. 86 y 88 (2026-12-24)" }
+papeles:
+  inmueble_actual: { etiqueta: Inmueble que se libera, tipo: inmueble, origen: [negocio.patrimonio_actual] }
+  inmueble_nuevo: { etiqueta: Inmueble que queda protegido, tipo: inmueble, origen: [negocio.patrimonio_nuevo] }
+  constituyente: { etiqueta: Parte constituyente, tipo: persona, origen: [inmueble_actual.propietarios] }
+  conyuge: { etiqueta: Parte que consiente la sustitución, tipo: persona, origen: [constituyente.conyuge], si: ["persona.tipo == 'natural'", "persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho'"] } # Ley 70 de 1931, art. 23
+clausulas:
+  - { usar: patrimonio-antecedente, cada: inmueble_actual }
+  - sustitucion-declaracion
+  - { usar: identificacion-inmueble, cada: inmueble_nuevo }
+  - { usar: propiedad-horizontal, cada: inmueble_nuevo, variante: propiedad-horizontal }
+  - { usar: adquisicion, cada: inmueble_nuevo }
+  - voluntario-beneficiarios
+  - { usar: sustitucion-condiciones, cada: inmueble_nuevo }
+  - sustitucion-tramite
+  - sustitucion-efectos

@@ -1,0 +1,60 @@
+simple:
+  actos: [ mera-ausencia ]
+  documentos:
+    - &dato1 { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }
+    - &dato2 { tipo: solicitud-notarial, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: soltero, domicilio: CALI } } }
+    - &dato3 { tipo: registro-civil, entidades: { persona p1: { nombre: DARÍO SALAS FICTICIO } } }
+    - &dato4 { tipo: edicto, entidades: {} }
+  papeles: { mera-ausencia: { solicitante: [ persona:cc-51234567 ], administrador: [ persona:cc-79234568 ] } }
+  datos:
+    persona:cc-51234567: &dato5 { edad: "41", nacionalidad: colombiana }
+    persona:cc-79234568: { estado_civil: soltero, domicilio: CALI, edad: "44", nacionalidad: colombiana }
+    negocio: &dato6
+      ausente_nombre: DARÍO SALAS FICTICIO
+      ausente_datos: "Cédula de ciudadanía 79000111, hombre, casado, colombiano, con último domicilio en la calle 1 # 2-34 de Cali. No se conoce su correo electrónico."
+      ausente_representado: "false"
+      ausente_interes: Alba Rincón Muestra es su cónyuge, según el registro civil de matrimonio con serial 0000009.
+      ausente_hechos: Salió de su casa en Cali el 3 de marzo de 2025 y no regresó. Un vecino lo vio por última vez ese día en la terminal de transportes.
+      ausente_busqueda: Se buscó en hospitales y se denunció la desaparición ante la Fiscalía el 5 de marzo de 2025.
+      ausente_bienes: Automóvil de placas AAA000, avaluado en $40.000.000. No tiene deudas conocidas.
+      edicto_fijado: 2026-10-05
+      edicto_desfijado: 2026-10-20
+      ausente_publicaciones: Diario Muestra de Bogotá y Diario Ejemplo de Cali, el domingo 11 de octubre de 2026, y Emisora Ficticia de Cali, el mismo día.
+      ausente_autoridades: Ninguna conoce el paradero ni la muerte de la persona ausente.
+      ausente_terminos: "true"
+      ausente_resultado: No se supo de su paradero ni hubo oposición
+      administrador_clase: Administra y conserva los bienes. No puede venderlos ni gravarlos.
+      administrador_remuneracion: no recibe remuneración
+      administrador_caucion: Póliza 0000123 de Seguros Muestra S.A., por $8.000.000 de perjuicios materiales y 200 salarios mínimos mensuales de perjuicios morales, vigente hasta el 30 de diciembre de 2027.
+administra-quien-solicita:
+  actos: [ mera-ausencia ]
+  documentos: [ *dato1, *dato2, *dato3, *dato4 ]
+  papeles: { mera-ausencia: { solicitante: [ persona:cc-51234567 ], administrador: [ persona:cc-51234567 ] } }
+  datos:
+    persona:cc-51234567: *dato5
+    negocio: *dato6
+faltantes: { actos: [ mera-ausencia ], documentos: [ *dato1 ], papeles: { mera-ausencia: { solicitante: [ persona:cc-51234567 ] } } }
+con-noticias-del-ausente:
+  actos: [ mera-ausencia ]
+  documentos: [ *dato1, *dato2, *dato3, *dato4 ]
+  papeles: { mera-ausencia: { solicitante: [ persona:cc-51234567 ], administrador: [ persona:cc-51234567 ] } }
+  datos:
+    persona:cc-51234567: *dato5
+    negocio:
+      ausente_nombre: DARÍO SALAS FICTICIO
+      ausente_datos: "Cédula de ciudadanía 79000111, hombre, casado, colombiano, con último domicilio en la calle 1 # 2-34 de Cali. No se conoce su correo electrónico."
+      ausente_representado: "true"
+      ausente_interes: Alba Rincón Muestra es su cónyuge, según el registro civil de matrimonio con serial 0000009.
+      ausente_hechos: Salió de su casa en Cali el 3 de marzo de 2025 y no regresó. Un vecino lo vio por última vez ese día en la terminal de transportes.
+      ausente_busqueda: Se buscó en hospitales y se denunció la desaparición ante la Fiscalía el 5 de marzo de 2025.
+      ausente_bienes: Automóvil de placas AAA000, avaluado en $40.000.000. No tiene deudas conocidas.
+      edicto_fijado: 2026-10-05
+      edicto_desfijado: 2026-10-01
+      ausente_publicaciones: Diario Muestra de Bogotá y Diario Ejemplo de Cali, el domingo 11 de octubre de 2026, y Emisora Ficticia de Cali, el mismo día.
+      ausente_autoridades: Ninguna conoce el paradero ni la muerte de la persona ausente.
+      ausente_terminos: "false"
+      ausente_resultado: Se supo de su paradero o de su muerte
+      administrador_clase: Administra y conserva los bienes. No puede venderlos ni gravarlos.
+      administrador_remuneracion: no recibe remuneración
+      administrador_caucion: Póliza 0000123 de Seguros Muestra S.A., por $8.000.000 de perjuicios materiales y 200 salarios mínimos mensuales de perjuicios morales, vigente hasta el 30 de diciembre de 2027.

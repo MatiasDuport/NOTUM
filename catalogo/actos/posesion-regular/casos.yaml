@@ -1,0 +1,97 @@
+simple:
+  actos: [posesion-regular]
+  documentos:
+    - &certificado
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555444, direccion: "CALLE 9 # 4-20", municipio: CALI, codigo_catastral: "760010005", linderos: "POR EL NORTE, EN 6 METROS, CON LA VÍA; POR EL SUR, EN 6 METROS, CON LA CASA 30", area: 72 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2002-05-04", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p2, a: p1, cancela: "" }
+    - &planos { tipo: planos, entidades: { inmueble i1: { matricula: 370-555444 } } }
+    - &solicitud { tipo: solicitud-notarial, entidades: { persona p1: { numero: cc-51234570, nombre: ELISA EJEMPLO FICTICIA, estado_civil: soltero, domicilio: CALI, apoderado: null } } }
+    - &elisa { tipo: identidad, entidades: { persona p1: { numero: cc-51234570, nombre: ELISA EJEMPLO FICTICIA } } }
+  datos:
+    inmueble:370-555444: &urbano { rural: "false", hipotecas: null, embargo: "false", afectacion_vivienda: "false", patrimonio_familia: "false", usufructo: "false", propiedad_horizontal: "false", otras_cargas: null }
+    negocio: &posesion
+      poseedores: "persona:cc-51234570"
+      estrato: Dos
+      inmueble_en_circulo: "true"
+      posesion_desde: "2019-02-11"
+      titulo_aparente: "la promesa de compraventa del 11 de febrero de 2019, celebrada con Bruno Rincón Muestra, por la que recibió el inmueble"
+      posesion_pruebas: "true"
+      posesion_anexos: |
+        1. Certificación catastral número 900 del 3 de noviembre de 2026, de la Subdirección de Catastro de Cali.
+        2. Recibos del impuesto predial de 2023, 2024 y 2025, pagados por la parte poseedora.
+        3. Declaraciones de dos vecinos, del 5 de noviembre de 2026.
+      posesion_planeacion: Certificó que cumple todo eso
+      posesion_certificado: "número 77 del 20 de noviembre de 2026, de la Secretaría de Planeación de Cali"
+      posesion_oposicion: "false"
+una-pareja:
+  actos: [posesion-regular]
+  documentos:
+    - *certificado
+    - *planos
+    - { tipo: solicitud-notarial, entidades: { persona p1: { numero: cc-51234570, nombre: ELISA EJEMPLO FICTICIA, estado_civil: casado, domicilio: CALI, apoderado: null } } }
+    - *elisa
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234571, nombre: DARÍO SUPUESTO EJEMPLO } } }
+  datos:
+    persona:cc-51234570: { conyuge: "persona:cc-51234571" }
+    persona:cc-51234571: { estado_civil: casado, domicilio: CALI, conyuge: "persona:cc-51234570" }
+    inmueble:370-555444: *urbano
+    negocio:
+      inmueble_en_circulo: "true"
+      posesion_desde: "2019-02-11"
+      titulo_aparente: "la promesa de compraventa del 11 de febrero de 2019, celebrada con Bruno Rincón Muestra, por la que recibió el inmueble"
+      posesion_pruebas: "true"
+      posesion_anexos: |
+        1. Certificación catastral número 900 del 3 de noviembre de 2026, de la Subdirección de Catastro de Cali.
+        2. Recibos del impuesto predial de 2023, 2024 y 2025, pagados por la parte poseedora.
+        3. Declaraciones de dos vecinos, del 5 de noviembre de 2026.
+      posesion_planeacion: Certificó que cumple todo eso
+      posesion_certificado: "número 77 del 20 de noviembre de 2026, de la Secretaría de Planeación de Cali"
+      posesion_oposicion: "false"
+      poseedores: "persona:cc-51234570 | persona:cc-51234571"
+      estrato: Uno
+por-apoderado: # el poder no habla de vivienda familiar, y no hace falta: no se transfiere ni se grava
+  actos: [posesion-regular]
+  documentos:
+    - *certificado
+    - *planos
+    - { tipo: solicitud-notarial, entidades: { persona p1: { numero: cc-51234570, nombre: ELISA EJEMPLO FICTICIA, estado_civil: soltero, domicilio: CALI } } }
+    - *elisa
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - { tipo: poder, entidades: { persona p1: { numero: cc-51234570, nombre: ELISA EJEMPLO FICTICIA, apoderado: p2, representante: null, poder: "poder especial autenticado en la Notaría 5 de Cali el 1 de diciembre de 2026" }, persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+  datos: { inmueble:370-555444: *urbano, negocio: *posesion }
+faltan-datos: { actos: [posesion-regular], documentos: [*certificado] }
+no-procede:
+  # rural, de otro estrato, con menos de un año, con oposición y pedida por el dueño
+  actos: [posesion-regular]
+  documentos: [*certificado, *planos, *solicitud, { tipo: identidad, entidades: { persona p1: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA } } }]
+  datos:
+    persona:cc-51234568: { estado_civil: soltero, domicilio: CALI }
+    inmueble:370-555444:
+      hipotecas: null
+      embargo: "false"
+      afectacion_vivienda: "false"
+      patrimonio_familia: "false"
+      usufructo: "false"
+      propiedad_horizontal: "false"
+      otras_cargas: null
+      rural: "true"
+    negocio:
+      inmueble_en_circulo: "true"
+      titulo_aparente: "la promesa de compraventa del 11 de febrero de 2019, celebrada con Bruno Rincón Muestra, por la que recibió el inmueble"
+      posesion_pruebas: "true"
+      posesion_anexos: |
+        1. Certificación catastral número 900 del 3 de noviembre de 2026, de la Subdirección de Catastro de Cali.
+        2. Recibos del impuesto predial de 2023, 2024 y 2025, pagados por la parte poseedora.
+        3. Declaraciones de dos vecinos, del 5 de noviembre de 2026.
+      posesion_certificado: "número 77 del 20 de noviembre de 2026, de la Secretaría de Planeación de Cali"
+      poseedores: "persona:cc-51234568"
+      estrato: Otro
+      posesion_desde: "2026-03-01"
+      posesion_planeacion: Respondió que el inmueble no cumple
+      posesion_oposicion: "true"

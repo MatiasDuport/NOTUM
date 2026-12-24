@@ -1,0 +1,5 @@
+---
+titulo: DEUDA QUE SE COMPENSA
+fuente: "Código Civil, arts. 1714 y 1715 (2026-12-24)"
+---
+LA PARTE TRANSFERENTE reconoce que debe a LA PARTE ADQUIRENTE {{ negocio.deuda_valor | pesos }}, por esta obligación: {{ negocio.deuda }}.{% if negocio.compensacion_exigible == true %} Las partes declaran que esa deuda es de dinero, líquida y actualmente exigible.{% endif %}

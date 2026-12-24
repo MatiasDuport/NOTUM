@@ -1,0 +1,33 @@
+simple:
+  actos: [servidumbre-empresa]
+  expediente: 36
+  sin: &sobran [promesa-compraventa, consulta-redam, predial, paz-y-salvo-municipal, paz-y-salvo-administracion]
+  documentos: &empresa
+    - &energia
+      tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900111222, nombre: ENERGÍA MUESTRA S.A. E.S.P., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-2345679, nombre: DARÍO RINCÓN FICTICIO }
+    - &dario { tipo: identidad, entidades: { persona p1: { numero: cc-2345679, nombre: DARÍO RINCÓN FICTICIO } } }
+  datos:
+    negocio: { otra_parte: "persona:nit-900111222", clase_servidumbre: Energía eléctrica, trazado: "Una franja de 12 metros de ancho y 80 metros de largo, que cruza el predio de oriente a occidente.", contraprestacion: Se paga un precio, valor_acto: "15000000", forma_pago: "de contado, a la firma de la escritura pública" }
+    persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
+oleoducto-de-una-pareja:
+  actos: [servidumbre-empresa]
+  expediente: 36
+  sin: *sobran
+  documentos: *empresa
+  papeles: { servidumbre-empresa: { transferente: ["persona:cc-28553605", "persona:cc-42177389"] } }
+  datos:
+    negocio: { otra_parte: "persona:nit-900111222", clase_servidumbre: Oleoducto, trazado: "Una franja de 12 metros de ancho y 80 metros de largo, que cruza el predio de oriente a occidente.", contraprestacion: Se paga un precio, valor_acto: "15000000", forma_pago: "de contado, a la firma de la escritura pública" }
+    persona:cc-28553605: { estado_civil: casado, domicilio: CALI, sociedad_conyugal: Hace parte de la sociedad vigente }
+    persona:cc-42177389: { estado_civil: casado, domicilio: CALI, sociedad_conyugal: Hace parte de la sociedad vigente }
+transito-a-una-persona:
+  actos: [servidumbre-empresa]
+  expediente: 36
+  sin: *sobran
+  datos:
+    negocio: { otra_parte: "persona:cc-42177389", clase_servidumbre: Tránsito, trazado: "Una franja de 12 metros de ancho y 80 metros de largo, que cruza el predio de oriente a occidente.", contraprestacion: No se paga nada, supera_insinuacion: "true", valor_acto: "150000000" }
+    persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-42177389: { estado_civil: soltero, domicilio: CALI }
+faltan-datos: { actos: [servidumbre-empresa], expediente: 36, sin: *sobran }

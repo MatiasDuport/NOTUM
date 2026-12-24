@@ -1,0 +1,9 @@
+---
+titulo: PERMISO
+fuente: "Ley 1098 de 2006, art. 110 (Ley 1878 de 2018, art. 9) (2026-12-24)"
+---
+LA PARTE QUE DA EL PERMISO autoriza la salida del país de cada hijo(a) menor de edad que aquí se indica, según las copias de los registros civiles de nacimiento que se protocolizan:
+
+{{ negocio.menores | parrafos }}
+
+El viaje se hará en compañía de **{{ negocio.salida_acompanante | mayusculas }}**{% case negocio.salida_compania %}{% when 'Con el otro padre o madre' %}, su padre o madre{% when 'Con otra persona' %}{% else %}, {{ negocio.salida_compania }}{% endcase %}, con destino a {{ negocio.salida_destino }}, y con este propósito: {{ negocio.salida_proposito }}. La salida del país será el {{ negocio.salida_fecha | fecha }} y el regreso, el {{ negocio.salida_regreso | fecha }}. Este permiso vale solo para ese viaje.

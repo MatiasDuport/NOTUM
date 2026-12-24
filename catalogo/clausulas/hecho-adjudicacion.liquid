@@ -1,0 +1,7 @@
+---
+titulo: ADJUDICACIÓN
+fuente: "Código de Comercio, arts. 247, 499 y 506; Código Civil, arts. 740 y 756 (2026-12-24)"
+---
+LA PARTE TITULAR, con el acuerdo de LA PARTE ASOCIADA, transfiere a título de adjudicación por la liquidación de esa sociedad el dominio y la posesión que tiene y ejerce sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}el inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}, {% if papeles.inmueble.size > 1 %}bienes{% else %}bien{% endif %} de la empresa social. El valor de la adjudicación es {{ negocio.valor_acto | pesos }}, y se hace así:
+
+{{ negocio.reparto | parrafos }}

@@ -1,0 +1,89 @@
+PENDIENTES
+- bloquea: Falta: estado civil (INÉS LAURA ARDILA SALDARRIAGA).
+- bloquea: Falta: domicilio (INÉS LAURA ARDILA SALDARRIAGA).
+- advierte: Parte fiduciaria que cede: FIDUCIARIA DE MUESTRA S.A.. Pero los documentos dicen CONSTRUCTORA FORERO FICTICIA S.A.S..
+- advierte: Verifica que la fiduciaria que recibe esté autorizada por la Superintendencia Financiera (FIDUCIARIA DE MUESTRA S.A.).
+- bloquea: La fiduciaria que cede y la que recibe son la misma (FIDUCIARIA DE MUESTRA S.A.).
+- bloquea: Ese es el NIT propio de la fiduciaria. Escribe el que usa para identificar sus fideicomisos (FIDUCIARIA DE MUESTRA S.A.).
+- advierte: Verifica en el contrato que se pueda ceder y si además deben aceptarlo los beneficiarios, y que aquí firmen todos los fideicomitentes. Si el fideicomitente no quiere liberar a la fiduciaria que cede, debe decirlo ahora: escríbelo en las otras estipulaciones.
+- advierte: Verifica si se necesita permiso de la Superintendencia Financiera: lo exigen la renuncia de la fiduciaria y la cesión de más del 25 % de sus activos, pasivos y contratos. Si el cambio viene de una fusión, no es una cesión y no va por esta minuta.
+- advierte: OLGA YEPES CORREDOR tiene documento de identidad y no interviene en la minuta.
+- advierte: CARLOS PRUEBA MUESTRA tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453)
+
+**CÓDIGO CATASTRAL:** DOS UNO DOS UNO DOS OCHO NUEVE NUEVE UNO SEIS NUEVE CERO NUEVE TRES OCHO UNO NUEVE CUATRO DOS SIETE CUATRO OCHO UNO SEIS SIETE NUEVE CERO TRES SEIS SIETE (212128991690938194274816790367)
+
+**UBICACIÓN DEL INMUEBLE:** DG OCHENTA Y CUATRO (84) # SESENTA Y CUATRO (64) - SESENTA Y DOS (62) TO SEIS (6) AP MIL CIENTO CUATRO (1104), CALI
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO NUEVE CINCO SIETE (0957) CESIÓN DE POSICIÓN CONTRACTUAL DE FIDUCIARIO. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE FIDUCIARIA QUE CEDE: **FIDUCIARIA DE MUESTRA S.A.**, NIT NOVECIENTOS MILLONES SEISCIENTOS CINCUENTA Y CUATRO MIL TRESCIENTOS VEINTIUNO GUION CERO (900.654.321-0)
+
+PARTE FIDUCIARIA QUE RECIBE: **FIDUCIARIA DE MUESTRA S.A.**, NIT NOVECIENTOS MILLONES SEISCIENTOS CINCUENTA Y CUATRO MIL TRESCIENTOS VEINTIUNO GUION CERO (900.654.321-0)
+
+PARTE FIDEICOMITENTE: **INÉS LAURA ARDILA SALDARRIAGA**, cédula de ciudadanía número MIL CINCUENTA Y SEIS MILLONES CUATROCIENTOS VEINTIDÓS MIL TRECE (1.056.422.013)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil ________, con domicilio en ________, quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567), y obra como representante legal de **FIDUCIARIA DE MUESTRA S.A.**, sociedad anónima, NIT NOVECIENTOS MILLONES SEISCIENTOS CINCUENTA Y CUATRO MIL TRESCIENTOS VEINTIUNO GUION CERO (900.654.321-0), con domicilio en BOGOTÁ D.C., según certificado de existencia y representación legal que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE FIDUCIARIA QUE CEDE** y **LA PARTE FIDUCIARIA QUE RECIBE**.
+
+Comparece **INÉS LAURA ARDILA SALDARRIAGA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número MIL CINCUENTA Y SEIS MILLONES CUATROCIENTOS VEINTIDÓS MIL TRECE (1.056.422.013) y obra en nombre propio. En este instrumento se denomina **LA PARTE FIDEICOMITENTE**.
+
+**CESIÓN DE POSICIÓN CONTRACTUAL DE FIDUCIARIO**
+
+PRIMERA. **ANTECEDENTE:** LA PARTE FIDUCIARIA QUE CEDE actúa en calidad de vocera y administradora del patrimonio autónomo denominado FIDEICOMISO MUESTRA, en desarrollo del contrato de fiducia mercantil número CINCUENTA Y CINCO (55) del DOS (2) de mayo de DOS MIL DIEZ (2010), cuyos derechos de fideicomitente corresponden a LA PARTE FIDEICOMITENTE. De ese patrimonio autónomo hace parte el inmueble con matrícula TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453), adquirido por el título número SIETE MIL TRESCIENTOS CUARENTA Y TRES (7.343) del diecinueve (19) de junio de dos mil (2000), de NOTARIA VEINTISÉIS (26) DE BOGOTA D.C., inscrito en ese folio.
+
+SEGUNDA. **CESIÓN:** LA PARTE FIDUCIARIA QUE CEDE cede a LA PARTE FIDUCIARIA QUE RECIBE, que la acepta, su posición contractual de fiduciaria en ese contrato, con los derechos y las obligaciones que le corresponden.
+
+TERCERA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en DG OCHENTA Y CUATRO (84) # SESENTA Y CUATRO (64) - SESENTA Y DOS (62) TO SEIS (6) AP MIL CIENTO CUATRO (1104), municipio de CALI, identificado con la matrícula inmobiliaria TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453) y con el código catastral DOS UNO DOS UNO DOS OCHO NUEVE NUEVE UNO SEIS NUEVE CERO NUEVE TRES OCHO UNO NUEVE CUATRO DOS SIETE CUATRO OCHO UNO SEIS SIETE NUEVE CERO TRES SEIS SIETE (212128991690938194274816790367), con un área de CIENTO DIECIOCHO PUNTO CINCUENTA Y CUATRO METROS CUADRADOS (118,54 M2). Sus linderos son: Por el norte, en DIECISÉIS PUNTO CUARENTA Y UNO (16.41) metros, con zona común; por el sur, en ONCE PUNTO SESENTA Y NUEVE (11.69) metros, con predio vecino; por el oriente, en TRES PUNTO SESENTA (3.60) metros, con vía pública; por el occidente, en TRES PUNTO NOVENTA Y DOS (3.92) metros, con muro medianero.
+
+CUARTA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453) está sometido al régimen de propiedad horizontal, según la escritura pública número SEIS MIL NOVECIENTOS TRECE (6.913) del veintiséis (26) de diciembre de mil novecientos noventa y siete (1997), de NOTARIA SEIS (6) DE MEDELLIN. Comprende, además del bien privado, el derecho sobre los bienes comunes en la proporción que señala el reglamento.
+
+QUINTA. **ACEPTACIÓN DEL FIDEICOMITENTE:** LA PARTE FIDEICOMITENTE acepta esta cesión y que LA PARTE FIDUCIARIA QUE RECIBE sea en adelante la fiduciaria del contrato.
+
+SEXTA. **EFECTOS:** La cesión solo cambia la fiduciaria. El patrimonio autónomo, su finalidad y los beneficiarios siguen siendo los mismos, y el inmueble sigue en él: no se vende ni se restituye. LA PARTE FIDUCIARIA QUE RECIBE actúa desde ahora como su vocera y administradora, lo identifica con NIT NOVECIENTOS MILLONES SEISCIENTOS CINCUENTA Y CUATRO MIL TRESCIENTOS VEINTIUNO GUION CERO (900.654.321-0) y mantiene sus bienes separados de los propios y de los demás negocios que administra.
+
+SÉPTIMA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos inscribir esta cesión en el folio de matrícula TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453), para que en él figure LA PARTE FIDUCIARIA QUE RECIBE como vocera del patrimonio autónomo FIDEICOMISO MUESTRA.
+
+OCTAVA. **ACEPTACIÓN:** Las partes aceptan esta escritura y los derechos y obligaciones que contiene para cada una.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En representación de FIDUCIARIA DE MUESTRA S.A.
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**INÉS LAURA ARDILA SALDARRIAGA**
+
+cédula de ciudadanía número MIL CINCUENTA Y SEIS MILLONES CUATROCIENTOS VEINTIDÓS MIL TRECE (1.056.422.013)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

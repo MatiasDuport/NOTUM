@@ -1,0 +1,40 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: título que constituyó el derecho (cancelación de uso o habitación por renuncia).
+- bloquea: Falta decir quién o qué es: parte titular del derecho (cancelación de uso o habitación por renuncia).
+- bloquea: Falta: derecho que se cancela.
+- bloquea: Falta: documento de identidad.
+- advierte: El certificado muestra otras cargas, pero ninguna dice que sea un derecho de uso o habitación. Verifica que lo que se cancela esté inscrito (370-555111).
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111)
+
+**UBICACIÓN DEL INMUEBLE:** LOTE DOS (2) VEREDA EL EJEMPLO, CALI
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO OCHO CUATRO TRES (0843) CANCELACIÓN DE USO O HABITACIÓN POR RENUNCIA. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**CANCELACIÓN DE USO O HABITACIÓN POR RENUNCIA**
+
+PRIMERA. **RENUNCIA Y CANCELACIÓN:** LA PARTE TITULAR DEL DERECHO renuncia al derecho de [PENDIENTE: Derecho que se cancela] y lo cancela en su totalidad. En consecuencia, ese derecho se extingue y la propiedad queda libre de él.
+
+SEGUNDA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos cancelar la inscripción del derecho de [PENDIENTE: Derecho que se cancela] en el folio de matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111).
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

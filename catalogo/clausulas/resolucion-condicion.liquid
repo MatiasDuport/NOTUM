@@ -1,0 +1,9 @@
+---
+titulo: CONDICIÓN RESOLUTORIA
+fuente: "Código Civil, arts. 1536, 1541 y 1544 (2026-12-24)"
+---
+Esa escritura sometió la compraventa a esta condición resolutoria:
+
+{{ negocio.condicion_texto | parrafos }}
+
+{% if negocio.condicion_estado == 'Las dos partes reconocen que se cumplió' %}LA PARTE QUE VENDIÓ y LA PARTE QUE COMPRÓ reconocen que la condición se cumplió, por esto: {{ negocio.condicion_hecho }}{% else %}________.{% endif %}

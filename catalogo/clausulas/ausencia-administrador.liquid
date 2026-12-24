@@ -1,0 +1,9 @@
+---
+titulo: ADMINISTRADOR
+fuente: "Decreto 1069 de 2015, arts. 2.2.6.15.2.2.2, num. 9, 2.2.6.15.2.2.5 y 2.2.6.15.2.2.6; Ley 1306 de 2009 (2026-12-24)"
+---
+LA PARTE SOLICITANTE designa{% if papeles.solicitante.size > 1 %} de común acuerdo{% endif %} como administrador(a) de los bienes de la persona ausente a {% for persona in papeles.administrador %}**{{ persona.nombre | mayusculas }}**, {{ persona.numero | documento }}, de {{ persona.edad | numero }} años y nacionalidad {{ persona.nacionalidad }}, con domicilio en {{ persona.domicilio }}{% endfor %}. Su administración es la siguiente:
+
+{{ negocio.administrador_clase | parrafos }}
+
+Su remuneración es: {{ negocio.administrador_remuneracion }}. LA PARTE ADMINISTRADORA recibe los bienes relacionados y acepta el encargo con la firma de esta escritura. Cada tres meses y al terminar entregará a LA PARTE SOLICITANTE un informe escrito de su gestión. A esta administración se aplican, en lo pertinente, las normas de la Ley 1306 de 2009 sobre administración de bienes.

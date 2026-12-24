@@ -1,0 +1,19 @@
+---
+titulo: PREDIO RURAL
+fuente: "Ley 160 de 1994, arts. 39, 40, num. 5, y 72; Decreto Ley 902 de 2017, arts. 8 y 21 (2026-12-24)"
+---
+{% if inmueble.origen_rural == 'No viene de tierras ni de subsidios del Estado' %}LA PARTE VENDEDORA declara que el predio rural con matrícula {{ inmueble.matricula }} no proviene de baldíos adjudicados ni de programas o subsidios de tierras del Estado.
+{% else %}{% case inmueble.origen_rural %}
+{% when 'Fue un baldío que adjudicó el Estado' %}El predio rural con matrícula {{ inmueble.matricula }} proviene de un baldío que adjudicó el Estado.
+{% when 'Lo entregó un programa de tierras del Estado o se compró con su subsidio' %}El predio rural con matrícula {{ inmueble.matricula }} proviene de un programa de tierras del Estado o se adquirió con su subsidio.
+{% else %}Origen del predio rural con matrícula {{ inmueble.matricula }}: {{ inmueble.origen_rural }}.
+{% endcase %}
+{% case inmueble.autorizacion_tierras %}
+{% when 'La autoridad de tierras autorizó la venta' %}La autoridad de tierras autorizó esta venta, según {{ inmueble.autorizacion_tierras_datos }}, que se protocoliza. LA PARTE COMPRADORA declara que reúne las condiciones que la ley exige para adquirirlo y asume, por el término que falte, las obligaciones de LA PARTE VENDEDORA con esa autoridad.
+{% when 'Se le ofreció primero a la autoridad de tierras, que no lo compró' %}LA PARTE VENDEDORA lo ofreció primero a la autoridad de tierras, que no ejerció su derecho de opción, según {{ inmueble.autorizacion_tierras_datos }}, que se protocoliza.
+{% when 'No se necesita: la ley no la exige o ya pasó el plazo' %}LA PARTE VENDEDORA declara que esta venta no necesita autorización de la autoridad de tierras, porque la ley no la exige o porque ya venció el plazo en que se requería.
+{% else %}Autorización de la autoridad de tierras: {{ inmueble.autorizacion_tierras }}.
+{% endcase %}
+
+{% unless inmueble.supera_unidad %}LA PARTE COMPRADORA declara que con esta compra no reúne más de una Unidad Agrícola Familiar en tierras adjudicadas por el Estado.{% endunless %}
+{% endif %}

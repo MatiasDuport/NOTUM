@@ -1,0 +1,5 @@
+---
+titulo: RELOTEO
+fuente: "Decreto 1077 de 2015, art. 2.2.6.1.1.6, num. 3; Ley 1579 de 2012, art. 51 (2026-12-24)"
+---
+LA PARTE PROPIETARIA modifica, según la licencia que se protocoliza, el loteo {% if papeles.inmueble.size > 1 %}de los inmuebles con matrículas inmobiliarias{% else %}del inmueble con matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}, que {% if papeles.inmueble.size > 1 %}quedan redistribuidos{% else %}queda redistribuido{% endif %} en los lotes que describe esta escritura. Número de lotes que resultan: {{ negocio.numero_lotes | numero }}.

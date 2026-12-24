@@ -1,0 +1,23 @@
+# Se pactan antes de que surja la sociedad patrimonial, aunque la unión ya haya comenzado: Sentencia SC005-2021 de la Corte
+# Suprema de Justicia. Las de quienes se casan están en `capitulaciones`.
+nombre: Capitulaciones de compañeros permanentes
+familia: Familia y estado civil
+sinonimos: [capitulaciones patrimoniales, capitulaciones maritales, separación de bienes, unión marital de hecho, unión libre]
+valor: negocio.capitulaciones_valor
+orden: 66.5
+admite: []
+requisitos:
+  - { id: capitulaciones-dos-personas, mensaje: Las capitulaciones las otorgan los dos compañeros, si: papeles.pareja.size != 2, efecto: bloquea, fuente: "Ley 54 de 1990, arts. 1 y 7; Código Civil, art. 1771 (2026-12-24)" }
+  - { id: union-futura, mensaje: La fecha en que comenzó la unión todavía no llega, si: [negocio.union_comenzada, negocio.union_desde > hoy], efecto: bloquea, fuente: "Ley 54 de 1990, art. 1 (2026-12-24)" }
+  # `despues_de` es falso cuando la unión ya completó los dos años.
+  - { id: capitulaciones-tarde, mensaje: "La unión ya completó dos años. Las capitulaciones se pactan antes de que surja la sociedad patrimonial, y esta minuta no cubre el caso en que un impedimento la haya aplazado", si: [negocio.union_comenzada, "negocio.union_desde | despues_de: hoy, -2 | default: 'completó' | dice: 'completó'"], efecto: bloquea, fuente: "Ley 54 de 1990, arts. 2 (Ley 979 de 2005, art. 1) y 7; Código Civil, arts. 1771 y 1778; Corte Suprema de Justicia, Sentencia SC005-2021 (2026-12-24)" }
+  - { id: capitulaciones-otro-matrimonio, mensaje: "Figura como casado. Si va a casarse o se casó con la otra parte, esta no es la minuta. Si su matrimonio es con otra persona, no habrá sociedad patrimonial mientras no se disuelva esa sociedad conyugal", cada: pareja, si: persona.estado_civil == 'casado', efecto: advierte, fuente: "Ley 54 de 1990, arts. 1 y 2, lit. b; Corte Suprema de Justicia, Sentencia SC005-2021 (2026-12-24)" }
+  - { id: capitulaciones-sin-valor, mensaje: "Si incluyen bienes, escribe su valor total en los datos del negocio. Sin él, la escritura dice que no tiene cuantía", si: "not negocio.capitulaciones_valor", efecto: advierte, fuente: "Decreto 960 de 1970, art. 34 (2026-12-24)" }
+  - { id: capitulaciones-registro, mensaje: "Si constituyen derechos sobre inmuebles, identifícalos en el texto con su matrícula y verifica los títulos y si la escritura debe registrarse", si: papeles.pareja.size == 2, efecto: advierte, fuente: "Código Civil, art. 1772; Decreto 960 de 1970, art. 31 (2026-12-24)" }
+papeles:
+  pareja: { etiqueta: Parte que pacta capitulaciones, tipo: persona, origen: [negocio.pareja] }
+clausulas:
+  - capitulaciones-union-objeto
+  - capitulaciones-union-bienes
+  - capitulaciones-union-acuerdos
+  - capitulaciones-union-advertencia

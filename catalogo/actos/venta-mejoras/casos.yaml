@@ -1,0 +1,40 @@
+simple:
+  actos: [venta-mejoras]
+  documentos:
+    - &certificado
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-111222, direccion: CL 8 9 10 MEJORAS, municipio: CALI, codigo_catastral: "760010003", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 90 M2, total_anotaciones: "2" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "1988-05-04", despacho: NOTARIA 2 DE CALI }
+        titulo t2: { numero: "2040", fecha: "2009-08-21", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0616", nombre: COMPRAVENTA MEJORAS EN SUELO AJENO CON ANTECEDENTE REGISTRAL, titulo: t1, valor: "900000", de: null, a: p3, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0616", nombre: COMPRAVENTA MEJORAS EN SUELO AJENO CON ANTECEDENTE REGISTRAL, titulo: t2, valor: "9000000", de: p3, a: p1, cancela: "" }
+    - &promesa
+      tipo: promesa-compraventa
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: soltero, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
+        persona p2: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO, estado_civil: soltero, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
+        inmueble i1: { matricula: 370-111222 }
+        negocio n: { vendedores: p1, compradores: p2, inmuebles: i1, precio: "40000000", forma_pago: "de contado, a la firma de la escritura pública" }
+    - &vende { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &compra { tipo: identidad, entidades: { persona p1: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO } } }
+    - &redam { tipo: consulta-redam, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, redam_consulta: "2026-12-10" } } }
+    - &predial
+      tipo: predial
+      entidades:
+        inmueble i1: { matricula: 370-111222, predial_numero: "555001", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA DE CALI, predial_titular: ALBA RINCÓN MUESTRA, predial_vigencia: "2026", predial_avaluo: "30000000" }
+  datos: &datos
+    venta-mejoras.inmueble: { mejoras_inscritas: "true", titulo_adquisicion: "titulo:2040-2009-08-21", hipotecas: null, usufructo: "false" }
+    negocio: { mejoras: "Casa de un piso en ladrillo, con dos alcobas, cocina y baño, de 60 metros cuadrados, y un cerco en malla.", mejoras_suelo: el MUNICIPIO DE MUESTRA }
+sin-predial-ni-redam:
+  actos: [venta-mejoras]
+  documentos: [*certificado, *promesa, *vende, *compra]
+  datos: *datos
+sin-antecedente:
+  actos: [venta-mejoras]
+  documentos: [*certificado, *promesa, *vende, *compra, *redam, *predial]
+  datos: { venta-mejoras.inmueble: { mejoras_inscritas: "false" } }
+faltan-datos: { actos: [venta-mejoras], documentos: [*vende, *compra] }

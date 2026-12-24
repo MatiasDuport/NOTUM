@@ -1,0 +1,5 @@
+---
+titulo: PACTO DE INDIVISIÓN
+fuente: "Código Civil, arts. 1374, 2322 y 2334 (2026-12-24)"
+---
+Quienes integran LA PARTE PROPIETARIA son dueños, en común y proindiviso, {% if papeles.inmueble.size > 1 %}de los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}del inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}, y acuerdan mantener la indivisión hasta el {{ negocio.indivision_hasta | fecha }}.

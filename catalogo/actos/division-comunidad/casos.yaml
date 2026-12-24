@@ -1,0 +1,105 @@
+# Dos dueños de dos lotes; cada uno se queda con uno.
+simple:
+  actos: [division-comunidad]
+  documentos:
+    - &certificado4
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: &lote4 { matricula: 370-555111, direccion: CL 8 9 10 LOTE 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 200 M2, total_anotaciones: "1" }
+        persona p1: &a { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: &b { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA }
+        persona p3: &c { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: &t { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: &an { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: "p1 | p2", cancela: "" }
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades: { inmueble i1: { matricula: 370-555112, direccion: CL 8 9 12 LOTE 5, municipio: CALI, codigo_catastral: "760010003", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 6; POR EL SUR, EN 10 METROS, CON EL LOTE 4", area: 210 M2, total_anotaciones: "1" }, persona p1: *a, persona p2: *b, persona p3: *c, titulo t1: *t, anotacion a1: *an }
+    - &predial4 { tipo: predial, entidades: { inmueble i1: { matricula: 370-555111, predial_numero: "555001", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA, predial_titular: ALBA RINCÓN MUESTRA, predial_vigencia: "2026", predial_avaluo: "45000000" } } }
+    - { tipo: predial, entidades: { inmueble i1: { matricula: 370-555112, predial_numero: "555002", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA, predial_titular: ALBA RINCÓN MUESTRA, predial_vigencia: "2026", predial_avaluo: "47000000" } } }
+    - &alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &bruno { tipo: identidad, entidades: { persona p1: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA } } }
+  datos:
+    persona:cc-51234567: &de-alba { estado_civil: soltero, domicilio: CALI, cuota_comunidad: LA MITAD (1/2) }
+    persona:cc-51234568: &de-bruno { estado_civil: soltero, domicilio: PALMIRA, cuota_comunidad: LA MITAD (1/2) }
+    negocio:
+      valor_acto: "104000000"
+      reparto: |-
+        PARA ALBA RINCÓN MUESTRA: la totalidad del inmueble con matrícula 370-555111, por valor de $50.000.000.
+        PARA BRUNO RINCÓN MUESTRA: la totalidad del inmueble con matrícula 370-555112, por valor de $54.000.000.
+        Para compensar la diferencia, BRUNO RINCÓN MUESTRA paga hoy a ALBA RINCÓN MUESTRA $2.000.000, ya recibidos.
+# Uno se queda con todo y paga a los demás; hay hipoteca y quien recibe es casado.
+uno-se-queda-con-todo:
+  actos: [division-comunidad]
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 CASA 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 200 M2, total_anotaciones: "2" }
+        persona p1: *a
+        persona p2: *b
+        persona p3: *c
+        persona p4: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO }
+        titulo t1: *t
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: "p1 | p2 | p4", cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0219", nombre: HIPOTECA ABIERTA SIN LIMITE DE CUANTIA, titulo: t1, valor: null, de: "p1 | p2 | p4", a: p3, cancela: "" }
+    - *predial4
+    - *alba
+    - *bruno
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO } } }
+  datos:
+    persona:cc-51234567: { estado_civil: casado, domicilio: CALI, cuota_comunidad: LA MITAD (1/2), sociedad_conyugal: Es un bien propio y no hace parte de ella }
+    persona:cc-51234568: { estado_civil: soltero, domicilio: PALMIRA, cuota_comunidad: UNA CUARTA PARTE (1/4) }
+    persona:cc-51234570: { estado_civil: soltero, domicilio: CALI, cuota_comunidad: UNA CUARTA PARTE (1/4) }
+    negocio:
+      valor_acto: "60000000"
+      reparto: "PARA ALBA RINCÓN MUESTRA: la totalidad del inmueble con matrícula 370-555111, por valor de $60.000.000. Para compensar a los demás, paga hoy $15.000.000 a cada uno, ya recibidos."
+# El inmueble se parte en dos lotes en la misma escritura.
+en-lotes:
+  actos: [division-material, division-comunidad]
+  documentos:
+    - *certificado4
+    - *predial4
+    - *alba
+    - *bruno
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de subdivisión urbana, licencia_numero: 76001-1-26-0101, licencia_fecha: "2026-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE CALI, licencia_vence: "2027-03-25" } } }
+    - { tipo: planos, entidades: { inmueble i1: { matricula: 370-555111 } } }
+  datos:
+    persona:cc-51234567: *de-alba
+    persona:cc-51234568: *de-bruno
+    inmueble:370-555111: { rural: "false" }
+    negocio:
+      numero_lotes: "2"
+      lotes_titularidad: Se reparten entre los propietarios
+      lotes: |-
+        LOTE 4A. Área: 100 M2. Linderos: por el norte, en 10 metros, con el lote 5; por el sur, en 10 metros, con el lote 4B.
+        LOTE 4B. Área: 100 M2. Linderos: por el norte, en 10 metros, con el lote 4A; por el sur, en 10 metros, con la calle 8.
+      valor_acto: "50000000"
+      reparto: |-
+        PARA ALBA RINCÓN MUESTRA: el lote 4A, por valor de $25.000.000.
+        PARA BRUNO RINCÓN MUESTRA: el lote 4B, por valor de $25.000.000.
+faltan-datos: { actos: [division-comunidad], documentos: [*certificado4, *alba] }
+# Una sociedad es dueña de una parte, el reparto no nombra la matrícula y los lotes seguirían en común.
+con-una-sociedad:
+  actos: [division-comunidad]
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: *lote4
+        persona p1: *a
+        persona p2: { numero: nit-900123456, nombre: INVERSIONES FICTICIAS S.A.S. }
+        persona p3: *c
+        titulo t1: *t
+        anotacion a1: *an
+    - *predial4
+    - *alba
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900123456, nombre: INVERSIONES FICTICIAS S.A.S., naturaleza: sociedad por acciones simplificada, domicilio: CALI, representante: p2 }
+        persona p2: *b
+  datos:
+    persona:cc-51234567: *de-alba
+    persona:nit-900123456: { cuota_comunidad: LA MITAD (1/2) }
+    negocio: { valor_acto: "50000000", reparto: "Todo el inmueble queda para ALBA RINCÓN MUESTRA." }
+un-solo-dueno: { actos: [division-comunidad], expediente: 36, sin: [promesa-compraventa] }
