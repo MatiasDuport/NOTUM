@@ -119,6 +119,42 @@ negocio.decisiones_anticipadas: { nombre: Decisiones anticipadas, tipo: literal 
 negocio.voluntad_perenne: { nombre: La directiva vale aunque después el titular diga lo contrario (voluntad perenne), tipo: booleano } # Ley 1996 de 2019, art. 28
 negocio.directiva_salud: { nombre: La directiva incluye decisiones de salud, tipo: booleano }
 negocio.historia_clinica: { nombre: El titular pide incorporar la directiva a su historia clínica, tipo: booleano } # Ley 1996 de 2019, art. 30
+# Actos sobre el predio y propiedad horizontal
+inmueble.rural: { nombre: Es un predio rural, tipo: booleano } # Ley 160 de 1994, art. 44
+negocio.licencia_clase: { nombre: Clase de licencia o acto urbanístico, tipo: texto, pide: "clase y modalidad con las palabras del documento, como licencia de construcción en la modalidad de obra nueva, licencia de subdivisión urbana o acto de reconocimiento de una edificación" }
+negocio.licencia_numero: { nombre: Número de la licencia, tipo: texto, pide: "número de la licencia o de la resolución que la concede, no el de su radicación" }
+negocio.licencia_fecha: { nombre: Fecha de la licencia, tipo: fecha, pide: "fecha en que se expidió la licencia" }
+negocio.licencia_autoridad: { nombre: Autoridad que expidió la licencia, tipo: texto, pide: "curaduría u oficina que la expidió, con su ciudad" }
+negocio.licencia_vence: { nombre: Fecha hasta la que está vigente la licencia, tipo: fecha, pide: "fecha hasta la que está vigente, solo si el documento la dice" }
+negocio.numero_lotes: { nombre: Número de lotes que resultan, tipo: entero } # al segregar, sin contar la parte restante
+negocio.lotes: { nombre: "Descripción de cada lote: nombre o nomenclatura, área y linderos", tipo: literal } # Decreto 1069 de 2015, art. 2.2.6.1.2.1.11
+negocio.lotes_titularidad: { nombre: De quién quedan los lotes, tipo: texto, opciones: ["De todos los propietarios, en las mismas proporciones", Se reparten entre los propietarios] }
+negocio.unidad_agricola: { nombre: Tamaño de los predios rurales que resultan, tipo: texto, opciones: [Todos igualan o superan la Unidad Agrícola Familiar, Su fin principal no es la explotación agrícola, "Son Unidades Agrícolas Familiares por sus condiciones especiales, según el proyecto general de fraccionamiento", Ninguna de las anteriores] } # Ley 160 de 1994, arts. 44 y 45
+negocio.fin_no_agricola: { nombre: Fin principal de los predios que resultan, tipo: texto } # Ley 160 de 1994, art. 45, lit. b
+negocio.restante_area: { nombre: Área de la parte restante, tipo: texto }
+negocio.restante_linderos: { nombre: Linderos de la parte restante, tipo: texto }
+negocio.englobe_contiguos: { nombre: Los inmuebles son contiguos y forman un solo terreno, tipo: booleano }
+negocio.englobe_nombre: { nombre: Nombre o nomenclatura del predio englobado, tipo: texto }
+negocio.englobe_area: { nombre: Área del predio englobado, tipo: texto }
+negocio.englobe_linderos: { nombre: Linderos del predio englobado, tipo: texto }
+negocio.urbanizacion_nombre: { nombre: Nombre de la urbanización o parcelación, tipo: texto }
+negocio.cesiones: { nombre: "Áreas de cesión pública: ubicación, área y linderos de cada una", tipo: literal } # Decreto 1077 de 2015, art. 2.2.6.1.4.6
+negocio.construccion_descripcion: { nombre: "Descripción de la construcción: pisos, dependencias y materiales", tipo: literal }
+negocio.construccion_area: { nombre: Área construida, tipo: texto }
+negocio.construccion_valor: { nombre: "Valor de la construcción, sin el terreno", tipo: dinero }
+negocio.ph_nombre: { nombre: Nombre del edificio o conjunto, tipo: texto } # Ley 675 de 2001, art. 5, num. 2
+negocio.ph_unidades: { nombre: "Unidades privadas: nomenclatura, área y linderos de cada una", tipo: literal } # Ley 675 de 2001, art. 5, num. 4
+negocio.ph_reglamento: { nombre: "Texto del reglamento: bienes comunes, coeficientes, destinación, construcción y administración", tipo: literal } # Ley 675 de 2001, art. 5, nums. 5 a 8
+negocio.copropiedad: { nombre: Persona jurídica de la propiedad horizontal, tipo: persona, pide: "la persona jurídica del edificio o conjunto cuya asamblea se reunió" }
+negocio.asamblea_acta: { nombre: Número del acta de asamblea, tipo: texto, pide: "número del acta" }
+negocio.asamblea_fecha: { nombre: Fecha de la asamblea, tipo: fecha, pide: "fecha de la reunión, no la de la firma del acta" }
+negocio.asamblea_clase: { nombre: Clase de reunión de la asamblea, tipo: texto, pide: "clase de reunión: ordinaria, extraordinaria, de segunda convocatoria o no presencial" }
+negocio.asamblea_mayoria: { nombre: Votos con los que se aprobó, tipo: texto, opciones: [Al menos el 70 % de los coeficientes de todo el edificio o conjunto, Menos del 70 %] } # Ley 675 de 2001, art. 46
+negocio.reforma_adiciona: { nombre: La reforma adiciona unidades privadas o una etapa, tipo: booleano } # Ley 675 de 2001, arts. 6 y 7
+negocio.reforma_texto: { nombre: Texto de la reforma aprobada, tipo: literal }
+negocio.extincion_total: { nombre: Se extingue toda la propiedad horizontal, tipo: booleano } # Ley 675 de 2001, art. 10
+negocio.extincion_causa: { nombre: Causa de la extinción, tipo: texto, opciones: [Decisión unánime de los propietarios, "Destrucción o deterioro de al menos el 75 % de la edificación, sin decisión de reconstruirla", Orden judicial o administrativa] } # Ley 675 de 2001, art. 9
+negocio.extincion_acreedores: { nombre: Acreedores con garantía real, tipo: texto, opciones: [No hay, Todos aceptaron por escrito la extinción, Falta la aceptación de alguno] } # Ley 675 de 2001, art. 9, num. 2
 
 # Comprobantes fiscales: Decreto 960 de 1970, art. 44
 inmueble.predial_numero: { nombre: Número del recibo predial, tipo: texto, pide: "número del recibo, factura o declaración del impuesto predial" }

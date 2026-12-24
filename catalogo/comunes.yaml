@@ -58,6 +58,20 @@ requisitos:
     - { id: sin-estados-financieros, mensaje: "Faltan los estados financieros que sirven de base, certificados y aprobados", si: negocio.balance_listo == false, efecto: bloquea, fuente: "Código de Comercio, art. 177; Ley 222 de 1995, arts. 4 y 8 (2026-12-23)" }
     - { id: acreedores-pendientes, mensaje: "Los acreedores tienen treinta días desde el aviso para pedir garantías, y la escritura no puede otorgarse antes de que venzan o de que se den", si: "negocio.acreedores == 'No han vencido o hay garantías pendientes'", efecto: bloquea, fuente: "Código de Comercio, arts. 175 y 177; Ley 222 de 1995, arts. 6 y 8 (2026-12-23)" }
     - { id: sin-permiso-competencia, mensaje: Falta el permiso de la autoridad de competencia, si: "negocio.permiso_competencia == 'Falta el permiso'", efecto: bloquea, fuente: "Código de Comercio, art. 177, num. 1; Ley 222 de 1995, art. 8 (2026-12-23)" }
+  predio: # lo que hace el dueño con su inmueble sin transferirlo ni gravarlo
+    - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Decreto 960 de 1970, arts. 31 a 33 (2026-12-23)" }
+    - { id: cargas-vigentes, mensaje: El inmueble tiene gravámenes o limitaciones vigentes. Verifica si impiden este acto o exigen el consentimiento de alguien, cada: inmueble, si: "inmueble.hipotecas.size > 0 or inmueble.embargo or inmueble.usufructo or inmueble.afectacion_vivienda or inmueble.patrimonio_familia or inmueble.otras_cargas.size > 0", efecto: advierte, fuente: "Decreto 960 de 1970, art. 33; Ley 1579 de 2012, art. 51 (2026-12-23)" }
+  fraccionamiento: # dividir un terreno en lotes, con o sin parte restante
+    - { documento: licencia-urbanistica, inicial: true, efecto: bloquea, fuente: "Ley 810 de 2003, art. 7 (2026-12-23)" }
+    - { documento: planos, inicial: true, efecto: advierte, fuente: "Decreto 1069 de 2015, art. 2.2.6.1.2.11.4; Decreto 1077 de 2015, art. 2.2.6.1.2.1.10 (2026-12-23)" }
+    - { id: licencia-vencida, mensaje: "La licencia de subdivisión venció y solo sirve para autorizar y registrar la escritura mientras está vigente", si: ["negocio.licencia_clase | dice: 'subdivisi'", negocio.licencia_vence < hoy], efecto: bloquea, fuente: "Decreto 1077 de 2015, art. 2.2.6.1.2.4.1 (2026-12-23)" }
+    - { id: un-solo-inmueble, mensaje: "Esta minuta divide un solo inmueble. Si son varios, englóbalos antes u otorga una escritura por cada uno", si: papeles.inmueble.size > 1, efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.1.2.1.11 (2026-12-23)" }
+    - { id: dividir-propiedad-horizontal, mensaje: "El inmueble está sometido a propiedad horizontal: dividirlo exige reformar el reglamento, y esta minuta no lo cubre", cada: inmueble, si: inmueble.propiedad_horizontal, efecto: bloquea, fuente: "Ley 675 de 2001, arts. 5 y 46 (2026-12-23)" }
+    - { id: reparto-de-lotes, mensaje: "Repartir los lotes entre los propietarios transfiere derechos de unos a otros, y esta minuta aún no lo cubre", si: [papeles.propietario.size > 1, "negocio.lotes_titularidad == 'Se reparten entre los propietarios'"], efecto: bloquea, fuente: "Decreto 1069 de 2015, art. 2.2.6.1.2.1.14 (2026-12-23)" }
+    # Un texto pegado no menciona una palabra si al partirlo por ella queda en un solo trozo.
+    - { id: lotes-sin-linderos, mensaje: La descripción de los lotes no menciona sus linderos, si: "negocio.lotes | downcase | split: 'linder' | size | at_most: 2 | dice: '1'", efecto: advierte, fuente: "Decreto 1069 de 2015, art. 2.2.6.1.2.1.11 (2026-12-23)" }
+    - { id: menor-que-unidad-agricola, mensaje: "Un predio rural no se puede dividir por debajo de la Unidad Agrícola Familiar, salvo las excepciones de la ley", cada: inmueble, si: [inmueble.rural, "negocio.unidad_agricola == 'Ninguna de las anteriores'"], efecto: bloquea, fuente: "Ley 160 de 1994, arts. 44 y 45 (2026-12-23)" }
+    - { id: baldio-adjudicado, mensaje: "Si el predio fue un baldío adjudicado, verifica si dividirlo necesita autorización de la autoridad de tierras", cada: inmueble, si: inmueble.rural, efecto: advierte, fuente: "Ley 160 de 1994, art. 72 (2026-12-23)" }
 
 apertura:
   - encabezado

@@ -68,3 +68,15 @@ consentimiento-patrimonio: # del cónyuge y de los hijos menores, por curador: L
   nombre: Consentimiento para vender con patrimonio de familia
   ancla: "PATRIMONIO DE FAMILIA"
   campos: [inmueble.matricula]
+licencia-urbanistica: # de construcción, subdivisión, urbanización o parcelación, o acto de reconocimiento
+  nombre: Licencia urbanística o acto de reconocimiento
+  ancla: "LICENCIA|RECONOCIMIENTO|CURADUR[IÍ]A"
+  campos: [negocio.licencia_clase, negocio.licencia_numero, negocio.licencia_fecha, negocio.licencia_autoridad, negocio.licencia_vence]
+planos: # solo se protocolizan: lo que muestran lo escribe una persona
+  nombre: Planos
+  ancla: "PLANO|LEVANTAMIENTO TOPOGR[AÁ]FICO"
+  campos: [inmueble.matricula]
+acta-asamblea:
+  nombre: Acta de la asamblea de propietarios
+  ancla: "ASAMBLEA"
+  campos: [negocio.copropiedad, negocio.asamblea_acta, negocio.asamblea_fecha, negocio.asamblea_clase]

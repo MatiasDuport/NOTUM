@@ -20,7 +20,6 @@ permuta: { nombre: Permuta, familia: "Donación, permuta y dación" }
 dacion-pago: { nombre: Dación en pago, familia: "Donación, permuta y dación" }
 renta-vitalicia: { nombre: Renta vitalicia, familia: "Donación, permuta y dación" }
 transaccion: { nombre: Transacción, familia: "Donación, permuta y dación" }
-reglamento-ph: { nombre: Reglamento de propiedad horizontal, familia: Propiedad horizontal }
 reforma-ph: { nombre: Reforma o adición del reglamento, familia: Propiedad horizontal }
 extincion-ph: { nombre: Extinción de la propiedad horizontal, familia: Propiedad horizontal }
 englobe: { nombre: Englobe, familia: "Englobe, desenglobe y loteo" }

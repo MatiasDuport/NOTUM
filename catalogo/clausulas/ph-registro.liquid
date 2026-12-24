@@ -1,0 +1,5 @@
+---
+titulo: REGISTRO
+fuente: "Ley 675 de 2001, art. 4; Ley 1579 de 2012, art. 52 (2026-12-23)"
+---
+Se solicita al Registrador de Instrumentos Públicos inscribir esta escritura en {% if papeles.inmueble.size > 1 %}los folios{% else %}el folio{% endif %} de matrícula {{ papeles.inmueble | map: "matricula" | lista }} y abrir un folio independiente para cada unidad privada, con la cuota que le corresponde en los bienes comunes.

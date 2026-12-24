@@ -1,0 +1,31 @@
+nombre: Reglamento de propiedad horizontal
+familia: Propiedad horizontal
+sinonimos: [constitución de propiedad horizontal, edificio, conjunto, copropiedad]
+codigo: "0317"
+orden: 55
+incluye: [predio]
+requisitos:
+  - { documento: licencia-urbanistica, inicial: true, efecto: bloquea, fuente: "Ley 675 de 2001, art. 6 (2026-12-23)" }
+  - { documento: planos, inicial: true, efecto: bloquea, fuente: "Ley 675 de 2001, art. 6 (2026-12-23)" }
+  - { id: ya-tiene-reglamento, mensaje: El inmueble ya está sometido a propiedad horizontal. Lo que corresponde es reformar el reglamento, cada: inmueble, si: inmueble.propiedad_horizontal, efecto: bloquea, fuente: "Ley 675 de 2001, arts. 4 y 46 (2026-12-23)" }
+  # Un texto no menciona una palabra si al partirlo por ella queda en un solo trozo.
+  - { id: licencia-de-otra-clase, mensaje: La licencia no parece de construcción ni un acto de reconocimiento. Verifica que sirva para constituir la propiedad horizontal, si: ["negocio.licencia_clase | downcase | split: 'construcci' | size | at_most: 2 | dice: '1'", "negocio.licencia_clase | downcase | split: 'reconocimiento' | size | at_most: 2 | dice: '1'"], efecto: advierte, fuente: "Ley 675 de 2001, art. 6 (2026-12-23)" }
+  - { id: unidades-sin-linderos, mensaje: La descripción de las unidades privadas no menciona sus linderos, si: "negocio.ph_unidades | downcase | split: 'linder' | size | at_most: 2 | dice: '1'", efecto: advierte, fuente: "Ley 675 de 2001, arts. 5, num. 4, y 6 (2026-12-23)" }
+  - { id: reglamento-sin-comunes, mensaje: El reglamento no dice cuáles bienes comunes son esenciales, si: "negocio.ph_reglamento | downcase | split: 'esencial' | size | at_most: 2 | dice: '1'", efecto: advierte, fuente: "Ley 675 de 2001, art. 5, num. 5 (2026-12-23)" }
+  - { id: reglamento-sin-coeficientes, mensaje: El reglamento no menciona los coeficientes de copropiedad, si: ["negocio.ph_reglamento | downcase | split: 'coeficiente' | size | at_most: 2 | dice: '1'", "negocio.ph_unidades | downcase | split: 'coeficiente' | size | at_most: 2 | dice: '1'"], efecto: advierte, fuente: "Ley 675 de 2001, art. 5, num. 6 (2026-12-23)" }
+  - { id: reglamento-sin-destinacion, mensaje: El reglamento no dice la destinación de las unidades privadas, si: "negocio.ph_reglamento | downcase | split: 'destina' | size | at_most: 2 | dice: '1'", efecto: advierte, fuente: "Ley 675 de 2001, art. 5, num. 7 (2026-12-23)" }
+  - { id: reglamento-sin-construccion, mensaje: El reglamento no trae las especificaciones de construcción ni las condiciones de seguridad y salubridad, si: "negocio.ph_reglamento | downcase | split: 'seguridad' | size | at_most: 2 | dice: '1'", efecto: advierte, fuente: "Ley 675 de 2001, art. 5, num. 8 (2026-12-23)" }
+  - { id: reglamento-sin-administracion, mensaje: El reglamento no menciona a la asamblea de propietarios, si: "negocio.ph_reglamento | downcase | split: 'asamblea' | size | at_most: 2 | dice: '1'", efecto: advierte, fuente: "Ley 675 de 2001, art. 5 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se somete, tipo: inmueble, origen: [certificado-tradicion] }
+  propietario: { etiqueta: Parte propietaria, tipo: persona, origen: [inmueble.propietarios] }
+clausulas:
+  - ph-constitucion
+  - { usar: identificacion-inmueble, cada: inmueble }
+  - { usar: predio-tradicion, cada: inmueble }
+  - { usar: predio-libertad, cada: inmueble }
+  - licencia-urbanistica
+  - ph-planos
+  - ph-unidades
+  - ph-reglamento
+  - ph-registro
