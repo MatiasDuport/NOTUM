@@ -5,15 +5,9 @@ codigo: "0607"
 valor: negocio.precio
 orden: 27
 admite: []
+incluye: [cesion-herencia]
 requisitos:
-  - { id: cesion-defuncion, mensaje: Falta el registro civil de defunción del causante, si: "not negocio.causante.documentos contains 'registro-civil'", efecto: bloquea, fuente: "Código Civil, art. 1520 (Ley 1934 de 2018, art. 19) (2026-12-23)" }
-  - { id: cesion-causante-otorga, mensaje: El causante no puede ceder ni recibir derechos en su propia sucesión, cada: compareciente, si: persona.id == negocio.causante.id, efecto: bloquea, fuente: "Código Civil, art. 1520 (Ley 1934 de 2018, art. 19) (2026-12-23)" }
-  - { id: cesion-liquidada, mensaje: "Si la sucesión ya se liquidó, no se ceden derechos en ella: se venden los bienes adjudicados", si: negocio.sucesion_iliquida == false, efecto: bloquea, fuente: "Código Civil, art. 1377 (2026-12-23)" }
-  - { id: cesion-calidad, mensaje: "Verifica la prueba de su calidad: registro civil, testamento o escritura con que adquirió los derechos", cada: cedente, si: persona.nombre, efecto: advierte, fuente: "Código Civil, art. 1967 (2026-12-23)" }
   - { id: cesion-gananciales, mensaje: "Cede gananciales. Si es lo único que se cede sobre un inmueble, verifica si corresponde el código 0606 y no el 0607", cada: cedente, si: ["persona.interes_sucesion contains 'sobreviviente'", negocio.inmuebles_masa.size > 0], efecto: advierte, fuente: "Ley 1579 de 2012, art. 8 (2026-12-23)" }
-  - { id: cesion-sin-inmueble, mensaje: "Se ceden solo derechos sobre inmuebles, pero no se indicó ninguno", si: ["negocio.cesion_alcance contains 'Solo'", negocio.inmuebles_masa.size == 0], efecto: bloquea, fuente: "Decreto 960 de 1970, arts. 31 y 34 (2026-12-23)" }
-  - { documento: certificado-tradicion, si: negocio.inmuebles_masa.size > 0, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 32 (2026-12-23)" }
-  - { id: cesion-ajena, mensaje: "El causante no figura como propietario de alguno de los inmuebles. Verifica si es un bien social o si sobra", si: "negocio.inmuebles_masa | reject_exp: 'i', 'i.propietarios contains negocio.causante' | size", efecto: advierte, fuente: "Código Civil, art. 1967 (2026-12-23)" }
 papeles:
   cedente: { etiqueta: Parte cedente, tipo: persona, origen: [negocio.vendedores] }
   cesionario: { etiqueta: Parte cesionaria, tipo: persona, origen: [negocio.compradores] }

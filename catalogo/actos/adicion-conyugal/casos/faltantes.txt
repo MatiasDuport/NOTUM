@@ -9,7 +9,7 @@ PENDIENTES
 - bloquea: Falta: sociedad que se liquida.
 - bloquea: Falta: escritura con que ya se liquidó la sociedad.
 - bloquea: Falta: por qué hace falta otra partición.
-- bloquea: Falta: inmuebles de la herencia o de la sociedad.
+- bloquea: Falta: inmuebles de los que trata la escritura.
 - bloquea: Falta: inventario de los bienes y deudas de la sociedad.
 - bloquea: Falta: liquidación y adjudicación a cada uno, con el número de matrícula de cada inmueble.
 - bloquea: Falta la escritura con que se liquidó la sociedad. Si la liquidó un juez, la partición adicional se le pide a ese mismo juez.
@@ -49,7 +49,7 @@ De común acuerdo, liquida esos bienes y deudas por un valor líquido de [PENDIE
 
 [PENDIENTE: Liquidación y adjudicación a cada uno, con el número de matrícula de cada inmueble].
 
-TERCERA. **EFECTOS Y REGISTRO:** Esta adición completa la liquidación que consta en la escritura pública anterior, que en lo demás no cambia. No perjudica a los acreedores con título anterior al registro de esta escritura, ante quienes las dos personas responden solidariamente. Para que sea oponible a terceros, la escritura debe registrarse conforme a la ley. Se solicita al Registrador de Instrumentos Públicos inscribir la adjudicación en el folio de matrícula [PENDIENTE: Inmuebles de la herencia o de la sociedad].
+TERCERA. **EFECTOS Y REGISTRO:** Esta adición completa la liquidación que consta en la escritura pública anterior, que en lo demás no cambia. No perjudica a los acreedores con título anterior al registro de esta escritura, ante quienes las dos personas responden solidariamente. Para que sea oponible a terceros, la escritura debe registrarse conforme a la ley. Se solicita al Registrador de Instrumentos Públicos inscribir la adjudicación en el folio de matrícula [PENDIENTE: Inmuebles de los que trata la escritura].
 
 **OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
 

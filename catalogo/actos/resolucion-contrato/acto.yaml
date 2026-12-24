@@ -1,0 +1,35 @@
+nombre: Resolución de compraventa
+familia: "Aclaración, resciliación y ratificación"
+sinonimos: [resolución de contrato, condición resolutoria cumplida, pacto comisorio, no pagó el precio]
+codigo: "0154" # Resolución SNR 0826 de 2018: 01530000
+valor: negocio.resciliacion_precio # Resolución SNR RES-2026-001726-6, art. 11, par.
+orden: 51
+admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
+incluye: [disposicion, deshacer-compraventa]
+requisitos:
+  - { documento: escritura-anterior, mensaje: "Falta la escritura de la compraventa, donde debe constar la condición resolutoria", cada: inmueble, inicial: true, efecto: bloquea, fuente: "Código Civil, art. 1548; Decreto 960 de 1970, art. 46 (2026-12-24)" }
+  - { id: resolucion-discutida, mensaje: "Si una de las partes discute el incumplimiento, solo un juez puede resolver el contrato", si: "negocio.condicion_estado == 'Una de las partes lo discute'", efecto: bloquea, fuente: &juez "Código Civil, art. 1546 (2026-12-24)" }
+  - { id: resolucion-sin-condicion, mensaje: "La compraventa no trae una condición resolutoria escrita. Si las dos partes quieren deshacerla, usa la resciliación; si no, lo decide un juez", si: "negocio.condicion_estado == 'La escritura no trae esa condición'", efecto: bloquea, fuente: *juez }
+  - { id: resolucion-prueba, mensaje: "Compara la condición que transcribe la minuta con la escritura de la compraventa y verifica que lo ocurrido sea justo lo que ella prevé", si: papeles.contrato.size > 0, efecto: advierte, fuente: "Código Civil, arts. 1536, 1541 y 1544 (2026-12-24)" }
+  - { id: usufructo-vigente, mensaje: "El inmueble tiene usufructo inscrito. Verifica si quien lo tiene debe comparecer: la resolución solo lo afecta si la condición constaba en el título inscrito", cada: inmueble, si: inmueble.usufructo, efecto: advierte, fuente: "Código Civil, art. 1548 (2026-12-24)" }
+  - { id: resolver-redam, mensaje: "La ley pide la consulta del REDAM para enajenar y no aclara si incluye la resolución. El notario decide si la pide a quien devuelve el inmueble", si: papeles.contrato.size > 0, efecto: advierte, fuente: "Ley 2097 de 2021, art. 6, num. 3 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se devuelve, tipo: inmueble, origen: [certificado-tradicion] }
+  contrato: { etiqueta: Compraventa que se resuelve, tipo: titulo, origen: [inmueble.titulo_adquisicion] }
+  vendedor: { etiqueta: Parte que vendió, tipo: persona, origen: [negocio.resciliacion_vendedores] }
+  comprador: { etiqueta: Parte que compró, tipo: persona, origen: [inmueble.propietarios] }
+sugiere:
+  - { acto: cancelacion-hipoteca, cada: inmueble, si: "inmueble.hipotecas.size > 0", mensaje: El inmueble tiene una hipoteca vigente y la resolución no la cancela, fuente: "Código Civil, arts. 2443 y 2457; Decreto 960 de 1970, art. 33 (2026-12-23)" }
+  - { acto: cancelacion-afectacion, cada: inmueble, si: inmueble.afectacion_vivienda, efecto: bloquea, mensaje: "El inmueble está afectado a vivienda familiar. La ley permite este acto si firman ambos cónyuges o compañeros, pero esta minuta aún no lo cubre", fuente: "Ley 258 de 1996, arts. 3 y 4 (2026-12-23)" }
+  - { acto: cancelacion-patrimonio, cada: inmueble, si: inmueble.patrimonio_familia, efecto: bloquea, mensaje: El inmueble tiene patrimonio de familia, fuente: "Ley 70 de 1931, art. 23 (2026-12-23)" }
+clausulas:
+  - resciliacion-antecedente
+  - resolucion-condicion
+  - resolucion-declaracion
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - resciliacion-restituciones
+  - { usar: resciliacion-gravamenes, cada: inmueble }
+  - { usar: sociedad-conyugal, cada: comprador, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - resciliacion-vivienda-familiar
+  - resciliacion-registro

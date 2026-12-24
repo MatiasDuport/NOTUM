@@ -1,0 +1,19 @@
+nombre: Dación en pago de derechos herenciales
+familia: Donación, permuta y dación
+sinonimos: [derechos y acciones, gananciales, pagar una deuda con una herencia]
+codigo: "0617" # Resolución SNR 0826 de 2018: 06170000
+valor: negocio.valor_transferencia
+orden: 25
+incluye: [cesion-herencia]
+requisitos:
+  - { id: dacion-mayor-que-deuda, mensaje: Lo que se transfiere vale más que la obligación y esta minuta no cubre la devolución de la diferencia, si: "negocio.valor_transferencia | mayor_que: negocio.deuda_valor", efecto: bloquea, fuente: "Código Civil, arts. 1626 y 1627 (2026-12-23)" }
+papeles:
+  cedente: { etiqueta: Parte deudora, tipo: persona, origen: [negocio.vendedores] }
+  cesionario: { etiqueta: Parte acreedora, tipo: persona, origen: [negocio.compradores] }
+clausulas:
+  - dacion-obligacion
+  - cesion-causante
+  - derechos-objeto
+  - { usar: masa-inmuebles, si: negocio.inmuebles_masa.size > 0 }
+  - dacion-pago
+  - cesion-efectos

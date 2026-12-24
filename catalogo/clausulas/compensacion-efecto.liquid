@@ -1,0 +1,5 @@
+---
+titulo: COMPENSACIÓN
+fuente: "Código Civil, arts. 1625, 1714 y 1715 (2026-12-24)"
+---
+{% assign queda = negocio.deuda_valor | mayor_que: negocio.valor_transferencia %}Las partes, que son deudoras una de otra, compensan las dos deudas. {% if queda %}Quedan extinguidas hasta {{ negocio.valor_transferencia | pesos }}: LA PARTE ADQUIRENTE nada debe por la transferencia, y de la deuda de LA PARTE TRANSFERENTE queda un saldo de {{ negocio.deuda_valor | minus: negocio.valor_transferencia | pesos }}, que sigue vigente en los términos en que se pactó.{% else %}{% assign sobra = negocio.valor_transferencia | mayor_que: negocio.deuda_valor %}{% if sobra %}________{% else %}Ambas quedan extinguidas en su totalidad, y las partes se declaran a paz y salvo por ellas.{% endif %}{% endif %}

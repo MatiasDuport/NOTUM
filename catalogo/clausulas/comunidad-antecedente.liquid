@@ -1,0 +1,5 @@
+---
+titulo: COMUNIDAD
+fuente: "Código Civil, arts. 2322 y 2323 (2026-12-24)"
+---
+LA PARTE COMUNERA tiene en común y proindiviso el dominio sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}el inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}, en estas cuotas: {% for persona in papeles.transferente %}{% unless forloop.first %}; {% endunless %}{{ persona.nombre | mayusculas }}, {{ persona.cuota_comunidad }}{% endfor %}.

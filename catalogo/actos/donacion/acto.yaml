@@ -5,15 +5,9 @@ codigo: "0138"
 valor: negocio.valor_transferencia
 orden: 22
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
-incluye: [disposicion, enajenacion-sin-precio, dominio]
+incluye: [disposicion, enajenacion-sin-precio, dominio, donacion]
 requisitos:
-  - { id: dona-persona-juridica, mensaje: "Quien dona es una persona jurídica y esta minuta solo cubre la donación que hace una persona natural", cada: transferente, si: "persona.tipo == 'juridica'", efecto: bloquea, fuente: "Decreto 1712 de 1989, art. 3 (2026-12-23)" }
-  - { id: donacion-condicionada, mensaje: "Esta minuta solo cubre la donación pura y simple de un inmueble determinado: sin plazo, condición, carga ni reserva de usufructo, y que no abarque todos los bienes de quien dona ni una cuota de ellos", si: negocio.donacion_condicionada, efecto: bloquea, fuente: "Código Civil, arts. 1460, 1462, 1464 y 1465 (2026-12-23)" }
-  - { id: insinuacion-otro-circulo, mensaje: "La donación requiere insinuación y solo puede autorizarla un notario del domicilio de quien dona o, si tiene varios, del asiento principal de sus negocios", si: ["negocio.valor_transferencia | divided_by: 50 | mayor_que: negocio.salario_minimo", negocio.donante_en_circulo == false], efecto: bloquea, fuente: "Decreto 1712 de 1989, art. 2 (2026-12-23)" }
-  - { id: insinuacion-pruebas, mensaje: "La donación requiere insinuación. Agrega a la escritura las pruebas que cita la minuta", si: "negocio.valor_transferencia | divided_by: 50 | mayor_que: negocio.salario_minimo", efecto: advierte, fuente: "Decreto 1712 de 1989, arts. 1 y 3 (2026-12-23)" }
-  - { id: poder-para-aceptar, mensaje: El poder de quien recibe debe ser especial para aceptar la donación o general para administrar sus bienes. Verifícalo, cada: adquirente, si: ["persona.tipo == 'natural'", persona.apoderado], efecto: advierte, fuente: "Código Civil, art. 1468 (2026-12-23)" }
-  - { id: insinuacion-con-menor, mensaje: "La donación requiere insinuación, y el notario solo puede autorizarla si quien recibe es plenamente capaz. Con un menor de edad debe hacerse ante el juez", cada: adquirente, si: [persona.por_padres, "negocio.valor_transferencia | divided_by: 50 | mayor_que: negocio.salario_minimo"], efecto: bloquea, fuente: "Código Civil, art. 1458 (Decreto 1712 de 1989, art. 1) (2026-12-24)" }
-  - { id: menor-y-padre-en-las-dos-partes, mensaje: "Quien representa al menor también interviene por quien dona. Por el conflicto de intereses debe actuar un curador especial, y esta minuta no lo cubre", cada: firmante, si: ["persona.representa | alguno: 'por_padres'", "persona.representa | push: persona | map: 'calidades' | join | dice: 'donante'"], efecto: bloquea, fuente: "Ley 1306 de 2009, art. 61 (2026-12-24)" }
+  - { id: donacion-condicionada, mensaje: "Esta minuta solo cubre la donación pura y simple de un inmueble determinado: sin plazo, condición, carga ni reserva de usufructo, y que no abarque todos los bienes de quien dona ni una cuota de ellos. Si quien dona se reserva el usufructo, usa la donación de la nuda propiedad", si: negocio.donacion_condicionada, efecto: bloquea, fuente: "Código Civil, arts. 1460, 1462, 1464 y 1465 (2026-12-23)" }
 papeles:
   inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [negocio.inmuebles, certificado-tradicion] }
   transferente: { etiqueta: Parte donante, tipo: persona, origen: [inmueble.propietarios] }

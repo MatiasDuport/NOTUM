@@ -2,15 +2,15 @@ nombre: Reserva del usufructo
 familia: Usufructo, fideicomiso civil y servidumbres
 codigo: "0333" # sin cuantía: Resolución SNR RES-2026-001726-6, arts. 1, par. 6, y 10, lit. i
 orden: 41
-solo_con: [nuda-propiedad]
+solo_con: [nuda-propiedad, donacion-nuda-propiedad]
 requisitos:
   - { id: usufructo-ya-inscrito, mensaje: "El inmueble ya tiene un usufructo inscrito: no hay usufructo que reservar", cada: inmueble, si: inmueble.usufructo, efecto: bloquea, fuente: "Código Civil, art. 824 (2026-12-23)" }
   - { id: reserva-de-persona-juridica, mensaje: "El derecho de una persona jurídica no puede ser vitalicio: escribe una fecha, a treinta años como máximo", cada: titular, si: ["persona.tipo == 'juridica'", "negocio.duracion_derecho == 'Por toda la vida de quien lo recibe'"], efecto: bloquea, fuente: "Código Civil, art. 829 (2026-12-23)" }
   - { id: reserva-de-mas-de-treinta-anos, mensaje: El derecho de una persona jurídica no puede pasar de treinta años, cada: titular, si: ["persona.tipo == 'juridica'", "negocio.duracion_derecho == 'Hasta una fecha'", "negocio.fecha_terminacion | despues_de: hoy, 30"], efecto: bloquea, fuente: "Código Civil, art. 829 (2026-12-23)" }
   - { id: reserva-vencida, mensaje: La fecha en que termina el derecho ya pasó, si: ["negocio.duracion_derecho == 'Hasta una fecha'", negocio.fecha_terminacion <= hoy], efecto: bloquea, fuente: "Código Civil, art. 829 (2026-12-23)" }
 papeles:
-  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [nuda-propiedad.inmueble] }
-  titular: { etiqueta: Parte usufructuaria, tipo: persona, origen: [nuda-propiedad.transferente] }
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [nuda-propiedad.inmueble, donacion-nuda-propiedad.inmueble] }
+  titular: { etiqueta: Parte usufructuaria, tipo: persona, origen: [nuda-propiedad.transferente, donacion-nuda-propiedad.transferente] }
 clausulas:
   - usufructo-reserva
   - derecho-duracion

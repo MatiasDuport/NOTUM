@@ -6,7 +6,7 @@ PENDIENTES
 - bloquea: Falta: representante (DEPARTAMENTO DE MUESTRA).
 - bloquea: Falta: domicilio (DEPARTAMENTO DE MUESTRA).
 - bloquea: Falta: cargo de quien firma por la entidad pública y documentos que lo prueban, con su artículo: alcaldesa, según el acta de posesión número…, del… (DEPARTAMENTO DE MUESTRA).
-- bloquea: Falta: clase de sociedad que resulta (una S.A.S. se hace en documento privado, no aquí).
+- bloquea: Falta: clase de sociedad que resulta (una S.A.S. solo exige escritura si recibe un inmueble).
 - bloquea: Falta: nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.).
 - bloquea: Falta: domicilio principal de la sociedad que resulta.
 - bloquea: Falta: ley, decreto, escritura o documento que le dio existencia (MUNICIPIO DE MUESTRA).
@@ -46,7 +46,7 @@ Comparece **[PENDIENTE: Representante]**, mayor de edad, de estado civil [pendie
 
 **CONSTITUCIÓN DE SOCIEDAD**
 
-PRIMERA. **CONSTITUCIÓN:** LA PARTE CONSTITUYENTE constituye una [PENDIENTE: Clase de sociedad que resulta (una S.A.S. se hace en documento privado, no aquí)], de carácter comercial, denominada **[PENDIENTE: Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)]**, con domicilio principal en [PENDIENTE: Domicilio principal de la sociedad que resulta]. La sociedad se rige por los estatutos que contiene este instrumento y, en lo que no prevean, por la ley.
+PRIMERA. **CONSTITUCIÓN:** LA PARTE CONSTITUYENTE constituye una [PENDIENTE: Clase de sociedad que resulta (una S.A.S. solo exige escritura si recibe un inmueble)], de carácter comercial, denominada **[PENDIENTE: Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)]**, con domicilio principal en [PENDIENTE: Domicilio principal de la sociedad que resulta]. La sociedad se rige por los estatutos que contiene este instrumento y, en lo que no prevean, por la ley.
 
 SEGUNDA. **SOCIOS:** Constituyen la sociedad: **MUNICIPIO DE MUESTRA**, persona jurídica creada por [PENDIENTE: Ley, decreto, escritura o documento que le dio existencia], NIT NOVECIENTOS MILLONES SETECIENTOS SESENTA Y CINCO MIL CUATROCIENTOS TREINTA Y DOS GUION SEIS (900.765.432-6), con domicilio en [PENDIENTE: Domicilio]; **DEPARTAMENTO DE MUESTRA**, persona jurídica creada por [PENDIENTE: Ley, decreto, escritura o documento que le dio existencia], NIT NOVECIENTOS MILLONES SETECIENTOS SESENTA Y CINCO MIL CUATROCIENTOS TREINTA Y UNO GUION NUEVE (900.765.431-9), con domicilio en [PENDIENTE: Domicilio].
 

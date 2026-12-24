@@ -1,0 +1,77 @@
+# Los dos socios de una limitada disuelta siguen el negocio con otra.
+simple:
+  actos: [reconstitucion-sociedad]
+  documentos:
+    - &alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &dario { tipo: identidad, entidades: { persona p1: { numero: cc-79123456, nombre: DARÍO PINZÓN EJEMPLO } } }
+    - &disuelta
+      tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900123456, nombre: TALLERES RINCÓN PINZÓN FICTICIA LTDA. EN LIQUIDACIÓN, naturaleza: sociedad de responsabilidad limitada, domicilio: CALI, representante: p2 }
+        persona p2: { numero: cc-79123456, nombre: DARÍO PINZÓN EJEMPLO }
+  papeles: &dos { reconstitucion-sociedad: { socio: ["persona:cc-51234567", "persona:cc-79123456"] } }
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI, nacionalidad: colombiana }
+    persona:cc-79123456: { estado_civil: casado, domicilio: PALMIRA, nacionalidad: colombiana }
+    persona:nit-900123456: { acta_organo: junta de socios, acta_numero: "22", acta_fecha: "2026-09-11", acta_copia: "true", votos_reforma: Todos los socios o accionistas, en_liquidacion: "true" }
+    negocio:
+      sociedad: persona:nit-900123456
+      sociedad_tipo: sociedad de responsabilidad limitada
+      sociedad_nombre: NUEVOS TALLERES FICTICIOS LTDA.
+      sociedad_domicilio: CALI
+      capital: "100000000"
+      transfiere_inmuebles: "false"
+      aviso: "el diario El Ejemplo del 25 de septiembre de 2026"
+      acreedores_comunicados: "true"
+      acreedores: Vencieron y nadie pidió garantías
+      permiso_competencia: No se requiere
+      balance_listo: "true"
+      balance_fecha: "2026-08-31"
+      estatutos: "ARTÍCULO 1. Siguen aquí los estatutos completos."
+con-inmuebles-y-permiso:
+  actos: [reconstitucion-sociedad]
+  documentos: [*alba, *dario, *disuelta]
+  papeles: *dos
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI, nacionalidad: colombiana }
+    persona:cc-79123456: { estado_civil: casado, domicilio: PALMIRA, nacionalidad: colombiana }
+    persona:nit-900123456: { acta_organo: junta de socios, acta_numero: "22", acta_fecha: "2026-09-11", acta_copia: "true", votos_reforma: Todos los socios o accionistas, en_liquidacion: "true" }
+    negocio:
+      sociedad: persona:nit-900123456
+      sociedad_tipo: sociedad colectiva
+      sociedad_nombre: RINCÓN Y PINZÓN FICTICIOS
+      sociedad_domicilio: CALI
+      capital: "100000000"
+      transfiere_inmuebles: "true"
+      aviso: "el diario El Ejemplo del 25 de septiembre de 2026"
+      acreedores_comunicados: "true"
+      acreedores: Se dieron las garantías que pidieron
+      permiso_competencia: Se protocoliza el permiso
+      balance_listo: "true"
+      balance_fecha: "2026-08-31"
+      estatutos: "ARTÍCULO 1. Siguen aquí los estatutos completos."
+faltan-datos: { actos: [reconstitucion-sociedad], documentos: [*alba, *dario, *disuelta], papeles: *dos }
+# No está disuelta, no votaron todos y se quiere pasar a una S.A.S.
+sin-disolver-ni-unanimidad:
+  actos: [reconstitucion-sociedad]
+  documentos: [*alba, *dario, *disuelta]
+  papeles: *dos
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI, nacionalidad: colombiana }
+    persona:cc-79123456: { estado_civil: casado, domicilio: PALMIRA, nacionalidad: colombiana }
+    persona:nit-900123456: { acta_organo: junta de socios, acta_numero: "22", acta_fecha: "2026-09-11", acta_copia: "true", votos_reforma: "Varios que suman el 70 % o más, sin ser todos", en_liquidacion: "false" }
+    negocio:
+      sociedad: persona:nit-900123456
+      sociedad_tipo: sociedad por acciones simplificada
+      sociedad_nombre: NUEVOS TALLERES FICTICIOS S.A.S.
+      sociedad_domicilio: CALI
+      capital: "100000000"
+      transfiere_inmuebles: "false"
+      aviso: "el diario El Ejemplo del 25 de septiembre de 2026"
+      acreedores_comunicados: "true"
+      acreedores: No han vencido o hay garantías pendientes
+      permiso_competencia: No se requiere
+      balance_listo: "false"
+      balance_fecha: "2026-08-31"
+      estatutos: "ARTÍCULO 1. Siguen aquí los estatutos completos."
+      capital_suscrito: "100000000"

@@ -1,0 +1,26 @@
+nombre: Reconstitución de sociedad
+familia: Sociedades
+sinonimos: [nueva sociedad que continúa la empresa, prescindir de la liquidación, sociedad disuelta]
+valor: negocio.capital # Decreto 1069 de 2015, art. 2.2.6.13.2.3.1, lit. c
+orden: 54 # Resolución SNR 0826 de 2018: 01880000. El 0188 registral va en la escritura que transfiera los inmuebles (Código de Comercio, arts. 178 y 251)
+incluye: [decision-social, estatutos, clase-nueva, reorganizacion]
+requisitos:
+  - { id: reconstitucion-sin-disolver, mensaje: "Solo se reconstituye una sociedad disuelta que está por liquidarse. Una sociedad activa se transforma, se fusiona o se escinde", cada: sociedad, si: persona.en_liquidacion == false, efecto: bloquea, fuente: &c250 "Código de Comercio, art. 250 (2026-12-24)" }
+  - { id: reconstitucion-sin-todos, mensaje: Prescindir de la liquidación exige el acuerdo de todos los socios, cada: sociedad, si: "persona.votos_reforma != 'Todos los socios o accionistas'", efecto: bloquea, fuente: *c250 }
+  - { id: reconstitucion-comparecen, mensaje: "Verifica que comparezcan todos los socios de la sociedad anterior: son ellos quienes constituyen la nueva", si: papeles.socio.size > 0, efecto: advierte, fuente: *c250 }
+  - { id: garantias-de-escision, mensaje: "La respuesta sobre los acreedores solo sirve para una escisión. Cámbiala", si: "negocio.acreedores == 'En una escisión, los activos son al menos el doble de las deudas externas'", efecto: bloquea, fuente: "Código de Comercio, arts. 175 y 251 (2026-12-24)" }
+  - { id: reconstitucion-pasivo, mensaje: "La sociedad anterior también entrega a la nueva un balance general con la relación de su pasivo, certificados por contador", si: negocio.conocido.balance_listo, efecto: advierte, fuente: "Código de Comercio, arts. 251 y 527 (2026-12-24)" }
+papeles:
+  sociedad: { etiqueta: Sociedad anterior, tipo: persona, origen: [negocio.sociedad] }
+  socio: { etiqueta: Parte constituyente, tipo: persona, origen: [negocio.socios] }
+clausulas:
+  - { usar: sociedad-existencia, cada: sociedad }
+  - { usar: sociedad-decision, cada: sociedad }
+  - reconstitucion-acuerdo
+  - sociedad-constitucion
+  - sociedad-socios
+  - sociedad-capital
+  - sociedad-estatutos
+  - reorganizacion-acreedores
+  - reconstitucion-anexos
+  - sociedad-constitucion-registro

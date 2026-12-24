@@ -4,7 +4,7 @@ PENDIENTES
 - bloquea: Falta: valor líquido de lo que se adjudica (bienes menos deudas).
 - bloquea: Falta: domicilio (ALBA RINCÓN MUESTRA).
 - bloquea: Falta: sentencia que dio la licencia: juzgado, fecha y radicado.
-- bloquea: Falta: inmuebles de la herencia o de la sociedad.
+- bloquea: Falta: inmuebles de los que trata la escritura.
 - bloquea: Falta: inventario y avalúo de los bienes y relación de las deudas.
 - bloquea: Falta: trabajo de partición o adjudicación, con el número de matrícula de cada inmueble.
 - bloquea: Falta: qué se reserva quien reparte sus bienes.
@@ -48,7 +48,7 @@ LA PARTE ADJUDICANTE declara que la partición respeta las asignaciones forzosas
 
 CUARTA. **GANANCIALES:** LA PARTE ADJUDICANTE declara que no tiene cónyuge ni compañero(a) permanente cuyo consentimiento deba aportarse por gananciales.
 
-QUINTA. **ADVERTENCIA Y REGISTRO:** El notario advirtió a los comparecientes que los herederos, el cónyuge o compañero(a) permanente y los terceros con interés legítimo pueden pedir la rescisión de esta partición dentro de los dos (2) años siguientes a la fecha en que tuvieron o debieron tener conocimiento de ella, y que la partición no requiere proceso de sucesión. Se solicita al Registrador de Instrumentos Públicos inscribir la adjudicación en el folio de matrícula [PENDIENTE: Inmuebles de la herencia o de la sociedad].
+QUINTA. **ADVERTENCIA Y REGISTRO:** El notario advirtió a los comparecientes que los herederos, el cónyuge o compañero(a) permanente y los terceros con interés legítimo pueden pedir la rescisión de esta partición dentro de los dos (2) años siguientes a la fecha en que tuvieron o debieron tener conocimiento de ella, y que la partición no requiere proceso de sucesión. Se solicita al Registrador de Instrumentos Públicos inscribir la adjudicación en el folio de matrícula [PENDIENTE: Inmuebles de los que trata la escritura].
 
 **REGISTRO DE DEUDORES ALIMENTARIOS MOROSOS:** No fue posible verificar el Registro de Deudores Alimentarios Morosos respecto de **ALBA RINCÓN MUESTRA**, de lo cual se deja constancia.
 

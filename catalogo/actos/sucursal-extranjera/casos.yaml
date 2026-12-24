@@ -1,0 +1,72 @@
+simple:
+  actos: [sucursal-extranjera]
+  documentos: [&alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }]
+  datos:
+    persona:cc-51234567: &de-alba { estado_civil: soltero, domicilio: CALI }
+    negocio:
+      sucursal_solicitante: persona:cc-51234567
+      sucursal_sociedad: MUESTRA CYCLES LLC
+      sucursal_sociedad_domicilio: "Miami, Estados Unidos de América"
+      sucursal_nombre: MUESTRA CYCLES SUCURSAL COLOMBIA
+      sucursal_domicilio: CALI
+      sucursal_en_circulo: "true"
+      sucursal_capital: "200000000"
+      sucursal_documentos: "true"
+      sucursal_legalizados: "true"
+      sucursal_acto: |-
+        NEGOCIOS. La importación y la venta de bicicletas y sus repuestos.
+        CAPITAL. Doscientos millones de pesos ($200.000.000), sin otras fuentes.
+        DURACIÓN. Diez (10) años. La sucursal termina por decisión de la sociedad o por las causales de la ley colombiana.
+        MANDATARIO GENERAL. Alba Rincón Muestra; suplente, Bruno Rincón Muestra.
+        REVISOR FISCAL. Darío Pinzón Ejemplo, con residencia permanente en Colombia.
+# Firma por poder de quien representa a la sociedad.
+con-apoderado:
+  actos: [sucursal-extranjera]
+  documentos:
+    - *alba
+    - &bruno { tipo: identidad, entidades: { persona p1: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA } } }
+    - tipo: poder
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, apoderado: p2, representante: null, poder: "documento privado autenticado en la Notaría 5 de Cali el 1 de diciembre de 2026" }
+        persona p2: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA }
+  datos:
+    persona:cc-51234567: *de-alba
+    persona:cc-51234568: { estado_civil: soltero, domicilio: PALMIRA }
+    negocio:
+      sucursal_solicitante: persona:cc-51234567
+      sucursal_sociedad: MUESTRA CYCLES LLC
+      sucursal_sociedad_domicilio: "Miami, Estados Unidos de América"
+      sucursal_nombre: MUESTRA CYCLES SUCURSAL COLOMBIA
+      sucursal_domicilio: CALI
+      sucursal_en_circulo: "true"
+      sucursal_capital: "200000000"
+      sucursal_documentos: "true"
+      sucursal_legalizados: "true"
+      sucursal_acto: |-
+        NEGOCIOS. La importación y la venta de bicicletas y sus repuestos.
+        CAPITAL. Doscientos millones de pesos ($200.000.000), sin otras fuentes.
+        DURACIÓN. Diez (10) años. La sucursal termina por decisión de la sociedad o por las causales de la ley colombiana.
+        MANDATARIO GENERAL. Alba Rincón Muestra; suplente, Bruno Rincón Muestra.
+        REVISOR FISCAL. Darío Pinzón Ejemplo, con residencia permanente en Colombia.
+faltan-datos: { actos: [sucursal-extranjera], documentos: [*alba] }
+otra-ciudad-y-sin-apostilla:
+  actos: [sucursal-extranjera]
+  documentos: [*alba]
+  datos:
+    persona:cc-51234567: *de-alba
+    negocio:
+      sucursal_solicitante: persona:cc-51234567
+      sucursal_sociedad: MUESTRA CYCLES LLC
+      sucursal_sociedad_domicilio: "Miami, Estados Unidos de América"
+      sucursal_nombre: MUESTRA CYCLES SUCURSAL COLOMBIA
+      sucursal_domicilio: MEDELLÍN
+      sucursal_en_circulo: "false"
+      sucursal_capital: "200000000"
+      sucursal_documentos: "false"
+      sucursal_legalizados: "false"
+      sucursal_acto: |-
+        NEGOCIOS. La importación y la venta de bicicletas y sus repuestos.
+        CAPITAL. Doscientos millones de pesos ($200.000.000), sin otras fuentes.
+        DURACIÓN. Diez (10) años. La sucursal termina por decisión de la sociedad o por las causales de la ley colombiana.
+        MANDATARIO GENERAL. Alba Rincón Muestra; suplente, Bruno Rincón Muestra.
+        REVISOR FISCAL. Darío Pinzón Ejemplo, con residencia permanente en Colombia.

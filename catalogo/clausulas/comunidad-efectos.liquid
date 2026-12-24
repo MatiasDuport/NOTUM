@@ -1,0 +1,5 @@
+---
+titulo: EFECTOS Y REGISTRO
+fuente: "Código Civil, arts. 1401, 1402 y 2335; Ley 1579 de 2012, art. 4 (2026-12-24)"
+---
+Cada persona queda dueña de lo que se le adjudica y se entiende que no tuvo parte alguna en lo que se adjudica a las demás. Quienes reparten se deben el saneamiento por evicción en los términos de la ley. Se solicita al Registrador de Instrumentos Públicos inscribir la división en {% if papeles.inmueble.size > 1 %}los folios{% else %}el folio{% endif %} de matrícula {{ papeles.inmueble | map: "matricula" | lista }}{% if negocio.conocido.lotes_titularidad %} y en los folios que se abran para los lotes{% endif %}.

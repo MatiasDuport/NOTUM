@@ -1,0 +1,52 @@
+# Un arrendamiento por escritura que nunca se inscribió.
+simple:
+  actos: [cancelacion-escritura]
+  documentos:
+    - &alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &bruno { tipo: identidad, entidades: { persona p1: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA } } }
+    - &escritura { tipo: escritura-anterior, entidades: { titulo t1: { numero: "1450", fecha: "2024-08-12", despacho: NOTARIA 5 DE CALI } } }
+  datos:
+    persona:cc-51234567: &de-alba { estado_civil: soltero, domicilio: CALI }
+    persona:cc-51234568: &de-bruno { estado_civil: casado, domicilio: PALMIRA }
+    negocio:
+      inmuebles_masa: null
+      cancelacion_otorgantes: &dos "persona:cc-51234567 | persona:cc-51234568"
+      escritura_cancelada: titulo:1450-2024-08-12
+      cancelacion_clase: Un contrato o una declaración que no transfirió inmuebles
+      cancelacion_acuerdo: Todas las personas que otorgaron la escritura
+      cancelacion_contenido: "el contrato de arrendamiento de la maquinaria de un taller en Cali"
+      cancelacion_efectos: "BRUNO RINCÓN MUESTRA devolvió la maquinaria el 1 de diciembre de 2026. Los cánones están pagados y nadie debe nada."
+faltan-datos: { actos: [cancelacion-escritura], documentos: [*alba] }
+# Un derecho inscrito en el folio, que se cancela también allí.
+inscrita-en-el-folio:
+  actos: [cancelacion-escritura]
+  documentos:
+    - *alba
+    - *bruno
+    - *escritura
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 LOCAL 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOCAL 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 60 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: p1, cancela: "" }
+  datos:
+    persona:cc-51234567: *de-alba
+    persona:cc-51234568: *de-bruno
+    negocio:
+      inmuebles_masa: inmueble:370-555111
+      cancelacion_otorgantes: *dos
+      escritura_cancelada: titulo:1450-2024-08-12
+      cancelacion_clase: Un contrato o una declaración que no transfirió inmuebles
+      cancelacion_acuerdo: Todas las personas que otorgaron la escritura
+      cancelacion_contenido: "el contrato de comodato del local de la calle 8 número 9-10 de Cali"
+      cancelacion_efectos: "BRUNO RINCÓN MUESTRA entrega hoy el local desocupado."
+# Una venta de un inmueble, y falta quien compró.
+una-venta-y-falta-una-parte:
+  actos: [cancelacion-escritura]
+  documentos: [*alba, *escritura]
+  datos:
+    persona:cc-51234567: *de-alba
+    negocio: { inmuebles_masa: null, cancelacion_otorgantes: "persona:cc-51234567", escritura_cancelada: "titulo:1450-2024-08-12", cancelacion_clase: Una transferencia de un inmueble, cancelacion_acuerdo: Falta alguna de ellas, cancelacion_contenido: la venta de un lote en Cali, cancelacion_efectos: Nada pendiente. }

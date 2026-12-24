@@ -1,0 +1,47 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: parte que protocoliza (sucursal de sociedad extranjera).
+- bloquea: Falta: capital asignado a la sucursal.
+- bloquea: Falta: nombre de la sociedad extranjera.
+- bloquea: Falta: ciudad y país del domicilio principal de la sociedad extranjera.
+- bloquea: Falta: nombre de la sucursal en Colombia.
+- bloquea: Falta: ciudad de Colombia donde tendrá su domicilio la sucursal.
+- bloquea: Falta: están las copias del documento de fundación, los estatutos, el acto que acordó la sucursal y las pruebas de existencia y representación.
+- bloquea: Falta: los documentos del exterior traen apostilla o la autenticación del cónsul de Colombia.
+- bloquea: Falta: acto que acordó abrir la sucursal: negocios, capital, domicilio, duración, mandatario general y suplentes, y revisor fiscal.
+- bloquea: Falta: la notaría queda en la ciudad donde tendrá su domicilio la sucursal.
+- advierte: Verifica en los documentos que quien comparece puede actuar por la sociedad extranjera.
+- advierte: ALBA RINCÓN MUESTRA tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** SUCURSAL DE SOCIEDAD EXTRANJERA. **VALOR:** [PENDIENTE: Capital asignado a la sucursal]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**SUCURSAL DE SOCIEDAD EXTRANJERA**
+
+PRIMERA. **PROTOCOLIZACIÓN:** LA PARTE QUE PROTOCOLIZA obra por **[PENDIENTE: Nombre de la sociedad extranjera]**, sociedad extranjera con domicilio principal en [PENDIENTE: Ciudad y país del domicilio principal de la sociedad extranjera], para establecer su sucursal en Colombia, denominada **[PENDIENTE: Nombre de la sucursal en Colombia]**, con domicilio en [PENDIENTE: Ciudad de Colombia donde tendrá su domicilio la sucursal]. Con ese fin protocoliza con este instrumento copias auténticas, autenticadas para obrar en Colombia, del documento de fundación de la sociedad, de sus estatutos, del acto que acordó establecer la sucursal y de los documentos que acreditan la existencia de la sociedad y la personería de sus representantes.
+
+SEGUNDA. **ACTO QUE ESTABLECE LA SUCURSAL:** El capital asignado a la sucursal es [PENDIENTE: Capital asignado a la sucursal]. El acto que acordó establecerla dice, en lo pertinente:
+
+[PENDIENTE: Acto que acordó abrir la sucursal: negocios, capital, domicilio, duración, mandatario general y suplentes, y revisor fiscal].
+
+TERCERA. **REGISTRO MERCANTIL:** Una copia de esta escritura debe inscribirse en el registro mercantil de la cámara de comercio con jurisdicción en [PENDIENTE: Ciudad de Colombia donde tendrá su domicilio la sucursal]. El certificado de esa cámara prueba la existencia de la sociedad en Colombia y la personería de sus representantes.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, los datos de la sociedad y los demás datos, y que deben inscribirla en el registro mercantil, en la cámara de comercio del domicilio de la sucursal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

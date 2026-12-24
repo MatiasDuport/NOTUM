@@ -1,6 +1,6 @@
 PENDIENTES
 - advierte: El valor es menor que el avalúo catastral (300-3174379).
-- bloquea: Esta minuta solo cubre la donación pura y simple de un inmueble determinado: sin plazo, condición, carga ni reserva de usufructo, y que no abarque todos los bienes de quien dona ni una cuota de ellos.
+- bloquea: Esta minuta solo cubre la donación pura y simple de un inmueble determinado: sin plazo, condición, carga ni reserva de usufructo, y que no abarque todos los bienes de quien dona ni una cuota de ellos. Si quien dona se reserva el usufructo, usa la donación de la nuda propiedad.
 
 MINUTA
 

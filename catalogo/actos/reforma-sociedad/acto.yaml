@@ -3,6 +3,7 @@ familia: Sociedades
 sinonimos: [estatutos, aumento de capital, cambio de nombre, cambio de objeto, prórroga, economía mixta]
 valor: negocio.aumento_capital
 orden: 51
+admite: [aporte-sociedad]
 incluye: [decision-social, mayoria, cambio-capital]
 requisitos:
   - { id: reforma-sas, mensaje: "La reforma de una S.A.S. consta en documento privado inscrito en el registro mercantil. Solo necesita escritura pública si transfiere bienes que la exijan", cada: sociedad, si: "persona.conocido.naturaleza | dice: 'simplificada'", efecto: advierte, fuente: "Ley 1258 de 2008, art. 29 (2026-12-23)" }

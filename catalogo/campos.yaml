@@ -231,6 +231,15 @@ negocio.nomenclatura_soporte: { nombre: "Certificado que trae la dirección nuev
 negocio.resciliacion_vendedores: { nombre: Quienes vendieron en la escritura que se deja sin efecto, tipo: persona, multiple: true }
 negocio.resciliacion_precio: { nombre: Precio de la compraventa que se deja sin efecto, tipo: dinero }
 negocio.resciliacion_restituciones: { nombre: Cómo se devuelven el precio y el inmueble, tipo: literal }
+negocio.condicion_estado: { nombre: "Condición resolutoria escrita en la compraventa: si se cumplió", tipo: texto, opciones: [Las dos partes reconocen que se cumplió, Una de las partes lo discute, La escritura no trae esa condición] } # Código Civil, arts. 1544 y 1546
+negocio.condicion_texto: { nombre: "Cláusula de la compraventa con la condición resolutoria, copiada tal cual", tipo: literal } # Código Civil, art. 1548
+negocio.condicion_hecho: { nombre: "Qué ocurrió para que se cumpliera la condición, con sus fechas, en una frase con punto final", tipo: texto }
+negocio.escritura_cancelada: { nombre: Escritura que se cancela, tipo: titulo }
+negocio.cancelacion_otorgantes: { nombre: Quienes otorgaron la escritura que se cancela, tipo: persona, multiple: true }
+negocio.cancelacion_clase: { nombre: Qué contiene la escritura que se cancela, tipo: texto, opciones: [Un contrato o una declaración que no transfirió inmuebles, Una transferencia de un inmueble, "Una hipoteca, un usufructo, un poder u otro acto con cancelación propia", Un acto que la ley no permite revocar] } # Decreto 960 de 1970, art. 46
+negocio.cancelacion_acuerdo: { nombre: Quiénes piden la cancelación, tipo: texto, opciones: [Todas las personas que otorgaron la escritura, Falta alguna de ellas, La ordenó un juez] } # Decreto 960 de 1970, arts. 45 a 47
+negocio.cancelacion_contenido: { nombre: "Contrato o declaración que contiene esa escritura y sobre qué, como «el contrato de comodato del local 2 de la calle 5»", tipo: texto }
+negocio.cancelacion_efectos: { nombre: "Qué acuerdan sobre lo que ya se cumplió o pagó; si no hay nada pendiente, dilo", tipo: literal }
 
 # Ratificación: Código Civil, arts. 1742, 1752 a 1756, 1874 y 2186
 negocio.ratificacion_escritura: { nombre: Escritura que contiene el contrato que se ratifica, tipo: titulo }
@@ -328,7 +337,7 @@ persona.redam_consulta: { nombre: Fecha de la consulta REDAM, tipo: fecha, pide:
 
 # Sociedades: Código de Comercio, Ley 222 de 1995. Los escribe una persona
 negocio.socios: { nombre: Socios que constituyen la sociedad, tipo: persona, multiple: true }
-negocio.sociedad_tipo: { nombre: "Clase de sociedad que resulta (una S.A.S. se hace en documento privado, no aquí)", tipo: texto, opciones: [sociedad de responsabilidad limitada, sociedad anónima, sociedad en comandita simple, sociedad en comandita por acciones, sociedad colectiva] } # Código de Comercio, art. 110; Ley 1258 de 2008, arts. 5 y 31
+negocio.sociedad_tipo: { nombre: "Clase de sociedad que resulta (una S.A.S. solo exige escritura si recibe un inmueble)", tipo: texto, opciones: [sociedad de responsabilidad limitada, sociedad anónima, sociedad en comandita simple, sociedad en comandita por acciones, sociedad colectiva, sociedad por acciones simplificada] } # Código de Comercio, art. 110; Ley 1258 de 2008, arts. 5 y 31
 negocio.sociedad_nombre: { nombre: "Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)", tipo: texto } # Código de Comercio, arts. 303, 324, 357 y 373
 negocio.sociedad_domicilio: { nombre: Domicilio principal de la sociedad que resulta, tipo: texto }
 negocio.capital: { nombre: "Capital social; en una sociedad por acciones, el autorizado", tipo: dinero } # Decreto 1069 de 2015, art. 2.2.6.13.2.3.1
@@ -336,9 +345,22 @@ negocio.capital_suscrito: { nombre: Capital suscrito de la sociedad por acciones
 negocio.capital_resultante: { nombre: "Capital de la sociedad absorbente o transformada, después del acto; en una por acciones, el suscrito", tipo: dinero } # Decreto 1069 de 2015, art. 2.2.6.13.2.3.1, lit. c
 negocio.estatutos: { nombre: Estatutos completos, tipo: literal } # se insertan tal cual
 negocio.transfiere_inmuebles: { nombre: Con este acto se transfieren inmuebles o derechos sobre ellos, tipo: booleano } # Código de Comercio, arts. 111 y 178; Ley 222 de 1995, art. 9
+negocio.aporte_participacion: { nombre: "Qué recibe quien aporta: número de cuotas o acciones y su valor nominal; si son varios, cuántas para cada uno", tipo: texto } # Código de Comercio, art. 110, num. 5
+negocio.socios_hecho: { nombre: Todos los socios de la sociedad de hecho, tipo: persona, multiple: true } # Código de Comercio, art. 506
+negocio.hecho_actividad: { nombre: "Actividad de la sociedad de hecho, y su nombre si lo usaba", tipo: texto }
+negocio.sucursal_solicitante: { nombre: "Quien representa a la sociedad extranjera y firma la escritura", tipo: persona }
+negocio.sucursal_sociedad: { nombre: Nombre de la sociedad extranjera, tipo: texto }
+negocio.sucursal_sociedad_domicilio: { nombre: "Ciudad y país del domicilio principal de la sociedad extranjera", tipo: texto } # Código de Comercio, art. 469
+negocio.sucursal_nombre: { nombre: Nombre de la sucursal en Colombia, tipo: texto }
+negocio.sucursal_domicilio: { nombre: Ciudad de Colombia donde tendrá su domicilio la sucursal, tipo: texto }
+negocio.sucursal_en_circulo: { nombre: "La notaría queda en la ciudad donde tendrá su domicilio la sucursal", tipo: booleano } # Código de Comercio, art. 471, num. 1
+negocio.sucursal_capital: { nombre: Capital asignado a la sucursal, tipo: dinero } # Código de Comercio, art. 472, num. 2
+negocio.sucursal_acto: { nombre: "Acto que acordó abrir la sucursal: negocios, capital, domicilio, duración, mandatario general y suplentes, y revisor fiscal", tipo: literal } # Código de Comercio, art. 472
+negocio.sucursal_documentos: { nombre: "Están las copias del documento de fundación, los estatutos, el acto que acordó la sucursal y las pruebas de existencia y representación", tipo: booleano } # Código de Comercio, art. 471
+negocio.sucursal_legalizados: { nombre: "Los documentos del exterior traen apostilla o la autenticación del cónsul de Colombia", tipo: booleano } # Código de Comercio, art. 480
 persona.nacionalidad: { nombre: "Nacionalidad, en femenino: colombiana, española", tipo: texto } # Código de Comercio, art. 110, num. 1; Decreto 2668 de 1988, art. 6
 persona.origen_legal: { nombre: "Ley, decreto, escritura o documento que le dio existencia", tipo: texto } # de un socio persona jurídica (Código de Comercio, art. 110, num. 1)
-negocio.sociedad: { nombre: "Sociedad que se reforma, se transforma, absorbe o se escinde, o cuyas cuotas se ceden", tipo: persona }
+negocio.sociedad: { nombre: "Sociedad que se reforma, se transforma, absorbe, se escinde, recibe un aporte o se reconstituye, o cuyas cuotas se ceden", tipo: persona }
 persona.acta_organo: { nombre: Órgano que tomó la decisión, tipo: texto, opciones: [junta de socios, asamblea de accionistas] }
 persona.acta_numero: { nombre: Número del acta de la decisión, tipo: numero }
 persona.acta_fecha: { nombre: Fecha de la reunión, tipo: fecha }
@@ -386,11 +408,17 @@ negocio.salario_minimo: { nombre: Salario mínimo mensual vigente, tipo: dinero 
 negocio.donante_en_circulo: { nombre: "El domicilio de quien dona, o el asiento principal de sus negocios si tiene varios, está en el círculo de esta notaría", tipo: booleano } # Decreto 1712 de 1989, art. 2
 negocio.prueba_valor: { nombre: "Prueba del valor comercial: documento, quién lo hizo y fecha", tipo: texto } # Decreto 1712 de 1989, art. 3
 negocio.prueba_subsistencia: { nombre: Prueba de que quien dona conserva lo necesario para vivir, tipo: texto } # Decreto 1712 de 1989, art. 3
+negocio.donacion_con_cargas: { nombre: "La donación tiene un plazo, una condición o una carga, sin contar los del propio usufructo, o abarca todos los bienes de quien dona o una cuota de ellos", tipo: booleano } # Código Civil, arts. 1460 a 1465
+
+# Repartir lo que es de varios
+persona.cuota_comunidad: { nombre: "Cuota que tiene en lo que se reparte (en letras y cifras)", tipo: texto } # Código Civil, arts. 1394 y 2335
+negocio.reparto: { nombre: "A quién queda cada inmueble o lote (con su matrícula, si la tiene), en qué proporción, por qué valor y qué se paga en dinero para compensar", tipo: literal } # Código Civil, arts. 1382 y 1394; lo acuerdan las partes
 
 # Dación en pago
 negocio.deuda: { nombre: "Obligación que se paga: qué documento la contiene, su fecha y su concepto", tipo: texto }
 negocio.deuda_valor: { nombre: "Valor de la obligación hoy, con sus intereses", tipo: dinero }
 negocio.dacion_alcance: { nombre: Qué parte de la obligación queda pagada, tipo: texto, opciones: [Toda la obligación, Solo hasta el valor de lo que se transfiere] }
+negocio.compensacion_exigible: { nombre: "La deuda de quien transfiere es de dinero, de valor cierto, y ya se puede cobrar", tipo: booleano } # Código Civil, art. 1715
 
 # Permuta: cada parte da y recibe, así que todo se responde por parte
 negocio.inmuebles_primera: { nombre: Inmuebles que da la primera parte, tipo: inmueble, multiple: true }
@@ -476,7 +504,7 @@ negocio.union_desde: { nombre: Fecha en que comenzó la unión marital, tipo: fe
 negocio.sociedad_patrimonial: { nombre: Declaran también la sociedad patrimonial (la unión lleva dos años o más), tipo: booleano } # Ley 54 de 1990, art. 2
 negocio.sociedad_patrimonial_bienes: { nombre: "Bienes con su avalúo y deudas de la sociedad patrimonial, o que no hay", tipo: literal } # Decreto 1069 de 2015, art. 2.2.6.15.2.5.7
 negocio.abogados: { nombre: Abogado que presenta la solicitud, tipo: persona, multiple: true, pide: "el abogado o los abogados que presentan la solicitud" }
-negocio.inmuebles_masa: { nombre: Inmuebles de la herencia o de la sociedad, tipo: inmueble, multiple: true } # sin ninguno, la escritura no va a la Oficina de Registro
+negocio.inmuebles_masa: { nombre: "Inmuebles de los que trata la escritura", tipo: inmueble, multiple: true } # sin ninguno, la escritura no va a la Oficina de Registro
 negocio.herederos: { nombre: "Herederos, legatarios, cesionarios y cónyuge o compañero sobreviviente", tipo: persona, multiple: true, pide: "todas las personas que piden la herencia o a quienes se adjudica, con el cónyuge o compañero sobreviviente" }
 persona.interes_sucesion: { nombre: Con qué derecho interviene en la sucesión, tipo: texto, opciones: [hijo(a), cónyuge sobreviviente, compañero(a) permanente sobreviviente, padre o madre, hermano(a), "heredero(a) en representación de su padre o madre", heredero(a) por testamento, legatario(a), cesionario(a) de derechos herenciales] } # Decreto 902 de 1988, arts. 1 y 2
 persona.aceptacion_herencia: { nombre: Cómo acepta la herencia, tipo: texto, opciones: [con beneficio de inventario, pura y simplemente] } # Decreto 902 de 1988, art. 2

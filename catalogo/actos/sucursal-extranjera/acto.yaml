@@ -1,0 +1,19 @@
+nombre: Sucursal de sociedad extranjera
+familia: Sociedades
+sinonimos: [abrir sucursal en Colombia, empresa extranjera, incorporar sucursal]
+valor: negocio.sucursal_capital
+orden: 50 # Resolución SNR 0826 de 2018: 00000205
+requisitos:
+  - { id: sucursal-otro-lugar, mensaje: Los documentos se protocolizan en una notaría del lugar elegido como domicilio de la sucursal, si: negocio.sucursal_en_circulo == false, efecto: bloquea, fuente: &c471 "Código de Comercio, art. 471, num. 1 (2026-12-24)" }
+  - { id: sucursal-sin-documentos, mensaje: "Faltan documentos por protocolizar: el de fundación, los estatutos, el acto que acordó la sucursal y los que prueban la existencia de la sociedad y quién la representa", si: negocio.sucursal_documentos == false, efecto: bloquea, fuente: *c471 }
+  - { id: sucursal-sin-legalizar, mensaje: "Los documentos otorgados en el exterior deben venir autenticados: con apostilla, si el país la usa, o por el cónsul de Colombia", si: negocio.sucursal_legalizados == false, efecto: bloquea, fuente: "Código de Comercio, art. 480 (2026-12-24)" }
+  - { id: sucursal-contenido, mensaje: "Verifica que el acto diga: los negocios, claros y concretos; el capital asignado y el de otras fuentes; el domicilio; la duración y las causales para terminar; el mandatario general con uno o más suplentes, y el revisor fiscal, con residencia permanente en Colombia", si: negocio.conocido.sucursal_acto, efecto: advierte, fuente: "Código de Comercio, art. 472 (2026-12-24)" }
+  - { id: sucursal-colombianos, mensaje: "Si va a prestar un servicio público o una actividad de interés para la seguridad nacional, el mandatario y sus suplentes deben ser ciudadanos colombianos", si: negocio.conocido.sucursal_acto, efecto: advierte, fuente: "Código de Comercio, art. 473 (2026-12-24)" }
+  - { id: sucursal-permiso, mensaje: "Verifica si por su actividad necesita permiso para funcionar en el país", si: negocio.conocido.sucursal_acto, efecto: advierte, fuente: "Código de Comercio, art. 471, num. 2 (2026-12-24)" }
+  - { id: sucursal-facultad, mensaje: "Verifica en los documentos que quien comparece puede actuar por la sociedad extranjera", si: papeles.solicitante.size > 0, efecto: advierte, fuente: *c471 }
+papeles:
+  solicitante: { etiqueta: Parte que protocoliza, tipo: persona, origen: [negocio.sucursal_solicitante] }
+clausulas:
+  - sucursal-protocolizacion
+  - sucursal-acto
+  - sucursal-registro
