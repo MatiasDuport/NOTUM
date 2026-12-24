@@ -1,0 +1,45 @@
+simple:
+  actos: [acuerdo-apoyo]
+  documentos: &dos
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-79111222, nombre: DARÍO PEÑA EJEMPLO } }
+  papeles: &papeles { acuerdo-apoyo: { titular: ["persona:cc-51234567"], apoyo: ["persona:cc-79111222"] } }
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-79111222: { estado_civil: soltero, domicilio: CALI }
+    negocio: &acuerdo { entrevista_fecha: "2026-12-18", entrevista_lugar: la sede de la notaría, entrevista_resultado: Confirmó su voluntad, ajustes_requeridos: "false", titular_puede_firmar: "true", apoyo_vigente: "false", actos_apoyo: "1. Abrir y manejar una cuenta de ahorros en un banco.\n2. Arrendar una vivienda para LA PARTE TITULAR.", funciones_apoyo: "1. Explicarle a LA PARTE TITULAR los contratos y sus consecuencias.\n2. Acompañarla a las reuniones con el banco y con quien arriende.", apoyo_representa: "false", apoyo_duracion: tres (3) años, apoyo_medio: mensaje de voz al teléfono de LA PARTE TITULAR }
+varios-apoyos-con-ajustes-y-representacion: # una de las personas de apoyo es una fundación
+  actos: [acuerdo-apoyo]
+  documentos:
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-79111222, nombre: DARÍO PEÑA EJEMPLO } }
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900654321, nombre: FUNDACIÓN APOYOS DE MUESTRA, naturaleza: entidad sin ánimo de lucro, domicilio: CALI, representante: p2 }
+        persona p2: { numero: cc-43999888, nombre: INÉS YEPES EJEMPLO }
+  papeles: { acuerdo-apoyo: { titular: ["persona:cc-51234567"], apoyo: ["persona:cc-79111222", "persona:nit-900654321"] } }
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-79111222: { estado_civil: casado, domicilio: CALI }
+    negocio: { entrevista_fecha: "2026-12-18", entrevista_lugar: el domicilio de LA PARTE TITULAR, entrevista_resultado: Confirmó su voluntad, ajustes_requeridos: "true", ajustes_razonables: lectura del texto en lenguaje sencillo e intérprete de lengua de señas colombiana, titular_puede_firmar: "true", apoyo_vigente: "true", actos_apoyo: Vender el vehículo de LA PARTE TITULAR y recibir el precio., funciones_apoyo: "1. Ayudar a LA PARTE TITULAR a comparar las ofertas.\n2. Firmar los documentos del traspaso.", apoyo_representa: "true", otras_obligaciones_apoyo: Entregar a LA PARTE TITULAR un resumen escrito de cada gestión., apoyo_duracion: cinco (5) años, apoyo_medio: visita al domicilio de LA PARTE TITULAR }
+faltan-datos: { actos: [acuerdo-apoyo], papeles: *papeles, datos: { persona:cc-51234567: { nombre: ALBA RINCÓN MUESTRA }, persona:cc-79111222: { nombre: DARÍO PEÑA EJEMPLO } } }
+voluntad-sin-confirmar-y-sin-firma:
+  actos: [acuerdo-apoyo]
+  documentos: *dos
+  papeles: *papeles
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-79111222: { estado_civil: soltero, domicilio: CALI }
+    negocio: { entrevista_fecha: "2027-01-15", entrevista_lugar: la sede de la notaría, entrevista_resultado: No la confirmó o hay dudas, ajustes_requeridos: "false", titular_puede_firmar: "false", apoyo_vigente: "false", actos_apoyo: Arrendar una vivienda para LA PARTE TITULAR., funciones_apoyo: Explicarle a LA PARTE TITULAR el contrato y sus consecuencias., apoyo_representa: "false", apoyo_duracion: un (1) año, apoyo_medio: carta entregada en el domicilio de LA PARTE TITULAR }
+titular-es-su-apoyo:
+  actos: [acuerdo-apoyo]
+  documentos: *dos
+  papeles: { acuerdo-apoyo: { titular: ["persona:cc-51234567", "persona:cc-79111222"], apoyo: ["persona:cc-79111222"] } }
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-79111222: { estado_civil: soltero, domicilio: CALI }
+    negocio: *acuerdo

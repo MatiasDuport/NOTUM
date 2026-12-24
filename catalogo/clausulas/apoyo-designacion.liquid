@@ -1,0 +1,5 @@
+---
+titulo: DESIGNACIÓN
+fuente: "Ley 1996 de 2019, arts. 15, 25 y 44 (2026-12-23)"
+---
+LA PARTE TITULAR designa a {% for persona in papeles.apoyo %}{% unless forloop.first %}{% if forloop.last %} y a {% else %}, a {% endif %}{% endunless %}**{{ persona.nombre | mayusculas }}**{% else %}________{% endfor %} para que le preste{% if papeles.apoyo.size > 1 %}n{% endif %} apoyo {% if actos contains 'acuerdo-apoyo' %}en la toma de decisiones sobre los actos jurídicos que se indican en este instrumento{% else %}en el cumplimiento de la voluntad y las preferencias expresadas en esta directiva{% endif %}. Con la firma de esta escritura, LA PARTE DE APOYO asume ese cargo.

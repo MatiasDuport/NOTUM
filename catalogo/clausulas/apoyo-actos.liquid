@@ -1,0 +1,9 @@
+---
+titulo: ACTOS JURÍDICOS
+fuente: "Ley 1996 de 2019, arts. 15 y 21; Decreto 1069 de 2015, art. 2.2.4.5.2.4 (Decreto 1429 de 2020) (2026-12-23)"
+---
+{% if actos contains 'acuerdo-apoyo' %}El acuerdo de apoyo{% else %}La directiva anticipada{% endif %} se formaliza para estos actos jurídicos:
+
+{{ negocio.actos_apoyo | parrafos }}
+
+LA PARTE TITULAR declara que {% case negocio.apoyo_vigente %}{% when true %}ya tiene otro acuerdo de apoyo u otra directiva anticipada vigente{% when false %}no tiene otro acuerdo de apoyo ni otra directiva anticipada vigente{% else %}{{ negocio.apoyo_vigente }}{% endcase %}.
