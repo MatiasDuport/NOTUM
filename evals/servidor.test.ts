@@ -172,7 +172,8 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
 
   describe("recorrido del trabajador", () => {
     test("un expediente sin dudas llega solo a la minuta", async () => {
-      const { correo } = await s.notaria();
+      const notaria = "Notaría de Versiones";
+      const { correo } = await s.notaria(notaria);
       const n = await adentro(correo);
       const id = await crear(n, ["compraventa"]);
       expect((await n.pedir("GET", `/api/solicitudes/${id}/minuta.docx`)).statusCode).toBe(409);
@@ -188,6 +189,15 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
       );
       expect(docx?.rawPayload.subarray(0, 2).toString()).toBe("PK");
       expect(pdf?.rawPayload.subarray(0, 5).toString()).toBe("%PDF-");
+      // Word y PDF de la misma solicitud son una sola minuta.
+      await s.usuario("desarrollador", null, "versiones@notum.test");
+      const versiones = await (await adentro("versiones@notum.test")).pedir("GET", "/api/versiones");
+      expect(versiones.json()).toContainEqual({
+        version: s.config.VERSION,
+        notaria,
+        minutas: 1,
+        ultima: expect.any(String),
+      });
 
       const persona = v.entidades.find((e) => e.id.startsWith("persona:"));
       const { lugar } = persona?.datos.find((d) => d.lugar) ?? {};

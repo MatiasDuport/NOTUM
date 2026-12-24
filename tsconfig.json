@@ -15,5 +15,6 @@
     "allowImportingTsExtensions": true,
     "skipLibCheck": true
   },
-  "include": ["src", "evals", "*.config.ts"]
+  "include": ["src", "evals", "e2e", "*.config.ts"],
+  "exclude": ["src/web"]
 }

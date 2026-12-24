@@ -13,7 +13,7 @@ import { requisitosDe } from "#sdk/resolveRequirements.ts";
 import { confirmar, responder } from "#sdk/responder.ts";
 import { dichos, IDENTIDAD, unirHechos } from "#sdk/unirHechos.ts";
 import { asignarPapeles, nombrar, validateCase } from "#sdk/validateCase.ts";
-import { normalizar, type TipoCampo } from "#sdk/valores.ts";
+import { normalizar, partir, type TipoCampo } from "#sdk/valores.ts";
 import type { ArchivoVista, Cambio, EntidadVista, Lugar, SolicitudVista } from "#shared/api.ts";
 import { type Caso, type Documento, ILEGIBLE, type Pendiente } from "#shared/caso.ts";
 import { type Bloque, type Entorno, enParrafos } from "#shared/minuta.ts";
@@ -227,7 +227,11 @@ export function ver(a: Abierta): SolicitudVista {
     titulo: fila.titulo,
     estado,
     ...(fila.aviso ? { aviso: fila.aviso } : {}),
-    actos: asignarPapeles(caso, catalogo, notaria).map(({ id, papeles }) => ({ id, papeles: papeles ?? {} })),
+    actos: asignarPapeles(caso, catalogo, notaria).map(({ id, papeles }) => ({
+      id,
+      papeles: papeles ?? {},
+      aMano: Object.keys(caso.actos.find((x) => x.id === id)?.papeles ?? {}),
+    })),
     archivos: archivos.map(
       (x): ArchivoVista => ({
         id: x.id,
@@ -386,8 +390,20 @@ export async function cambiar(tx: Tx, a: Abierta, cambio: Cambio, usuarioId: str
       if (!def || claseDeEntidad(campo.replace(".", ":")) !== claseDeEntidad(entidad))
         throw invalido("Ese dato no existe.");
       if (!def.multiple && valores.length > 1) throw invalido("Ese dato admite un solo valor.");
-      const h = unirHechos(caso, catalogo).find((x) => x.entidad === entidad && x.campo === campo);
-      const preguntado = calcular(a).pendientes.some((p) => p.entidad === entidad && p.campo === campo);
+      const hechos = unirHechos(caso, catalogo);
+      const existen = new Set(hechos.map((x) => x.entidad));
+      if (entidad !== "negocio" && !existen.has(entidad)) {
+        const clase = claseDeEntidad(entidad) as TipoCampo;
+        if (entender({ ...def, tipo: clase }, entidad) !== entidad) throw invalido("Ese dato no existe.");
+      }
+      const h = hechos.find((x) => x.entidad === entidad && x.campo === campo);
+      const preguntas = calcular(a).pendientes.filter((p) => p.entidad === entidad && p.campo === campo);
+      const preguntado = preguntas.length > 0;
+      // Lo que ofreció NOTUM ya está en su forma, y puede ser alguien cuyo número aún no se sabe.
+      const ofrecidos = new Set([
+        ...existen,
+        ...preguntas.flatMap((p) => (p.opciones ?? []).flatMap(partir)),
+      ]);
       if (h?.respaldo && h.respaldo !== "persona" && !preguntado) {
         const de = [...new Set(h.documentos.map((d) => caso.documentos[d]?.tipo ?? "mano"))];
         const entradas = h.documentos.map((d) => a.archivos.find((x) => d.startsWith(x.id))?.clase);
@@ -404,7 +420,7 @@ export async function cambiar(tx: Tx, a: Abierta, cambio: Cambio, usuarioId: str
         caso,
         catalogo,
         { entidad, campo },
-        valores.map((v) => entender(def, v)),
+        valores.map((v) => (ofrecidos.has(v) ? v : entender(def, v))),
       );
       return { ...a, caso: IDENTIDAD.has(campo) ? sinPapelesSueltos(nuevo, catalogo) : nuevo };
     }

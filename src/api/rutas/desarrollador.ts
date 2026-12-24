@@ -1,4 +1,4 @@
-import { and, count, eq, gte, sql, sum } from "drizzle-orm";
+import { and, count, countDistinct, desc, eq, gte, max, sql, sum } from "drizzle-orm";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { type BD, type Tx, withDesarrollador } from "#db/contexto.ts";
 import { actos, consumo, eventos, notarias, usuarios } from "#db/schema.ts";
@@ -12,6 +12,7 @@ import {
   EstadoNotaria,
   type NotariaVista,
   PonerClaveIA,
+  type VersionVista,
 } from "#shared/api.ts";
 import { crearEnlace, crearUsuario, restablecer } from "../acceso.ts";
 import { cifrar } from "../cifrado.ts";
@@ -187,6 +188,26 @@ export function rutasDesarrollador(app: FastifyInstance, servicios: Servicios): 
       retirado: retirados.has(id),
       descargas: descargas.find((d) => d.acto === id)?.n ?? 0,
     }));
+  });
+  app.get("/api/versiones", desarrollador, (): Promise<VersionVista[]> => {
+    const version = sql<string>`${eventos.detalle}->>'version'`;
+    const ultima = max(eventos.creado);
+    return withDesarrollador(bd, async (tx) =>
+      (
+        await tx
+          .select({
+            version,
+            notaria: sql<string>`${notarias.datos}->>'nombre'`,
+            minutas: countDistinct(eventos.solicitudId),
+            ultima,
+          })
+          .from(eventos)
+          .innerJoin(notarias, eq(notarias.id, eventos.notariaId))
+          .where(and(eq(eventos.tipo, "descargó"), sql`${eventos.detalle}->>'borrador' = 'false'`))
+          .groupBy(version, notarias.id)
+          .orderBy(desc(ultima))
+      ).map((v) => ({ ...v, ultima: v.ultima?.toISOString() ?? "" })),
+    );
   });
   app.put("/api/actos/:id/retirado", desarrollador, async (req, res) => {
     const { id } = req.params as { id: string };

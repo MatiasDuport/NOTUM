@@ -9,6 +9,7 @@
     "indentStyle": "space",
     "lineWidth": 110
   },
+  "css": { "parser": { "tailwindDirectives": true } },
   "assist": {
     "actions": {
       "source": {

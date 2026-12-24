@@ -13,12 +13,16 @@ const liquid = new Liquid({ strictVariables: true, strictFilters: true, cache: 1
 /** Donde falta un dato. Todo lo que se le pida también falta. */
 export class Hueco extends Drop {
   readonly texto: string;
-  constructor(nombre: string) {
+  readonly #campos: Catalogo["campos"];
+  constructor(nombre: string, campos: Catalogo["campos"]) {
     super();
     this.texto = `[PENDIENTE: ${nombre}]`;
+    this.#campos = campos;
   }
-  override liquidMethodMissing() {
-    return this;
+  /** Lo que sería una lista también lo es aquí: recorrerla muestra el hueco una vez. */
+  override liquidMethodMissing(clave: string | number) {
+    const lista = Object.entries(this.#campos).some(([id, c]) => c.multiple && id.endsWith(`.${clave}`));
+    return lista ? [this] : this;
   }
   override valueOf() {
     return this.texto;
@@ -74,7 +78,7 @@ class PapelesLiquid extends Drop {
     const def = this.#ctx.catalogo.actos[this.#acto]?.papeles[papel];
     if (!def) throw new Error(`${this.#acto} no tiene el papel ${papel}`);
     const quienes = this.#ctx.papel(this.#acto, papel).map((e) => this.#ctx.entidad(e));
-    return quienes.length || def.si ? quienes : [new Hueco(def.etiqueta)];
+    return quienes.length || def.si ? quienes : [new Hueco(def.etiqueta, this.#ctx.catalogo.campos)];
   }
 }
 
@@ -181,7 +185,7 @@ export class Contexto {
     const def = this.catalogo.campos[campo];
     this.#huecos++;
     this.faltan.set(llave(entidad, campo), { entidad, campo });
-    const hueco = new Hueco(def?.nombre ?? campo);
+    const hueco = new Hueco(def?.nombre ?? campo, this.catalogo.campos);
     return def?.multiple ? [hueco] : hueco;
   }
 

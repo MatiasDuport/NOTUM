@@ -17,8 +17,13 @@
     "#api/*": "./src/api/*"
   },
   "scripts": {
-    "check": "biome ci . && tsc --noEmit && vitest run",
+    "check": "biome ci . && tsc --noEmit && tsc --noEmit -p src/web && vitest run",
     "fix": "biome check --write .",
+    "dev": "pnpm run \"/^dev:/\"",
+    "dev:web": "vite",
+    "dev:api": "node --watch --env-file=.env.example --env-file-if-exists=.env src/api/principal.ts",
+    "build": "vite build",
+    "e2e": "vite build && playwright test",
     "eval": "node --env-file-if-exists=.env evals/eval.ts",
     "eval:revision": "node --env-file-if-exists=.env evals/revisar.ts",
     "muestras": "node evals/generar.ts",

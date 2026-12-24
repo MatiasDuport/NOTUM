@@ -384,6 +384,7 @@ export function vistaCatalogo(catalogo: Catalogo): Omit<CatalogoVista, "frecuent
           nombre: c.nombre,
           tipo: c.tipo,
           multiple: c.multiple,
+          puedeFaltar: c.multiple || c.si_falta === null,
           ...(c.opciones ? { opciones: c.opciones } : {}),
         },
       ]),

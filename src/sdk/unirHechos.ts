@@ -479,9 +479,13 @@ function anotacionesFirmes(doc: Documento, campo: string, catalogo: Catalogo): b
   );
 }
 
-/** Dos documentos de tipos distintos leyeron lo mismo, sin compartir la lectura en que coinciden. */
+/**
+ * Dos documentos de tipos distintos dicen lo mismo, sin compartir la lectura en que coinciden. Lo que
+ * una persona escribió o confirmó en uno también respalda al otro.
+ */
 function seCruzan(iguales: Aporte[], campo: string, def: Def): boolean {
   const masLeido = (a: Aporte, desde: number): string | null => {
+    if (escrito(a)) return dice(a) ? claveDe(def, a.dato.valor ?? "") : null;
     const [primero, segundo] = recuento(def, (a.dato.lecturas ?? []).slice(desde));
     return primero?.valor != null && primero.veces !== segundo?.veces ? claveDe(def, primero.valor) : null;
   };
