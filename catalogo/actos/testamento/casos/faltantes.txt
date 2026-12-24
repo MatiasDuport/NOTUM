@@ -1,0 +1,88 @@
+PENDIENTES
+- bloquea: Falta: estado civil (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: domicilio (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: estado civil (BRUNO SALAS EJEMPLO).
+- bloquea: Falta: domicilio (BRUNO SALAS EJEMPLO).
+- bloquea: Falta: lugar de nacimiento (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: fecha de nacimiento (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: edad en años cumplidos (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: nacionalidad (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: personas con quienes el testador ha contraído matrimonio, o que no lo ha contraído.
+- bloquea: Falta: hijos del testador, de cada matrimonio y fuera de él, y si viven, o que no tiene.
+- bloquea: Falta: disposiciones del testador: herederos, legados, albacea y demás.
+- bloquea: Falta: revoca los testamentos anteriores.
+- bloquea: Se necesitan tres testigos.
+- advierte: Verifica que ningún testigo esté inhabilitado: parientes cercanos, cónyuge o empleados del testador o del notario, herederos o legatarios, ni parientes entre sí. Dos deben vivir en este municipio y uno debe saber leer y escribir.
+- advierte: Si el testador tiene descendientes o ascendientes, verifica que las disposiciones respeten la mitad legitimaria.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** TESTAMENTO ABIERTO. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE TESTADORA: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número 51.234.567
+
+PARTE TESTIGO: **BRUNO SALAS EJEMPLO**, cédula de ciudadanía número 79.234.568
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 51.234.567 y obra en nombre propio. En este instrumento se denomina **LA PARTE TESTADORA**.
+
+Comparece **BRUNO SALAS EJEMPLO**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 79.234.568 y obra en nombre propio. En este instrumento se denomina **LA PARTE TESTIGO**.
+
+**TESTAMENTO ABIERTO**
+
+PRIMERA. **DATOS PERSONALES:** **ALBA RINCÓN MUESTRA** declara que nació en [PENDIENTE: Lugar de nacimiento] el [PENDIENTE: Fecha de nacimiento], que tiene [PENDIENTE: Edad en años cumplidos] años, que es de nacionalidad [PENDIENTE: Nacionalidad] y que está domiciliado(a) en [PENDIENTE: Domicilio]. LA PARTE TESTADORA se halla en su entero juicio y otorga este testamento abierto.
+
+SEGUNDA. **MATRIMONIOS E HIJOS:** LA PARTE TESTADORA declara lo siguiente sobre sus matrimonios:
+
+[PENDIENTE: Personas con quienes el testador ha contraído matrimonio, o que no lo ha contraído]
+
+Sobre sus hijos declara lo siguiente:
+
+[PENDIENTE: Hijos del testador, de cada matrimonio y fuera de él, y si viven, o que no tiene].
+
+TERCERA. **DISPOSICIONES:** LA PARTE TESTADORA da a conocer al notario y a los testigos sus disposiciones, que son las siguientes:
+
+[PENDIENTE: Disposiciones del testador: herederos, legados, albacea y demás].
+
+CUARTA. **TESTAMENTOS ANTERIORES:** [PENDIENTE: Revoca los testamentos anteriores].
+
+QUINTA. **TESTIGOS Y LECTURA:** Son testigos **BRUNO SALAS EJEMPLO**, con domicilio en [PENDIENTE: Domicilio]. El notario lee todo el testamento en voz alta, a la vista de LA PARTE TESTADORA y en presencia de los mismos testigos, quienes presencian el acto completo. El acto termina con la firma de LA PARTE TESTADORA, de los testigos y del notario. Este testamento está sujeto a registro conforme a la ley.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad y los demás datos.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número 51.234.567
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**BRUNO SALAS EJEMPLO**
+
+cédula de ciudadanía número 79.234.568
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

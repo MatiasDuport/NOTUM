@@ -9,4 +9,3 @@ cancelacion-usufructo-muerte: { nombre: Cancelación de usufructo por muerte, fa
 venta-vis: { nombre: Compraventa de vivienda de interés social o prioritario, familia: Compraventas, sinonimos: [VIS, VIP] }
 capitulaciones: { nombre: Capitulaciones matrimoniales, familia: Familia y estado civil }
 particion-adicional: { nombre: Partición adicional, familia: Sucesión y testamento }
-testamento: { nombre: Testamento abierto, familia: Sucesión y testamento }

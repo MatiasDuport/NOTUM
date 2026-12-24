@@ -1,0 +1,45 @@
+simple:
+  actos: [testamento]
+  documentos:
+    - &testadora { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &testigo1 { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }
+    - &testigo2 { tipo: identidad, entidades: { persona p1: { numero: cc-52345678, nombre: CLARA PINO SUPUESTO } } }
+    - &testigo3 { tipo: identidad, entidades: { persona p1: { numero: cc-80345679, nombre: HUGO PRUEBA MODELO } } }
+  papeles: &personas { testamento: { testador: ["persona:cc-51234567"], testigo: ["persona:cc-79234568", "persona:cc-52345678", "persona:cc-80345679"] } }
+  datos:
+    testamento.testigo: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-51234567: { estado_civil: viudo, domicilio: CALI, nacionalidad: colombiana, nacimiento_fecha: "1950-04-12", nacimiento_lugar: "Palmira, Valle del Cauca", edad: "76" }
+    negocio:
+      testamento_matrimonios: Contraje un solo matrimonio, con Darío Salas Ficticio, ya fallecido.
+      testamento_hijos: De ese matrimonio nació Elena Salas Rincón, que vive. No tengo más hijos.
+      testamento_disposiciones: |-
+        1. Dejo a mi hija Elena Salas Rincón la mitad de todos mis bienes, que incluye su legítima.
+        2. Dejo a mi sobrina Irene Rincón Supuesto la otra mitad.
+        3. Nombro albacea a Elena Salas Rincón.
+      testamento_revoca: "true"
+sin-revocar-el-anterior:
+  actos: [testamento]
+  documentos: [*testadora, *testigo1, *testigo2, *testigo3]
+  papeles: *personas
+  datos:
+    testamento.testigo: { estado_civil: casado, domicilio: CALI }
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI, nacionalidad: colombiana, nacimiento_fecha: "1950-12-30", nacimiento_lugar: "Palmira, Valle del Cauca", edad: "75" }
+    negocio:
+      testamento_matrimonios: No he contraído matrimonio.
+      testamento_hijos: No tengo hijos, vivos ni fallecidos.
+      testamento_disposiciones: Lego mi biblioteca a Irene Rincón Supuesto.
+      testamento_revoca: "false"
+faltantes: { actos: [testamento], documentos: [*testadora, *testigo1], papeles: { testamento: { testador: ["persona:cc-51234567"], testigo: ["persona:cc-79234568"] } } }
+contradicciones:
+  actos: [testamento]
+  documentos: [*testadora, *testigo1, *testigo2]
+  papeles: { testamento: { testador: ["persona:cc-51234567", "persona:cc-52345678"], testigo: ["persona:cc-79234568", "persona:cc-51234567"] } }
+  datos:
+    testamento.testigo: { estado_civil: soltero, domicilio: CALI }
+    testamento.testador: { nacionalidad: colombiana, nacimiento_fecha: "1950-04-12", nacimiento_lugar: Palmira, edad: "70", apoderado: "persona:cc-79234568" }
+    persona:cc-52345678: { estado_civil: soltero, domicilio: CALI }
+    negocio:
+      testamento_matrimonios: No he contraído matrimonio.
+      testamento_hijos: No tengo hijos.
+      testamento_disposiciones: Dejo todos mis bienes a Bruno Salas Ejemplo.
+      testamento_revoca: "false"

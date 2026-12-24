@@ -1,0 +1,5 @@
+---
+titulo: TESTAMENTOS ANTERIORES
+fuente: "Código Civil, arts. 1270, 1271 y 1273 (2026-12-23)"
+---
+{% if negocio.testamento_revoca == true %}LA PARTE TESTADORA revoca todo testamento que haya otorgado antes.{% elsif negocio.testamento_revoca == false %}LA PARTE TESTADORA no revoca los testamentos que haya otorgado antes. Subsisten sus disposiciones que no sean incompatibles con este ni contrarias a él.{% else %}{{ negocio.testamento_revoca }}{% endif %}

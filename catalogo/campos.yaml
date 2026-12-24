@@ -406,3 +406,10 @@ negocio.correccion_razones: { nombre: Razones de la corrección, tipo: literal }
 negocio.correccion_pruebas: { nombre: Documentos que prueban el error y se protocolizan, tipo: literal } # Decreto 1260 de 1970, art. 91
 negocio.cesion_alcance: { nombre: Qué derechos se ceden, tipo: texto, opciones: [Todos los que le corresponden en la sucesión, Solo los que le corresponden sobre los inmuebles indicados] } # Código Civil, arts. 1857 y 1967
 negocio.sucesion_iliquida: { nombre: La sucesión aún no se ha liquidado, tipo: booleano }
+persona.edad: { nombre: Edad en años cumplidos, tipo: entero } # Código Civil, art. 1073
+negocio.testamento_matrimonios: { nombre: "Personas con quienes el testador ha contraído matrimonio, o que no lo ha contraído", tipo: literal } # Código Civil, art. 1073
+negocio.testamento_hijos: { nombre: "Hijos del testador, de cada matrimonio y fuera de él, y si viven, o que no tiene", tipo: literal } # Código Civil, art. 1073
+negocio.testamento_disposiciones: { nombre: "Disposiciones del testador: herederos, legados, albacea y demás", tipo: literal } # las dicta el testador
+negocio.testamento_revoca: { nombre: Revoca los testamentos anteriores, tipo: booleano } # Código Civil, art. 1270
+negocio.testador: { nombre: Persona que otorga el testamento, tipo: persona }
+negocio.testigos: { nombre: Testigos del testamento, tipo: persona, multiple: true }
