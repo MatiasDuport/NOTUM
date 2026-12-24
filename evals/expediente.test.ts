@@ -1,8 +1,9 @@
 import { expect, test } from "vitest";
 import { cargarCatalogo } from "#sdk/catalogo.ts";
+import { trae } from "#sdk/citas.ts";
 import { caso } from "#sdk/muestras.ts";
 import { unirHechos } from "#sdk/unirHechos.ts";
-import { palabras, partir } from "#sdk/valores.ts";
+import { palabras } from "#sdk/valores.ts";
 import { Documento, ILEGIBLE } from "#shared/caso.ts";
 import { type Expediente, expediente } from "./expediente.ts";
 
@@ -10,52 +11,12 @@ const catalogo = cargarCatalogo();
 const todos: Expediente[] = Array.from({ length: 300 }, (_, i) => expediente(i));
 const piezas = todos.flatMap((e) => e.piezas.map((p) => ({ ...p, semilla: e.semilla })));
 
-const MESES =
-  "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" ");
 const visible = (html: string) =>
   html
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/g, " ")
     .replace(/&amp;/g, "&")
     .replace(/\s+/g, " ");
-
-/** Si el documento muestra ese valor, en cualquiera de las formas en que se imprime. */
-function muestra(texto: string, campo: string, valor: string, doc: Documento): boolean {
-  const def = catalogo.campos[campo];
-  if (!def) throw new Error(campo);
-  const junto = texto.replace(/[.,\s]/g, "");
-  return (def.multiple ? partir(valor) : [valor]).every((v) => {
-    switch (def.tipo) {
-      case "persona":
-      case "titulo":
-      case "inmueble":
-        return doc.entidades.some((e) => e.ref === v && e.clase === def.tipo);
-      case "documento":
-        return junto.includes(v.replace(/^\w+-/, ""));
-      case "dinero":
-      case "numero":
-      case "entero":
-        return junto.includes(v);
-      case "fecha": {
-        const [a, m, d] = v.split("-") as [string, string, string];
-        const mes = `${MESES[Number(m) - 1]}`;
-        return [
-          `${d}-${m}-${a}`,
-          `${d}/${m}/${a}`,
-          `${Number(d)} de ${mes} de ${a}`,
-          `${d}-${mes.slice(0, 3)}-${a}`,
-        ].some((f) => texto.toLowerCase().includes(f));
-      }
-      default: {
-        const hay = new Set(palabras(texto));
-        // El estado civil se responde siempre en masculino; el documento lo dice como corresponda.
-        return palabras(v).every(
-          (p) => hay.has(p) || (campo === "persona.estado_civil" && hay.has(p.replace(/O$/, "A"))),
-        );
-      }
-    }
-  });
-}
 
 test("cada documento cumple el esquema, trae su título y responde todos sus campos", () => {
   for (const { verdad, html, semilla } of piezas) {
@@ -79,9 +40,10 @@ test("todo lo que la respuesta conocida afirma se ve en el documento", () => {
     for (const e of verdad.entidades)
       for (const { campo, valor } of e.datos)
         if (valor !== null && valor !== ILEGIBLE)
-          expect(muestra(texto, campo, valor, verdad), `${semilla} ${verdad.tipo} ${campo}=${valor}`).toBe(
-            true,
-          );
+          expect(
+            trae(texto, campo, valor, verdad.entidades, catalogo),
+            `${semilla} ${verdad.tipo} ${campo}=${valor}`,
+          ).toBe(true);
   }
 });
 

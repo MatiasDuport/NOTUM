@@ -48,6 +48,13 @@ describe("rechaza", () => {
       "calculo: { automatica: [identidad]",
       /medici/,
     ],
+    [
+      "un campo que se lee sin decir qué se pide",
+      "campos.yaml",
+      ', pide: "a quién le dio poder esta persona natural"',
+      "",
+      /persona\.apoderado/,
+    ],
     ["una medición que no está", "fiabilidad.yaml", "medicion: null", "medicion: nada.json", /nada\.json/],
     [
       "activar un documento que no existe",

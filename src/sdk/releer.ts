@@ -1,0 +1,346 @@
+import { z } from "zod";
+import { type Caso, type Dato, type Documento, type Entidad, ILEGIBLE } from "#shared/caso.ts";
+import type { Catalogo } from "./catalogo.ts";
+import type { Bloque, ClienteIA } from "./claude.ts";
+import { recuento } from "./comprobar.ts";
+import {
+  claseDe,
+  comoTexto,
+  describir,
+  entidadLeida,
+  identificadores,
+  imagen,
+  REFS,
+  REGLAS,
+  revisar,
+  texto,
+} from "./lectura.ts";
+import type { Abierto, Pagina, Recuadro } from "./paginas.ts";
+import { LECTURAS_IGUALES, unirHechos } from "./unirHechos.ts";
+import { clave, juntar, normalizar, partir } from "./valores.ts";
+
+/** Primera lectura, cuatro relecturas y, si no bastan, dos más. Después se pregunta: no hay bucles. */
+const TANDAS = [4, 2];
+const MAXIMO = 7;
+
+type Relectura = { tipo: string; fecha: string | null; entidades: Entidad[] };
+
+/** Los campos pedidos más los que permiten saber de quién son. */
+function conIdentidad(campos: string[], catalogo: Catalogo): string[] {
+  const clases = new Set<string>(campos.map(claseDe));
+  for (const c of campos) {
+    const tipo = catalogo.campos[c]?.tipo;
+    if (tipo && ["persona", "inmueble", "titulo"].includes(tipo)) clases.add(tipo);
+  }
+  return [...new Set([...identificadores(catalogo).filter((c) => clases.has(claseDe(c))), ...campos])];
+}
+
+/**
+ * Vuelve a leer solo esos campos de un documento, cada vez sobre una versión distinta de sus páginas y
+ * sin decirle a Claude qué se leyó antes. Devuelve el documento con sus `lecturas` completas.
+ */
+export async function releer(
+  archivo: Abierto,
+  documento: Documento,
+  campos: string[],
+  catalogo: Catalogo,
+  ia: ClienteIA,
+): Promise<Documento> {
+  const pedidos = conIdentidad(campos, catalogo);
+  // Un documento puede no traer con qué identificar a alguien: callarlo no es que esté ilegible.
+  const exigidos = pedidos.filter((c) => catalogo.documentos[documento.tipo]?.campos.includes(c));
+  const esquema = z.object({
+    tipo: z.enum([...Object.keys(catalogo.documentos), "otro"]),
+    fecha: z.string().nullable(),
+    entidades: z.array(entidadLeida(pedidos.length ? pedidos : identificadores(catalogo))),
+  });
+  const nombre = catalogo.documentos[documento.tipo]?.nombre ?? "documento";
+  const sistema = `${REGLAS}
+
+Las páginas traen un documento, y pueden traer partes de otros. Transcribe solo el documento principal: el que está en las páginas marcadas como propias. Si una página viene en dos imágenes, son su mitad de arriba y su mitad de abajo, y comparten unos renglones.
+
+Responde:
+- "tipo": uno de estos, o "otro": ${Object.entries(catalogo.documentos)
+    .map(([id, d]) => `${id} (${d.nombre})`)
+    .join("; ")}.
+- "fecha": la de expedición o de firma del documento, AAAA-MM-DD; null si no la dice.
+- "entidades": ${REFS} ${pedidos.length ? "Responde todos los campos de cada clase, con su valor, null o " + '"?".' : "Responde []."}
+
+Campos:
+${describir(pedidos, catalogo)}`;
+
+  const propias = documento.paginas.flatMap((d) => archivo.paginas.find((p) => p.n === d.n) ?? []);
+  const vecinas = vecinasDe(archivo, documento);
+  const visibles = new Map([...propias, ...vecinas].map((p) => [p.n, p]));
+  const hechas = Math.max(1, documento.lecturas?.tipo.length ?? 1) - 1;
+
+  const una = async (v: number): Promise<Relectura | null> => {
+    const contenido: Bloque[] = [];
+    // En un PDF con texto se alterna el texto con la imagen de la página.
+    const comoImagen = v % 2 === 1;
+    const vistas = new Map<number, Pagina>();
+    for (const p of [...visibles.values()].sort((a, b) => a.n - b.n)) {
+      const propia = propias.includes(p);
+      contenido.push(texto(propia ? `[Página ${p.n}, propia]` : `[Página ${p.n}, vecina]`));
+      if (p.texto !== null && !comoImagen) {
+        contenido.push(comoTexto(p));
+        vistas.set(p.n, p);
+      } else {
+        const recuadro = propia ? documento.paginas.find((d) => d.n === p.n)?.recuadro : undefined;
+        contenido.push(...(await p.version(v, recuadro as Recuadro | undefined)).map(imagen));
+        vistas.set(p.n, { ...p, texto: null });
+      }
+    }
+    const r = await ia.pedir({
+      operacion: "releer",
+      sistema,
+      contenido: [...contenido, texto(`El documento principal parece ser: ${nombre}. Transcríbelo.`)],
+      esquema,
+    });
+    return r && { ...r, entidades: revisar(r.entidades, exigidos, vistas, catalogo) };
+  };
+
+  const relecturas: Relectura[] = [];
+  let resultado = documento;
+  for (const [i, cuantas] of TANDAS.entries()) {
+    const desde = hechas + relecturas.length;
+    const faltan = Math.min(cuantas, MAXIMO - 1 - desde);
+    if (faltan <= 0 || (i > 0 && !puedeMejorar(resultado, pedidos, catalogo))) break;
+    const nuevas = await Promise.all(Array.from({ length: faltan }, (_, j) => una(desde + j)));
+    // Una relectura sin respuesta cuenta como ilegible.
+    relecturas.push(...nuevas.map((r) => r ?? { tipo: ILEGIBLE, fecha: ILEGIBLE, entidades: [] }));
+    resultado = combinar(documento, relecturas, pedidos, catalogo);
+  }
+  return resultado;
+}
+
+/** Con varios documentos en el archivo, la primera lectura pudo separarlos mal. */
+function vecinasDe(archivo: Abierto, documento: Documento): Pagina[] {
+  const suyas = documento.paginas.map((p) => p.n);
+  if (!suyas.length || suyas.length === archivo.paginas.length) return [];
+  const [primera, ultima] = [Math.min(...suyas), Math.max(...suyas)];
+  return archivo.paginas.filter((p) => !suyas.includes(p.n) && (p.n === primera - 1 || p.n === ultima + 1));
+}
+
+/** Si dos lecturas más podrían completar las cinco iguales de algún dato. */
+function puedeMejorar(doc: Documento, campos: string[], catalogo: Catalogo): boolean {
+  const deben = (lecturas: (string | null)[], veces: number) =>
+    veces < LECTURAS_IGUALES && lecturas.length < MAXIMO && veces + 2 >= LECTURAS_IGUALES;
+  return doc.entidades.some((e) =>
+    e.datos.some((d) => {
+      const def = catalogo.campos[d.campo];
+      if (!def || !d.lecturas || !campos.includes(d.campo)) return false;
+      const vistas = d.lecturas.map((l) => normalizar(def.tipo, def.multiple, l));
+      return deben(d.lecturas, recuento(def, vistas)[0]?.veces ?? 0);
+    }),
+  );
+}
+
+/** Los identificadores que se han leído de una entidad, para reconocerla en otra lectura. */
+type Registro = { entidad: Entidad; fuertes: Set<string>; debiles: Set<string>; veces: number };
+
+function huellas(e: Entidad, catalogo: Catalogo): { fuerte: string | null; debiles: string[] } {
+  const v = (campo: string) => {
+    const def = catalogo.campos[`${e.clase}.${campo}`];
+    const crudo = e.datos.find((d) => d.campo === `${e.clase}.${campo}`)?.valor ?? null;
+    const n = def ? normalizar(def.tipo, false, crudo) : null;
+    return n === null || n === ILEGIBLE || !def ? null : clave(def.tipo, n);
+  };
+  const lista = (...x: (string | null)[]) => x.filter((y) => y !== null);
+  switch (e.clase) {
+    case "negocio":
+      return { fuerte: "negocio", debiles: [] };
+    case "anotacion":
+      return { fuerte: v("numero"), debiles: [] };
+    case "persona":
+      return { fuerte: v("numero"), debiles: lista(v("nombre")) };
+    case "inmueble":
+      return { fuerte: v("matricula"), debiles: lista(v("direccion")) };
+    case "titulo": {
+      const [n, f] = [v("numero"), v("fecha")];
+      return { fuerte: n && f && `${n} ${f}`, debiles: lista(n && `n ${n}`, f && `f ${f}`) };
+    }
+  }
+}
+
+/** Agrega las relecturas al documento, emparejando sus entidades por número o nombre. */
+export function combinar(
+  documento: Documento,
+  relecturas: Relectura[],
+  campos: string[],
+  catalogo: Catalogo,
+): Documento {
+  const registros: Registro[] = [];
+  const registrar = (entidad: Entidad, veces: number): Registro => {
+    const r: Registro = { entidad, fuertes: new Set(), debiles: new Set(), veces };
+    registros.push(r);
+    return r;
+  };
+  const recordar = (r: Registro, h: ReturnType<typeof huellas>) => {
+    if (h.fuerte) r.fuertes.add(h.fuerte);
+    for (const d of h.debiles) r.debiles.add(d);
+  };
+  for (const e of documento.entidades) recordar(registrar(e, relecturas.length), huellas(e, catalogo));
+
+  const emparejadas = relecturas.map(({ entidades }) => {
+    const usados = new Map<Registro, Entidad>();
+    const pendientes = new Set(entidades);
+    const intentar = (cumple: (r: Registro, h: ReturnType<typeof huellas>) => boolean) => {
+      for (const e of pendientes) {
+        const h = huellas(e, catalogo);
+        const posibles = registros.filter(
+          (r) => r.entidad.clase === e.clase && !usados.has(r) && cumple(r, h),
+        );
+        const [unico] = posibles;
+        if (!unico || posibles.length > 1) continue;
+        usados.set(unico, e);
+        recordar(unico, h);
+        pendientes.delete(e);
+      }
+    };
+    intentar((r, h) => h.fuerte !== null && r.fuertes.has(h.fuerte));
+    intentar((r, h) => h.debiles.some((d) => r.debiles.has(d)));
+    // Un documento con un solo inmueble habla del mismo, aunque una lectura no alcance su número.
+    intentar(
+      (r) => r.entidad.clase === "inmueble" && entidades.filter((e) => e.clase === "inmueble").length === 1,
+    );
+    for (const e of pendientes) {
+      const h = huellas(e, catalogo);
+      if (!h.fuerte && !h.debiles.length) continue;
+      const r = registrar({ ref: `nueva-${registros.length}`, clase: e.clase, datos: [] }, 0);
+      usados.set(r, e);
+      recordar(r, h);
+    }
+    for (const r of usados.keys()) if (r.entidad.ref.startsWith("nueva-")) r.veces++;
+    return usados;
+  });
+
+  // Lo que solo vio la minoría de las relecturas es un error de lectura, no otra entidad.
+  const validos = registros.filter((r) => r.veces * 2 > relecturas.length);
+  const previas = Math.max(1, documento.lecturas?.tipo.length ?? 1);
+  const relleno = (n: number) => Array<string | null>(n).fill(ILEGIBLE);
+
+  const entidades = validos.map((r): Entidad => {
+    const suyos = campos.filter((c) => claseDe(c) === r.entidad.clase);
+    const datos = new Map<string, Dato>(r.entidad.datos.map((d) => [d.campo, d]));
+    for (const campo of suyos) {
+      const def = catalogo.campos[campo];
+      if (!def) continue;
+      const previo = datos.get(campo);
+      if (previo && !previo.lecturas) continue;
+      const dichos = emparejadas.map((usados) => usados.get(r)?.datos.find((d) => d.campo === campo));
+      if (!previo && dichos.every((d) => (d?.valor ?? null) === null)) continue;
+      const lecturas = previo?.lecturas ?? relleno(previas);
+      let ejemplo: Dato | undefined;
+      const nuevas = emparejadas.map((usados, i) => {
+        const dato = dichos[i];
+        const valor = traducir(dato?.valor ?? (dato ? null : ILEGIBLE), def, usados, validos);
+        if (valor !== null && valor !== ILEGIBLE) ejemplo ??= dato;
+        return valor;
+      });
+      datos.set(campo, {
+        ...(previo ?? { campo, valor: null, ...(ejemplo?.pagina ? { pagina: ejemplo.pagina } : {}) }),
+        lecturas: [...lecturas, ...nuevas].slice(0, MAXIMO),
+      });
+    }
+    return { ...r.entidad, datos: [...datos.values()].map((d) => masLeido(d, catalogo)) };
+  });
+  return {
+    ...documento,
+    lecturas: {
+      tipo: [...(documento.lecturas?.tipo ?? [documento.tipo]), ...relecturas.map((r) => r.tipo)].slice(
+        0,
+        MAXIMO,
+      ),
+      fecha: [
+        ...(documento.lecturas?.fecha ?? [documento.fecha ?? null]),
+        ...relecturas.map((r) => r.fecha),
+      ].slice(0, MAXIMO),
+    },
+    entidades,
+  };
+}
+
+/** Cambia los ref de una relectura por los del documento. */
+function traducir(
+  valor: string | null,
+  def: Catalogo["campos"][string],
+  usados: Map<Registro, Entidad>,
+  validos: Registro[],
+): string | null {
+  if (valor === null || valor === ILEGIBLE || !["persona", "inmueble", "titulo"].includes(def.tipo))
+    return valor;
+  const refs = (def.multiple ? partir(valor) : [valor]).map((ref) => {
+    const par = [...usados].find(([, e]) => e.clase === def.tipo && e.ref === ref.trim());
+    return par && validos.includes(par[0]) ? par[0].entidad.ref : ILEGIBLE;
+  });
+  return refs.includes(ILEGIBLE) ? ILEGIBLE : juntar(refs);
+}
+
+function masLeido(d: Dato, catalogo: Catalogo): Dato {
+  const def = catalogo.campos[d.campo];
+  if (!def || !d.lecturas) return d;
+  const normales = d.lecturas.map((l) => normalizar(def.tipo, def.multiple, l));
+  const primera = recuento(def, normales)[0];
+  return { ...d, valor: primera ? primera.valor : ILEGIBLE };
+}
+
+/** Con qué se reconoce a una entidad cuando el documento no trae su número. */
+const DEBIL: Record<string, string> = {
+  "persona.numero": "persona.nombre",
+  "inmueble.matricula": "inmueble.direccion",
+};
+
+function firme(d: Dato, catalogo: Catalogo): boolean {
+  const def = catalogo.campos[d.campo];
+  if (!def || !d.lecturas) return true;
+  const normales = d.lecturas.map((l) => normalizar(def.tipo, def.multiple, l));
+  return (recuento(def, normales)[0]?.veces ?? 0) >= LECTURAS_IGUALES;
+}
+
+/** Qué falta releer, por documento. `usados`: solo importan los campos que usa la solicitud. */
+export function porReleer(caso: Caso, catalogo: Catalogo, usados?: Set<string>): Record<string, string[]> {
+  const pedidos = new Map<string, Set<string>>();
+  const pedir = (id: string, campo?: string) => {
+    const doc = caso.documentos[id];
+    if (!doc || caso.correcciones[id]?.tipo || (doc.lecturas?.tipo.length ?? 1) >= MAXIMO) return;
+    const campos = pedidos.get(id) ?? new Set();
+    if (campo) campos.add(campo);
+    pedidos.set(id, campos);
+  };
+  const tiene = (doc: Documento, campo: string) =>
+    doc.entidades.some((e) => e.datos.some((d) => d.campo === campo));
+  const calculados = new Set(Object.values(catalogo.documentos).flatMap((d) => d.calcula));
+  const identidad = new Set(identificadores(catalogo));
+
+  for (const h of unirHechos(caso, catalogo)) {
+    if (h.respaldo !== null || calculados.has(h.campo)) continue;
+    if (h.campo.startsWith("documento.")) {
+      for (const id of h.documentos) pedir(id);
+      continue;
+    }
+    if (usados && !usados.has(h.campo) && !identidad.has(h.campo)) continue;
+    if (!catalogo.campos[h.campo]?.pide) continue;
+    for (const [id, doc] of Object.entries(caso.documentos)) {
+      const suyo =
+        h.documentos.includes(id) ||
+        doc.entidades.some((e) => e.datos.some((d) => d.campo === h.campo && d.valor === ILEGIBLE));
+      if (suyo && tiene(doc, h.campo)) pedir(id, h.campo);
+      // La duda puede venir de un documento que solo trae el nombre o la dirección.
+      const debil = DEBIL[h.campo];
+      if (!debil) continue;
+      for (const e of doc.entidades) {
+        const numero = e.datos.find((d) => d.campo === h.campo)?.valor ?? null;
+        const dato = e.datos.find((d) => d.campo === debil);
+        if (numero === null && dato?.valor && !firme(dato, catalogo)) pedir(id, debil);
+      }
+    }
+  }
+  // De las anotaciones sale quién es el dueño: se releen siempre, todas.
+  for (const [id, doc] of Object.entries(caso.documentos)) {
+    if (!catalogo.documentos[doc.tipo]?.calcula.length || (doc.lecturas?.tipo.length ?? 1) > 1) continue;
+    for (const c of catalogo.documentos[doc.tipo]?.campos ?? [])
+      if (claseDe(c) === "anotacion" || c === "inmueble.total_anotaciones") pedir(id, c);
+  }
+  return Object.fromEntries([...pedidos].map(([id, campos]) => [id, [...campos].sort()]));
+}

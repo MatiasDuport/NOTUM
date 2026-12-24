@@ -1,27 +1,28 @@
 # Diccionario de datos. Un campo nuevo se agrega aquí; el código no cambia.
 #   tipo: texto, nombre, direccion, documento, matricula, dinero, fecha, entero, codigo, booleano; o persona, inmueble, titulo (apuntan a otra entidad)
 #   multiple: varios valores · identifica: sirve para reconocer a la entidad y se admite en cualquier documento
+#   pide: lo que se le pregunta a Claude; obligatorio en los campos que se leen
 #   manda: qué documento vale si dos se contradicen; sin él, se pregunta · si_falta: null = si nadie lo trae, no existe; sin él, se pregunta
 
-persona.numero: { tipo: documento, identifica: true } # clase y número: cc-123, ce-123, ti-123, pa-AB123, nit-900123456
-persona.nombre: { tipo: nombre, identifica: true, manda: [identidad, registro-civil, existencia-representacion] }
+persona.numero: { tipo: documento, identifica: true, pide: "clase y número del documento: CC, CE, TI, PA (pasaporte) o NIT, y el número; en un NIT, también su dígito de verificación" } # clase y número: cc-123, ce-123, ti-123, pa-AB123, nit-900123456
+persona.nombre: { tipo: nombre, identifica: true, manda: [identidad, registro-civil, existencia-representacion], pide: "nombres y apellidos completos, o razón social con su sigla (S.A., S.A.S.)" }
 persona.tipo: { tipo: texto } # natural o jurídica: lo deduce el código por la clase de número
 persona.mayor_edad: { tipo: booleano } # lo deduce el código de una cédula de ciudadanía; con otro documento, se pregunta
-persona.estado_civil: { tipo: texto } # soltero, casado, divorciado, viudo o unión marital de hecho, siempre en masculino para poder cruzarlo; Decreto 960 de 1970, art. 25; nadie manda: un registro civil puede ser anterior
-persona.sociedad_conyugal: { tipo: texto } # cómo queda el inmueble frente a ella; solo si quien vende o hipoteca es o fue casado (Decreto 960, art. 27)
-persona.domicilio: { tipo: texto, manda: [existencia-representacion] }
-persona.naturaleza: { tipo: texto } # de una persona jurídica (Decreto 960, art. 25)
-persona.poder: { tipo: texto } # número, fecha y notaría, o quién lo autenticó; texto, porque uno privado no tiene número
-persona.apoderado: { tipo: persona, si_falta: null, manda: [poder] } # de una persona natural: si no aparece, no hay
-persona.representante: { tipo: persona, manda: [poder, existencia-representacion] } # quien firma por una persona jurídica
+persona.estado_civil: { tipo: texto, pide: "soltero, casado, divorciado, viudo o unión marital de hecho; siempre en masculino" } # soltero, casado, divorciado, viudo o unión marital de hecho, siempre en masculino para poder cruzarlo; Decreto 960 de 1970, art. 25; nadie manda: un registro civil puede ser anterior
+persona.sociedad_conyugal: { tipo: texto, pide: "lo que el documento declara sobre si el inmueble pertenece a la sociedad conyugal o patrimonial de esta persona" } # cómo queda el inmueble frente a ella; solo si quien vende o hipoteca es o fue casado (Decreto 960, art. 27)
+persona.domicilio: { tipo: texto, manda: [existencia-representacion], pide: "municipio donde está domiciliada; no el de expedición ni el de nacimiento" }
+persona.naturaleza: { tipo: texto, pide: "clase de persona jurídica, como sociedad por acciones simplificada" } # de una persona jurídica (Decreto 960, art. 25)
+persona.poder: { tipo: texto, pide: "en quien otorga el poder: ante quién y cuándo se autenticó o se otorgó" } # número, fecha y notaría, o quién lo autenticó; texto, porque uno privado no tiene número
+persona.apoderado: { tipo: persona, si_falta: null, manda: [poder], pide: "a quién le dio poder esta persona natural" } # de una persona natural: si no aparece, no hay
+persona.representante: { tipo: persona, manda: [poder, existencia-representacion], pide: "quién firma o representa a esta persona jurídica" } # quien firma por una persona jurídica
 
-inmueble.matricula: { tipo: matricula, identifica: true, manda: [certificado-tradicion] }
-inmueble.direccion: { tipo: direccion, identifica: true, manda: [certificado-tradicion] }
-inmueble.codigo_catastral: { tipo: texto, manda: [certificado-tradicion, predial] }
-inmueble.municipio: { tipo: texto, manda: [certificado-tradicion] }
-inmueble.linderos: { tipo: texto, manda: [escritura-anterior, certificado-tradicion] }
-inmueble.area: { tipo: texto, manda: [escritura-anterior, certificado-tradicion] }
-inmueble.total_anotaciones: { tipo: entero }
+inmueble.matricula: { tipo: matricula, identifica: true, manda: [certificado-tradicion], pide: "número de matrícula inmobiliaria con su círculo, como 50C-123456" }
+inmueble.direccion: { tipo: direccion, identifica: true, manda: [certificado-tradicion], pide: "dirección del inmueble que se negocia, con torre, apartamento o lote" }
+inmueble.codigo_catastral: { tipo: texto, manda: [certificado-tradicion, predial], pide: "código o cédula catastral actual, no el anterior" }
+inmueble.municipio: { tipo: texto, manda: [certificado-tradicion], pide: "municipio donde está el inmueble" }
+inmueble.linderos: { tipo: texto, manda: [escritura-anterior, certificado-tradicion], pide: "texto completo de los linderos; si solo remite a una escritura, no consta" }
+inmueble.area: { tipo: texto, manda: [escritura-anterior, certificado-tradicion], pide: "área o cabida, con su unidad" }
+inmueble.total_anotaciones: { tipo: entero, pide: "el total de anotaciones impreso al final del certificado; no las cuentes" }
 
 # Los calcula el código con las anotaciones del certificado (src/sdk/comprobar.ts)
 inmueble.propietarios: { tipo: persona, multiple: true, manda: [certificado-tradicion] }
@@ -35,43 +36,43 @@ inmueble.propiedad_horizontal: { tipo: booleano, manda: [certificado-tradicion] 
 inmueble.reglamento: { tipo: titulo, multiple: true, manda: [certificado-tradicion] } # el de propiedad horizontal y sus reformas
 inmueble.otras_cargas: { tipo: texto, multiple: true, manda: [certificado-tradicion] } # demandas, servidumbres, prohibiciones…
 
-anotacion.numero: { tipo: entero, identifica: true }
-anotacion.codigo: { tipo: codigo }
-anotacion.nombre: { tipo: texto } # especificación impresa junto al código
-anotacion.titulo: { tipo: titulo }
-anotacion.valor: { tipo: dinero }
-anotacion.de: { tipo: persona, multiple: true }
-anotacion.a: { tipo: persona, multiple: true }
-anotacion.cancela: { tipo: entero, multiple: true } # números de las anotaciones que cancela
+anotacion.numero: { tipo: entero, identifica: true, pide: "número de la anotación" }
+anotacion.codigo: { tipo: codigo, pide: "código de la especificación, con todos sus ceros" }
+anotacion.nombre: { tipo: texto, pide: "nombre del acto impreso junto al código, sin el modo que lo precede" } # especificación impresa junto al código
+anotacion.titulo: { tipo: titulo, pide: "la escritura, oficio, sentencia o resolución que se inscribió" }
+anotacion.valor: { tipo: dinero, pide: "valor del acto; si es cero, no consta" }
+anotacion.de: { tipo: persona, multiple: true, pide: "todas las personas marcadas DE" }
+anotacion.a: { tipo: persona, multiple: true, pide: "todas las personas marcadas A" }
+anotacion.cancela: { tipo: entero, multiple: true, pide: "números de las anotaciones que esta cancela" } # números de las anotaciones que cancela
 
-titulo.numero: { tipo: numero, identifica: true }
-titulo.fecha: { tipo: fecha, identifica: true }
-titulo.despacho: { tipo: texto, identifica: true, manda: [certificado-tradicion] }
+titulo.numero: { tipo: numero, identifica: true, pide: "número de la escritura, oficio, sentencia o resolución" }
+titulo.fecha: { tipo: fecha, identifica: true, pide: "fecha de ese título; no la de su registro" }
+titulo.despacho: { tipo: texto, identifica: true, manda: [certificado-tradicion], pide: "notaría, juzgado u oficina que lo expidió, con su ciudad" }
 titulo.acreedor: { tipo: persona, multiple: true } # lo calcula el código en las hipotecas
 titulo.deudor: { tipo: persona, multiple: true } # quien constituyó la hipoteca; puede no ser el dueño actual
 titulo.cuantia: { tipo: dinero }
 
-negocio.vendedores: { tipo: persona, multiple: true }
-negocio.compradores: { tipo: persona, multiple: true }
-negocio.inmuebles: { tipo: inmueble, multiple: true }
-negocio.precio: { tipo: dinero }
-negocio.forma_pago: { tipo: texto }
-negocio.credito_banco: { tipo: persona }
-negocio.credito_valor: { tipo: dinero }
+negocio.vendedores: { tipo: persona, multiple: true, pide: "quienes venden en este negocio, no en uno anterior" }
+negocio.compradores: { tipo: persona, multiple: true, pide: "quienes compran en este negocio, no en uno anterior" }
+negocio.inmuebles: { tipo: inmueble, multiple: true, pide: "los inmuebles que se venden" }
+negocio.precio: { tipo: dinero, pide: "precio total de esta venta; no las arras, los abonos, el crédito ni el precio de una venta anterior" }
+negocio.forma_pago: { tipo: texto, pide: "el texto que dice cómo y cuándo se paga el precio, sin la cláusula de arras" }
+negocio.credito_banco: { tipo: persona, pide: "la entidad que presta" }
+negocio.credito_valor: { tipo: dinero, pide: "valor del crédito aprobado" }
 
 # Comprobantes fiscales: Decreto 960 de 1970, art. 44
-inmueble.predial_numero: { tipo: texto }
-inmueble.predial_fecha: { tipo: fecha }
-inmueble.predial_oficina: { tipo: texto }
-inmueble.predial_titular: { tipo: nombre }
-inmueble.predial_vigencia: { tipo: entero }
-inmueble.predial_avaluo: { tipo: dinero }
-inmueble.municipal_numero: { tipo: texto } # paz y salvo municipal
-inmueble.municipal_fecha: { tipo: fecha }
-inmueble.municipal_oficina: { tipo: texto }
-inmueble.municipal_titular: { tipo: nombre }
-inmueble.municipal_vence: { tipo: fecha }
-inmueble.administracion_paz_y_salvo: { tipo: fecha } # hasta cuándo cubre
+inmueble.predial_numero: { tipo: texto, pide: "número del recibo, factura o declaración del impuesto predial" }
+inmueble.predial_fecha: { tipo: fecha, pide: "fecha en que se pagó el impuesto" }
+inmueble.predial_oficina: { tipo: texto, pide: "entidad que recauda el impuesto" }
+inmueble.predial_titular: { tipo: nombre, pide: "nombre del propietario o contribuyente" }
+inmueble.predial_vigencia: { tipo: entero, pide: "año gravable" }
+inmueble.predial_avaluo: { tipo: dinero, pide: "avalúo catastral; no el impuesto a pagar" }
+inmueble.municipal_numero: { tipo: texto, pide: "número del paz y salvo municipal" } # paz y salvo municipal
+inmueble.municipal_fecha: { tipo: fecha, pide: "fecha en que se expidió" }
+inmueble.municipal_oficina: { tipo: texto, pide: "entidad que lo expidió" }
+inmueble.municipal_titular: { tipo: nombre, pide: "nombre del propietario o contribuyente" }
+inmueble.municipal_vence: { tipo: fecha, pide: "hasta cuándo es válido" }
+inmueble.administracion_paz_y_salvo: { tipo: fecha, pide: "fecha hasta la que está a paz y salvo por expensas comunes" } # hasta cuándo cubre
 
-inmueble.autorizacion_embargo: { tipo: texto } # autorización para vender con embargo: despacho y fecha
-persona.redam_consulta: { tipo: fecha } # solo la fecha; su resultado no se extrae
+inmueble.autorizacion_embargo: { tipo: texto, pide: "despacho que autoriza la venta y fecha de la autorización" } # autorización para vender con embargo: despacho y fecha
+persona.redam_consulta: { tipo: fecha, pide: "fecha en que se hizo la consulta; nunca su resultado" } # solo la fecha; su resultado no se extrae
