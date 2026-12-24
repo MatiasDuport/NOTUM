@@ -1,0 +1,82 @@
+PENDIENTES
+- bloquea: Falta: valor por el que se adjudican los inmuebles.
+- bloquea: Falta: estado civil (BERNARDO IVÁN CIFUENTES QUINTERO).
+- bloquea: Falta: domicilio (BERNARDO IVÁN CIFUENTES QUINTERO).
+- bloquea: Falta: deudas de la sociedad con terceros.
+- bloquea: Falta: órgano que tomó la decisión (BERNARDO IVÁN CIFUENTES QUINTERO).
+- bloquea: Falta: fecha de la reunión (BERNARDO IVÁN CIFUENTES QUINTERO).
+- bloquea: Falta: número del acta de la decisión (BERNARDO IVÁN CIFUENTES QUINTERO).
+- bloquea: Falta: parte del acta que adjudica los inmuebles: a quién, en qué proporción y por qué valor.
+- bloquea: Falta: está la copia del acta, autorizada por el secretario o por un representante de la sociedad (BERNARDO IVÁN CIFUENTES QUINTERO).
+- bloquea: Falta decir quién o qué es: parte adjudicataria (adjudicación por liquidación de sociedad).
+- bloquea: Es una persona natural y aquí va una sociedad. Cámbiala (BERNARDO IVÁN CIFUENTES QUINTERO).
+- advierte: El nombre de la sociedad no dice «en liquidación». Verifica en el certificado que la disolución esté inscrita y que firme quien está inscrito para liquidarla (BERNARDO IVÁN CIFUENTES QUINTERO).
+- advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** 300-3174379
+
+**CÓDIGO CATASTRAL:** 698925934789026117350171896472
+
+**UBICACIÓN DEL INMUEBLE:** DG 125 # 71 - 53 TO 6 AP 404, BUCARAMANGA
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0111 ADJUDICACIÓN POR LIQUIDACIÓN DE SOCIEDAD. **VALOR:** [PENDIENTE: Valor por el que se adjudican los inmuebles]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+SOCIEDAD EN LIQUIDACIÓN: **BERNARDO IVÁN CIFUENTES QUINTERO**, cédula de ciudadanía número 28.553.605
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **BERNARDO IVÁN CIFUENTES QUINTERO**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 28.553.605 y obra en nombre propio. En este instrumento se denomina **LA SOCIEDAD EN LIQUIDACIÓN**.
+
+**ADJUDICACIÓN POR LIQUIDACIÓN DE SOCIEDAD**
+
+PRIMERA. **DISOLUCIÓN Y LIQUIDACIÓN:** **BERNARDO IVÁN CIFUENTES QUINTERO** está disuelta y en liquidación, como consta en el certificado de existencia y representación legal que se protocoliza con este instrumento. LA SOCIEDAD EN LIQUIDACIÓN declara, por medio de quien la representa, que [PENDIENTE: Deudas de la sociedad con terceros].
+
+SEGUNDA. **DECISIÓN DE LA SOCIEDAD:** La [PENDIENTE: Órgano que tomó la decisión] de **BERNARDO IVÁN CIFUENTES QUINTERO** aprobó la cuenta final de la liquidación y la adjudicación que contiene este instrumento, en la reunión del [PENDIENTE: Fecha de la reunión], según el acta número [PENDIENTE: Número del acta de la decisión]. La copia del acta, autorizada por el secretario o por un representante de la sociedad, se protocoliza con este instrumento.
+
+TERCERA. **ADJUDICACIÓN:** LA SOCIEDAD EN LIQUIDACIÓN transfiere a LA PARTE ADJUDICATARIA, a título de adjudicación por la liquidación de la sociedad, el dominio y la posesión de lo que se identifica en este instrumento: el inmueble con matrícula inmobiliaria 300-3174379. El valor de la adjudicación es [PENDIENTE: Valor por el que se adjudican los inmuebles]. La parte pertinente del acta dice:
+
+[PENDIENTE: Parte del acta que adjudica los inmuebles: a quién, en qué proporción y por qué valor].
+
+CUARTA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en DG 125 # 71 - 53 TO 6 AP 404, municipio de BUCARAMANGA, identificado con la matrícula inmobiliaria 300-3174379 y con el código catastral 698925934789026117350171896472, con un área de SESENTA Y SEIS PUNTO QUINCE METROS CUADRADOS (66,15 M2). Sus linderos son: Por el norte, en 11.96 metros, con zona común; por el sur, en 5.36 metros, con predio vecino; por el oriente, en 15.57 metros, con vía pública; por el occidente, en 21.64 metros, con muro medianero.
+
+QUINTA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula 300-3174379 está sometido al régimen de propiedad horizontal, según la escritura pública número TRES MIL OCHOCIENTOS OCHENTA Y TRES (3.883) del veinte (20) de marzo de dos mil uno (2001), de NOTARIA 4 DE BUCARAMANGA. Comprende, además del bien privado, el derecho sobre los bienes comunes en la proporción que señala el reglamento.
+
+SEXTA. **TRADICIÓN:** LA SOCIEDAD EN LIQUIDACIÓN adquirió el inmueble con matrícula 300-3174379 por el título número TRESCIENTOS SESENTA Y SEIS (366) del quince (15) de septiembre de dos mil once (2011), de NOTARIA 27 DE BOGOTA D.C., inscrito en ese folio de matrícula inmobiliaria.
+
+SÉPTIMA. **LIBERTAD Y GRAVÁMENES:** LA SOCIEDAD EN LIQUIDACIÓN declara que el inmueble con matrícula 300-3174379 está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que lo posee materialmente y que no lo ha enajenado antes.
+
+OCTAVA. **ACEPTACIÓN Y ENTREGA:** LA PARTE ADJUDICATARIA acepta la adjudicación en los términos de este instrumento. LA SOCIEDAD EN LIQUIDACIÓN le entrega lo adjudicado el día ________.
+
+**COMPROBANTES FISCALES:** Sobre el inmueble con matrícula 300-3174379 se protocolizan estos comprobantes fiscales: impuesto predial, documento número 95458352635, pagado el once (11) de mayo de dos mil veintiséis (2026) ante Secretaría de Hacienda de BUCARAMANGA, a nombre de BERNARDO IVÁN CIFUENTES QUINTERO, cédula de ciudadanía número 28.553.605, por UN MILLÓN SETECIENTOS SETENTA MIL PESOS ($1.770.000) MONEDA CORRIENTE, vigencia 2026, avalúo catastral DOSCIENTOS SETENTA Y DOS MILLONES TRESCIENTOS MIL PESOS ($272.300.000) MONEDA CORRIENTE. Paz y salvo municipal número 9990077, expedido el veintiuno (21) de noviembre de dos mil veintiséis (2026) por Tesorería de BUCARAMANGA, a nombre de BERNARDO IVÁN CIFUENTES QUINTERO, cédula de ciudadanía número 28.553.605, válido hasta el treinta y uno (31) de diciembre de dos mil veintiséis (2026).
+
+**EXPENSAS COMUNES:** Se protocoliza el paz y salvo de las expensas comunes del inmueble con matrícula 300-3174379, expedido por la administración, con corte al treinta y uno (31) de diciembre de dos mil veintiséis (2026).
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**BERNARDO IVÁN CIFUENTES QUINTERO**
+
+cédula de ciudadanía número 28.553.605
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

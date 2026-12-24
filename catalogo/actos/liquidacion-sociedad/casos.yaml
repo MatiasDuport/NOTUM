@@ -1,0 +1,35 @@
+simple:
+  actos: [liquidacion-sociedad]
+  expediente: 10
+  sin: [promesa-compraventa]
+  datos:
+    persona:nit-826687586: &acta { acta_organo: asamblea de accionistas, acta_numero: "44", acta_fecha: "2026-11-27", acta_copia: "true" }
+    persona:cc-1056422013: &socia { estado_civil: soltero, domicilio: CALI }
+    negocio:
+      adjudicatarios: persona:cc-1056422013
+      valor_adjudicado: "310000000"
+      pasivo_externo: Están pagadas
+      adjudicacion_texto: "Se adjudica a Inés Laura Ardila Saldarriaga, única accionista, la totalidad del inmueble con matrícula 370-674453, por trescientos diez millones de pesos ($310.000.000)."
+con-deudas-y-sin-acta:
+  actos: [liquidacion-sociedad]
+  expediente: 10
+  sin: [promesa-compraventa, predial, paz-y-salvo-municipal]
+  datos:
+    persona:nit-826687586: { acta_organo: asamblea de accionistas, acta_numero: "44", acta_fecha: "2026-11-27", acta_copia: "false" }
+    persona:cc-1056422013: *socia
+    negocio: { adjudicatarios: persona:cc-1056422013, valor_adjudicado: "310000000", pasivo_externo: Quedan deudas sin cubrir, adjudicacion_texto: "Se adjudica el inmueble a Inés Laura Ardila Saldarriaga." }
+con-deudas-cubiertas-y-dos-socios:
+  actos: [liquidacion-sociedad]
+  expediente: 10
+  sin: [promesa-compraventa, paz-y-salvo-administracion]
+  documentos: [{ tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }]
+  papeles: { liquidacion-sociedad: { adjudicatario: ["persona:cc-1056422013", "persona:cc-51234567"] } }
+  datos:
+    persona:nit-826687586: *acta
+    persona:cc-1056422013: *socia
+    persona:cc-51234567: { estado_civil: casado, domicilio: PALMIRA }
+    negocio:
+      valor_adjudicado: "310000000"
+      pasivo_externo: Quedan deudas y solo se adjudica lo que excede del doble de ellas
+      adjudicacion_texto: "Se adjudica el inmueble con matrícula 370-674453, en común y por partes iguales, a Inés Laura Ardila Saldarriaga y a Alba Rincón Muestra, por ciento cincuenta y cinco millones de pesos ($155.000.000) para cada una."
+el-propietario-no-es-una-sociedad: { actos: [liquidacion-sociedad], expediente: 36, sin: [promesa-compraventa] }

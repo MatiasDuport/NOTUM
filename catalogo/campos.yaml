@@ -168,3 +168,7 @@ negocio.capital_distribucion: { nombre: Capital después de este acto y cómo qu
 negocio.balance_listo: { nombre: "Está el balance o los estados financieros que sirven de base, certificados y aprobados", tipo: booleano } # Código de Comercio, arts. 170 y 177; Ley 222 de 1995, art. 4
 negocio.balance_fecha: { nombre: Fecha de corte del balance o de los estados financieros, tipo: fecha }
 negocio.transformacion_votos: { nombre: Cómo se aprobó la transformación, tipo: texto, opciones: [por unanimidad, por mayoría] } # Código de Comercio, art. 168; Ley 1258 de 2008, art. 31
+negocio.adjudicatarios: { nombre: Quienes reciben los inmuebles de la sociedad liquidada, tipo: persona, multiple: true }
+negocio.valor_adjudicado: { nombre: Valor por el que se adjudican los inmuebles, tipo: dinero }
+negocio.adjudicacion_texto: { nombre: "Parte del acta que adjudica los inmuebles: a quién, en qué proporción y por qué valor", tipo: literal } # se inserta tal cual (Código de Comercio, art. 247)
+negocio.pasivo_externo: { nombre: Deudas de la sociedad con terceros, tipo: texto, opciones: [Están pagadas, No hay, Quedan deudas y solo se adjudica lo que excede del doble de ellas, Quedan deudas sin cubrir] } # Código de Comercio, art. 241
