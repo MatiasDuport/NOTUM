@@ -25,3 +25,14 @@ restituye-antes:
     negocio: { escritura_anticresis: "titulo:930-2015-08-20", credito_banco: "persona:cc-51234567", anticresis_fin: La parte acreedora restituye antes de que se le pague }
 sin-anticresis-inscrita: { actos: [cancelacion-anticresis], expediente: 36, sin: [promesa-compraventa] }
 faltan-datos: { actos: [cancelacion-anticresis], documentos: [*certificado] }
+otra-carga:
+  actos: [cancelacion-anticresis]
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: LOTE 2 VEREDA EL EJEMPLO, municipio: CALI, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234568, nombre: BRUNO EJEMPLO FICTICIO }
+        titulo t1: { numero: "915", fecha: "2013-06-07", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0502", nombre: ARRENDAMIENTO, titulo: t1, valor: null, de: p1, a: p2, cancela: "" }
