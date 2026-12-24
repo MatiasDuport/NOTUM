@@ -5,10 +5,10 @@ PENDIENTES
 - bloquea: Falta: propietarios (370-555111).
 - bloquea: Falta: condición que hace pasar la propiedad al fideicomisario.
 - bloquea: Falta: cómo y cuándo se cumplió la condición, y qué documento lo prueba.
+- bloquea: Falta: la condición es un hecho futuro que puede ocurrir o no (la sola muerte de una persona no lo es).
 - bloquea: Falta: título de adquisición (370-555111).
 - bloquea: Falta: usufructo vigente (370-555111).
 - bloquea: Falta: quien tiene la propiedad fiduciaria está vivo(a).
-- bloquea: Falta: la condición es un hecho futuro que puede ocurrir o no (la sola muerte de una persona no lo es).
 - bloquea: Falta: documento de identidad.
 - advierte: El certificado trae otras cargas o limitaciones (370-555111).
 - bloquea: Falta: impuesto predial o Paz y salvo municipal (370-555111).

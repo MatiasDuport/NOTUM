@@ -295,7 +295,7 @@ negocio.titulares_derecho: { nombre: Quienes tienen o tenían el derecho, tipo: 
 negocio.derecho_cancelado: { nombre: Derecho que se cancela, tipo: texto, opciones: [Uso, Habitación] } # Código Civil, art. 870
 negocio.titular_vivo: { nombre: Alguna de las personas que tenían el derecho está viva, tipo: booleano } # Código Civil, arts. 839 y 871
 negocio.causa_cancelacion: { nombre: Por qué se cancela el fideicomiso, tipo: texto, opciones: [Lo revoca quien lo constituyó y conserva la propiedad, Renuncian todos los fideicomisarios y sus sustitutos, Otro motivo] } # Código Civil, arts. 822 y 1471
-negocio.fideicomiso_cumplido: { nombre: "La condición del fideicomiso ya se cumplió, o quien es fideicomisario(a) ya lo aceptó", tipo: booleano } # Código Civil, arts. 822, num. 4, 1470 y 1471
+negocio.fideicomiso_cumplido: { nombre: La condición del fideicomiso ya se cumplió, tipo: booleano } # Código Civil, art. 822
 negocio.fiduciario_vivo: { nombre: Quien tiene la propiedad fiduciaria está vivo(a), tipo: booleano } # Código Civil, arts. 807 y 810
 negocio.condicion_prueba: { nombre: "Cómo y cuándo se cumplió la condición, y qué documento lo prueba", tipo: literal } # Código Civil, art. 794
 negocio.tenencia_restituida: { nombre: Qué pasa con la tenencia del inmueble, tipo: texto, opciones: [Ya se restituyó, Se restituye al firmar esta escritura, Quien lo tiene lo conserva por otro título] } # Código Civil, arts. 2005 y 2205
@@ -305,6 +305,8 @@ negocio.leasing_bienes: { nombre: "Bienes muebles en leasing: clase, marca, mode
 negocio.leasing_canones: { nombre: "Cánones: valor, periodos, forma de pago y cómo se ajustan", tipo: literal }
 negocio.leasing_opcion: { nombre: Valor de la opción de adquisición, tipo: texto } # en pesos, en UVR o en porcentaje
 negocio.leasing_opcion_anticipada: { nombre: Condiciones para ejercer la opción antes de que venza el plazo, tipo: literal, si_falta: null } # Decreto 2555 de 2010, art. 2.28.1.3.2
+negocio.fideicomiso_aceptado: { nombre: Alguno de los fideicomisarios ya aceptó el fideicomiso, tipo: booleano } # Código Civil, arts. 1470 y 1471
+negocio.arriendo_sin_plazo: { nombre: "El arrendamiento no tiene plazo definido, y por eso no lleva número de meses", tipo: booleano, si_falta: null } # Código Civil, art. 2009
 
 # Comprobantes fiscales: Decreto 960 de 1970, art. 44
 inmueble.predial_numero: { nombre: Número del recibo predial, tipo: texto, amplia: true, pide: "número del recibo, factura o declaración del impuesto predial" }

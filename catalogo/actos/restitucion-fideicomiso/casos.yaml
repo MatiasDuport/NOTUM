@@ -44,4 +44,16 @@ murio-y-solo-era-plazo:
     inmueble:370-555111: *inmueble
     negocio: { beneficiarios: "persona:cc-51234568", titulo_derecho: "titulo:915-2013-06-07", fiduciario_vivo: "false", condicion: la muerte de ALBA RINCÓN MUESTRA, condicion_incierta: "false", condicion_prueba: El registro civil de defunción. }
     persona:cc-51234568: { estado_civil: soltero, domicilio: CALI }
+# El certificado muestra una carga, pero de otra clase.
+otra-carga:
+  actos: [restitucion-fideicomiso]
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: LOTE 2 VEREDA EL EJEMPLO, municipio: CALI, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234568, nombre: BRUNO EJEMPLO FICTICIO }
+        titulo t1: { numero: "915", fecha: "2013-06-07", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0344", nombre: SERVIDUMBRE DE TRANSITO PASIVA, titulo: t1, valor: null, de: p1, a: p2, cancela: "" }
 faltan-datos: { actos: [restitucion-fideicomiso], documentos: [*fideicomiso] }

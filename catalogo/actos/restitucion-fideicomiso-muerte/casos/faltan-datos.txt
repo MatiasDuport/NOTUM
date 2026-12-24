@@ -4,14 +4,14 @@ PENDIENTES
 - bloquea: Falta: propietarios (370-555111).
 - bloquea: Falta: condición que hace pasar la propiedad al fideicomisario.
 - bloquea: Falta: cómo y cuándo se cumplió la condición, y qué documento lo prueba.
+- bloquea: Falta: la condición es un hecho futuro que puede ocurrir o no (la sola muerte de una persona no lo es).
 - bloquea: Falta: título de adquisición (370-555111).
 - bloquea: Falta: usufructo vigente (370-555111).
-- bloquea: Falta: la condición es un hecho futuro que puede ocurrir o no (la sola muerte de una persona no lo es).
 - bloquea: Falta: documento de identidad.
 - advierte: El certificado trae otras cargas o limitaciones (370-555111).
 - bloquea: Falta: impuesto predial o Paz y salvo municipal (370-555111).
 - bloquea: Falta el registro civil de defunción de quien tenía la propiedad fiduciaria.
-- advierte: Otorgan solo los fideicomisarios, porque quien debía restituir murió. Ninguna ley lo dice de forma expresa; lo apoyan un concepto de la Superintendencia de Notariado y un auto del Tribunal de Bogotá. Solo sirve si la condición incluía esa muerte: decide el notario.
+- advierte: Otorgan solo los fideicomisarios, porque quien debía restituir murió. Ninguna ley lo dice de forma expresa. Un concepto de la Superintendencia de Notariado los llama a ellos, y no a los herederos; un auto del Tribunal de Bogotá cita doctrina en ese sentido, pero mantuvo el inmueble embargado en la sucesión. Solo sirve si la condición incluía esa muerte: decide el notario.
 - advierte: La tabla de códigos registrales no trae uno para restituir el fideicomiso civil. Confirma con la oficina de registro con cuál lo inscribe.
 
 MINUTA

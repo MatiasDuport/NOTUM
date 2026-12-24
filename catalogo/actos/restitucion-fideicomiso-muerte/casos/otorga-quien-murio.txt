@@ -5,8 +5,8 @@ PENDIENTES
 - advierte: El certificado trae otras cargas o limitaciones (370-555111).
 - bloquea: Figura como dueño(a) de la propiedad fiduciaria y como quien la recibe. Corrige una de las dos (ALBA RINCÓN MUESTRA).
 - bloquea: La fecha de la muerte es posterior a hoy. Corrígela (370-555111).
-- advierte: Otorgan solo los fideicomisarios, porque quien debía restituir murió. Ninguna ley lo dice de forma expresa; lo apoyan un concepto de la Superintendencia de Notariado y un auto del Tribunal de Bogotá. Solo sirve si la condición incluía esa muerte: decide el notario.
-- bloquea: La sola muerte de una persona es un plazo, no una condición, y para la Corte Suprema ese fideicomiso es inexistente. Esta minuta no lo cubre: defínelo con el notario.
+- advierte: Otorgan solo los fideicomisarios, porque quien debía restituir murió. Ninguna ley lo dice de forma expresa. Un concepto de la Superintendencia de Notariado los llama a ellos, y no a los herederos; un auto del Tribunal de Bogotá cita doctrina en ese sentido, pero mantuvo el inmueble embargado en la sucesión. Solo sirve si la condición incluía esa muerte: decide el notario.
+- advierte: La sola muerte de una persona es un plazo, no una condición. Para la Corte Suprema ese fideicomiso es inexistente, y otros pueden reclamar el inmueble. Decide el notario: si quienes otorgan insisten, la minuta deja constancia de la advertencia.
 - advierte: Verifica en el título que reciben todos los fideicomisarios y que viven. El derecho de quien murió antes no pasa a sus herederos, sino al sustituto si lo hay.
 - advierte: La condición que tardó más de treinta años en cumplirse se tiene por fallida, salvo que sea la muerte de quien tiene la propiedad fiduciaria. Verifícala.
 - advierte: Si el fideicomiso fue gratuito y el inmueble valía más de 50 salarios mínimos mensuales, verifica si se insinuó. La ley lo pide en las donaciones fideicomisarias.
@@ -45,6 +45,8 @@ SEGUNDA. **MUERTE DE QUIEN TENÍA LA PROPIEDAD FIDUCIARIA:** **ALBA RINCÓN MUES
 TERCERA. **CONDICIÓN CUMPLIDA:** Según ese título, la propiedad pasa a quien se nombró como fideicomisario(a) al cumplirse esta condición: la muerte de quien constituye. La condición se cumplió, y consta así:
 
 El registro civil de defunción.
+
+El notario advirtió que, para la Corte Suprema de Justicia, la sola muerte de una persona es un plazo y no una condición, y que el fideicomiso que solo depende de ella es inexistente. Quienes otorgan insisten en esta escritura.
 
 CUARTA. **RESTITUCIÓN:** LA PARTE ADQUIRENTE declara que ese título la nombra fideicomisaria. Como la restitución dependía de la muerte de quien tenía la propiedad fiduciaria, esta no se transmitió a sus herederos. LA PARTE ADQUIRENTE adquiere, a título de restitución del fideicomiso civil, el derecho de dominio sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111). Con la restitución se extingue el fideicomiso.
 

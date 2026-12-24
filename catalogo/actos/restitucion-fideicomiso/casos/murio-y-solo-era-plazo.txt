@@ -5,7 +5,7 @@ PENDIENTES
 - advierte: El certificado trae otras cargas o limitaciones (370-555111).
 - constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla (ALBA RINCÓN MUESTRA).
 - bloquea: La restitución la otorga quien tiene la propiedad fiduciaria. Si la condición incluía su muerte, usa la restitución por muerte. Si no, la propiedad fiduciaria pasó a sus herederos y esta minuta no lo cubre.
-- bloquea: La sola muerte de una persona es un plazo, no una condición, y para la Corte Suprema ese fideicomiso es inexistente. Esta minuta no lo cubre: defínelo con el notario.
+- advierte: La sola muerte de una persona es un plazo, no una condición. Para la Corte Suprema ese fideicomiso es inexistente, y otros pueden reclamar el inmueble. Decide el notario: si quienes otorgan insisten, la minuta deja constancia de la advertencia.
 - advierte: Verifica en el título que reciben todos los fideicomisarios y que viven. El derecho de quien murió antes no pasa a sus herederos, sino al sustituto si lo hay.
 - advierte: La condición que tardó más de treinta años en cumplirse se tiene por fallida, salvo que sea la muerte de quien tiene la propiedad fiduciaria. Verifícala.
 - advierte: Si el fideicomiso fue gratuito y el inmueble valía más de 50 salarios mínimos mensuales, verifica si se insinuó. La ley lo pide en las donaciones fideicomisarias.
@@ -46,6 +46,8 @@ PRIMERA. **ANTECEDENTE:** Por el título número NOVECIENTOS QUINCE (915) del si
 SEGUNDA. **CONDICIÓN CUMPLIDA:** Según ese título, la propiedad pasa a quien se nombró como fideicomisario(a) al cumplirse esta condición: la muerte de ALBA RINCÓN MUESTRA. La condición se cumplió, y consta así:
 
 El registro civil de defunción.
+
+El notario advirtió que, para la Corte Suprema de Justicia, la sola muerte de una persona es un plazo y no una condición, y que el fideicomiso que solo depende de ella es inexistente. Quienes otorgan insisten en esta escritura.
 
 TERCERA. **RESTITUCIÓN:** LA PARTE FIDUCIARIA transfiere, a título de restitución del fideicomiso civil, a favor de LA PARTE FIDEICOMISARIA, que adquiere al mismo título, el derecho de dominio que tiene sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111). Con la restitución se extingue el fideicomiso.
 

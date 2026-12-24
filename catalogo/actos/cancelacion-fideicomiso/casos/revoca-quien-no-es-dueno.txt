@@ -1,5 +1,6 @@
 PENDIENTES
-- bloquea: Si la condición se cumplió, corresponde la restitución. Si quien es fideicomisario(a) ya aceptó, el fideicomiso no se cancela con esta minuta.
+- bloquea: La condición ya se cumplió: corresponde la restitución, no la cancelación.
+- bloquea: Un fideicomisario ya aceptó, y quien constituyó el fideicomiso no puede revocarlo por su cuenta. Sí pueden renunciar todos los fideicomisarios y sus sustitutos.
 - bloquea: Revoca el fideicomiso quien lo constituyó y conserva la propiedad, y quienes otorgan no son los mismos dueños que muestra el certificado (370-555111).
 - advierte: La ley permite revocar el fideicomiso sin quien es fideicomisario(a) en las donaciones, y la Corte Suprema lo explica porque antes de aceptar solo tiene una expectativa. Ninguna norma lo dice de quien constituye y conserva la propiedad: decide el notario.
 

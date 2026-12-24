@@ -42,4 +42,25 @@ otorga-quien-murio:
     inmueble:370-555111: *inmueble
     negocio: { beneficiarios: "persona:cc-51234567", titulo_derecho: "titulo:915-2013-06-07", condicion: la muerte de quien constituye, condicion_incierta: "false", condicion_prueba: El registro civil de defunción. }
     persona:cc-51234567: { defuncion_fecha: "2027-10-04", defuncion_registro: indicativo serial 09876543 de la Notaría 2 de Cali }
+# La Corte lo tiene por inexistente: el notario lo advierte y deja constancia.
+solo-la-muerte:
+  actos: [restitucion-fideicomiso-muerte]
+  documentos: [*fideicomiso, *defuncion, *bruno, *predial]
+  datos:
+    inmueble:370-555111: *inmueble
+    negocio: { beneficiarios: "persona:cc-51234568", titulo_derecho: "titulo:915-2013-06-07", condicion: la muerte de quien constituye este fideicomiso, condicion_incierta: "false", condicion_prueba: "Quien constituyó el fideicomiso murió el 4 de octubre de 2026, según el registro civil de defunción que se protocoliza." }
+    persona:cc-51234567: *murio
+    persona:cc-51234568: { estado_civil: soltero, domicilio: CALI }
+# El certificado muestra una carga, pero de otra clase.
+otra-carga:
+  actos: [restitucion-fideicomiso-muerte]
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: LOTE 2 VEREDA EL EJEMPLO, municipio: CALI, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234568, nombre: BRUNO EJEMPLO FICTICIO }
+        titulo t1: { numero: "915", fecha: "2013-06-07", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0344", nombre: SERVIDUMBRE DE TRANSITO PASIVA, titulo: t1, valor: null, de: p1, a: p2, cancela: "" }
 faltan-datos: { actos: [restitucion-fideicomiso-muerte], documentos: [*fideicomiso] }

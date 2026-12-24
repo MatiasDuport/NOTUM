@@ -7,6 +7,7 @@ requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62 (2026-12-24)" }
   - { documento: certificado-tradicion, cada: dominante, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62 (2026-12-24)" }
   - { id: sin-servidumbre, mensaje: "El certificado no muestra una servidumbre vigente. Carga un certificado reciente o cambia el tipo de minuta", cada: inmueble, si: inmueble.otras_cargas.size == 0, efecto: bloquea, fuente: "Ley 1579 de 2012, art. 62 (2026-12-24)" }
+  - { id: otra-carga, mensaje: "El certificado muestra otras cargas, pero ninguna dice que sea una servidumbre. Verifica que lo que se cancela esté inscrito", cada: inmueble, si: [inmueble.otras_cargas.size > 0, "inmueble.otras_cargas | join: ' ' | no_dice: 'servidumbre'"], efecto: advierte, fuente: "Ley 1579 de 2012, art. 62 (2026-12-24)" }
   - { id: mismo-predio, mensaje: El predio que soporta la servidumbre y el que se beneficia deben ser distintos, si: ["papeles.dominante.size > 0", "papeles.inmueble[0].matricula == papeles.dominante[0].matricula"], efecto: bloquea, fuente: "Código Civil, art. 879 (2026-12-23)" }
 papeles:
   inmueble: { etiqueta: Predio sirviente que se libera, tipo: inmueble, origen: [negocio.predio_sirviente] }
