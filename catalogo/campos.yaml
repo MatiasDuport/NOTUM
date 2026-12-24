@@ -13,6 +13,8 @@ persona.estado_civil: { nombre: Estado civil, tipo: texto, opciones: [soltero, c
 persona.sociedad_conyugal: { nombre: Situación del inmueble frente a la sociedad conyugal o patrimonial, tipo: texto, opciones: [Hace parte de la sociedad vigente, Es un bien propio y no hace parte de ella, Hace parte de una sociedad disuelta y sin liquidar, La sociedad está disuelta y liquidada], pide: "lo que el documento declara sobre si el inmueble pertenece a la sociedad conyugal o patrimonial de esta persona" } # cómo queda el inmueble frente a ella; solo si quien vende o hipoteca es o fue casado (Decreto 960, art. 27)
 persona.conyuge: { nombre: Cónyuge o compañero(a) permanente, tipo: persona } # solo si debe consentir o si compran dos personas (Ley 258 de 1996, arts. 3 y 6)
 persona.hijos_menores: { nombre: Tiene hijos menores de edad, tipo: booleano } # Ley 70 de 1931, art. 23
+persona.curador: { nombre: Curador(a) de los hijos menores, tipo: persona } # lo nombra el juez de familia
+persona.defuncion_conyuge: { nombre: "Cónyuge o compañero(a) que murió: nombre completo y datos del registro civil de defunción", tipo: texto } # Ley 258 de 1996, art. 4, par. 2
 persona.domicilio: { nombre: Domicilio, tipo: texto, manda: [existencia-representacion], pide: "municipio donde está domiciliada; no el de expedición ni el de nacimiento" }
 persona.naturaleza: { nombre: Clase de persona jurídica, tipo: texto, pide: "clase de persona jurídica, como sociedad por acciones simplificada" } # de una persona jurídica (Decreto 960, art. 25)
 persona.poder: { nombre: Datos del poder, tipo: texto, pide: "en quien otorga el poder: ante quién y cuándo se autenticó o se otorgó" } # número, fecha y notaría, o quién lo autenticó; texto, porque uno privado no tiene número
@@ -37,6 +39,7 @@ inmueble.afectacion_vivienda: { nombre: Afectación a vivienda familiar vigente,
 inmueble.patrimonio_familia: { nombre: Patrimonio de familia vigente, tipo: booleano, manda: [certificado-tradicion] }
 inmueble.titulos_afectacion: { nombre: Escritura que lo afectó a vivienda familiar, tipo: titulo, multiple: true, manda: [certificado-tradicion] }
 inmueble.titulos_patrimonio: { nombre: Escritura que constituyó el patrimonio de familia, tipo: titulo, multiple: true, manda: [certificado-tradicion] }
+inmueble.autorizacion_acreedor: { nombre: Autorización del acreedor hipotecario para levantar el patrimonio de familia, tipo: texto, opciones: [La dio por escrito y se protocoliza, "No se requiere: el crédito no es de vivienda"] } # Ley 546 de 1999, art. 22
 inmueble.usufructo: { nombre: Usufructo vigente, tipo: booleano, manda: [certificado-tradicion] }
 inmueble.propiedad_horizontal: { nombre: Propiedad horizontal, tipo: booleano, manda: [certificado-tradicion] }
 inmueble.reglamento: { nombre: Reglamento de propiedad horizontal, tipo: titulo, multiple: true, manda: [certificado-tradicion] } # el de propiedad horizontal y sus reformas
@@ -73,7 +76,7 @@ negocio.inmueble_afectado: { nombre: Inmueble que queda afectado a vivienda fami
 negocio.otro_inmueble_afectado: { nombre: Quien compra tiene otro inmueble afectado a vivienda familiar, tipo: booleano } # Ley 258 de 1996, art. 6
 negocio.interes_social: { nombre: Es vivienda de interés social, tipo: booleano } # Ley 9 de 1989, art. 60
 negocio.razon_cancelacion: { nombre: Razón para cancelar el patrimonio de familia, tipo: texto } # Decreto 19 de 2012, art. 88, lit. c
-negocio.defensor_familia: { nombre: Respuesta del Defensor de Familia, tipo: texto, opciones: [Aceptó la cancelación, No se pronunció dentro del plazo, La negó o la condicionó] } # solo con hijos menores: Decreto 19 de 2012, art. 87
+negocio.autorizacion_judicial: { nombre: "Decisión del juez de familia que nombra curador y autoriza cancelar (juzgado, número y fecha)", tipo: texto } # solo con hijos menores: Consejo de Estado, concepto 2151 de 2013
 negocio.clausulas_banco: { nombre: Cláusulas que exige el banco, tipo: literal, si_falta: null } # se insertan tal cual
 
 # Comprobantes fiscales: Decreto 960 de 1970, art. 44

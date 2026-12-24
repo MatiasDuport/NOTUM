@@ -1,7 +1,7 @@
 ---
 titulo: CONSENTIMIENTOS
-fuente: "Ley 70 de 1931, art. 23; Decreto 19 de 2012, arts. 86 a 88 (2026-12-23)"
+fuente: "Ley 70 de 1931, art. 23; Decreto 19 de 2012, arts. 85 a 88; Consejo de Estado, concepto 2151 de 2013 (2026-12-23)"
 ---
 {% if papeles.conyuge.size > 0 %}LA PARTE QUE CONSIENTE LA CANCELACIÓN, cónyuge o compañero(a) permanente de quien cancela, la acepta con su firma. {% endif %}{% assign menores = papeles.titular | alguno: 'hijos_menores' %}
-{% if menores %}LA PARTE QUE CANCELA EL PATRIMONIO declara que tiene hijos menores de edad. El consentimiento de ellos, dado por medio de curador, se protocoliza con este instrumento, junto con la solicitud, sus anexos y toda la actuación. La solicitud se comunicó al Defensor de Familia del lugar del inmueble, {% case negocio.defensor_familia %}{% when 'Aceptó la cancelación' %}que aceptó la cancelación{% when 'No se pronunció dentro del plazo' %}que no se pronunció dentro del plazo legal, por lo que se continuó el trámite{% else %}{{ negocio.defensor_familia }}{% endcase %}.
-{% else %}LA PARTE QUE CANCELA EL PATRIMONIO declara bajo la gravedad de juramento que no tiene hijos menores de edad cuyo consentimiento deba aportarse.{% endif %}
+{% if menores %}LA PARTE QUE CANCELA EL PATRIMONIO tiene hijos menores de edad. LA PARTE CURADORA DE LOS HIJOS MENORES consiente la cancelación en nombre de ellos, con base en esta decisión judicial, que la nombró y autorizó el acto: {{ negocio.autorizacion_judicial }}. Se protocoliza copia de la decisión, con la constancia de estar ejecutoriada.
+{% else %}LA PARTE QUE CANCELA EL PATRIMONIO declara bajo la gravedad de juramento que no tiene hijos menores de edad cuyo consentimiento deba aportarse.{% endif %} Con este instrumento se protocolizan la solicitud de cancelación, sus anexos y la actuación surtida.

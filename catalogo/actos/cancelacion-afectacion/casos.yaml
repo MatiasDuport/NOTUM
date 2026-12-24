@@ -11,7 +11,13 @@ simple:
     cancelacion-afectacion.titular: { conyuge: "persona:cc-51234567", estado_civil: unión marital de hecho, domicilio: MEDELLÍN }
     persona:cc-51234567: { estado_civil: unión marital de hecho, domicilio: MEDELLÍN }
 sin-afectacion: { actos: [cancelacion-afectacion], expediente: 36, sin: [promesa-compraventa] }
-quien-la-levanta-es-viudo: { actos: [cancelacion-afectacion], expediente: 38, sin: [promesa-compraventa], datos: { cancelacion-afectacion.titular: { estado_civil: viudo } } }
+por-muerte-del-conyuge:
+  actos: [cancelacion-afectacion]
+  expediente: 67
+  sin: [promesa-compraventa]
+  datos:
+    cancelacion-afectacion.titular: { estado_civil: viudo, domicilio: CALI, defuncion_conyuge: "TOMÁS RINCÓN MUESTRA, registro civil de defunción con indicativo serial 09876543 de la Notaría 2 de Cali" }
+quien-la-levanta-es-divorciado: { actos: [cancelacion-afectacion], expediente: 25, sin: [promesa-compraventa], datos: { cancelacion-afectacion.titular: { estado_civil: divorciado, domicilio: CALI } } }
 falta-el-conyuge: { actos: [cancelacion-afectacion], expediente: 121, sin: [promesa-compraventa], datos: { cancelacion-afectacion.titular: { estado_civil: casado } } }
 se-vende-y-se-cancela-la-hipoteca:
   actos: [compraventa, cancelacion-afectacion, cancelacion-hipoteca]

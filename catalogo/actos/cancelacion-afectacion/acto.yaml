@@ -7,12 +7,14 @@ admite: [compraventa, hipoteca-abierta, cancelacion-hipoteca, cancelacion-patrim
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62 (2026-12-23)" }
   - { id: sin-afectacion, mensaje: El certificado no muestra una afectación a vivienda familiar vigente. Quita este acto o carga un certificado reciente, si: "papeles.inmueble | ninguno: 'afectacion_vivienda'", efecto: bloquea, fuente: "Ley 258 de 1996, art. 4 (2026-12-23)" }
-  - { id: afectacion-sin-pareja, mensaje: "Por escritura la levantan, de común acuerdo, los dos cónyuges o compañeros. Si uno murió, se cancela por esa causa; si el vínculo terminó, lo decide el juez. Esta minuta no cubre esos casos", cada: titular, si: ["persona.tipo == 'natural'", "persona.estado_civil == 'soltero' or persona.estado_civil == 'divorciado' or persona.estado_civil == 'viudo'"], efecto: bloquea, fuente: "Ley 258 de 1996, art. 4 (Ley 854 de 2003, art. 2) (2026-12-23)" }
+  - { id: afectacion-sin-pareja, mensaje: "Esta minuta sirve para los dos cónyuges o compañeros, de común acuerdo, o para quien quedó viudo. Si el vínculo se disolvió, la ley prevé que uno lo pida al juez de familia", cada: titular, si: ["persona.tipo == 'natural'", "persona.estado_civil == 'soltero' or persona.estado_civil == 'divorciado'"], efecto: bloquea, fuente: "Ley 258 de 1996, art. 4, num. 6 (2026-12-23)" }
+  - { id: afectacion-herederos-menores, mensaje: "Si quien murió dejó herederos menores, un juez pudo mantener la afectación. Verifica que no haya esa decisión", cada: titular, si: ["persona.tipo == 'natural'", "persona.estado_civil == 'viudo'"], efecto: advierte, fuente: "Ley 854 de 2003, art. 2 (2026-12-23)" }
 papeles:
   inmueble: { etiqueta: Inmueble que se desafecta, tipo: inmueble, origen: [compraventa.inmueble, hipoteca-abierta.inmueble, certificado-tradicion] }
   titular: { etiqueta: Parte que levanta la afectación, tipo: persona, origen: [inmueble.propietarios] }
   conyuge: { etiqueta: Parte que levanta la afectación, tipo: persona, origen: [titular.conyuge], si: ["persona.tipo == 'natural'", "persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho'"] } # Ley 258 de 1996, art. 4: los dos, de común acuerdo
 clausulas:
   - { usar: afectacion-antecedente, cada: inmueble, si: inmueble.afectacion_vivienda }
-  - afectacion-levantamiento
+  - { usar: afectacion-levantamiento, si: "papeles.conyuge.size > 0" }
+  - { usar: afectacion-extincion, cada: titular, si: ["persona.tipo == 'natural'", "persona.estado_civil == 'viudo'"] }
   - afectacion-registro

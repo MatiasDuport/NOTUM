@@ -2,6 +2,7 @@ PENDIENTES
 - bloquea: Falta: afectación a vivienda familiar del inmueble que se compra.
 - bloquea: Falta: quien compra tiene otro inmueble afectado a vivienda familiar.
 - bloquea: Falta: existencia y representación legal (BANCO MUESTRA NACIONAL S.A.).
+- advierte: Se protocolizan la solicitud, la escritura que constituyó el patrimonio, el certificado de tradición, el avalúo catastral y la actuación. La norma manda comunicar la solicitud al Defensor de Familia. Verifica que estén.
 
 MINUTA
 
@@ -57,11 +58,11 @@ CUARTA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos cance
 
 **CANCELACIÓN DE PATRIMONIO DE FAMILIA**
 
-PRIMERA. **ANTECEDENTE:** El inmueble ubicado en KR 132 # 57 - 96, municipio de MEDELLÍN, con matrícula inmobiliaria 001-4574365, código catastral 775994613103841462126080396742, tiene patrimonio de familia inembargable constituido por la escritura pública número SEIS MIL SEISCIENTOS DIECISÉIS (6.616) del veinte (20) de agosto de dos mil nueve (2009), de NOTARIA 2 DE BOGOTA D.C., con inscripción en ese folio. Sus linderos son: Por el norte, en 20.19 metros, con zona común; por el sur, en 8.95 metros, con predio vecino; por el oriente, en 22.16 metros, con vía pública; por el occidente, en 8.11 metros, con muro medianero.
+PRIMERA. **ANTECEDENTE:** El inmueble ubicado en KR 132 # 57 - 96, municipio de MEDELLÍN, con matrícula inmobiliaria 001-4574365, código catastral 775994613103841462126080396742, tiene patrimonio de familia inembargable constituido por el título número SEIS MIL SEISCIENTOS DIECISÉIS (6.616) del veinte (20) de agosto de dos mil nueve (2009), de NOTARIA 2 DE BOGOTA D.C., con inscripción en ese folio. Sus linderos son: Por el norte, en 20.19 metros, con zona común; por el sur, en 8.95 metros, con predio vecino; por el oriente, en 22.16 metros, con vía pública; por el occidente, en 8.11 metros, con muro medianero.
 
 SEGUNDA. **CANCELACIÓN:** LA PARTE QUE CANCELA EL PATRIMONIO cancela en su totalidad el patrimonio de familia inscrito en el folio de matrícula 001-4574365, que queda sometido al derecho común. Lo hace por esta razón: el inmueble se vende por este mismo instrumento.
 
-TERCERA. **CONSENTIMIENTOS:** LA PARTE QUE CONSIENTE LA CANCELACIÓN, cónyuge o compañero(a) permanente de quien cancela, la acepta con su firma. LA PARTE QUE CANCELA EL PATRIMONIO declara bajo la gravedad de juramento que no tiene hijos menores de edad cuyo consentimiento deba aportarse.
+TERCERA. **CONSENTIMIENTOS:** LA PARTE QUE CONSIENTE LA CANCELACIÓN, cónyuge o compañero(a) permanente de quien cancela, la acepta con su firma. LA PARTE QUE CANCELA EL PATRIMONIO declara bajo la gravedad de juramento que no tiene hijos menores de edad cuyo consentimiento deba aportarse. Con este instrumento se protocolizan la solicitud de cancelación, sus anexos y la actuación surtida.
 
 CUARTA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos cancelar la inscripción del patrimonio de familia en el folio de matrícula 001-4574365.
 

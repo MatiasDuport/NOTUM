@@ -1,4 +1,4 @@
-# Expedientes 71 (una persona soltera, con apoderado), 58 (en unión marital, con hipoteca) y 61 (dos personas solteras).
+# Expedientes 61 (dos personas solteras), 29 (casada, con hipoteca) y 58 (en unión marital, con hipoteca).
 simple:
   actos: [cancelacion-patrimonio]
   expediente: 61
@@ -9,17 +9,35 @@ simple:
 con-hijos-menores:
   actos: [cancelacion-patrimonio]
   expediente: 61
+  sin: [promesa-compraventa, consentimiento-patrimonio]
+  documentos:
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+  datos:
+    cancelacion-patrimonio.titular: { estado_civil: soltero, domicilio: CALI, hijos_menores: "true", curador: "persona:cc-51234567" }
+    persona:cc-51234567: { estado_civil: casado, domicilio: CALI }
+    negocio: { razon_cancelacion: ya no se necesita la protección, autorizacion_judicial: "sentencia 15 del 3 de noviembre de 2026, del Juzgado Primero de Familia de Bucaramanga" }
+con-hijos-menores-sin-decision-del-juez:
+  actos: [cancelacion-patrimonio]
+  expediente: 61
   sin: [promesa-compraventa]
   datos:
     cancelacion-patrimonio.titular: { estado_civil: soltero, domicilio: CALI, hijos_menores: "true" }
-    negocio: { razon_cancelacion: ya no se necesita la protección, defensor_familia: No se pronunció dentro del plazo }
-con-hijos-menores-sin-consentimiento:
+    negocio: { razon_cancelacion: ya no se necesita la protección }
+con-hipoteca-vigente:
   actos: [cancelacion-patrimonio]
-  expediente: 61
+  expediente: 29
   sin: [promesa-compraventa, consentimiento-patrimonio]
+  documentos:
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
   datos:
-    cancelacion-patrimonio.titular: { estado_civil: soltero, domicilio: CALI, hijos_menores: "true" }
-    negocio: { razon_cancelacion: ya no se necesita la protección, defensor_familia: La negó o la condicionó }
+    cancelacion-patrimonio.titular: { estado_civil: casado, conyuge: "persona:cc-51234567", domicilio: CALI, hijos_menores: "false" }
+    cancelacion-patrimonio.inmueble: { autorizacion_acreedor: La dio por escrito y se protocoliza }
+    persona:cc-51234567: { estado_civil: casado, domicilio: CALI }
+    negocio: { razon_cancelacion: ya no se necesita la protección }
 sin-patrimonio: { actos: [cancelacion-patrimonio], expediente: 36, sin: [promesa-compraventa] }
 se-vende-con-conyuge:
   actos: [compraventa, cancelacion-patrimonio, cancelacion-hipoteca]

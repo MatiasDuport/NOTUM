@@ -471,7 +471,7 @@ La seguridad por filas de PostgreSQL (RLS) aísla por notaría `solicitudes`, `d
 **Hecho cuando:** restauración, vuelta atrás y alertas están ensayadas; el contrato está firmado; los expedientes firmados cumplen el criterio, o lo no demostrado sigue en modo asistido; y en 50 trámites hay 0 errores críticos en minutas descargadas y menos minutos activos por minuta que antes.
 
 ### Fase 6 — Cobertura del catálogo
-- [ ] Primero, cancelar la afectación a vivienda familiar y el patrimonio de familia: muchas ventas de vivienda usada los necesitan.
+- [x] Primero, cancelar la afectación a vivienda familiar y el patrimonio de familia: muchas ventas de vivienda usada los necesitan.
 - [ ] Después, por familias, en el orden de esta tabla salvo que la notaría piloto necesite otro. Es la lista de partida; cada familia se completa con la tabla oficial de actos.
 
 | Familia | Tipos de minuta | Actos que se pueden marcar |

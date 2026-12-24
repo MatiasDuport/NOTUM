@@ -1,8 +1,8 @@
 PENDIENTES
-- bloquea: Falta el consentimiento de los hijos menores, dado por curador (EDUARDO DARÍO URIBE NARANJO).
-- bloquea: Falta el consentimiento de los hijos menores, dado por curador (CAMILA PATRICIA PINZÓN LONDOÑO).
-- advierte: Con hijos menores se protocolizan la solicitud, el registro civil de cada uno, la escritura que constituyó el patrimonio, el certificado de tradición, el avalúo catastral y la comunicación al Defensor de Familia. Verifica que estén.
-- bloquea: El Defensor de Familia negó o condicionó la cancelación.
+- bloquea: Falta: curador(a) de los hijos menores (EDUARDO DARÍO URIBE NARANJO).
+- bloquea: Falta: curador(a) de los hijos menores (CAMILA PATRICIA PINZÓN LONDOÑO).
+- bloquea: Falta: decisión del juez de familia que nombra curador y autoriza cancelar (juzgado, número y fecha).
+- advierte: Se protocolizan la solicitud, la escritura que constituyó el patrimonio, el certificado de tradición, el avalúo catastral y la actuación. La norma manda comunicar la solicitud al Defensor de Familia. Verifica que estén.
 - advierte: IRENE BARRERA CORREDOR tiene documento de identidad y no interviene en la minuta.
 - advierte: NATALIA CAMILA IBÁÑEZ ARDILA tiene documento de identidad y no interviene en la minuta.
 
@@ -36,11 +36,11 @@ Comparece **CAMILA PATRICIA PINZÓN LONDOÑO**, mayor de edad, de estado civil s
 
 **CANCELACIÓN DE PATRIMONIO DE FAMILIA**
 
-PRIMERA. **ANTECEDENTE:** El inmueble ubicado en KR 94 # 81 - 50 TO 4 AP 803, municipio de BUCARAMANGA, con matrícula inmobiliaria 300-5287387, código catastral 867989101963293158446151006037, tiene patrimonio de familia inembargable constituido por la escritura pública número SEIS MIL OCHOCIENTOS VEINTIOCHO (6.828) del seis (6) de agosto de dos mil uno (2001), de NOTARIA 18 DE CALI, con inscripción en ese folio. Sus linderos son: Por el norte, en 10.57 metros, con zona común; por el sur, en 18.96 metros, con predio vecino; por el oriente, en 16.28 metros, con vía pública; por el occidente, en 9.28 metros, con muro medianero.
+PRIMERA. **ANTECEDENTE:** El inmueble ubicado en KR 94 # 81 - 50 TO 4 AP 803, municipio de BUCARAMANGA, con matrícula inmobiliaria 300-5287387, código catastral 867989101963293158446151006037, tiene patrimonio de familia inembargable constituido por el título número SEIS MIL OCHOCIENTOS VEINTIOCHO (6.828) del seis (6) de agosto de dos mil uno (2001), de NOTARIA 18 DE CALI, con inscripción en ese folio. Sus linderos son: Por el norte, en 10.57 metros, con zona común; por el sur, en 18.96 metros, con predio vecino; por el oriente, en 16.28 metros, con vía pública; por el occidente, en 9.28 metros, con muro medianero.
 
 SEGUNDA. **CANCELACIÓN:** LA PARTE QUE CANCELA EL PATRIMONIO cancela en su totalidad el patrimonio de familia inscrito en el folio de matrícula 300-5287387, que queda sometido al derecho común. Lo hace por esta razón: ya no se necesita la protección.
 
-TERCERA. **CONSENTIMIENTOS:** LA PARTE QUE CANCELA EL PATRIMONIO declara que tiene hijos menores de edad. El consentimiento de ellos, dado por medio de curador, se protocoliza con este instrumento, junto con la solicitud, sus anexos y toda la actuación. La solicitud se comunicó al Defensor de Familia del lugar del inmueble, La negó o la condicionó.
+TERCERA. **CONSENTIMIENTOS:** LA PARTE QUE CANCELA EL PATRIMONIO tiene hijos menores de edad. LA PARTE CURADORA DE LOS HIJOS MENORES consiente la cancelación en nombre de ellos, con base en esta decisión judicial, que la nombró y autorizó el acto: [PENDIENTE: Decisión del juez de familia que nombra curador y autoriza cancelar (juzgado, número y fecha)]. Se protocoliza copia de la decisión, con la constancia de estar ejecutoriada. Con este instrumento se protocolizan la solicitud de cancelación, sus anexos y la actuación surtida.
 
 CUARTA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos cancelar la inscripción del patrimonio de familia en el folio de matrícula 300-5287387.
 
