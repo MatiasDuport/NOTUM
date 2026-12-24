@@ -1,5 +1,6 @@
 PENDIENTES
 - bloquea: Falta: fecha de corte del balance o de los estados financieros.
+- advierte: Verifica que los estatutos digan: objeto, capital y aporte de cada socio, administración, reuniones y mayorías, balances y utilidades, duración, causales de disolución, liquidación, solución de diferencias, representante legal con su nombre y facultades, y revisor fiscal si lo hay.
 - bloquea: Falta el balance que sirve de base para el capital, aprobado por los socios y autorizado por contador público.
 - bloquea: Una S.A.S. solo se transforma por decisión unánime de todos sus accionistas (TALLERES FICTICIOS S.A.S.).
 - bloquea: La transformación en sociedad colectiva hace responsables a los socios por todas las deudas sociales. Si antes no lo eran, necesita la aprobación de todos.

@@ -3,6 +3,7 @@ familia: Sociedades
 sinonimos: [crear empresa, limitada, anónima, comandita, colectiva]
 valor: negocio.capital
 orden: 50
+incluye: [estatutos]
 requisitos:
   # Una S.A.S. se constituye por documento privado, salvo que se aporten bienes que exigen escritura (Ley 1258 de 2008, art. 5): no está entre las opciones.
   - { id: un-solo-socio, mensaje: Esta clase de sociedad necesita al menos dos socios. Agrega a quien falta, si: [negocio.sociedad_tipo, "papeles.socio.size < 2"], efecto: bloquea, fuente: "Código de Comercio, art. 98 (2026-12-23)" }
@@ -13,7 +14,6 @@ requisitos:
   - { id: limitada-sin-sigla, mensaje: "El nombre no lleva «limitada» o «Ltda.», y sin eso los socios responden sin límite", si: ["negocio.sociedad_tipo == 'sociedad de responsabilidad limitada'", "not negocio.sociedad_nombre contains 'LTDA'", "not negocio.sociedad_nombre contains 'Ltda'", "not negocio.sociedad_nombre contains 'LIMITADA'", "not negocio.sociedad_nombre contains 'Limitada'"], efecto: advierte, fuente: "Código de Comercio, art. 357 (2026-12-23)" }
   - { id: comanditarios, mensaje: "La escritura debe decir el nombre, el domicilio y la nacionalidad de los comanditarios y lo que aporta cada uno, aunque no comparezcan. Verifica que los estatutos lo digan y que comparezcan todos los socios gestores", si: "negocio.sociedad_tipo == 'sociedad en comandita simple' or negocio.sociedad_tipo == 'sociedad en comandita por acciones'", efecto: advierte, fuente: "Código de Comercio, arts. 337 y 343 (2026-12-23)" }
   - { id: comandita-acciones-cinco, mensaje: Una sociedad en comandita por acciones no puede constituirse con menos de cinco accionistas. Verifica que los estatutos los nombren, si: "negocio.sociedad_tipo == 'sociedad en comandita por acciones'", efecto: advierte, fuente: "Código de Comercio, art. 343 (2026-12-23)" }
-  - { id: contenido-estatutos, mensaje: "Verifica que los estatutos digan: objeto, capital y aporte de cada socio, administración, reuniones y mayorías, balances y utilidades, duración, causales de disolución, liquidación, solución de diferencias, representante legal con su nombre y facultades, y revisor fiscal si lo hay", si: negocio.conocido.estatutos, efecto: advierte, fuente: "Código de Comercio, art. 110 (2026-12-23)" }
 papeles:
   socio: { etiqueta: Parte constituyente, tipo: persona, origen: [negocio.socios] }
 clausulas:

@@ -10,7 +10,7 @@ PENDIENTES
 - bloquea: Falta: fecha de corte del balance o de los estados financieros.
 - bloquea: Falta: permiso de la autoridad de competencia.
 - bloquea: Falta: autorización de la entidad que vigila a la sociedad (CICLAS DEL VALLE FICTICIA S.A.).
-- bloquea: Falta: está el balance o los estados financieros que sirven de base, certificados y aprobados.
+- bloquea: Falta: están el balance o los estados financieros que sirven de base, certificados, aprobados y, en una escisión, con su dictamen.
 - bloquea: Falta: está la copia del acta, autorizada por el secretario o por un representante de la sociedad (CICLAS DEL VALLE FICTICIA S.A.).
 - bloquea: Falta decir quién o qué es: parte absorbida (fusión por absorción).
 

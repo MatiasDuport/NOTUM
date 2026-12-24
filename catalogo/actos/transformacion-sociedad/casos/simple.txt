@@ -1,4 +1,5 @@
 PENDIENTES
+- advierte: Verifica que los estatutos digan: objeto, capital y aporte de cada socio, administración, reuniones y mayorías, balances y utilidades, duración, causales de disolución, liquidación, solución de diferencias, representante legal con su nombre y facultades, y revisor fiscal si lo hay.
 - advierte: Verifica que se cumple el número de socios de la nueva clase: entre dos y veinticinco en la limitada; cinco o más accionistas en la anónima y en la comandita por acciones.
 
 MINUTA

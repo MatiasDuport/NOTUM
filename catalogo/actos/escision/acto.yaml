@@ -1,0 +1,36 @@
+nombre: Escisión parcial de sociedad
+familia: Sociedades
+sinonimos: [escisión, dividir una sociedad, separar patrimonio]
+valor: negocio.patrimonio_valor
+orden: 55
+incluye: [reorganizacion, estatutos]
+requisitos:
+  - { id: varias-beneficiarias, mensaje: Esta minuta aún no cubre una escisión a favor de varias sociedades, si: "negocio.escision_beneficiaria == 'Varias sociedades'", efecto: bloquea, fuente: "Ley 222 de 1995, art. 3 (2026-12-23)" }
+  - { id: escision-con-inmuebles, mensaje: La escisión transfiere inmuebles y esta minuta aún no los identifica, si: negocio.transfiere_inmuebles, efecto: bloquea, fuente: "Ley 222 de 1995, art. 9 (2026-12-23)" }
+  - { id: escindida-persona, mensaje: &persona Es una persona natural y aquí va una sociedad. Cámbiala, cada: escindida, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: &fpersona "Código de Comercio, art. 98; Ley 222 de 1995, art. 3 (2026-12-23)" }
+  - { id: beneficiaria-persona, mensaje: *persona, cada: beneficiaria, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: *fpersona }
+  - { id: sin-beneficiaria, mensaje: "Falta la sociedad que recibe el patrimonio, o es la misma que se escinde. Escríbela en los datos de la escindida", si: ["negocio.escision_beneficiaria == 'Una sociedad que ya existe'", "papeles.beneficiaria.size == 0"], efecto: bloquea, fuente: "Ley 222 de 1995, art. 3 (2026-12-23)" }
+  - { id: escindida-sin-acta, mensaje: &acta "Falta la copia del acta en que se aprobó el proyecto de escisión, autorizada por el secretario o por un representante de la sociedad", cada: escindida, si: persona.acta_copia == false, efecto: bloquea, fuente: &facta "Código de Comercio, art. 189; Ley 222 de 1995, arts. 4 y 8 (2026-12-23)" }
+  - { id: beneficiaria-sin-acta, mensaje: *acta, cada: beneficiaria, si: persona.acta_copia == false, efecto: bloquea, fuente: *facta }
+  - { id: escindida-sin-autorizacion, mensaje: &autorizacion Falta la autorización de la entidad que la vigila, cada: escindida, si: "persona.autorizacion_vigilancia == 'Falta la autorización'", efecto: bloquea, fuente: &fautorizacion "Ley 222 de 1995, art. 84, num. 7; Decreto 1074 de 2015, arts. 2.2.2.1.1.1 a 2.2.2.1.1.6 (2026-12-23)" }
+  - { id: beneficiaria-sin-autorizacion, mensaje: *autorizacion, cada: beneficiaria, si: "persona.autorizacion_vigilancia == 'Falta la autorización'", efecto: bloquea, fuente: *fautorizacion }
+  - { id: participacion-de-los-socios, mensaje: "Los socios de la escindida participan en la beneficiaria en la misma proporción, salvo que todos los presentes en la asamblea o junta aprueben otra. Verifica el acta", si: negocio.conocido.capital_distribucion, efecto: advierte, fuente: "Ley 222 de 1995, art. 3 (2026-12-23)" }
+papeles:
+  escindida: { etiqueta: Sociedad escindida, tipo: persona, origen: [negocio.sociedad] }
+  beneficiaria: { etiqueta: Sociedad beneficiaria, tipo: persona, origen: [escindida.beneficiaria], si: "negocio.escision_beneficiaria == 'Una sociedad que ya existe'" }
+clausulas:
+  - { usar: sociedad-existencia, cada: escindida }
+  - { usar: sociedad-existencia, cada: beneficiaria }
+  - { usar: sociedad-decision, cada: escindida }
+  - { usar: sociedad-decision, cada: beneficiaria }
+  - escision-objeto
+  - escision-capital
+  - reorganizacion-acreedores
+  - escision-anexos
+  - { usar: sociedad-vigilancia, cada: escindida }
+  - { usar: sociedad-vigilancia, cada: beneficiaria }
+  - escision-responsabilidad
+  - { usar: sociedad-estatutos, si: "negocio.escision_beneficiaria == 'Una sociedad nueva'" }
+  - { usar: sociedad-registro, cada: escindida }
+  - { usar: sociedad-registro, cada: beneficiaria }
+  - { usar: sociedad-constitucion-registro, si: "negocio.escision_beneficiaria == 'Una sociedad nueva'" }

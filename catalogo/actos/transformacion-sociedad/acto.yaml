@@ -3,7 +3,7 @@ familia: Sociedades
 sinonimos: [cambio de tipo de sociedad, pasar a limitada, pasar a anónima]
 valor: negocio.aumento_capital
 orden: 53
-incluye: [decision-social, cambio-capital]
+incluye: [decision-social, cambio-capital, estatutos]
 requisitos:
   - { id: misma-clase, mensaje: La sociedad ya es de la clase que escogiste. Corrige la clase o usa una reforma, cada: sociedad, si: "persona.conocido.naturaleza | dice: negocio.sociedad_tipo", efecto: bloquea, fuente: "Código de Comercio, art. 167 (2026-12-23)" }
   - { id: sin-balance, mensaje: "Falta el balance que sirve de base para el capital, aprobado por los socios y autorizado por contador público", si: negocio.balance_listo == false, efecto: bloquea, fuente: "Código de Comercio, art. 170 (2026-12-23)" }

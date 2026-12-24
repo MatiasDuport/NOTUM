@@ -1,0 +1,58 @@
+simple:
+  actos: [escision]
+  documentos:
+    - &escindida
+      tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900123456, nombre: CICLAS DEL VALLE FICTICIA S.A., naturaleza: sociedad anónima, domicilio: CALI, representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+  datos:
+    persona:nit-900123456: { acta_organo: asamblea de accionistas, acta_numero: "33", acta_fecha: "2026-09-10", acta_copia: "true", autorizacion_vigilancia: No requiere autorización previa }
+    negocio:
+      sociedad: persona:nit-900123456
+      escision_beneficiaria: Una sociedad nueva
+      sociedad_tipo: sociedad de responsabilidad limitada
+      sociedad_nombre: TALLERES DEL VALLE FICTICIA LTDA.
+      sociedad_domicilio: CALI
+      patrimonio_valor: "60000000"
+      escision_patrimonio: |
+        Activos: maquinaria y herramienta del taller, por setenta millones de pesos ($70.000.000).
+        Pasivos: cuentas por pagar a proveedores del taller, por diez millones de pesos ($10.000.000).
+      aviso: "el diario El Ejemplo del 25 de septiembre de 2026"
+      acreedores: Vencieron y nadie pidió garantías
+      permiso_competencia: No se requiere
+      balance_listo: "true"
+      balance_fecha: "2026-08-31"
+      transfiere_inmuebles: "false"
+      capital_distribucion: |
+        Ciclas del Valle Ficticia S.A.: capital suscrito y pagado de cuatrocientos cuarenta millones de pesos ($440.000.000).
+        Talleres del Valle Ficticia Ltda.: capital de sesenta millones de pesos ($60.000.000), dividido en seis mil (6.000) cuotas de diez mil pesos ($10.000) cada una: Alba Rincón Muestra, tres mil seiscientas (3.600); Darío Pinzón Ejemplo, dos mil cuatrocientas (2.400).
+      estatutos: |
+        ARTÍCULO 1. NOMBRE, CLASE Y DOMICILIO. La sociedad es de responsabilidad limitada, se denomina TALLERES DEL VALLE FICTICIA LTDA. y tiene su domicilio principal en Cali.
+        ARTÍCULO 2. OBJETO. La reparación y el mantenimiento de bicicletas.
+        ARTÍCULO 3. REPRESENTANTE LEGAL. El gerente representa a la sociedad. Se nombra gerente a Darío Pinzón Ejemplo.
+sociedad-que-ya-existe:
+  actos: [escision]
+  documentos:
+    - *escindida
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-901234567, nombre: TALLERES FICTICIOS LTDA., naturaleza: sociedad de responsabilidad limitada, domicilio: PALMIRA, representante: p2 }
+        persona p2: { numero: cc-79123456, nombre: DARÍO PINZÓN EJEMPLO }
+  datos:
+    persona:nit-900123456: { beneficiaria: persona:nit-901234567, acta_organo: asamblea de accionistas, acta_numero: "33", acta_fecha: "2026-09-10", acta_copia: "true", autorizacion_vigilancia: Se protocoliza la autorización }
+    persona:nit-901234567: { acta_organo: junta de socios, acta_numero: "18", acta_fecha: "2026-09-11", acta_copia: "true", autorizacion_vigilancia: No requiere autorización previa }
+    negocio: { sociedad: persona:nit-900123456, escision_beneficiaria: Una sociedad que ya existe, patrimonio_valor: "60000000", escision_patrimonio: "Activos: maquinaria del taller, por sesenta millones de pesos ($60.000.000). No se transfieren pasivos.", aviso: "el diario El Ejemplo del 25 de septiembre de 2026", acreedores: "En una escisión, los activos son al menos el doble de las deudas externas", permiso_competencia: Se protocoliza el permiso, balance_listo: "true", balance_fecha: "2026-08-31", transfiere_inmuebles: "false", capital_distribucion: "Talleres Ficticios Ltda.: capital de cien millones de pesos ($100.000.000)." }
+con-inmuebles-y-sin-vencer-el-plazo:
+  actos: [escision]
+  documentos: [*escindida]
+  datos:
+    persona:nit-900123456: { acta_organo: asamblea de accionistas, acta_numero: "33", acta_fecha: "2026-12-10", acta_copia: "false", autorizacion_vigilancia: Falta la autorización }
+    negocio: { sociedad: persona:nit-900123456, escision_beneficiaria: Varias sociedades, patrimonio_valor: "60000000", escision_patrimonio: "Dos lotes.", aviso: "el diario El Ejemplo del 15 de diciembre de 2026", acreedores: No han vencido o hay garantías pendientes, permiso_competencia: No se requiere, balance_listo: "false", balance_fecha: "2026-11-30", transfiere_inmuebles: "true", capital_distribucion: "Sin cambios." }
+beneficiaria-de-si-misma:
+  actos: [escision]
+  documentos: [*escindida]
+  datos:
+    persona:nit-900123456: { beneficiaria: persona:nit-900123456, acta_organo: asamblea de accionistas, acta_numero: "33", acta_fecha: "2026-09-10", acta_copia: "true", autorizacion_vigilancia: No requiere autorización previa }
+    negocio: { sociedad: persona:nit-900123456, escision_beneficiaria: Una sociedad que ya existe }
+faltan-datos: { actos: [escision], documentos: [*escindida], datos: { negocio: { sociedad: persona:nit-900123456 } } }

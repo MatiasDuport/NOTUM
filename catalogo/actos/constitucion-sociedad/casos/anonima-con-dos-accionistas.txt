@@ -1,7 +1,7 @@
 PENDIENTES
+- advierte: Verifica que los estatutos digan: objeto, capital y aporte de cada socio, administración, reuniones y mayorías, balances y utilidades, duración, causales de disolución, liquidación, solución de diferencias, representante legal con su nombre y facultades, y revisor fiscal si lo hay.
 - bloquea: Una sociedad anónima no puede constituirse con menos de cinco accionistas.
 - advierte: Al constituirse se suscribe por lo menos la mitad del capital autorizado y se paga por lo menos la tercera parte de cada acción suscrita. Verifica que los estatutos lo cumplan.
-- advierte: Verifica que los estatutos digan: objeto, capital y aporte de cada socio, administración, reuniones y mayorías, balances y utilidades, duración, causales de disolución, liquidación, solución de diferencias, representante legal con su nombre y facultades, y revisor fiscal si lo hay.
 
 MINUTA
 

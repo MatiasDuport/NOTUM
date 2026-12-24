@@ -10,7 +10,7 @@ PENDIENTES
 - bloquea: Falta: qué pasa con el capital de la sociedad.
 - bloquea: Falta: estatutos completos.
 - bloquea: Falta: está la copia del acta, autorizada por el secretario o por un representante de la sociedad (TALLERES FICTICIOS S.A.S.).
-- bloquea: Falta: está el balance o los estados financieros que sirven de base, certificados y aprobados.
+- bloquea: Falta: están el balance o los estados financieros que sirven de base, certificados, aprobados y, en una escisión, con su dictamen.
 
 MINUTA
 

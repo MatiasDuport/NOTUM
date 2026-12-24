@@ -1,7 +1,7 @@
 PENDIENTES
+- advierte: Verifica que los estatutos digan: objeto, capital y aporte de cada socio, administración, reuniones y mayorías, balances y utilidades, duración, causales de disolución, liquidación, solución de diferencias, representante legal con su nombre y facultades, y revisor fiscal si lo hay.
 - bloquea: Un socio aporta un inmueble o un derecho sobre él y esta minuta aún no cubre su transferencia.
 - advierte: El nombre no lleva «limitada» o «Ltda.», y sin eso los socios responden sin límite.
-- advierte: Verifica que los estatutos digan: objeto, capital y aporte de cada socio, administración, reuniones y mayorías, balances y utilidades, duración, causales de disolución, liquidación, solución de diferencias, representante legal con su nombre y facultades, y revisor fiscal si lo hay.
 
 MINUTA
 
