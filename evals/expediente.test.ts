@@ -6,6 +6,7 @@ import { unirHechos } from "#sdk/unirHechos.ts";
 import { palabras } from "#sdk/valores.ts";
 import { Documento, ILEGIBLE } from "#shared/caso.ts";
 import { type Expediente, expediente } from "./expediente.ts";
+import { modelo } from "./modelo.ts";
 
 const catalogo = cargarCatalogo();
 const todos: Expediente[] = Array.from({ length: 300 }, (_, i) => expediente(i));
@@ -109,4 +110,17 @@ test("aparecen todos los tipos de documento, los diseños de cédula y lo poco f
 test("la misma semilla da el mismo expediente", () => {
   expect(expediente(7)).toEqual(expediente(7));
   expect(expediente(7)).not.toEqual(expediente(8));
+});
+
+test("un banco que sale dos veces en un expediente tiene un solo NIT", () => {
+  for (let semilla = 0; semilla < 300; semilla++) {
+    const m = modelo(semilla);
+    const partes = [
+      ...m.anotaciones.flatMap((a) => [...a.de, ...a.a]),
+      ...(m.credito ? [m.credito.banco] : []),
+    ];
+    const bancos = partes.filter((p) => p.nombre.startsWith("BANCO"));
+    const distintos = new Set(bancos.map((b) => b.numero)).size;
+    expect(distintos, `semilla ${semilla}`).toBe(new Set(bancos.map((b) => b.nombre)).size);
+  }
 });

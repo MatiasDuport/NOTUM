@@ -31,9 +31,12 @@ services:
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]
-    mem_limit: 6g
+    mem_limit: ${MEMORIA_APP:-6g}
     networks: [entrada, interna, salida]
-    depends_on: { postgres: { condition: service_healthy }, gotenberg: { condition: service_healthy } }
+    depends_on:
+      postgres: { condition: service_healthy }
+      gotenberg: { condition: service_healthy }
+      archivos: { condition: service_healthy, required: false }
     healthcheck:
       test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/salud').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
       interval: 30s
@@ -59,6 +62,7 @@ services:
       S3_BUCKET_COPIAS: ${S3_BUCKET_COPIAS:?}
       S3_CLAVE: ${S3_CLAVE:?}
       S3_SECRETO: ${S3_SECRETO:?}
+      S3_PROVEEDOR: ${S3_PROVEEDOR:-Cloudflare}
       AVISO_COPIA: ${AVISO_COPIA:-}
     networks: [interna, salida]
     depends_on: { postgres: { condition: service_healthy } }
@@ -77,15 +81,29 @@ services:
     <<: *comun
     image: gotenberg/gotenberg:9.16.0
     command: [gotenberg, --api-timeout=60s, --chromium-disable-routes=true, --webhook-disable=true]
-    mem_limit: 2g
+    mem_limit: ${MEMORIA_GOTENBERG:-2g}
     networks: [interna]
     healthcheck:
       test: [CMD, curl, -fsS, "http://localhost:3000/health"]
       interval: 30s
       start_period: 30s
       start_interval: 1s
+  archivos: # solo mientras no haya Cloudflare R2: COMPOSE_PROFILES=archivos. Sus copias quedan en el mismo disco
+    <<: *comun
+    image: chrislusf/seaweedfs:4.59
+    profiles: [archivos]
+    environment: { AWS_ACCESS_KEY_ID: "${S3_CLAVE:?}", AWS_SECRET_ACCESS_KEY: "${S3_SECRETO:?}" }
+    command: [server, -dir=/data, -s3, -volume.max=20]
+    volumes: [archivos:/data]
+    mem_limit: 512m
+    networks: [interna]
+    healthcheck:
+      test: [CMD, wget, -q, --spider, "http://127.0.0.1:8333/healthz"]
+      interval: 30s
+      start_period: 60s
+      start_interval: 2s
 networks:
   entrada: { ipam: { config: [{ subnet: 172.30.0.0/24 }] } }
   interna: { internal: true }
   salida: {}
-volumes: { datos: {}, certificados: {} }
+volumes: { datos: {}, certificados: {}, archivos: {} }

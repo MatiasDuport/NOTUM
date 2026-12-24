@@ -62,3 +62,6 @@ export function ordinales(bloques: { id: string }[]): (string | null)[] {
     return ordinal(n);
   });
 }
+
+/** Un espacio para firmar. La cláusula `firma-ruego` empieza parecido, pero es texto corrido. */
+export const esFirma = (id: string): boolean => /^cierre\/firma(-notario)?(\/|$)/.test(id);

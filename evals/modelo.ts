@@ -58,7 +58,7 @@ const BANCOS = [
 /** Una fecha entre dos años, sin pasar del 28 para no caer en meses cortos. */
 const fecha = (r: Azar, desde: number, hasta: number): string =>
   `${desde + r.entero(hasta - desde + 1)}-${String(1 + r.entero(12)).padStart(2, "0")}-${String(1 + r.entero(28)).padStart(2, "0")}`;
-const cifras = (r: Azar, n: number): string =>
+export const cifras = (r: Azar, n: number): string =>
   `${1 + r.entero(9)}${Array.from({ length: n - 1 }, () => r.entero(10)).join("")}`;
 
 function natural(r: Azar, estadoCivil?: string): Parte {
@@ -104,8 +104,14 @@ const empresa = (r: Azar) =>
     `${r.uno(["INVERSIONES", "CONSTRUCTORA", "PROMOTORA"])} ${r.uno(APELLIDOS)} FICTICIA S.A.S.`,
     "sociedad por acciones simplificada",
   );
-const banco = (r: Azar, distintoDe?: string) =>
-  juridica(r, r.uno(BANCOS.filter((b) => b !== distintoDe)), "establecimiento bancario");
+/** Un banco que sale dos veces en el expediente es el mismo: los de `ya` toman el NIT y el domicilio del último. */
+function banco(r: Azar, ya: Parte[], distintoDe?: string): Parte {
+  const parte = juridica(r, r.uno(BANCOS.filter((b) => b !== distintoDe)), "establecimiento bancario");
+  for (const b of ya)
+    if (b.nombre === parte.nombre) Object.assign(b, { numero: parte.numero, domicilio: parte.domicilio });
+  ya.push(parte);
+  return parte;
+}
 
 const HOY = "2026-12-20";
 /** Un día de noviembre o diciembre de 2026, antes de HOY. */
@@ -148,6 +154,7 @@ export function modelo(semilla: number) {
     anotar("0317", "CONSTITUCION REGLAMENTO DE PROPIEDAD HORIZONTAL", escritura(anio), [constructora], []);
 
   let precio = 30_000_000 + r.entero(80) * 500_000;
+  const bancos: Parte[] = [];
   let duenos: Parte[] = ph ? [constructora] : [natural(r)];
   const ventas = 1 + r.entero(3);
   for (let i = 1; i <= ventas; i++) {
@@ -161,7 +168,7 @@ export function modelo(semilla: number) {
     duenos = nuevos;
     // Lo que se inscribió y se canceló antes de la venta siguiente. La hipoteca, en la misma escritura.
     if (!ultima && r.si(0.5)) {
-      const b = banco(r);
+      const b = banco(r, bancos);
       const n = anotar("0203", "HIPOTECA", compra, duenos, [b], Math.round(precio * 0.6));
       anotar("0843", "CANCELACION POR VOLUNTAD DE LAS PARTES", escritura(avanzar()), [b], duenos, null, [n]);
     }
@@ -173,7 +180,7 @@ export function modelo(semilla: number) {
   const vendedores = duenos;
   const adquisicion = anotaciones.findLast((a) => a.codigo === "0125") as Anotacion;
   const persona = vendedores[0]?.natural !== undefined;
-  const hipoteca = r.si(0.35) ? banco(r) : null;
+  const hipoteca = r.si(0.35) ? banco(r, bancos) : null;
   if (hipoteca)
     anotar(
       "0219",
@@ -205,7 +212,7 @@ export function modelo(semilla: number) {
   const compradores = r.si(0.08) ? [empresa(r)] : Array.from({ length: r.si(0.3) ? 2 : 1 }, () => natural(r));
   const venta = precio + (20 + r.entero(200)) * 1_000_000;
   const credito = r.si(0.45)
-    ? { banco: banco(r, hipoteca?.nombre), valor: Math.round((venta * 0.6) / 1e6) * 1e6 }
+    ? { banco: banco(r, bancos, hipoteca?.nombre), valor: Math.round((venta * 0.6) / 1e6) * 1e6 }
     : null;
   return {
     r,

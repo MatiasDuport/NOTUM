@@ -72,6 +72,13 @@ describe("Word", () => {
     expect(xml).toMatch(/<w:highlight w:val="yellow"\/><\/w:rPr><w:t[^>]*>\[PENDIENTE: área\]/);
     expect(xml).toMatch(/<w:rPr><w:b\/><\/w:rPr><w:t[^>]*>OBJETO:/);
   });
+  test("la cláusula de firma a ruego va en el texto, no con las firmas", async () => {
+    const xml = parte(
+      await docx([bloque("cierre/firma-ruego/p1", "**FIRMA A RUEGO:** Rogó")]),
+      "word/document.xml",
+    );
+    expect(parrafos(xml).map((p) => p.texto)).toContain("FIRMA A RUEGO: Rogó\t");
+  });
   test("solo el borrador lo dice", async () => {
     expect(parte(await docx(minuta(36), true), "word/header1.xml")).toContain("BORRADOR");
     expect(parte(await docx(minuta(36)), "word/header1.xml")).not.toContain("BORRADOR");

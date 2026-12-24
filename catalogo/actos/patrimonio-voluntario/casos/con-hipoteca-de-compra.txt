@@ -1,5 +1,5 @@
 PENDIENTES
-- bloquea: El inmueble tiene hipoteca y la ley pide que esté libre de ella. El decreto y la ley no coinciden si la hipoteca fue para comprarlo, y eso lo decide el notario (370-298525).
+- bloquea: El inmueble tiene hipoteca, y la ley no permite este patrimonio de familia sobre un inmueble hipotecado. Si la hipoteca es de un crédito de vivienda, consulta con el notario el patrimonio de la Ley 546 de 1999 (370-298525).
 - advierte: El edicto se fija por quince días hábiles completos, sin contar los feriados ni los días sin despacho. Verifica las fechas.
 - advierte: Verifica los beneficiarios. Se admite a la pareja, con o sin hijos menores; a un menor de edad, o a dos o más que sean parientes de quien constituye hasta el segundo grado de consanguinidad.
 - advierte: Se otorga ante notario del círculo donde está el inmueble, y se protocolizan el avalúo catastral vigente y los registros civiles del matrimonio y del nacimiento de los beneficiarios. Verifica que estén.

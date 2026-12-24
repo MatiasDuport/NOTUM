@@ -37,7 +37,14 @@ p { margin: 0 0 9px; text-align: justify } .der { text-align: right }
 .anotacion { border-top: 1px solid #999; padding: 6px 0; font-size: 12.5px } .anotacion p { margin: 0 0 3px }
 .parte { display: flex; justify-content: space-between; width: 88% }
 table { width: 100%; border-collapse: collapse; margin: 6px 0 12px } td, th { border: 1px solid #888; padding: 5px 8px; text-align: left; font-weight: 400 } th { width: 42%; background: #eee }
-.firma { display: inline-block; width: 46%; margin: 44px 3% 0 0; border-top: 1px solid #111; font-size: 11.5px }
+.firma { position: relative; display: inline-block; width: 46%; margin: 56px 3% 0 0; border-top: 1px solid #111; font-size: 11.5px }
+.rubrica { position: absolute; left: 6px; bottom: 100%; width: 210px; height: 60px; margin-bottom: -12px } .diligencia .rubrica { position: static; margin: 0 }
+.sello { display: inline-block; margin: 18px 0 0 30px; padding: 6px 14px; border: 3px solid; border-radius: 5px; font: 700 13px/1.25 "Courier New", monospace; text-align: center; mix-blend-mode: multiply; vertical-align: bottom }
+.sello.redondo { display: inline-flex; align-items: center; justify-content: center; width: 112px; height: 112px; padding: 4px; border: 3px double; border-radius: 50%; font-size: 11px } .sello.encima { margin: -54px 0 0 330px; font-size: 19px }
+.barras { height: 46px; margin: 6px 0; white-space: nowrap } .barras i { display: inline-block; height: 100%; background: #111 }
+.seccion { background: #d9dfe7; border: 1px solid #888; border-bottom: 0; padding: 4px 8px; font-weight: 700; font-size: 11.5px } .seccion + table { margin-top: 0 }
+.membrete { margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid #777; font-size: 11.5px } .membrete .parte { width: 100% }
+.diligencia { margin-top: 26px; padding: 10px 14px; border: 1px solid #555; font-size: 12px; overflow: hidden }
 .tarjetas { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center }
 .tarjeta { position: relative; width: 323px; height: 204px; padding: 10px 12px; border: 1px solid #777; border-radius: 9px; overflow: hidden; font: 10.5px/1.2 Arial, "Liberation Sans", sans-serif; color: #1a1a1a }
 .tarjeta header { font-weight: 700; margin-bottom: 7px } .tarjeta div { margin-bottom: 5px } .tarjeta b { display: block; font-size: 12px }
@@ -48,16 +55,32 @@ table { width: 100%; border-collapse: collapse; margin: 6px 0 12px } td, th { bo
 .amarilla { background: #f3e3a1 } .digital { background: #e4eef6 } .extranjeria { background: #e2ecd9 } .contrasena { background: #fff }
 .tapado { display: inline-block; width: 38px; height: 17px; vertical-align: middle; background: #6b4a35; border-radius: 8px }
 .imagen { position: relative; width: 816px; height: 1056px; overflow: hidden; break-after: page } .imagen img { position: absolute; inset: 0; width: 816px; height: 1056px }
-.toma { position: relative; overflow: hidden } .toma > .capa { position: absolute; inset: 0 } .papel { position: absolute; left: 50%; top: 50% }`;
+.toma { position: relative; overflow: hidden } .toma .capa { position: absolute; inset: 0 } .papel { position: absolute; left: 50%; top: 50% }`;
 
 const RUIDO = `url("data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><filter id="r"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0 0 0 -.25"/></filter><rect width="300" height="300" filter="url(#r)"/></svg>',
 )}")`;
 
+/** Dónde se apoya el papel para la foto. */
+const MESAS = [
+  "repeating-linear-gradient(92deg,#8a6a4d 0 9px,#7d5e43 9px 15px,#93734f 15px 31px,#76583d 31px 34px)",
+  "linear-gradient(120deg,#d8d6d1,#bfbcb6)",
+  "repeating-linear-gradient(0deg,#39424d 0 2px,#333b45 2px 4px)",
+  "linear-gradient(160deg,#2b2623,#463c35 60%,#2f2925)",
+  "repeating-linear-gradient(45deg,#b9a58a 0 3px,#ad997e 3px 6px)",
+];
+/** Las marcas de una hoja que se dobló en cuatro o en tres. */
+const dobleces = (d: number) =>
+  d
+    ? `<div class="capa" style="background:linear-gradient(90deg,transparent 49.3%,rgba(0,0,0,${d}) 49.8%,rgba(255,255,255,.7) 50.2%,transparent 51%),linear-gradient(transparent 49.4%,rgba(0,0,0,${d}) 49.9%,rgba(255,255,255,.6) 50.2%,transparent 50.8%),linear-gradient(100deg,rgba(0,0,0,${d / 4}),transparent 50%,rgba(0,0,0,${d / 5}) 50%,transparent)"></div>`
+    : "";
+
 /** Reparte los bloques en hojas carta. Va como texto porque corre dentro del navegador. */
 const PAGINAR = `(html) => {
   document.body.innerHTML = '<div id="origen">' + html + '</div>';
   const bloques = [...document.getElementById("origen").children];
+  const membrete = bloques[0]?.classList.contains("membrete") ? bloques.shift() : null;
+  const fijos = membrete ? 1 : 0;
   const hojas = [];
   const nueva = () => {
     const hoja = document.createElement("div");
@@ -65,12 +88,14 @@ const PAGINAR = `(html) => {
     hoja.innerHTML = '<div class="marca">${MARCA}</div><div class="cuerpo"></div><div class="pie"></div>';
     document.body.append(hoja);
     hojas.push(hoja);
-    return hoja.querySelector(".cuerpo");
+    const cuerpo = hoja.querySelector(".cuerpo");
+    if (membrete) cuerpo.innerHTML = membrete.outerHTML.replaceAll("{n}", hojas.length);
+    return cuerpo;
   };
   let cuerpo = nueva();
   for (const b of bloques) {
     cuerpo.append(b);
-    if (cuerpo.scrollHeight > cuerpo.clientHeight && cuerpo.children.length > 1) (cuerpo = nueva()).append(b);
+    if (cuerpo.scrollHeight > cuerpo.clientHeight && cuerpo.children.length > 1 + fijos) (cuerpo = nueva()).append(b);
     if (cuerpo.scrollHeight > cuerpo.clientHeight) throw new Error("Un bloque no cabe en una hoja");
   }
   return hojas.map((h, i) => {
@@ -118,6 +143,9 @@ function efecto(r: Azar, entrada: "escaneo" | "fotocopia" | "foto"): Record<stri
     reflejo: r.si(0.4) ? entre(0.2, 0.7) : 0,
     x: entre(15, 85),
     y: entre(15, 85),
+    mesa: r.entero(MESAS.length),
+    luz: entre(-1, 1),
+    doblez: r.si(0.45) ? entre(0.1, 0.3) : 0,
   };
 }
 
@@ -136,12 +164,14 @@ async function tomar(
   const escala = !foto ? 1 : tarjeta ? (acostada ? 0.8 : 1) : acostada ? 0.8 : 1.08;
   const capas = foto
     ? `<div class="capa" style="background:linear-gradient(${v("x") * 3.6}deg,rgba(0,0,0,${v("sombra")}),transparent 65%)"></div>` +
-      `<div class="capa" style="background:radial-gradient(circle at ${v("x")}% ${v("y")}%,rgba(255,255,255,${v("reflejo")}),transparent 22%)"></div>`
+      `<div class="capa" style="background:radial-gradient(circle at ${v("x")}% ${v("y")}%,rgba(255,255,255,${v("reflejo")}),transparent 22%)"></div>` +
+      // Luz cálida de bombillo o fría de ventana.
+      `<div class="capa" style="mix-blend-mode:multiply;background:rgba(${v("luz") > 0 ? "255,214,150" : "190,215,255"},${Math.abs(v("luz")) * 0.45})"></div>`
     : "";
   await poner(
     page,
-    `<div class="toma" style="width:${ancho}px;height:${alto}px;background:${foto ? "linear-gradient(100deg,#8a6a4d,#6f523a 40%,#94755a)" : "#fff"}">` +
-      `<div class="papel" style="transform:translate(-50%,-50%) perspective(2600px) rotateX(${v("inclinaX")}deg) rotateY(${v("inclinaY")}deg) rotateZ(${v("giro")}deg) scale(${escala});filter:${filtro}"><div style="zoom:${foto && tarjeta ? 2.4 : 1}">${contenido}</div></div>` +
+    `<div class="toma" style="width:${ancho}px;height:${alto}px;background:${foto ? MESAS[v("mesa")] : "#fff"}">` +
+      `<div class="papel" style="transform:translate(-50%,-50%) perspective(2600px) rotateX(${v("inclinaX")}deg) rotateY(${v("inclinaY")}deg) rotateZ(${v("giro")}deg) scale(${escala});filter:${filtro}"><div style="position:relative;zoom:${foto && tarjeta ? 2.4 : 1};${foto ? "box-shadow:0 6px 22px rgba(0,0,0,.45)" : ""}">${contenido}${tarjeta ? "" : dobleces(v("doblez"))}</div></div>` +
       `${capas}<div class="capa" style="background:${RUIDO.replaceAll('"', "&quot;")};opacity:${v("ruido")}"></div></div>`,
   );
   return page.locator(".toma").screenshot({ type: "jpeg", quality: v("calidad") });
@@ -259,7 +289,8 @@ async function entregar(page: Page, { entrada, piezas, modo }: Entrega, r: Azar)
 }
 
 export async function abrirImprenta(): Promise<Imprenta> {
-  const navegador: Browser = await chromium.launch({ channel: "chrome" });
+  // Con la tarjeta gráfica, Chrome a veces repite la hoja en mosaico y la corta.
+  const navegador: Browser = await chromium.launch({ channel: "chrome", args: ["--disable-gpu"] });
   const contexto = await navegador.newContext({
     deviceScaleFactor: 2,
     viewport: { width: 1000, height: 1333 },

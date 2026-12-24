@@ -2,4 +2,4 @@
 titulo: PENSIÓN
 fuente: "Código Civil, arts. 2287 y 2290 a 2293 (2026-12-23)"
 ---
-LA PARTE DEUDORA DE LA RENTA se obliga a pagar a LA PARTE RENTISTA, durante toda la vida de esta, una pensión en dinero de {{ negocio.renta_valor | pesos }}, que se causa desde la entrega {% if papeles.inmueble.size > 1 %}de los inmuebles{% else %}del inmueble{% endif %}, con esta periodicidad: {{ negocio.renta_periodo }}. Forma de pago: {{ negocio.renta_momento }}. Reajuste: {{ negocio.renta_reajuste }}.
+LA PARTE DEUDORA DE LA RENTA se obliga a pagar a LA PARTE RENTISTA, durante toda la vida de esta, una pensión en dinero de {{ negocio.renta_valor | pesos }}, que se causa desde la entrega material {% if papeles.inmueble.size > 1 %}de los inmuebles{% else %}del inmueble{% endif %}, con esta periodicidad: {{ negocio.renta_periodo }}. Forma de pago: {{ negocio.renta_momento }}. Reajuste: {{ negocio.renta_reajuste }}.

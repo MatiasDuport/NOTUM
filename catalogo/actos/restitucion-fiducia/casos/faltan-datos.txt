@@ -6,7 +6,7 @@ PENDIENTES
 - bloquea: Falta: número y fecha del contrato de fiducia.
 - bloquea: Falta: motivo de la restitución.
 - bloquea: Falta: certificado de tradición y libertad.
-- constancia: Falta: consulta REDAM.
+- constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla.
 - advierte: INÉS LAURA ARDILA SALDARRIAGA tiene documento de identidad y no interviene en la minuta.
 - advierte: OLGA YEPES CORREDOR tiene documento de identidad y no interviene en la minuta.
 

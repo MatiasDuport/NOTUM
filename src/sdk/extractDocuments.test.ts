@@ -1,10 +1,11 @@
-import { expect, test } from "vitest";
-import type { Documento } from "#shared/caso.ts";
+import { describe, expect, test } from "vitest";
+import { type Documento, ILEGIBLE } from "#shared/caso.ts";
 import { cargarCatalogo } from "./catalogo.ts";
 import type { ClienteIA, Peticion } from "./claude.ts";
 import { esquemaLectura, extractDocuments, instrucciones, LecturaImposible } from "./extractDocuments.ts";
+import { caso, documento, leido as visto } from "./muestras.ts";
 import type { Abierto, Pagina } from "./paginas.ts";
-import { combinar, releer } from "./releer.ts";
+import { combinar, porReleer, releer } from "./releer.ts";
 
 const catalogo = cargarCatalogo();
 const imagen = Buffer.from("x");
@@ -75,6 +76,95 @@ test("en una página con texto no cuenta lo que el texto no dice", async () => {
   const leer = async () => valores((await extractDocuments(abierto(pagina(1, texto)), catalogo, ia))[0]);
   expect(await leer()).toEqual({ "persona.numero": "?", "persona.nombre": "ANA PEREZ" });
   expect(await leer()).toEqual({ "persona.numero": "CC 1.234.567", "persona.nombre": "?" });
+});
+
+test("la cita puede terminar donde termina el renglón, y el valor seguir en el siguiente", async () => {
+  const lejos = "según consta en los documentos que reposan en esta oficina ".repeat(5);
+  const texto = `CÉDULA\nidentificada con el número\n1.234.567, IRENE\nPEREZ. ${lejos} 7.654.321`;
+  const leer = async (numero: string) => {
+    const { ia } = responde(
+      cedula([
+        dato("persona.numero", numero, "identificada con el número"),
+        dato("persona.nombre", "IRENE PEREZ", "1.234.567, IRENE"),
+      ]),
+    );
+    return valores((await extractDocuments(abierto(pagina(1, texto)), catalogo, ia))[0]);
+  };
+  expect(await leer("CC 1.234.567")).toEqual({
+    "persona.numero": "CC 1.234.567",
+    "persona.nombre": "IRENE PEREZ",
+  });
+  expect((await leer("CC 7.654.321"))["persona.numero"]).toBe("?");
+});
+
+test("lo que no aplica a una empresa o a una persona natural puede callarse", async () => {
+  const persona = (ref: string, numero: string) => ({
+    ref,
+    clase: "persona",
+    datos: [dato("persona.numero", numero)],
+  });
+  const promesa = {
+    tipo: "promesa-compraventa",
+    titulo: "PROMESA DE COMPRAVENTA",
+    fecha: null,
+    paginas: [{ n: 1, recuadro: [] }],
+    entidades: [persona("p1", "NIT 899.999.090-2"), persona("p2", "CC 1.234.567")],
+  };
+  const [doc] = await extractDocuments(
+    abierto(pagina(1, null)),
+    catalogo,
+    responde({ documentos: [promesa] }).ia,
+  );
+  const [empresa, natural] = (doc?.entidades ?? []).map((e) =>
+    valores({ ...doc, entidades: [e] } as Documento),
+  );
+  expect(empresa).toMatchObject({ "persona.estado_civil": null, "persona.representante": "?" });
+  expect(natural).toMatchObject({ "persona.estado_civil": "?", "persona.representante": null });
+});
+
+test("en una promesa, alguien que ni compra ni vende ni representa a otro deja en duda quiénes son las partes", async () => {
+  const persona = (ref: string, datos: ReturnType<typeof dato>[]) => ({ ref, clase: "persona", datos });
+  const leer = async (compradores: string, representante: string | null) => {
+    const promesa = {
+      tipo: "promesa-compraventa",
+      titulo: "PROMESA DE COMPRAVENTA",
+      fecha: null,
+      paginas: [{ n: 1, recuadro: [] }],
+      entidades: [
+        persona("p1", [dato("persona.nombre", "ANA"), dato("persona.representante", representante)]),
+        persona("p2", [dato("persona.nombre", "LUIS")]),
+        persona("p3", [dato("persona.nombre", "EVA")]),
+        {
+          ref: "n1",
+          clase: "negocio",
+          datos: [dato("negocio.vendedores", "p1"), dato("negocio.compradores", compradores)],
+        },
+      ],
+    };
+    const v = valores(
+      (await extractDocuments(abierto(pagina(1, null)), catalogo, responde({ documentos: [promesa] }).ia))[0],
+    );
+    return [v["negocio.vendedores"], v["negocio.compradores"]];
+  };
+  expect(await leer("p2 | p3", null)).toEqual(["p1", "p2 | p3"]);
+  expect(await leer("p3", "p2")).toEqual(["p1", "p3"]);
+  expect(await leer("p3", null)).toEqual(["?", "?"]);
+});
+
+test("escribir «No consta», o cero en dinero, es decir que no consta", async () => {
+  const anotacion = {
+    tipo: "certificado-tradicion",
+    titulo: "CERTIFICADO DE TRADICIÓN",
+    fecha: null,
+    paginas: [{ n: 1, recuadro: [] }],
+    entidades: [
+      { ref: "i1", clase: "inmueble", datos: [dato("inmueble.linderos", "No consta", "CABIDA")] },
+      { ref: "a1", clase: "anotacion", datos: [dato("anotacion.valor", "$0", "VALOR ACTO: $0")] },
+    ],
+  };
+  const { ia } = responde({ documentos: [anotacion] });
+  const [doc] = await extractDocuments(abierto(pagina(1, null)), catalogo, ia);
+  expect(valores(doc)).toMatchObject({ "inmueble.linderos": null, "anotacion.valor": null });
 });
 
 test("dar una página equivocada no evita comprobar la cita", async () => {
@@ -237,6 +327,55 @@ test("una persona que solo ve la minoría de las relecturas no se agrega; la que
   expect([con(2, 1, 1, 1), con(2, 2, 2, 1)]).toEqual([1, 2]);
 });
 
+test("un tercero sin número que la mayoría de las relecturas no ve se quita; con número, o si otro dato lo nombra, no", () => {
+  const con = (numero: string | null, { respondidas = 4, ven = 0, nombrado = false } = {}) => {
+    const doc = leido("ANA PEREZ", "CC 1234561");
+    const banco = {
+      ref: "banco",
+      clase: "persona" as const,
+      datos: [visto("persona.nombre", "BANCO MUESTRA S.A."), visto("persona.numero", numero)],
+    };
+    doc.entidades.push(banco);
+    if (nombrado)
+      doc.entidades.push({ ref: "n", clase: "negocio", datos: [visto("negocio.compradores", "banco")] });
+    const ve = relectura("ANA PEREZ", "CC 1234561");
+    const relecturas = [0, 1, 2, 3].map((i) =>
+      i >= respondidas
+        ? { ...ve, entidades: [] }
+        : i < ven
+          ? { ...ve, entidades: [...ve.entidades, banco] }
+          : ve,
+    );
+    return combinar(doc, relecturas, ["persona.nombre", "persona.numero"], catalogo).entidades.some(
+      (e) => e.ref === "banco",
+    );
+  };
+  expect([con(null), con(null, { ven: 1 })]).toEqual([false, false]);
+  expect([con("NIT 900123456-8"), con(ILEGIBLE), con(null, { nombrado: true })]).toEqual([true, true, true]);
+  // Una relectura sin respuesta no dice que no esté.
+  expect([con(null, { ven: 3 }), con(null, { respondidas: 3 })]).toEqual([true, true]);
+});
+
+test("alguien de quien la primera lectura no distinguió nada es el que sí ven las relecturas", () => {
+  const doc = leido("ANA PEREZ", "CC 1234561");
+  doc.entidades.push({
+    ref: "p3",
+    clase: "persona",
+    datos: [visto("persona.nombre", ILEGIBLE), visto("persona.numero", ILEGIBLE)],
+  });
+  const personas = (otro: boolean) => {
+    const ana = relectura("ANA PEREZ", "CC 1234561");
+    const luis = relectura("LUIS ROJAS", "CC 1234562", "x2");
+    const una = otro ? { ...ana, entidades: [...ana.entidades, ...luis.entidades] } : ana;
+    return combinar(doc, Array(4).fill(una), ["persona.nombre", "persona.numero"], catalogo).entidades.map(
+      (e) => e.datos.find((d) => d.campo === "persona.nombre")?.valor,
+    );
+  };
+  expect(personas(true)).toEqual(["ANA PEREZ", "LUIS ROJAS"]);
+  // Si nadie más lo ve, sigue en duda.
+  expect(personas(false)).toEqual(["ANA PEREZ", ILEGIBLE]);
+});
+
 test("una relectura sin respuesta cuenta como ilegible", async () => {
   const { ia } = responde(null);
   const doc = await releer(
@@ -247,4 +386,52 @@ test("una relectura sin respuesta cuenta como ilegible", async () => {
     ia,
   );
   expect(doc.entidades[0]?.datos[1]?.lecturas).toEqual(["CC 1234561", "?", "?", "?", "?"]);
+});
+
+describe("qué se relee", () => {
+  const una = (numero: string, campo: string, valor: string | null) =>
+    documento("promesa-compraventa", [
+      {
+        ref: "p1",
+        clase: "persona",
+        datos: [
+          visto("persona.numero", numero, 5),
+          visto("persona.nombre", "ANA UNO", 5),
+          visto(campo, valor, 1),
+        ],
+      },
+    ]);
+  const pide = (d: Documento) => porReleer(caso({ "a/1": d }), catalogo)["a/1"] ?? [];
+
+  test("un número que no se entiende, aunque otro documento ya lo respalde", () => {
+    const cedula = documento("identidad", [
+      {
+        ref: "p1",
+        clase: "persona",
+        datos: [visto("persona.numero", "NUIP 1.234.567", 1), visto("persona.nombre", "ANA UNO", 1)],
+      },
+    ]);
+    const c = caso({ "a/1": una("cc-1234567", "persona.domicilio", "CALI"), "b/1": cedula });
+    expect(porReleer(c, catalogo)["b/1"]).toContain("persona.numero");
+  });
+  test("el estado civil de quien solo firma por una empresa: la minuta también lo usa", () => {
+    const doc = documento("promesa-compraventa", [
+      {
+        ref: "e",
+        clase: "persona",
+        datos: [visto("persona.numero", "NIT 899.999.090-2", 5), visto("persona.representante", "p", 5)],
+      },
+      {
+        ref: "p",
+        clase: "persona",
+        datos: [visto("persona.numero", "CC 1.234.567", 5), visto("persona.estado_civil", null, 1)],
+      },
+    ]);
+    expect(pide(doc)).toContain("persona.estado_civil");
+  });
+  test("no lo que no aplica a una empresa o a una persona natural", () => {
+    expect(pide(una("nit-899999090", "persona.estado_civil", null))).not.toContain("persona.estado_civil");
+    expect(pide(una("cc-1234567", "persona.estado_civil", null))).toContain("persona.estado_civil");
+    expect(pide(una("cc-1234567", "persona.representante", null))).not.toContain("persona.representante");
+  });
 });

@@ -7,9 +7,20 @@ import { parseArgs } from "node:util";
 import { cargarCatalogo } from "#sdk/catalogo.ts";
 import { crearClienteIA, MODELO, type Uso } from "#sdk/claude.ts";
 import { abrirArchivo, nitidez } from "#sdk/paginas.ts";
+import { Turnos } from "#sdk/turnos.ts";
+import { automatico, NOTARIA } from "./casos.ts";
 import { expediente } from "./expediente.ts";
 import { abrirImprenta } from "./imprimir.ts";
-import { comparar, conReintentos, type Entregado, type Medida, procesar } from "./medir.ts";
+import {
+  comparar,
+  conReintentos,
+  type EnMinuta,
+  type Entregado,
+  enMinuta,
+  type Medida,
+  procesar,
+} from "./medir.ts";
+import { conMemoria } from "./memoria.ts";
 import { iaSimulada } from "./simulado.ts";
 
 const { values } = parseArgs({
@@ -18,6 +29,7 @@ const { values } = parseArgs({
     cuantos: { type: "string", default: "300" },
     tope: { type: "string", default: "20" },
     esfuerzo: { type: "string", default: "medium" },
+    "a-la-vez": { type: "string", default: "16" },
     simulado: { type: "boolean", default: false },
   },
 });
@@ -30,9 +42,18 @@ const apiKey = process.env.ANTHROPIC_API_KEY ?? "";
 if (!values.simulado && !apiKey)
   throw new Error("Falta ANTHROPIC_API_KEY en el archivo .env (o usa --simulado para probar sin Claude).");
 
-type Resultado = Medida & { semilla: number; casos: string[]; costo: number; ms: number; llamadas: number };
+type Resultado = Medida & {
+  minuta: EnMinuta;
+  semilla: number;
+  casos: string[];
+  costo: number;
+  ms: number;
+  usos: Uso[];
+};
 const catalogo = cargarCatalogo();
 let gastado = 0;
+const turnos = new Turnos(Number(values["a-la-vez"]));
+const caidas = new Map<string, number>();
 
 async function medir(semilla: number): Promise<Resultado> {
   const e = expediente(semilla);
@@ -56,31 +77,46 @@ async function medir(semilla: number): Promise<Resultado> {
         if ((error as { motivo?: string }).motivo !== a.rechazo || !a.rechazo) throw error;
       }
     }
-    const real = conReintentos(
-      crearClienteIA({
-        apiKey,
-        esfuerzo,
-        autorizar: async () => {
-          if (gastado >= tope) throw new Error(`Se llegó al tope de US$${tope}`);
-        },
-        registrar: async (u) => {
-          usos.push(u);
-          gastado += u.costo;
-        },
-      }),
+    // Los reintentos van por dentro: en la memoria queda una sola respuesta por petición.
+    const real = await conMemoria(
+      `${MODELO} ${esfuerzo}`,
+      (registrar) =>
+        conReintentos(
+          crearClienteIA({
+            apiKey,
+            esfuerzo,
+            autorizar: async () => {
+              if (gastado >= tope) throw new Error(`Se llegó al tope de US$${tope}`);
+            },
+            registrar: async (u) => registrar(u),
+          }),
+          (e) => caidas.set(e, (caidas.get(e) ?? 0) + 1),
+        ),
+      (u, deMemoria) => {
+        usos.push(u);
+        if (!deMemoria) gastado += u.costo;
+      },
+      turnos,
     );
     const inicio = Date.now();
     const { caso, imposibles } = await procesar(entregados, catalogo, (x) =>
       values.simulado ? iaSimulada(x.documentos) : real,
     );
+    // Para mirar por qué se preguntó algo; no va a Git.
+    if (!values.simulado)
+      await writeFile(
+        join(import.meta.dirname, "memoria", `caso-${semilla}.json`),
+        JSON.stringify(caso, null, 1),
+      );
     return {
       ...comparar(caso, entregados, catalogo),
+      minuta: enMinuta(caso, entregados, automatico(), NOTARIA),
       imposibles,
       semilla,
       casos: e.casos,
       costo: usos.reduce((s, u) => s + u.costo, 0),
       ms: Date.now() - inicio,
-      llamadas: usos.length,
+      usos,
     };
   } finally {
     await Promise.all(entregados.map((x) => x.abierto.cerrar()));
@@ -142,7 +178,8 @@ const resumen = {
   sinPreguntas: { de: legibles.length, son: legibles.filter((h) => !h.dudas.length).length },
   archivosImposibles: hechos.reduce((s, h) => s + h.imposibles, 0),
   costo: {
-    total: gastado,
+    total: hechos.reduce((s, h) => s + h.costo, 0),
+    pagado: gastado,
     mediana: cuantil(
       hechos.map((h) => h.costo),
       0.5,
@@ -162,6 +199,42 @@ const resumen = {
       0.9,
     ),
   },
+  caidas: Object.fromEntries(caidas),
+  llamadas: Object.fromEntries(
+    Object.entries(
+      Object.groupBy(
+        hechos.flatMap((h) => h.usos),
+        (u) => u.operacion,
+      ),
+    ).map(([op, us = []]) => [
+      op,
+      {
+        total: us.length,
+        fallidas: us.filter((u) => u.resultado !== "bien").map((u) => u.resultado),
+        costo: us.reduce((s, u) => s + u.costo, 0),
+        entrada: cuantil(
+          us.map((u) => u.entrada),
+          0.5,
+        ),
+        salida: cuantil(
+          us.map((u) => u.salida),
+          0.5,
+        ),
+        salidaP90: cuantil(
+          us.map((u) => u.salida),
+          0.9,
+        ),
+        segundos: cuantil(
+          us.map((u) => u.ms / 1000),
+          0.5,
+        ),
+        segundosP90: cuantil(
+          us.map((u) => u.ms / 1000),
+          0.9,
+        ),
+      },
+    ]),
+  ),
   porRespaldo: contar(
     hechos.flatMap((h) => h.aceptados.flatMap((a) => a.tipos.map((t) => ({ ...a, t })))),
     (a) => `${a.respaldo} · ${a.t}`,
@@ -181,6 +254,27 @@ const resumen = {
   ),
   // Ningún dato es real: los expedientes son ficticios.
   errores: hechos.flatMap((h) => h.errores.map((e) => ({ semilla: h.semilla, ...e }))),
+  // Lo que importa a la notaría, sobre una compraventa con los actos que cada expediente exige.
+  enMinuta: {
+    sinPreguntas: legibles.filter((h) => !h.minuta.preguntas.length).length,
+    distintasSinAviso: hechos.filter((h) => h.minuta.distinta.length).length,
+    detalle: hechos
+      .filter((h) => h.minuta.preguntas.length || h.minuta.distinta.length || h.minuta.avisosPerdidos.length)
+      .map((h) => ({ semilla: h.semilla, casos: h.casos, ...h.minuta })),
+  },
+  preguntas: hechos.flatMap((h) => h.dudas.map((d) => ({ semilla: h.semilla, ...d }))),
+  equivocadas: hechos
+    .flatMap((h) => h.lecturas.map((l) => ({ semilla: h.semilla, ...l })))
+    .filter((l) => l.malas)
+    .map(({ semilla, tipo, entrada, campo, lecturas: n, malas, era }) => ({
+      semilla,
+      tipo,
+      entrada,
+      campo,
+      de: n,
+      malas,
+      era,
+    })),
   dudas: contar(
     hechos.flatMap((h) => h.dudas),
     (d) => d.campo,
@@ -192,9 +286,11 @@ await mkdir(carpeta, { recursive: true });
 const nombre = `${resumen.fecha}-${values.simulado ? "simulado" : esfuerzo}-${desde}-${cuantos}.json`;
 await writeFile(join(carpeta, nombre), `${JSON.stringify(resumen, null, 1)}\n`);
 const { conErrorSinAviso, sinPreguntas, costo, segundos } = resumen;
+const { sinPreguntas: directas, distintasSinAviso } = resumen.enMinuta;
 console.log(
   `${hechos.length} expedientes: ${conErrorSinAviso} con algún error sin aviso, ${sinPreguntas.son} de ${sinPreguntas.de} sin preguntas.
-Costo US$${costo.total.toFixed(2)} (mediana ${costo.mediana.toFixed(3)}), ${segundos.mediana.toFixed(0)} s por expediente. Detalle: evals/resultados/${nombre}`,
+En una compraventa: ${directas} de ${sinPreguntas.de} llegan solas a la minuta, ${distintasSinAviso} con una minuta equivocada sin aviso.
+Costo US$${costo.total.toFixed(2)}, pagado ahora US$${costo.pagado.toFixed(2)} (mediana ${costo.mediana.toFixed(3)}), ${segundos.mediana.toFixed(0)} s por expediente. Detalle: evals/resultados/${nombre}`,
 );
 if (fallas.length) {
   console.error(`${fallas.length} sin terminar:\n${fallas.slice(0, 5).join("\n")}`);

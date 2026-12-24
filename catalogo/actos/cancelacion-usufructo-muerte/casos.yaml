@@ -1,0 +1,79 @@
+# Cada caso arma un expediente (evals/casos.ts); sus pendientes y su minuta esperados están en casos/<nombre>.txt.
+simple:
+  actos: [cancelacion-usufructo-muerte]
+  expediente: 16
+  sin: &sobran [promesa-compraventa, registro-civil, consulta-redam, identidad]
+  documentos:
+    - &cedula { tipo: identidad, entidades: { persona p1: { numero: cc-14838992, nombre: TOMÁS GALVIS ZÁRATE } } }
+    - &defuncion { tipo: registro-civil, entidades: { persona p1: { numero: ce-966948, nombre: SERGIO ALBERTO ECHEVERRI FORERO } } }
+  datos:
+    inmueble:300-1924592: { usufructuarios: "persona:ce-966948", titulo_usufructo: "titulo:3068-2005-09-13" }
+    persona:ce-966948: &murio { defuncion_fecha: "2026-10-04", defuncion_registro: indicativo serial 09876543 de la Notaría 2 de Cali }
+    persona:cc-14838992: &dueno { estado_civil: casado, domicilio: MEDELLÍN }
+    negocio: { usufructuario_vivo: "false" }
+# Dos usufructuarios que murieron, sobre casa y garaje, y dos dueños; uno actúa por apoderado.
+murieron-los-dos:
+  actos: [cancelacion-usufructo-muerte]
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 CASA 4, municipio: CALI, total_anotaciones: "2" }
+        persona p1: &alba { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: &bruno { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA }
+        persona p3: &carla { numero: cc-2345678, nombre: CARLA EJEMPLO FICTICIA }
+        persona p4: &dario { numero: cc-2345679, nombre: DARÍO RINCÓN FICTICIO }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        titulo t2: &constituye { numero: "915", fecha: "2013-06-07", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: p1 | p2, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0314", nombre: CONSTITUCION DE USUFRUCTO, titulo: t2, valor: null, de: p1 | p2, a: p3 | p4, cancela: "" }
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555112, direccion: CL 8 9 10 GARAJE 4, municipio: CALI, total_anotaciones: "2" }
+        persona p1: *alba
+        persona p2: *bruno
+        persona p3: *carla
+        persona p4: *dario
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        titulo t2: *constituye
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "5000000", de: p3, a: p1 | p2, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0314", nombre: CONSTITUCION DE USUFRUCTO, titulo: t2, valor: null, de: p1 | p2, a: p3 | p4, cancela: "" }
+    - { tipo: identidad, entidades: { persona p1: *alba } }
+    - { tipo: identidad, entidades: { persona p1: *bruno } }
+    - { tipo: registro-civil, entidades: { persona p1: *carla } }
+    - { tipo: registro-civil, entidades: { persona p1: *dario } }
+    - tipo: poder
+      entidades:
+        persona p1: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA, apoderado: p2, representante: null, poder: "autenticado en la Notaría 1 de Muestra el 3 de noviembre de 2026" }
+        persona p2: *alba
+  datos:
+    inmueble:370-555111: { usufructuarios: "persona:cc-2345678 | persona:cc-2345679", titulo_usufructo: "titulo:915-2013-06-07" }
+    inmueble:370-555112: { usufructuarios: "persona:cc-2345678 | persona:cc-2345679", titulo_usufructo: "titulo:915-2013-06-07" }
+    persona:cc-2345678: { defuncion_fecha: "2020-01-15", defuncion_registro: indicativo serial 08765432 de la Notaría 5 de Cali }
+    persona:cc-2345679: *murio
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-51234568: { estado_civil: casado, domicilio: CALI }
+    negocio: { usufructuario_vivo: "false" }
+uno-sigue-vivo:
+  actos: [cancelacion-usufructo-muerte]
+  expediente: 16
+  sin: *sobran
+  documentos: [*cedula, *defuncion]
+  datos:
+    inmueble:300-1924592: { usufructuarios: "persona:ce-966948 | persona:cc-51234567", titulo_usufructo: "titulo:3068-2005-09-13" }
+    persona:ce-966948: *murio
+    persona:cc-14838992: *dueno
+    negocio: { usufructuario_vivo: "true" }
+faltan-datos: { actos: [cancelacion-usufructo-muerte], expediente: 16, sin: *sobran }
+sin-usufructo-vigente: { actos: [cancelacion-usufructo-muerte], expediente: 36, sin: [promesa-compraventa, consulta-redam] }
+# Quien murió figura como dueño y otorga; la fecha de la muerte no ha llegado.
+otorga-quien-murio:
+  actos: [cancelacion-usufructo-muerte]
+  expediente: 16
+  sin: *sobran
+  documentos: [*cedula, { tipo: registro-civil, entidades: { persona p1: { numero: cc-14838992, nombre: TOMÁS GALVIS ZÁRATE } } }]
+  datos:
+    inmueble:300-1924592: { usufructuarios: "persona:cc-14838992", titulo_usufructo: "titulo:3068-2005-09-13" }
+    persona:cc-14838992: { estado_civil: casado, domicilio: MEDELLÍN, defuncion_fecha: "2027-10-04", defuncion_registro: indicativo serial 09876543 de la Notaría 2 de Cali }
+    negocio: { usufructuario_vivo: "false" }

@@ -3,8 +3,9 @@ import { cargarCatalogo } from "#sdk/catalogo.ts";
 import { azar } from "#sdk/muestras.ts";
 import type { Abierto, Pagina } from "#sdk/paginas.ts";
 import type { Documento } from "#shared/caso.ts";
+import { automatico, NOTARIA } from "./casos.ts";
 import { type Expediente, expediente } from "./expediente.ts";
-import { comparar, type Entregado, procesar } from "./medir.ts";
+import { comparar, type Entregado, enMinuta, procesar } from "./medir.ts";
 import { equivocarse, type Falla, iaSimulada } from "./simulado.ts";
 
 const catalogo = cargarCatalogo();
@@ -37,13 +38,18 @@ async function medir(semilla: number, falla?: Falla) {
       },
     };
   });
-  return { ...comparar(r.caso, entregados, catalogo), llamadas };
+  return {
+    ...comparar(r.caso, entregados, catalogo),
+    minuta: enMinuta(r.caso, entregados, automatico(), NOTARIA),
+    llamadas,
+  };
 }
 const semillas = Array.from({ length: 60 }, (_, i) => i).filter((i) => i % 27 !== 0);
 
 test("si Claude lee bien, nada queda mal ni en duda", async () => {
   for (const s of semillas) {
-    const { errores, dudas, llamadas, lecturas } = await medir(s);
+    const { errores, dudas, llamadas, lecturas, minuta } = await medir(s);
+    expect({ s, ...minuta }).toEqual({ s, preguntas: [], avisosPerdidos: [], distinta: [] });
     const malas = lecturas.filter((l) => l.mal || l.ilegibles);
     expect({ s, errores, dudas, malas }).toEqual({ s, errores: [], dudas: [], malas: [] });
     expect(llamadas.filter((l) => l === "releer").length).toBeGreaterThan(0);
@@ -69,7 +75,8 @@ test("si Claude se equivoca a veces, ningún error se acepta sin preguntar", asy
 
 test("un error que se repite en todas las lecturas sí se cuenta como error", async () => {
   const mismo: Falla = (v, campo) => (campo === "negocio.precio" ? "999000000" : v);
-  const { errores, lecturas } = await medir(1, mismo);
+  const { errores, lecturas, minuta } = await medir(1, mismo);
+  expect(minuta.distinta.length + minuta.preguntas.length).toBeGreaterThan(0);
   expect(errores).toMatchObject([{ campo: "negocio.precio", respaldo: "relectura" }]);
   expect(lecturas.find((l) => l.campo === "negocio.precio")).toMatchObject({ mal: 5, repetido: 5 });
 });
@@ -77,5 +84,5 @@ test("un error que se repite en todas las lecturas sí se cuenta como error", as
 test("lo que Claude calla en todas las lecturas se pregunta", async () => {
   const { errores, dudas } = await medir(1, (v, campo) => (campo === "negocio.precio" ? "?" : v));
   expect(errores).toEqual([]);
-  expect(dudas).toEqual([{ entidad: "negocio", campo: "negocio.precio" }]);
+  expect(dudas).toMatchObject([{ entidad: "negocio", campo: "negocio.precio" }]);
 });

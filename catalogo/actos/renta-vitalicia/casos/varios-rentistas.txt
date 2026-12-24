@@ -60,7 +60,7 @@ SEXTA. **VALOR:** Las partes estiman lo que se transfiere en [PENDIENTE: Valor q
 
 SÉPTIMA. **DECLARACIÓN SOBRE EL VALOR:** Las partes declaran, bajo la gravedad de juramento, que el valor incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale uno diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
 
-OCTAVA. **PENSIÓN:** LA PARTE DEUDORA DE LA RENTA se obliga a pagar a LA PARTE RENTISTA, durante toda la vida de esta, una pensión en dinero de [PENDIENTE: Valor de cada pensión], que se causa desde la entrega del inmueble, con esta periodicidad: [PENDIENTE: Cada cuánto se paga la pensión]. Forma de pago: [PENDIENTE: Cuándo se paga la pensión]. Reajuste: [PENDIENTE: Reajuste anual de la pensión].
+OCTAVA. **PENSIÓN:** LA PARTE DEUDORA DE LA RENTA se obliga a pagar a LA PARTE RENTISTA, durante toda la vida de esta, una pensión en dinero de [PENDIENTE: Valor de cada pensión], que se causa desde la entrega material del inmueble, con esta periodicidad: [PENDIENTE: Cada cuánto se paga la pensión]. Forma de pago: [PENDIENTE: Cuándo se paga la pensión]. Reajuste: [PENDIENTE: Reajuste anual de la pensión].
 
 NOVENA. **DURACIÓN:** La renta termina con la muerte de LA PARTE RENTISTA. Para exigir el pago hay que probar que LA PARTE RENTISTA vive.
 

@@ -32,10 +32,15 @@ export function digitoNit(numero: string): string {
 }
 
 const DOCUMENTO =
-  /^(c\.?c|c\.?e|t\.?i|pasaporte|p\.?a|n\.?i\.?t)(?![a-z])[\s.:-]*(?:(?:n[°º]|(?:no|nro|n[uú]m(?:ero)?)(?=[\s.:]))[\s.:]*)?(.+)$/i;
+  /^(c\.?c|c\.?e|t\.?i|r\.?c|pasaporte|p\.?a|n\.?i\.?t)(?![a-z])[\s.:-]*(?:(?:n[°º]|(?:no|nro|n[uú]m(?:ero)?)(?=[\s.:]))[\s.:]*)?(.+)$/i;
 
 function documento(v: string): string {
-  const m = DOCUMENTO.exec(v.replace(/[–—]/g, "-"));
+  if (v.includes(SEPARADOR)) {
+    const [uno = ILEGIBLE, ...otros] = new Set(partir(v).map(documento));
+    return otros.length ? ILEGIBLE : uno;
+  }
+  // La X suelta del certificado de tradición marca al titular actual; no es del número.
+  const m = DOCUMENTO.exec(v.replace(/[–—]/g, "-").replace(/\s+X$/, ""));
   if (!m?.[1] || !m[2]) return ILEGIBLE;
   const clase = m[1].toLowerCase().replaceAll(".", "").replace("pasaporte", "pa");
   if (clase === "pa") {
@@ -105,6 +110,9 @@ function uno(tipo: TipoCampo, v: string): string {
       return /^\d{3,5}$/.test(v) ? v.padStart(4, "0") : ILEGIBLE;
     case "booleano":
       return v === "true" || v === "false" ? v : ILEGIBLE;
+    case "texto":
+      // Claude separa así las partes de una lista; en un texto corrido, como los pagos, se lee mal.
+      return v.replaceAll(" | ", "; ");
     default:
       return v;
   }

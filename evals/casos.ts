@@ -3,6 +3,7 @@ import { type Catalogo, cargarCatalogo } from "#sdk/catalogo.ts";
 import { Contexto, claseDeEntidad } from "#sdk/contexto.ts";
 import { caso, documento, entidad } from "#sdk/muestras.ts";
 import { escribir } from "#sdk/responder.ts";
+import { partir } from "#sdk/valores.ts";
 import type { Caso, Documento, Entidad } from "#shared/caso.ts";
 import type { Entorno } from "#shared/minuta.ts";
 import { expediente } from "./expediente.ts";
@@ -73,7 +74,10 @@ export function armarCaso(d: Definicion, catalogo: Catalogo): Caso {
         catalogo,
         e,
         Object.fromEntries(
-          Object.entries(valores).map(([k, v]) => [`${claseDeEntidad(e)}.${k}`, v === null ? [] : [v]]),
+          Object.entries(valores).map(([k, v]) => {
+            const campo = `${claseDeEntidad(e)}.${k}`;
+            return [campo, v === null ? [] : catalogo.campos[campo]?.multiple ? partir(v) : [v]];
+          }),
         ),
       );
   }

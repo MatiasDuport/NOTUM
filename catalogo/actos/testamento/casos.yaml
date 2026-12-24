@@ -43,3 +43,8 @@ contradicciones:
       testamento_hijos: No tengo hijos.
       testamento_disposiciones: Dejo todos mis bienes a Bruno Salas Ejemplo.
       testamento_revoca: "false"
+testador-que-no-puede-firmar:
+  actos: [testamento]
+  documentos: [*testadora, *testigo1, *testigo2, *testigo3]
+  papeles: *personas
+  datos: { persona:cc-51234567: { firma_lectura: Lee y no puede firmar } }

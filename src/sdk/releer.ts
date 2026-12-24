@@ -6,6 +6,7 @@ import { recuento } from "./comprobar.ts";
 import {
   claseDe,
   comoTexto,
+  conPartes,
   describir,
   entidadLeida,
   identificadores,
@@ -16,7 +17,7 @@ import {
   texto,
 } from "./lectura.ts";
 import type { Abierto, Pagina, Recuadro } from "./paginas.ts";
-import { LECTURAS_IGUALES, unirHechos } from "./unirHechos.ts";
+import { documentosListos, LECTURAS_IGUALES, unirHechos } from "./unirHechos.ts";
 import { clave, juntar, normalizar, partir } from "./valores.ts";
 
 /** Primera lectura, cuatro relecturas y, si no bastan, dos más. Después se pregunta: no hay bucles. */
@@ -46,9 +47,10 @@ export async function releer(
   catalogo: Catalogo,
   ia: ClienteIA,
 ): Promise<Documento> {
-  const pedidos = conIdentidad(campos, catalogo);
+  const suyos = catalogo.documentos[documento.tipo]?.campos ?? [];
+  const pedidos = conIdentidad([...campos, ...conPartes(campos).filter((c) => suyos.includes(c))], catalogo);
   // Un documento puede no traer con qué identificar a alguien: callarlo no es que esté ilegible.
-  const exigidos = pedidos.filter((c) => catalogo.documentos[documento.tipo]?.campos.includes(c));
+  const exigidos = pedidos.filter((c) => suyos.includes(c));
   const esquema = z.object({
     tipo: z.enum([...Object.keys(catalogo.documentos), "otro"]),
     fecha: z.string().nullable(),
@@ -216,7 +218,25 @@ export function combinar(
   });
 
   // Lo que solo vio la minoría de las relecturas es un error de lectura, no otra entidad.
-  const validos = registros.filter((r) => r.veces * 2 > relecturas.length);
+  const vistos = registros.filter((r) => r.veces * 2 > relecturas.length);
+  const nuevos = (clase: string) =>
+    vistos.filter((r) => r.entidad.clase === clase && r.entidad.ref.startsWith("nueva-")).length;
+  const nombrados = new Set(
+    documento.entidades.flatMap((e) => e.datos.flatMap((d) => partir(d.valor ?? ""))),
+  );
+  const respondidas = relecturas.filter((l) => l.entidades.length).length;
+  const sobra = (r: Registro): boolean => {
+    const { clase, ref, datos } = r.entidad;
+    if (!["persona", "titulo"].includes(clase) || ref.startsWith("nueva-") || respondidas < 4) return false;
+    if (!campos.some((c) => claseDe(c) === clase)) return false;
+    const veces = emparejadas.filter((usados) => usados.has(r)).length;
+    // Alguien de quien la primera lectura no distinguió nada es el que las demás sí vieron.
+    if (!veces && !r.fuertes.size && !r.debiles.size && nuevos(clase)) return true;
+    // Un tercero mencionado sin número, que nadie nombra.
+    const sinNumero = datos.some((d) => d.campo === `${clase}.numero` && d.valor === null);
+    return sinNumero && !nombrados.has(ref) && veces * 2 <= respondidas;
+  };
+  const validos = vistos.filter((r) => !sobra(r));
   const previas = Math.max(1, documento.lecturas?.tipo.length ?? 1);
   const relleno = (n: number) => Array<string | null>(n).fill(ILEGIBLE);
 
@@ -315,7 +335,14 @@ export function porReleer(caso: Caso, catalogo: Catalogo): Record<string, string
     doc.entidades.some((e) => e.datos.some((d) => d.campo === campo));
   const calculados = new Set(Object.values(catalogo.documentos).flatMap((d) => d.calcula));
 
-  for (const h of unirHechos(caso, catalogo)) {
+  const hechos = unirHechos(caso, catalogo);
+  const listos = documentosListos(caso, catalogo);
+  for (const h of hechos) {
+    // Un número que no se entiende se relee aunque otro documento ya lo respalde: ese podría ser de otra persona.
+    if (h.campo === "persona.numero")
+      for (const [id, doc] of listos)
+        if (doc.entidades.some((e) => e.datos.some((d) => d.campo === h.campo && d.valor === ILEGIBLE)))
+          pedir(id, h.campo);
     if (h.respaldo !== null || calculados.has(h.campo)) continue;
     if (h.campo.startsWith("documento.")) {
       for (const id of h.documentos) pedir(id);
@@ -325,7 +352,9 @@ export function porReleer(caso: Caso, catalogo: Catalogo): Record<string, string
     for (const [id, doc] of Object.entries(caso.documentos)) {
       const suyo =
         h.documentos.includes(id) ||
-        doc.entidades.some((e) => e.datos.some((d) => d.campo === h.campo && d.valor === ILEGIBLE));
+        listos
+          .get(id)
+          ?.entidades.some((e) => e.datos.some((d) => d.campo === h.campo && d.valor === ILEGIBLE));
       if (suyo && tiene(doc, h.campo)) pedir(id, h.campo);
       // La duda puede venir de un documento que solo trae el nombre o la dirección.
       const debil = DEBIL[h.campo];

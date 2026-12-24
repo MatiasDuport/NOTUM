@@ -109,6 +109,19 @@ describe("respaldo", () => {
       respaldo: "relectura",
     });
   });
+  test("lo que no aplica a una empresa no consta, aunque nadie lo haya leído bien", () => {
+    const doc = promesa({}, { p1: ["nit-899999090", "BANCO UNO"], p2: ["cc-1002", "LUIS DOS"] }, 7);
+    for (const e of doc.entidades.slice(0, 2)) e.datos.push(leido("persona.sociedad_conyugal", "?", 1));
+    const ver = unir({ "b/1": doc });
+    expect(ver("persona:nit-899999090", "persona.sociedad_conyugal")?.respaldo).toBe("calculo");
+    expect(ver("persona:cc-1002", "persona.sociedad_conyugal")?.respaldo).toBeNull();
+  });
+  test("un «no consta» no se impone si alguna lectura vio un valor", () => {
+    const doc = promesa({ precio: null }, PERSONAS, 7);
+    const precio = doc.entidades.flatMap((e) => e.datos).find((d) => d.campo === "negocio.precio");
+    if (precio?.lecturas) precio.lecturas[0] = "85000000";
+    expect(unir({ "b/1": doc })("negocio", "negocio.precio")?.respaldo).toBeNull();
+  });
   test("lo calculado vale solo si todas las anotaciones tienen respaldo", () => {
     const anotaciones = [{ ...VENTA, a: ["p1"] }];
     const bien = unir({ "c/1": certificado(PERSONAS, anotaciones) })(
@@ -205,6 +218,37 @@ test("un número ilegible no es lo mismo que no traer número: puede ser un hom�
     ]),
   });
   expect(h("persona:cc-1001", "persona.numero")?.respaldo).toBeNull();
+});
+
+test("lo que un documento calla de un tercero que solo menciona no pone en duda lo que otro dice de él", () => {
+  const con = (parte: boolean) =>
+    unir({
+      "a/1": documento("existencia-representacion", [
+        entidad("persona", "e", { numero: "nit-899999090", nombre: "BANCO UNO", domicilio: "CALI" }, 5),
+      ]),
+      "b/1": documento("promesa-compraventa", [
+        entidad("persona", "x", { nombre: "BANCO UNO", numero: null, apoderado: null, domicilio: "?" }, 1),
+        entidad("negocio", "n", parte ? { vendedores: "x" } : {}, 5),
+      ]),
+    });
+  expect(con(false)("persona:nit-899999090", "persona.apoderado")).toBeUndefined();
+  expect(con(false)("persona:nit-899999090", "persona.domicilio")?.respaldo).toBe("relectura");
+  expect(con(true)("persona:nit-899999090", "persona.apoderado")).toBeDefined();
+});
+
+test("un número con un solo dígito tapado, y el mismo nombre, es el que los demás leen entero", () => {
+  const con = (numero: string, veces = 5, cedulas = 5) =>
+    unir({
+      "a/1": cedula("CC 1.234.567", "ANA UNO", cedulas),
+      "b/1": documento("promesa-compraventa", [
+        entidad("persona", "x", { nombre: "ANA UNO", numero }, veces),
+        entidad("negocio", "n", { vendedores: "x" }, 5),
+      ]),
+    })("persona:cc-1234567", "persona.numero")?.respaldo;
+  expect(con("CC ?.234.567")).toBe("relectura");
+  // Dos tapados, otro dígito distinto, pocas lecturas, o un número entero que tampoco es firme.
+  expect([con("CC ?.23?.567"), con("CC ?.234.568"), con("CC ?.234.567", 4)]).toEqual([null, null, null]);
+  expect(con("CC ?.234.567", 5, 1)).toBeNull();
 });
 
 test("un certificado más nuevo de otro inmueble no tapa la duda sobre un número", () => {

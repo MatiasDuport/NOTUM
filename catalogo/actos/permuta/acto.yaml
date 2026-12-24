@@ -1,0 +1,63 @@
+nombre: Permuta
+familia: Donación, permuta y dación
+sinonimos: [permutación, cambio de inmuebles, trueque, cambiar una casa por otra]
+codigo: "0144"
+valor: negocio.valor_primera # en el encabezado sale el mayor de los dos: Resolución SNR RES-2026-001726-6, art. 2
+orden: 24
+admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
+incluye: [disposicion, enajenacion-inmuebles]
+requisitos:
+  - { documento: consulta-redam, mensaje: "Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla", cada: compareciente, si: ["papeles.primera contains persona or papeles.segunda contains persona", "persona.tipo == 'natural'"], inicial: true, efecto: constancia, clausula: constancia-redam, fuente: "Ley 2097 de 2021, art. 6, num. 3 (2026-12-24)" }
+  - { id: redam-vencido, mensaje: "La consulta del REDAM tiene más de tres meses. Pide una nueva", cada: compareciente, si: ["papeles.primera contains persona or papeles.segunda contains persona", "persona.documentos contains 'consulta-redam'", "hoy | despues_de: persona.redam_consulta, 0, 3"], efecto: bloquea, fuente: "Ley 2097 de 2021, art. 4 (2026-12-24)" }
+  # Quién da qué: cada parte es dueña, ella sola, de todo lo que da.
+  - { id: las-dos-partes, mensaje: "Está en las dos partes, y nadie permuta consigo mismo. Corrige qué inmuebles da cada una", cada: primera, si: papeles.segunda contains persona, efecto: bloquea, fuente: "Código Civil, art. 1955 (2026-12-24)" }
+  - { id: no-es-de-su-parte, mensaje: &ajeno "No es propietario de todos los inmuebles que da su parte, y esta minuta solo cubre inmuebles completos que sean de toda la parte: no cubre cuotas", cada: primera, si: "papeles.inmueble_primera | reject_exp: 'i', 'i.propietarios contains persona' | size", efecto: bloquea, fuente: &duenos "Código Civil, arts. 1955 y 1958; Decreto 960 de 1970, art. 32 (2026-12-24)" }
+  - { id: no-es-de-su-parte, mensaje: *ajeno, cada: segunda, si: "papeles.inmueble_segunda | reject_exp: 'i', 'i.propietarios contains persona' | size", efecto: bloquea, fuente: *duenos }
+  - { id: falta-un-dueno, mensaje: &falta "Tiene un propietario que no está en la parte que lo da. Agrégalo: esta minuta no cubre permutar solo una cuota", cada: inmueble_primera, si: "inmueble.propietarios | reject_exp: 'p', 'papeles.primera contains p' | size", efecto: bloquea, fuente: *duenos }
+  - { id: falta-un-dueno, mensaje: *falta, cada: inmueble_segunda, si: "inmueble.propietarios | reject_exp: 'p', 'papeles.segunda contains p' | size", efecto: bloquea, fuente: *duenos }
+  - { id: usufructo-vigente, mensaje: "El inmueble tiene usufructo inscrito y esta minuta no cubre permutar solo la nuda propiedad: cancélalo antes", cada: inmueble, si: inmueble.usufructo, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 33 (2026-12-24)" }
+  # Es permuta si la cosa vale más que el dinero: menos la mitad de un peso, para que tampoco pase si valen lo mismo.
+  - { id: es-una-venta, mensaje: &venta "La diferencia en dinero vale tanto como el inmueble que da quien la paga, o más: la ley lo trata como una venta y no como una permuta", si: "negocio.valor_segunda | minus: 0.5 | menos_de_la_mitad_de: negocio.valor_primera", efecto: bloquea, fuente: &precio "Código Civil, art. 1850 (2026-12-24)" }
+  - { id: es-una-venta, mensaje: *venta, si: "negocio.valor_primera | minus: 0.5 | menos_de_la_mitad_de: negocio.valor_segunda", efecto: bloquea, fuente: *precio }
+  - { id: valor-primera-menor-que-avaluo, mensaje: "El valor de lo que da la primera parte es menor que su avalúo catastral", si: "papeles.inmueble_primera | where_exp: 'i', \"i.documentos contains 'predial'\" | map: 'predial_avaluo' | sum | mayor_que: negocio.valor_primera", efecto: advierte, fuente: &avaluo "Resolución SNR RES-2026-001726-6, arts. 1 y 2 (2026-12-24)" }
+  - { id: valor-segunda-menor-que-avaluo, mensaje: "El valor de lo que da la segunda parte es menor que su avalúo catastral", si: "papeles.inmueble_segunda | where_exp: 'i', \"i.documentos contains 'predial'\" | map: 'predial_avaluo' | sum | mayor_que: negocio.valor_segunda", efecto: advierte, fuente: *avaluo }
+  # Lo que recibe cada parte queda o no afectado a vivienda familiar.
+  - { id: afectacion-varios-primera, mensaje: &varios Solo queda afectado a vivienda familiar lo que reciben uno o ambos cónyuges o compañeros. Cambia la respuesta de esa parte, si: [papeles.primera.size > 2, "negocio.conocido.vivienda_primera == 'Queda afectado'"], efecto: bloquea, fuente: &afectacion "Ley 258 de 1996, art. 1 (Ley 854 de 2003, art. 1) (2026-12-24)" }
+  - { id: afectacion-varios-segunda, mensaje: *varios, si: [papeles.segunda.size > 2, "negocio.conocido.vivienda_segunda == 'Queda afectado'"], efecto: bloquea, fuente: *afectacion }
+  - { id: afectacion-en-comun-primera, mensaje: *varios, si: [papeles.primera.size == 2, "negocio.conocido.vivienda_primera == 'Queda afectado'", "papeles.primera[0].conyuge.numero != papeles.primera[1].numero"], efecto: bloquea, fuente: *afectacion }
+  - { id: afectacion-en-comun-segunda, mensaje: *varios, si: [papeles.segunda.size == 2, "negocio.conocido.vivienda_segunda == 'Queda afectado'", "papeles.segunda[0].conyuge.numero != papeles.segunda[1].numero"], efecto: bloquea, fuente: *afectacion }
+  - { id: afectado-que-no-recibe-primera, mensaje: &norecibe "El inmueble que se dice que queda afectado a vivienda familiar no es de los que recibe esa parte. Corrígelo", si: ["negocio.conocido.vivienda_primera == 'Queda afectado'", papeles.inmueble_segunda.size > 1, "not papeles.inmueble_segunda contains negocio.afectado_primera"], efecto: bloquea, fuente: *afectacion }
+  - { id: afectado-que-no-recibe-segunda, mensaje: *norecibe, si: ["negocio.conocido.vivienda_segunda == 'Queda afectado'", papeles.inmueble_primera.size > 1, "not papeles.inmueble_primera contains negocio.afectado_segunda"], efecto: bloquea, fuente: *afectacion }
+  # Los certificados de las dos partes entran juntos en los actos de cancelar: ahí solo va el inmueble que tiene la carga.
+  - { id: sobra-en-cancelacion-hipoteca, mensaje: "No tiene hipoteca vigente. Quítalo de la cancelación de hipoteca", cada: inmueble, si: ["inmueble.actos contains 'cancelacion-hipoteca'", inmueble.hipotecas.size == 0], efecto: bloquea, fuente: &sobra "Ley 1579 de 2012, art. 62 (2026-12-24)" }
+  - { id: sobra-en-cancelacion-afectacion, mensaje: "No está afectado a vivienda familiar. Quítalo de la cancelación de la afectación", cada: inmueble, si: ["inmueble.actos contains 'cancelacion-afectacion'", inmueble.afectacion_vivienda == false], efecto: bloquea, fuente: *sobra }
+  - { id: sobra-en-cancelacion-patrimonio, mensaje: "No tiene patrimonio de familia. Quítalo de la cancelación del patrimonio", cada: inmueble, si: ["inmueble.actos contains 'cancelacion-patrimonio'", inmueble.patrimonio_familia == false], efecto: bloquea, fuente: *sobra }
+papeles:
+  inmueble_primera: { etiqueta: Inmuebles que da la primera parte, tipo: inmueble, origen: [negocio.inmuebles_primera] }
+  inmueble_segunda: { etiqueta: Inmuebles que da la segunda parte, tipo: inmueble, origen: [negocio.inmuebles_segunda] }
+  primera: { etiqueta: Primera parte permutante, tipo: persona, origen: [inmueble_primera.propietarios] }
+  segunda: { etiqueta: Segunda parte permutante, tipo: persona, origen: [inmueble_segunda.propietarios] }
+  conyuge_primera: { etiqueta: Parte que consiente, tipo: persona, origen: [primera.conyuge], si: ["persona.tipo == 'natural'", "persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho'", "negocio.vivienda_primera == 'Los cónyuges o compañeros acuerdan no afectarlo'"] } # Ley 258 de 1996, art. 6
+  conyuge_segunda: { etiqueta: Parte que consiente, tipo: persona, origen: [segunda.conyuge], si: ["persona.tipo == 'natural'", "persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho'", "negocio.vivienda_segunda == 'Los cónyuges o compañeros acuerdan no afectarlo'"] }
+sugiere:
+  - { acto: cancelacion-hipoteca, cada: inmueble, si: "inmueble.hipotecas.size > 0", mensaje: El inmueble tiene una hipoteca vigente, fuente: "Decreto 960 de 1970, art. 33 (2026-12-24)" }
+  - { acto: cancelacion-afectacion, cada: inmueble, si: inmueble.afectacion_vivienda, efecto: bloquea, mensaje: El inmueble está afectado a vivienda familiar, fuente: "Ley 258 de 1996, arts. 3 y 6 (2026-12-24)" }
+  - { acto: cancelacion-patrimonio, cada: inmueble, si: inmueble.patrimonio_familia, efecto: bloquea, mensaje: El inmueble tiene patrimonio de familia y esta minuta solo cubre cancelarlo en la misma escritura, fuente: "Ley 70 de 1931, art. 23 (2026-12-24)" }
+clausulas:
+  - permuta-objeto
+  - { usar: identificacion-inmueble, cada: inmueble_primera }
+  - { usar: identificacion-inmueble, cada: inmueble_segunda }
+  - { usar: propiedad-horizontal, cada: inmueble_primera, variante: propiedad-horizontal }
+  - { usar: propiedad-horizontal, cada: inmueble_segunda, variante: propiedad-horizontal }
+  - { usar: transferencia-tradicion, cada: inmueble_primera }
+  - { usar: transferencia-tradicion, cada: inmueble_segunda }
+  - { usar: transferencia-libertad, cada: inmueble_primera }
+  - { usar: transferencia-libertad, cada: inmueble_segunda }
+  - permuta-valor
+  - valor-real
+  - permuta-entrega
+  - permuta-saneamiento
+  - { usar: permuta-sociedad-conyugal, cada: primera, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"] }
+  - { usar: permuta-sociedad-conyugal, cada: segunda, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"] }
+  - permuta-vivienda-familiar
+  - permuta-aceptacion

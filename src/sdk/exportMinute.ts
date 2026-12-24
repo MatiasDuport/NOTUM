@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Docxtemplater from "docxtemplater";
 import PizZip from "pizzip";
-import { type Bloque, ordinales, type Parrafo } from "#shared/minuta.ts";
+import { type Bloque, esFirma, ordinales, type Parrafo } from "#shared/minuta.ts";
 
 const BASE = readFileSync(join(import.meta.dirname, "../../catalogo/base.docx"));
 const HUECO = /(\[PENDIENTE:[^\]]*\])/;
@@ -35,7 +35,7 @@ function contenido(bloques: Bloque[], borrador: boolean) {
     const suyos = b.parrafos.filter(escrito);
     const [primero, ...resto] = suyos;
     if (!primero) return;
-    if (b.id.startsWith("cierre/firma")) firmas.push({ lineas: suyos.map((p) => ({ trozos: trozos(p) })) });
+    if (esFirma(b.id)) firmas.push({ lineas: suyos.map((p) => ({ trozos: trozos(p) })) });
     else if (b.id.endsWith("/titulo"))
       for (const p of suyos)
         parrafos.push({

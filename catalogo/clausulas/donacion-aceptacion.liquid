@@ -2,4 +2,5 @@
 titulo: ACEPTACIÓN
 fuente: "Código Civil, arts. 1443, 1468, 1469 y 1479 (2026-12-23)"
 ---
-LA PARTE DONATARIA acepta la donación, y LA PARTE DONANTE queda notificada de la aceptación en este mismo acto. Por ser gratuita, la donación no da acción de saneamiento.
+{% assign por_padres = papeles.adquirente | alguno: 'por_padres' %}
+LA PARTE DONATARIA{% if por_padres %}, representada como se indicó en la comparecencia,{% endif %} acepta la donación, y LA PARTE DONANTE queda notificada de la aceptación en este mismo acto. Por ser gratuita, la donación no da acción de saneamiento.

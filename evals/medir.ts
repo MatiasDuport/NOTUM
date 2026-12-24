@@ -4,13 +4,16 @@ import type { Catalogo } from "#sdk/catalogo.ts";
 import type { ClienteIA } from "#sdk/claude.ts";
 import { claveDe } from "#sdk/comprobar.ts";
 import { extractDocuments, LecturaImposible } from "#sdk/extractDocuments.ts";
+import { generateMinute } from "#sdk/generateMinute.ts";
 import { caso } from "#sdk/muestras.ts";
 import type { Abierto } from "#sdk/paginas.ts";
 import { porReleer, releer } from "#sdk/releer.ts";
 import { unirHechos } from "#sdk/unirHechos.ts";
-import { normalizar } from "#sdk/valores.ts";
+import { validateCase } from "#sdk/validateCase.ts";
+import { normalizar, palabras } from "#sdk/valores.ts";
 import type { Caso, Documento, Hecho } from "#shared/caso.ts";
 import { ILEGIBLE } from "#shared/caso.ts";
+import type { Entorno } from "#shared/minuta.ts";
 import type { Entrada } from "./imprimir.ts";
 
 export type Entregado = { entrada: Entrada; abierto: Abierto; documentos: Documento[]; nitidez?: number };
@@ -32,11 +35,14 @@ export type Lectura = {
   ilegibles: number;
   /** Cuántas veces se repitió el mismo valor equivocado. */
   repetido: number;
+  /** Lo que se leyó mal o no se leyó, para saber qué corregir. */
+  malas?: string[];
+  era?: string;
 };
 export type Medida = {
   errores: Error[];
   /** Datos que se preguntarían por no quedar claros. */
-  dudas: { entidad: string; campo: string }[];
+  dudas: { entidad: string; campo: string; valores?: string[]; tipos?: string[] }[];
   /** Respaldo con que se aceptó cada dato, y en qué tipos de documento. */
   aceptados: { respaldo: string; tipos: string[]; bien: boolean }[];
   lecturas: Lectura[];
@@ -44,15 +50,16 @@ export type Medida = {
 };
 
 /** Reintenta lo pasajero; en la aplicación lo hace la cola. */
-export function conReintentos(ia: ClienteIA): ClienteIA {
+export function conReintentos(ia: ClienteIA, anotar: (falla: string) => void = () => {}): ClienteIA {
   return {
     async pedir(p) {
       for (let intento = 0; ; intento++) {
         try {
           return await ia.pedir(p);
         } catch (e) {
-          const { status, name } = e as { status?: number; name?: string };
+          const { status, name, message } = e as { status?: number; name?: string; message?: string };
           const pasajero = status === 429 || (status ?? 0) >= 500 || /Connection/.test(name ?? "");
+          anotar(`${status ?? name}: ${message?.slice(0, 120)}`);
           if (!pasajero || intento === 5) throw e;
           await new Promise((r) => setTimeout(r, 2000 * 2 ** intento));
         }
@@ -124,15 +131,16 @@ export function seUsan(hechos: Hecho[]): (h: Hecho) => boolean {
     !h.valores.some((v) => sinIdentidad.has(v));
 }
 
-export function comparar(leido: Caso, entregados: Entregado[], catalogo: Catalogo): Medida {
-  const verdaderos = caso(
+/** El caso tal como saldría si todo se leyera sin un solo error. */
+export function sinErrores(entregados: Entregado[]): Caso {
+  return caso(
     Object.fromEntries(
       entregados.flatMap((e, i) =>
         e.documentos.map((d, j) => [
           `a${i + 1}/${j + 1}`,
           {
             ...d,
-            lecturas: { tipo: [d.tipo], fecha: Array(5).fill(d.fecha ?? null) },
+            lecturas: { tipo: Array(5).fill(d.tipo), fecha: Array(5).fill(d.fecha ?? null) },
             entidades: d.entidades.map((x) => ({
               ...x,
               datos: x.datos.map((y) => ({ ...y, lecturas: Array(5).fill(y.valor) })),
@@ -142,6 +150,62 @@ export function comparar(leido: Caso, entregados: Entregado[], catalogo: Catalog
       ),
     ),
   );
+}
+
+/** Una compraventa con los actos que el propio expediente exige. */
+function actosDe(verdadero: Caso, catalogo: Catalogo): Caso["actos"] {
+  const hay = (campo: string) =>
+    unirHechos(verdadero, catalogo).some((h) => h.campo === campo && h.valores.length);
+  return [
+    { id: "compraventa" },
+    ...(hay("inmueble.hipotecas") ? [{ id: "cancelacion-hipoteca" }] : []),
+    ...(hay("negocio.credito_banco") ? [{ id: "hipoteca-abierta" }] : []),
+  ];
+}
+
+export type EnMinuta = {
+  preguntas: string[];
+  avisosPerdidos: string[];
+  distinta: { bloque: string; dice?: string; era?: string }[];
+};
+
+/**
+ * Lo que ve la notaría: qué se le pregunta de más por no haber leído bien y, si no se le pregunta nada, en qué
+ * difiere la minuta de la correcta. Una minuta distinta sin ninguna pregunta es el error que no puede pasar.
+ */
+export function enMinuta(
+  leido: Caso,
+  entregados: Entregado[],
+  catalogo: Catalogo,
+  notaria: Entorno,
+): EnMinuta {
+  const verdadero = sinErrores(entregados);
+  const actos = actosDe(verdadero, catalogo);
+  const [mio, suyo] = [leido, verdadero].map((c) => {
+    const con = { ...c, actos };
+    return {
+      pendientes: new Set(validateCase(con, catalogo, notaria).map((p) => p.id)),
+      bloques: new Map(generateMinute(con, catalogo, notaria).map((b) => [b.id, palabras(b.base).join(" ")])),
+    };
+  }) as [
+    { pendientes: Set<string>; bloques: Map<string, string> },
+    { pendientes: Set<string>; bloques: Map<string, string> },
+  ];
+  const preguntas = [...mio.pendientes].filter((p) => !suyo.pendientes.has(p));
+  const ids = new Set([...mio.bloques.keys(), ...suyo.bloques.keys()]);
+  return {
+    preguntas,
+    avisosPerdidos: [...suyo.pendientes].filter((p) => !mio.pendientes.has(p)),
+    distinta: preguntas.length
+      ? []
+      : [...ids]
+          .map((id) => ({ bloque: id, dice: mio.bloques.get(id), era: suyo.bloques.get(id) }))
+          .filter((b) => b.dice !== b.era),
+  };
+}
+
+export function comparar(leido: Caso, entregados: Entregado[], catalogo: Catalogo): Medida {
+  const verdaderos = sinErrores(entregados);
   const hechos = unirHechos(leido, catalogo).filter((h) => !h.campo.startsWith("documento."));
   const verdad = unirHechos(verdaderos, catalogo).filter((h) => !h.campo.startsWith("documento."));
   const segun = new Map(verdad.map((h) => [llave(h), h]));
@@ -154,7 +218,12 @@ export function comparar(leido: Caso, entregados: Entregado[], catalogo: Catalog
   for (const h of hechos) {
     if (deduce.has(h.campo)) continue;
     if (!seUsa(h)) {
-      medida.dudas.push({ entidad: h.entidad, campo: h.campo });
+      medida.dudas.push({
+        entidad: h.entidad,
+        campo: h.campo,
+        valores: h.valores,
+        tipos: h.documentos.map((id) => `${leido.documentos[id]?.tipo} ${entradaDe(id)}`),
+      });
       continue;
     }
     const era = segun.get(llave(h));
@@ -246,6 +315,9 @@ function porLectura(leido: Caso, entregados: Entregado[], catalogo: Catalogo): L
           mal: malas.length,
           ilegibles: vistas.filter((v) => v === ILEGIBLE).length,
           repetido: Math.max(0, ...malas.map((m) => malas.filter((o) => o === m).length)),
+          ...(malas.length || vistas.includes(ILEGIBLE)
+            ? { malas: vistas.filter((v) => v !== forma(era.valor)), era: forma(era.valor) }
+            : {}),
         });
       }
     }

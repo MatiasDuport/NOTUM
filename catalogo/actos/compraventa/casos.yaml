@@ -49,3 +49,96 @@ vende-quien-no-es-propietario:
         persona p2: { numero: cc-42177389, nombre: BERNARDO VÍCTOR ACOSTA CIFUENTES, estado_civil: divorciado, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
         inmueble i1: { matricula: 300-3174379 }
         negocio n: { vendedores: p1, compradores: p2, inmuebles: i1, precio: "200000000", forma_pago: "de contado, a la firma de la escritura pública" }
+# Quien compra no sabe leer ni firmar: el notario le lee y firma la persona a quien ruega.
+firma-a-ruego:
+  actos: [compraventa]
+  expediente: 36
+  datos:
+    persona:cc-42177389: { firma_lectura: No sabe leer ni firmar, rogado: "persona:cc-51234567", huella: índice derecho }
+    persona:cc-51234567: { nombre: ALBA RINCÓN MUESTRA, domicilio: CALI }
+persona-ciega: { actos: [compraventa], expediente: 36, datos: { persona:cc-28553605: { firma_lectura: Es ciega y firma } } }
+# Firma por ella la otra parte, y falta decir qué huella imprime.
+a-ruego-de-la-otra-parte: { actos: [compraventa], expediente: 36, datos: { persona:cc-42177389: { firma_lectura: Lee y no puede firmar, rogado: "persona:cc-28553605" } } }
+sorda-que-no-lee: { actos: [compraventa], expediente: 36, datos: { persona:cc-42177389: { firma_lectura: Es sorda y no sabe leer } } }
+menor-que-compra-con-ambos-padres:
+  actos: [compraventa]
+  expediente: 36
+  sin: [promesa-compraventa, identidad]
+  documentos: &compra-menor
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-28553605, nombre: BERNARDO IVÁN CIFUENTES QUINTERO } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: ti-1029384756, nombre: SARA EJEMPLO RINCÓN } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &registro { tipo: registro-civil, entidades: { persona p1: { numero: ti-1029384756, nombre: SARA EJEMPLO RINCÓN, nacimiento_fecha: "2015-04-12", nacimiento_lugar: "Cali, Valle del Cauca" } } }
+    - tipo: promesa-compraventa
+      entidades:
+        persona p1: { numero: cc-28553605, nombre: BERNARDO IVÁN CIFUENTES QUINTERO, estado_civil: soltero, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
+        persona p2: { numero: ti-1029384756, nombre: SARA EJEMPLO RINCÓN, estado_civil: soltero, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
+        inmueble i1: { matricula: 300-3174379 }
+        negocio n: { vendedores: p1, compradores: p2, inmuebles: i1, precio: "389000000", forma_pago: "de contado, a la firma de la escritura pública" }
+  datos:
+    persona:ti-1029384756: { padres: "persona:cc-51234567 | persona:cc-79234568" }
+    persona:cc-51234567: &madre { nombre: ALBA RINCÓN MUESTRA, estado_civil: casado, domicilio: CALI }
+    persona:cc-79234568: &padre { nombre: BRUNO EJEMPLO FICTICIO, estado_civil: casado, domicilio: PALMIRA }
+menor-que-compra-con-uno-solo:
+  actos: [compraventa]
+  expediente: 36
+  sin: [promesa-compraventa, identidad]
+  documentos: *compra-menor
+  datos:
+    persona:ti-1029384756: { padres: "persona:cc-51234567", padre_unico: El otro murió, padre_unico_prueba: "el registro civil de defunción, indicativo serial 5550001, de la Notaría 2 de Cali" }
+    persona:cc-51234567: *madre
+# Sin registro civil, y no se sabe quiénes son los padres.
+menor-que-compra-sin-datos:
+  actos: [compraventa]
+  expediente: 36
+  sin: [identidad]
+  papeles: { compraventa: { adquirente: ["persona:rc-1140555666"] } }
+  datos: { persona:rc-1140555666: { nombre: TOMÁS EJEMPLO RINCÓN, mayor_edad: "false" } }
+# Quien vende es la madre de quien compra.
+menor-que-compra-a-su-madre:
+  actos: [compraventa]
+  expediente: 36
+  sin: [promesa-compraventa, identidad]
+  documentos: *compra-menor
+  datos:
+    persona:ti-1029384756: { padres: "persona:cc-28553605", padre_unico: Solo uno lo(a) reconoció }
+menor-que-compra-e-hipoteca:
+  actos: [compraventa, hipoteca-abierta]
+  expediente: 36
+  sin: [promesa-compraventa, identidad]
+  documentos: *compra-menor
+menor-que-vende:
+  actos: [compraventa]
+  documentos: &venta-menor
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 LOTE 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 200 M2, total_anotaciones: "1" }
+        persona p1: { numero: ti-1029384756, nombre: SARA EJEMPLO RINCÓN }
+        persona p2: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2018-05-04", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p2, a: p1, cancela: "" }
+    - tipo: predial
+      entidades:
+        inmueble i1: { matricula: 370-555111, predial_numero: "555001", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA, predial_titular: SARA EJEMPLO RINCÓN, predial_vigencia: "2026", predial_avaluo: "45000000" }
+    - { tipo: consulta-redam, entidades: { persona p1: { numero: ti-1029384756, nombre: SARA EJEMPLO RINCÓN, redam_consulta: "2026-12-10" } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: ti-1029384756, nombre: SARA EJEMPLO RINCÓN } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234571, nombre: ELENA SUPUESTO EJEMPLO } } }
+    - *registro
+  datos:
+    persona:ti-1029384756: { estado_civil: soltero, domicilio: CALI, padres: "persona:cc-51234567 | persona:cc-79234568", autorizacion_venta: La dio el notario, autorizacion_venta_datos: "la escritura pública número 4.120 del 10 de septiembre de 2026, de la Notaría 2 de Cali", autorizacion_venta_vence: "2027-03-10" }
+    persona:cc-51234567: *madre
+    persona:cc-79234568: *padre
+    persona:cc-51234571: &compradora { estado_civil: soltero, domicilio: CALI }
+    negocio: &venta { precio: "60000000", forma_pago: "de contado, a la firma de la escritura pública" }
+  papeles: &papeles-venta { compraventa: { adquirente: ["persona:cc-51234571"] } }
+menor-que-vende-con-autorizacion-vencida:
+  actos: [compraventa]
+  documentos: *venta-menor
+  papeles: *papeles-venta
+  datos:
+    persona:cc-51234567: *madre
+    persona:cc-79234568: *padre
+    persona:cc-51234571: *compradora
+    negocio: *venta
+    persona:ti-1029384756: { estado_civil: soltero, domicilio: CALI, padres: "persona:cc-51234567 | persona:cc-79234568", autorizacion_venta: La dio el juez, autorizacion_venta_datos: "la sentencia del 1 de junio de 2026 del Juzgado 3 de Familia de Cali", autorizacion_venta_vence: "2026-12-01" }

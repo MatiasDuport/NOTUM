@@ -1,7 +1,8 @@
 # Códigos de especificación registral: nombre y efecto en el inmueble.
 # Fuente (consulta 2026-12-23): Res. SNR 07448 de 2021 (art. 6, tabla completa), 12087 de 2021 y 10454 de 2022.
 #   https://servicios.supernotariado.gov.co/files/portal/portal-codigosnaturalezajuridica07448v4.pdf · …12087v4.pdf · …10454v4.pdf
-# Faltan los cambios posteriores (Res. 13440 de 2024 y siguientes) y los códigos antiguos de tres cifras: un código ausente se pregunta.
+# Incluye RES-2025-003868-6, RES-2025-015033-6, RES-2026-018501-6 y RES-2026-029922-6 (consulta 2026-12-24).
+# Faltan la tabla de la Res. 13440 de 2024 (solo consta el 0981) y los códigos antiguos de tres cifras: un código ausente se pregunta.
 # Códigos y nombres salen de dos transcripciones independientes que coincidieron; se corrigieron erratas evidentes del original.
 # Se quitaron 0179 y 0180 (acuerdos de la Ley 1116 de 2006): pueden cambiar a la vez el dominio y todas las cargas, así que todo se pregunta.
 # El efecto lo asignó NOTUM: ante la duda, pregunta.
@@ -30,6 +31,8 @@
 "01019": { efecto: transfiere, nombre: "TRANSFERENCIA DE DOMINIO A FAVOR DE LA NACIÓN – DECRETO LEY 903 DE 2017" }
 "0102": { efecto: pregunta, nombre: "ACTA ENTREGA DE INMUEBLES A ENTIDAD" }
 "01020": { efecto: pregunta, nombre: "TRANSMISIÓN DE LA PROPIEDAD" }
+"01022": { efecto: pregunta, nombre: "RESTITUCIÓN MATERIAL DE TERRITORIOS INDÍGENAS" }
+"01023": { efecto: pregunta, nombre: "RESTITUCIÓN MATERIAL DE TERRITORIOS PARA COMUNIDADES NEGRAS" }
 "0103": { efecto: pregunta, nombre: "ADJUDICACIÓN BALDIOS" }
 "0104": { efecto: pregunta, nombre: "ADJUDICACIÓN BALDIOS EN PROPIEDAD COLECTIVA A COMUNIDADES NEGRAS" }
 "0105": { efecto: pregunta, nombre: "ADJUDICACIÓN BALDIOS RESGUARDOS INDIGENAS" }
@@ -209,6 +212,7 @@
 "0383": { efecto: usufructo, nombre: "ACRECIMIENTO DEL USUFRUCTO" }
 "0384": { efecto: limita, nombre: "PROHIBICIÓN DE TRANSFERENCIA" }
 "0385": { efecto: limita, nombre: "PROHIBICIÓN DE TRANSFERENCIA" }
+"0386": { efecto: pregunta-limita, nombre: "RENTA VITALICIA INMOBILIARIA DE LA NUDA PROPIEDAD" }
 "04001": { efecto: limita, nombre: "DEMANDA EN PROCESO DECLARATIVO" }
 "04002": { efecto: limita, nombre: "LIQUIDACIÓN DE REVISION (ART. 719-1 Y 719-2 DEL ESTATUTO TRIBUTARIO)" }
 "04003": { efecto: limita, nombre: "PROTECCIÓN DEL DOMICILIO (ART. 82 CÓDIGO NACIONAL DE POLICIA Y CONVIVENCIA)" }
@@ -220,6 +224,8 @@
 "04009": { efecto: limita, nombre: "RENOVACIÓN DE LA INSCRIPCIÓN DE LA MEDIDA CAUTELAR Y/O CONTRIBUCIÓN ESPECIAL (ARTICULO 64 LEY 1579 DE 2012)" }
 "0401": { efecto: limita, nombre: "COMISO ESPECIAL" }
 "04010": { efecto: limita, nombre: "PRORROGA DE LA RENOVACIÓN DE LA INSCRIPCIÓN DE LA MEDIDA CAUTELAR Y/O CONTRIBUCIÓN ESPECIAL (ARTICULO 64 LEY 1579 DE 2012)" }
+"04011": { efecto: limita, nombre: "CONGELAMIENTO DEL AVALÚO CATASTRAL" }
+"04012": { efecto: limita, nombre: "SOLICITUD DE RESTITUCIÓN EN TERRITORIO ÉTNICO" }
 "0402": { efecto: limita, nombre: "DECLARACIÓN NO PODRA REMATARSE, ADJUDICARSE, NI ENAJENARSE A NINGUN TITULO BIENES DEL GARANTE" }
 "0403": { efecto: limita, nombre: "DECLARATORIA DE INTERÉS SOCIAL" }
 "0404": { efecto: limita, nombre: "DECLARATORIA DE UTILIDAD PÚBLICA" }
@@ -395,7 +401,7 @@
 "0930": { efecto: limita, nombre: "INFORME DEL COMITÉ DE ATENCIÓN DE LA POBLACIÓN DESPLAZADA DE POSEEDOR - OCUPANTE O TENEDOR DE PREDIO" }
 "0931": { efecto: limita, nombre: "BIENES DENUNCIADOS ANTE LA FISCALÍA COMO DESPOJADOS" }
 "0932": { efecto: limita, nombre: "BIENES ENTREGADOS POR POSTULADOS PARA REPARACIÓN DE VICTIMAS" }
-"0933": { efecto: limita, nombre: "PREDIO INGRESADO AL REGISTRO DE TIERRAS DESPOJADAS ART. 17 DECRETO 4829 DE 2011" }
+"0933": { efecto: limita, nombre: "PREDIO INGRESADO AL REGISTRO DE TIERRAS DESPOJADAS ART. 17 DECRETO 4829 DE 2011" } # inhabilitado desde 2025; sigue en certificados anteriores
 "0934": { efecto: limita, nombre: "IDENTIDAD DE INMUEBLE EN PROCESO DE RESTITUCIÓN DE TIERRAS Nº2 ART 13 DECRETO 4829 DE 2011" }
 "0935": { efecto: pregunta, nombre: "RESTITUCIÓN MATERIAL AL PROPIETARIO DEL INMUEBLE LITERAL P) ART. 91 LEY 1448 DE 2011" }
 "0936": { efecto: limita, nombre: "INICIACIÓN PROCESO DE CLARIFICACIÓN DE LA PROPIEDAD ART. 4 DECRETO 2663 DE 1991" }
@@ -442,3 +448,9 @@
 "0977": { efecto: limita, nombre: "DECLARATORIA DE ÁREA ARQUEOLÓGICA PROTEGIDA" }
 "0978": { efecto: pregunta, nombre: "TRANSFORMACIÓN DE BIEN BALDÍO URBANO" }
 "0979": { efecto: otro, nombre: "RECONOCIMIENTO DE CONSTRUCCIÓN" }
+"0981": { efecto: pregunta, nombre: "RECONOCIMIENTO DE SENTENCIAS EN CUMPLIMIENTO A LA SENTENCIA SU 288 DE 2022" }
+"0983": { efecto: limita, nombre: "INGRESO AL REGISTRO DE TIERRAS DESPOJADAS Y ABANDONADAS FORZOSAMENTE" }
+"0984": { efecto: pregunta, nombre: "IDENTIDAD REGISTRAL A TERRITORIO ÉTNICO CON PRESUNCIÓN DE BALDÍO" }
+"0985": { efecto: limita, nombre: "MEDIDA DE PROTECCIÓN DE DERECHOS TERRITORIALES ÉTNICOS EN EL MARCO DE RESTITUCIÓN DE TIERRAS (NUM. 2 ART. 150 D.L. 4633 DE 2011)" }
+"0986": { efecto: otro, nombre: "DECLARATORIA DE PREDIOS DE UTILIDAD PÚBLICA CON FINES DE REFORMA AGRARIA Y ADMINISTRACIÓN ANTICIPADA (DECRETO 765 DE 2026)" }
+"0987": { efecto: limita, nombre: "DELIMITACIÓN DE PÁRAMO" }

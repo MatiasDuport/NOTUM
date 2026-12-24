@@ -1,0 +1,6 @@
+---
+titulo: PERMUTA
+fuente: "Código Civil, arts. 1955 a 1958 (2026-12-24)"
+---
+LA PRIMERA PARTE PERMUTANTE transfiere a título de permuta a favor de LA SEGUNDA PARTE PERMUTANTE el derecho de dominio y la posesión que tiene y ejerce sobre {% if papeles.inmueble_primera.size > 1 %}los inmuebles con matrículas inmobiliarias{% else %}el inmueble con matrícula inmobiliaria{% endif %} {{ papeles.inmueble_primera | map: "matricula" | lista }}. A cambio, LA SEGUNDA PARTE PERMUTANTE transfiere al mismo título a favor de LA PRIMERA PARTE PERMUTANTE el derecho de dominio y la posesión que tiene y ejerce sobre {% if papeles.inmueble_segunda.size > 1 %}los inmuebles con matrículas inmobiliarias{% else %}el inmueble con matrícula inmobiliaria{% endif %} {{ papeles.inmueble_segunda | map: "matricula" | lista }}.
+Los inmuebles se identifican en este instrumento y se permutan como cuerpos ciertos, sin perjuicio de la cabida y los linderos expresados.

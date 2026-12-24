@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from "react";
-import { type Bloque, ordinales, type Parrafo } from "#shared/minuta.ts";
+import { type Bloque, esFirma, ordinales, type Parrafo } from "#shared/minuta.ts";
 import type { Contexto } from "../solicitud.ts";
 import { Aviso, Boton, cn, useAccion } from "./ui.tsx";
 
@@ -56,7 +56,7 @@ function Clausula({
 }) {
   const { ocupado, error, correr } = useAccion();
   const titulo = b.id.endsWith("/titulo");
-  const firma = b.id.startsWith("cierre/firma");
+  const firma = esFirma(b.id);
   const parrafos = b.parrafos.filter((p) => p.some((t) => t.texto.trim()));
   const primeras =
     parrafos[0]

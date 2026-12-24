@@ -1,0 +1,4425 @@
+{
+  "fecha": "2026-12-24",
+  "modelo": "claude-haiku-5-5",
+  "esfuerzo": "medium",
+  "semillas": [1000, 1099],
+  "expedientes": 100,
+  "fallas": [],
+  "conErrorSinAviso": 3,
+  "sinPreguntas": {
+    "de": 97,
+    "son": 69
+  },
+  "archivosImposibles": 0,
+  "costo": {
+    "total": 10.963583619999998,
+    "pagado": 10.963583620000028,
+    "mediana": 0.10969024000000001,
+    "p90": 0.14595657999999997
+  },
+  "segundos": {
+    "mediana": 172.506,
+    "p90": 291.721
+  },
+  "caidas": {},
+  "llamadas": {
+    "leer": {
+      "total": 983,
+      "fallidas": [],
+      "costo": 2.5857022399999994,
+      "entrada": 12575,
+      "salida": 1474,
+      "salidaP90": 4520,
+      "segundos": 8.875,
+      "segundosP90": 20.266
+    },
+    "releer": {
+      "total": 3386,
+      "fallidas": [],
+      "costo": 8.377881380000012,
+      "entrada": 9903,
+      "salida": 1608,
+      "salidaP90": 5174,
+      "segundos": 10.563,
+      "segundosP90": 27.003
+    }
+  },
+  "porRespaldo": {
+    "calculo · cancelacion-banco": {
+      "total": 36,
+      "mal": 0
+    },
+    "calculo · carta-banco": {
+      "total": 93,
+      "mal": 0
+    },
+    "calculo · certificado-tradicion": {
+      "total": 1277,
+      "mal": 0
+    },
+    "calculo · existencia-representacion": {
+      "total": 42,
+      "mal": 0
+    },
+    "calculo · poder": {
+      "total": 17,
+      "mal": 0
+    },
+    "calculo · promesa-compraventa": {
+      "total": 339,
+      "mal": 0
+    },
+    "cruce · autorizacion-embargo": {
+      "total": 17,
+      "mal": 0
+    },
+    "cruce · cancelacion-banco": {
+      "total": 202,
+      "mal": 0
+    },
+    "cruce · carta-banco": {
+      "total": 124,
+      "mal": 0
+    },
+    "cruce · certificado-tradicion": {
+      "total": 1072,
+      "mal": 0
+    },
+    "cruce · consentimiento-patrimonio": {
+      "total": 5,
+      "mal": 0
+    },
+    "cruce · consulta-redam": {
+      "total": 232,
+      "mal": 0
+    },
+    "cruce · escritura-anterior": {
+      "total": 402,
+      "mal": 0
+    },
+    "cruce · existencia-representacion": {
+      "total": 126,
+      "mal": 0
+    },
+    "cruce · identidad": {
+      "total": 534,
+      "mal": 0
+    },
+    "cruce · paz-y-salvo-administracion": {
+      "total": 56,
+      "mal": 0
+    },
+    "cruce · paz-y-salvo-municipal": {
+      "total": 477,
+      "mal": 0
+    },
+    "cruce · poder": {
+      "total": 51,
+      "mal": 0
+    },
+    "cruce · predial": {
+      "total": 471,
+      "mal": 0
+    },
+    "cruce · promesa-compraventa": {
+      "total": 1115,
+      "mal": 0
+    },
+    "cruce · registro-civil": {
+      "total": 27,
+      "mal": 0
+    },
+    "cruce · rut": {
+      "total": 28,
+      "mal": 0
+    },
+    "relectura · autorizacion-embargo": {
+      "total": 11,
+      "mal": 0
+    },
+    "relectura · cancelacion-banco": {
+      "total": 104,
+      "mal": 0
+    },
+    "relectura · carta-banco": {
+      "total": 278,
+      "mal": 0
+    },
+    "relectura · certificado-tradicion": {
+      "total": 5192,
+      "mal": 1
+    },
+    "relectura · consulta-redam": {
+      "total": 116,
+      "mal": 0
+    },
+    "relectura · escritura-anterior": {
+      "total": 16,
+      "mal": 0
+    },
+    "relectura · existencia-representacion": {
+      "total": 42,
+      "mal": 0
+    },
+    "relectura · paz-y-salvo-administracion": {
+      "total": 56,
+      "mal": 0
+    },
+    "relectura · paz-y-salvo-municipal": {
+      "total": 590,
+      "mal": 0
+    },
+    "relectura · poder": {
+      "total": 14,
+      "mal": 0
+    },
+    "relectura · predial": {
+      "total": 780,
+      "mal": 2
+    },
+    "relectura · promesa-compraventa": {
+      "total": 1453,
+      "mal": 0
+    },
+    "relectura · registro-civil": {
+      "total": 18,
+      "mal": 0
+    }
+  },
+  "porEntrada": {
+    "escaneo": {
+      "total": 2998,
+      "lecturas": 14432,
+      "mal": 28,
+      "ilegibles": 41,
+      "errorRepetido": 4
+    },
+    "foto": {
+      "total": 2895,
+      "lecturas": 13915,
+      "mal": 75,
+      "ilegibles": 122,
+      "errorRepetido": 14
+    },
+    "fotocopia": {
+      "total": 1066,
+      "lecturas": 4786,
+      "mal": 16,
+      "ilegibles": 47,
+      "errorRepetido": 2
+    },
+    "mixto": {
+      "total": 337,
+      "lecturas": 1671,
+      "mal": 2,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "ocr": {
+      "total": 120,
+      "lecturas": 588,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "pdf": {
+      "total": 3889,
+      "lecturas": 19807,
+      "mal": 7,
+      "ilegibles": 55,
+      "errorRepetido": 1
+    }
+  },
+  "porDocumento": {
+    "autorizacion-embargo · escaneo": {
+      "total": 8,
+      "lecturas": 44,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "autorizacion-embargo · foto": {
+      "total": 6,
+      "lecturas": 30,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "autorizacion-embargo · fotocopia": {
+      "total": 2,
+      "lecturas": 10,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "autorizacion-embargo · pdf": {
+      "total": 6,
+      "lecturas": 30,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "cancelacion-banco · escaneo": {
+      "total": 104,
+      "lecturas": 520,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "cancelacion-banco · foto": {
+      "total": 60,
+      "lecturas": 316,
+      "mal": 2,
+      "ilegibles": 1,
+      "errorRepetido": 0
+    },
+    "cancelacion-banco · fotocopia": {
+      "total": 52,
+      "lecturas": 268,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "cancelacion-banco · pdf": {
+      "total": 56,
+      "lecturas": 296,
+      "mal": 0,
+      "ilegibles": 3,
+      "errorRepetido": 0
+    },
+    "carta-banco · escaneo": {
+      "total": 175,
+      "lecturas": 917,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "carta-banco · foto": {
+      "total": 76,
+      "lecturas": 456,
+      "mal": 0,
+      "ilegibles": 20,
+      "errorRepetido": 0
+    },
+    "carta-banco · fotocopia": {
+      "total": 46,
+      "lecturas": 230,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "carta-banco · pdf": {
+      "total": 28,
+      "lecturas": 154,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "certificado-tradicion · escaneo": {
+      "total": 946,
+      "lecturas": 4724,
+      "mal": 0,
+      "ilegibles": 3,
+      "errorRepetido": 0
+    },
+    "certificado-tradicion · foto": {
+      "total": 859,
+      "lecturas": 4465,
+      "mal": 10,
+      "ilegibles": 24,
+      "errorRepetido": 1
+    },
+    "certificado-tradicion · mixto": {
+      "total": 218,
+      "lecturas": 1058,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "certificado-tradicion · ocr": {
+      "total": 120,
+      "lecturas": 588,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "certificado-tradicion · pdf": {
+      "total": 2788,
+      "lecturas": 14298,
+      "mal": 4,
+      "ilegibles": 16,
+      "errorRepetido": 0
+    },
+    "consentimiento-patrimonio · escaneo": {
+      "total": 3,
+      "lecturas": 15,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "consentimiento-patrimonio · pdf": {
+      "total": 2,
+      "lecturas": 10,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "consulta-redam · escaneo": {
+      "total": 75,
+      "lecturas": 379,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "consulta-redam · foto": {
+      "total": 63,
+      "lecturas": 325,
+      "mal": 0,
+      "ilegibles": 8,
+      "errorRepetido": 0
+    },
+    "consulta-redam · pdf": {
+      "total": 219,
+      "lecturas": 1105,
+      "mal": 0,
+      "ilegibles": 3,
+      "errorRepetido": 0
+    },
+    "escritura-anterior · escaneo": {
+      "total": 181,
+      "lecturas": 409,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "escritura-anterior · foto": {
+      "total": 98,
+      "lecturas": 302,
+      "mal": 2,
+      "ilegibles": 0,
+      "errorRepetido": 1
+    },
+    "escritura-anterior · fotocopia": {
+      "total": 81,
+      "lecturas": 181,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "escritura-anterior · pdf": {
+      "total": 66,
+      "lecturas": 142,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "existencia-representacion · escaneo": {
+      "total": 56,
+      "lecturas": 392,
+      "mal": 0,
+      "ilegibles": 15,
+      "errorRepetido": 0
+    },
+    "existencia-representacion · foto": {
+      "total": 8,
+      "lecturas": 56,
+      "mal": 0,
+      "ilegibles": 1,
+      "errorRepetido": 0
+    },
+    "existencia-representacion · pdf": {
+      "total": 104,
+      "lecturas": 712,
+      "mal": 0,
+      "ilegibles": 13,
+      "errorRepetido": 0
+    },
+    "identidad · escaneo": {
+      "total": 98,
+      "lecturas": 186,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "identidad · foto": {
+      "total": 324,
+      "lecturas": 392,
+      "mal": 0,
+      "ilegibles": 7,
+      "errorRepetido": 0
+    },
+    "identidad · fotocopia": {
+      "total": 118,
+      "lecturas": 142,
+      "mal": 0,
+      "ilegibles": 14,
+      "errorRepetido": 0
+    },
+    "paz-y-salvo-municipal · escaneo": {
+      "total": 360,
+      "lecturas": 1664,
+      "mal": 1,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "paz-y-salvo-municipal · foto": {
+      "total": 315,
+      "lecturas": 1587,
+      "mal": 30,
+      "ilegibles": 22,
+      "errorRepetido": 6
+    },
+    "paz-y-salvo-municipal · fotocopia": {
+      "total": 99,
+      "lecturas": 459,
+      "mal": 1,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "paz-y-salvo-municipal · pdf": {
+      "total": 126,
+      "lecturas": 584,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "poder · escaneo": {
+      "total": 21,
+      "lecturas": 145,
+      "mal": 0,
+      "ilegibles": 5,
+      "errorRepetido": 0
+    },
+    "poder · foto": {
+      "total": 7,
+      "lecturas": 49,
+      "mal": 0,
+      "ilegibles": 3,
+      "errorRepetido": 0
+    },
+    "poder · fotocopia": {
+      "total": 21,
+      "lecturas": 119,
+      "mal": 0,
+      "ilegibles": 2,
+      "errorRepetido": 0
+    },
+    "poder · pdf": {
+      "total": 14,
+      "lecturas": 96,
+      "mal": 0,
+      "ilegibles": 4,
+      "errorRepetido": 0
+    },
+    "predial · escaneo": {
+      "total": 407,
+      "lecturas": 2031,
+      "mal": 25,
+      "ilegibles": 0,
+      "errorRepetido": 4
+    },
+    "predial · foto": {
+      "total": 275,
+      "lecturas": 1435,
+      "mal": 19,
+      "ilegibles": 20,
+      "errorRepetido": 4
+    },
+    "predial · fotocopia": {
+      "total": 220,
+      "lecturas": 1082,
+      "mal": 14,
+      "ilegibles": 24,
+      "errorRepetido": 2
+    },
+    "predial · mixto": {
+      "total": 44,
+      "lecturas": 212,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "predial · pdf": {
+      "total": 143,
+      "lecturas": 683,
+      "mal": 2,
+      "ilegibles": 0,
+      "errorRepetido": 1
+    },
+    "promesa-compraventa · escaneo": {
+      "total": 533,
+      "lecturas": 2887,
+      "mal": 2,
+      "ilegibles": 18,
+      "errorRepetido": 0
+    },
+    "promesa-compraventa · foto": {
+      "total": 800,
+      "lecturas": 4498,
+      "mal": 12,
+      "ilegibles": 16,
+      "errorRepetido": 2
+    },
+    "promesa-compraventa · fotocopia": {
+      "total": 422,
+      "lecturas": 2274,
+      "mal": 1,
+      "ilegibles": 7,
+      "errorRepetido": 0
+    },
+    "promesa-compraventa · mixto": {
+      "total": 75,
+      "lecturas": 401,
+      "mal": 2,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "promesa-compraventa · pdf": {
+      "total": 304,
+      "lecturas": 1604,
+      "mal": 1,
+      "ilegibles": 13,
+      "errorRepetido": 0
+    },
+    "registro-civil · escaneo": {
+      "total": 25,
+      "lecturas": 105,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "registro-civil · fotocopia": {
+      "total": 5,
+      "lecturas": 21,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "registro-civil · pdf": {
+      "total": 15,
+      "lecturas": 63,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "rut · escaneo": {
+      "total": 6,
+      "lecturas": 14,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "rut · foto": {
+      "total": 4,
+      "lecturas": 4,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "rut · pdf": {
+      "total": 18,
+      "lecturas": 30,
+      "mal": 0,
+      "ilegibles": 3,
+      "errorRepetido": 0
+    }
+  },
+  "porCampo": {
+    "anotacion.cancela": {
+      "total": 456,
+      "lecturas": 2370,
+      "mal": 0,
+      "ilegibles": 2,
+      "errorRepetido": 0
+    },
+    "anotacion.codigo": {
+      "total": 457,
+      "lecturas": 2377,
+      "mal": 0,
+      "ilegibles": 1,
+      "errorRepetido": 0
+    },
+    "anotacion.nombre": {
+      "total": 457,
+      "lecturas": 2377,
+      "mal": 1,
+      "ilegibles": 1,
+      "errorRepetido": 0
+    },
+    "anotacion.numero": {
+      "total": 457,
+      "lecturas": 2377,
+      "mal": 0,
+      "ilegibles": 1,
+      "errorRepetido": 0
+    },
+    "anotacion.valor": {
+      "total": 457,
+      "lecturas": 2377,
+      "mal": 0,
+      "ilegibles": 1,
+      "errorRepetido": 0
+    },
+    "inmueble.area": {
+      "total": 137,
+      "lecturas": 409,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.autorizacion_embargo": {
+      "total": 11,
+      "lecturas": 57,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.codigo_catastral": {
+      "total": 299,
+      "lecturas": 513,
+      "mal": 28,
+      "ilegibles": 24,
+      "errorRepetido": 2
+    },
+    "inmueble.direccion": {
+      "total": 436,
+      "lecturas": 2334,
+      "mal": 8,
+      "ilegibles": 9,
+      "errorRepetido": 3
+    },
+    "inmueble.linderos": {
+      "total": 137,
+      "lecturas": 485,
+      "mal": 3,
+      "ilegibles": 1,
+      "errorRepetido": 1
+    },
+    "inmueble.matricula": {
+      "total": 494,
+      "lecturas": 2640,
+      "mal": 8,
+      "ilegibles": 13,
+      "errorRepetido": 3
+    },
+    "inmueble.municipal_fecha": {
+      "total": 100,
+      "lecturas": 514,
+      "mal": 3,
+      "ilegibles": 0,
+      "errorRepetido": 1
+    },
+    "inmueble.municipal_identificacion": {
+      "total": 100,
+      "lecturas": 518,
+      "mal": 1,
+      "ilegibles": 15,
+      "errorRepetido": 0
+    },
+    "inmueble.municipal_numero": {
+      "total": 100,
+      "lecturas": 514,
+      "mal": 3,
+      "ilegibles": 0,
+      "errorRepetido": 1
+    },
+    "inmueble.municipal_oficina": {
+      "total": 100,
+      "lecturas": 514,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.municipal_titular": {
+      "total": 100,
+      "lecturas": 514,
+      "mal": 1,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.municipal_vence": {
+      "total": 100,
+      "lecturas": 514,
+      "mal": 0,
+      "ilegibles": 4,
+      "errorRepetido": 0
+    },
+    "inmueble.municipio": {
+      "total": 100,
+      "lecturas": 524,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.predial_avaluo": {
+      "total": 99,
+      "lecturas": 525,
+      "mal": 0,
+      "ilegibles": 2,
+      "errorRepetido": 0
+    },
+    "inmueble.predial_fecha": {
+      "total": 99,
+      "lecturas": 525,
+      "mal": 5,
+      "ilegibles": 0,
+      "errorRepetido": 1
+    },
+    "inmueble.predial_identificacion": {
+      "total": 99,
+      "lecturas": 525,
+      "mal": 0,
+      "ilegibles": 1,
+      "errorRepetido": 0
+    },
+    "inmueble.predial_numero": {
+      "total": 99,
+      "lecturas": 527,
+      "mal": 16,
+      "ilegibles": 3,
+      "errorRepetido": 3
+    },
+    "inmueble.predial_oficina": {
+      "total": 99,
+      "lecturas": 527,
+      "mal": 30,
+      "ilegibles": 7,
+      "errorRepetido": 5
+    },
+    "inmueble.predial_titular": {
+      "total": 99,
+      "lecturas": 529,
+      "mal": 0,
+      "ilegibles": 12,
+      "errorRepetido": 0
+    },
+    "inmueble.predial_valor": {
+      "total": 99,
+      "lecturas": 525,
+      "mal": 0,
+      "ilegibles": 1,
+      "errorRepetido": 0
+    },
+    "inmueble.predial_vigencia": {
+      "total": 99,
+      "lecturas": 525,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "inmueble.total_anotaciones": {
+      "total": 100,
+      "lecturas": 524,
+      "mal": 0,
+      "ilegibles": 1,
+      "errorRepetido": 0
+    },
+    "negocio.credito_valor": {
+      "total": 43,
+      "lecturas": 231,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "negocio.forma_pago": {
+      "total": 100,
+      "lecturas": 584,
+      "mal": 2,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "negocio.precio": {
+      "total": 100,
+      "lecturas": 584,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "persona.domicilio": {
+      "total": 333,
+      "lecturas": 2001,
+      "mal": 1,
+      "ilegibles": 45,
+      "errorRepetido": 0
+    },
+    "persona.estado_civil": {
+      "total": 300,
+      "lecturas": 1662,
+      "mal": 5,
+      "ilegibles": 1,
+      "errorRepetido": 1
+    },
+    "persona.nacimiento_fecha": {
+      "total": 9,
+      "lecturas": 45,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "persona.nacimiento_lugar": {
+      "total": 9,
+      "lecturas": 45,
+      "mal": 0,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "persona.naturaleza": {
+      "total": 42,
+      "lecturas": 290,
+      "mal": 0,
+      "ilegibles": 2,
+      "errorRepetido": 0
+    },
+    "persona.nombre": {
+      "total": 1530,
+      "lecturas": 6876,
+      "mal": 3,
+      "ilegibles": 13,
+      "errorRepetido": 0
+    },
+    "persona.numero": {
+      "total": 1530,
+      "lecturas": 6876,
+      "mal": 1,
+      "ilegibles": 65,
+      "errorRepetido": 0
+    },
+    "persona.poder": {
+      "total": 18,
+      "lecturas": 118,
+      "mal": 0,
+      "ilegibles": 14,
+      "errorRepetido": 0
+    },
+    "persona.redam_consulta": {
+      "total": 119,
+      "lecturas": 599,
+      "mal": 0,
+      "ilegibles": 1,
+      "errorRepetido": 0
+    },
+    "persona.sociedad_conyugal": {
+      "total": 291,
+      "lecturas": 1671,
+      "mal": 6,
+      "ilegibles": 22,
+      "errorRepetido": 0
+    },
+    "titulo.despacho": {
+      "total": 497,
+      "lecturas": 2319,
+      "mal": 1,
+      "ilegibles": 2,
+      "errorRepetido": 0
+    },
+    "titulo.fecha": {
+      "total": 497,
+      "lecturas": 2319,
+      "mal": 1,
+      "ilegibles": 0,
+      "errorRepetido": 0
+    },
+    "titulo.numero": {
+      "total": 497,
+      "lecturas": 2319,
+      "mal": 1,
+      "ilegibles": 1,
+      "errorRepetido": 0
+    }
+  },
+  "porNitidez": {
+    "000.5": {
+      "total": 248,
+      "lecturas": 1132,
+      "mal": 24,
+      "ilegibles": 16
+    },
+    "001.0": {
+      "total": 429,
+      "lecturas": 1815,
+      "mal": 9,
+      "ilegibles": 30
+    },
+    "001.5": {
+      "total": 158,
+      "lecturas": 194,
+      "mal": 0,
+      "ilegibles": 7
+    },
+    "002.0": {
+      "total": 225,
+      "lecturas": 1061,
+      "mal": 6,
+      "ilegibles": 8
+    },
+    "002.5": {
+      "total": 316,
+      "lecturas": 1632,
+      "mal": 7,
+      "ilegibles": 26
+    },
+    "003.0": {
+      "total": 267,
+      "lecturas": 1285,
+      "mal": 4,
+      "ilegibles": 16
+    },
+    "003.5": {
+      "total": 306,
+      "lecturas": 1422,
+      "mal": 13,
+      "ilegibles": 6
+    },
+    "004.0": {
+      "total": 489,
+      "lecturas": 2627,
+      "mal": 3,
+      "ilegibles": 4
+    },
+    "004.5": {
+      "total": 381,
+      "lecturas": 2251,
+      "mal": 7,
+      "ilegibles": 4
+    },
+    "005.0": {
+      "total": 76,
+      "lecturas": 496,
+      "mal": 2,
+      "ilegibles": 5
+    }
+  },
+  "errores": [
+    {
+      "semilla": 1004,
+      "campo": "inmueble.predial_fecha",
+      "respaldo": "relectura",
+      "dice": "inmueble:50C-8031850 ",
+      "era": "2026-05-15",
+      "entradas": ["fotocopia"]
+    },
+    {
+      "semilla": 1012,
+      "campo": "inmueble.predial_numero",
+      "respaldo": "relectura",
+      "dice": "inmueble:370-6410176 77978930064",
+      "era": "77978980064",
+      "entradas": ["foto"]
+    },
+    {
+      "semilla": 1096,
+      "campo": "inmueble.linderos",
+      "respaldo": "relectura",
+      "dice": "inmueble:001-2824441 ",
+      "era": "POR EL NORTE EN 3 37 METROS CON ZONA COMUN POR EL SUR EN 22 68 METROS CON PREDIO VECINO POR EL ORIENTE EN 14 76 METROS CON VIA PUBLICA POR EL OCCIDENTE EN 22 29 METROS CON MURO MEDIANERO",
+      "entradas": ["escaneo"]
+    }
+  ],
+  "enMinuta": {
+    "sinPreguntas": 68,
+    "distintasSinAviso": 1,
+    "detalle": [
+      {
+        "semilla": 1003,
+        "casos": [],
+        "preguntas": ["dato/inmueble:370-2532802/inmueble.predial_oficina/Secretaría de Hacienda de CALI"],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1004,
+        "casos": [],
+        "preguntas": [
+          "dato/inmueble:50C-8031850/inmueble.predial_fecha/",
+          "dato/inmueble:50C-8031850/inmueble.predial_oficina/",
+          "dato/inmueble:50C-8031850/inmueble.predial_titular/"
+        ],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1002,
+        "casos": ["documento-ajeno"],
+        "preguntas": ["dato/inmueble:?a7/1/i1/inmueble.matricula/", "dato/persona:?a7/1/p1/persona.numero/"],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1000,
+        "casos": [],
+        "preguntas": [
+          "dato/inmueble:001-659071/inmueble.codigo_catastral/2241508374300293144487070099443 | 224150837430029314487070099443"
+        ],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1012,
+        "casos": [],
+        "preguntas": [],
+        "avisosPerdidos": [],
+        "distinta": [
+          {
+            "bloque": "constancia/comprobantes-fiscales/inmueble:370-6410176",
+            "dice": "COMPROBANTES FISCALES SOBRE EL INMUEBLE CON MATRICULA 370 6410176 SE PROTOCOLIZAN ESTOS COMPROBANTES FISCALES IMPUESTO PREDIAL DOCUMENTO NUMERO 77978930064 PAGADO EL DIECISIETE 17 DE MARZO DE DOS MIL VEINTISEIS 2026 ANTE SECRETARIA DE HACIENDA DE CALI A NOMBRE DE GLORIA FERNANDA ACOSTA VALBUENA CEDULA DE CIUDADANIA NUMERO 30 558 562 POR QUINIENTOS SIETE MIL PESOS 507 000 MONEDA CORRIENTE VIGENCIA 2026 AVALUO CATASTRAL SETENTA Y OCHO MILLONES CINCUENTA MIL PESOS 78 050 000 MONEDA CORRIENTE PAZ Y SALVO MUNICIPAL NUMERO 6066869 EXPEDIDO EL CINCO 5 DE DICIEMBRE DE DOS MIL VEINTISEIS 2026 POR TESORERIA DE CALI A NOMBRE DE GLORIA FERNANDA ACOSTA VALBUENA CEDULA DE CIUDADANIA NUMERO 30 558 562 VALIDO HASTA EL TREINTA Y UNO 31 DE DICIEMBRE DE DOS MIL VEINTISEIS 2026",
+            "era": "COMPROBANTES FISCALES SOBRE EL INMUEBLE CON MATRICULA 370 6410176 SE PROTOCOLIZAN ESTOS COMPROBANTES FISCALES IMPUESTO PREDIAL DOCUMENTO NUMERO 77978980064 PAGADO EL DIECISIETE 17 DE MARZO DE DOS MIL VEINTISEIS 2026 ANTE SECRETARIA DE HACIENDA DE CALI A NOMBRE DE GLORIA FERNANDA ACOSTA VALBUENA CEDULA DE CIUDADANIA NUMERO 30 558 562 POR QUINIENTOS SIETE MIL PESOS 507 000 MONEDA CORRIENTE VIGENCIA 2026 AVALUO CATASTRAL SETENTA Y OCHO MILLONES CINCUENTA MIL PESOS 78 050 000 MONEDA CORRIENTE PAZ Y SALVO MUNICIPAL NUMERO 6066869 EXPEDIDO EL CINCO 5 DE DICIEMBRE DE DOS MIL VEINTISEIS 2026 POR TESORERIA DE CALI A NOMBRE DE GLORIA FERNANDA ACOSTA VALBUENA CEDULA DE CIUDADANIA NUMERO 30 558 562 VALIDO HASTA EL TREINTA Y UNO 31 DE DICIEMBRE DE DOS MIL VEINTISEIS 2026"
+          }
+        ]
+      },
+      {
+        "semilla": 1016,
+        "casos": [],
+        "preguntas": ["dato/inmueble:300-5635714/inmueble.matricula/300-5635714 | 300-5685714"],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1018,
+        "casos": [],
+        "preguntas": ["otro/a3/2"],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1022,
+        "casos": [],
+        "preguntas": ["dato/persona:nit-926304342/persona.numero/nit-926304342"],
+        "avisosPerdidos": ["requisito/existencia-representacion/persona:nit-926304342"],
+        "distinta": []
+      },
+      {
+        "semilla": 1024,
+        "casos": [],
+        "preguntas": ["dato/inmueble:300-5443174/inmueble.predial_numero/6973005812 | 69733005812"],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1025,
+        "casos": [],
+        "preguntas": ["dato/inmueble:370-8632984/inmueble.municipal_identificacion/cc-1065034212"],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1030,
+        "casos": [],
+        "preguntas": ["dato/inmueble:50N-427061/inmueble.municipal_identificacion/cc-1068731832"],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1038,
+        "casos": ["todo-en-un-pdf"],
+        "preguntas": [
+          "dato/inmueble:50C-5993904/inmueble.predial_oficina/Secretaría de Hacienda de BOGOTÁ D.C."
+        ],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1043,
+        "casos": [],
+        "preguntas": [
+          "dato/inmueble:001-568028/inmueble.codigo_catastral/7200909392557215855722731522277 | 720090939255721585572273152277 | 720090939255721585572273192277"
+        ],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1047,
+        "casos": ["ocr-equivocado"],
+        "preguntas": [
+          "dato/inmueble:370-812101/inmueble.municipal_vence/2026-12-31",
+          "dato/inmueble:370-812101/inmueble.municipal_fecha/2025-11-12 | 2026-11-12",
+          "dato/inmueble:370-812101/inmueble.municipal_identificacion/cc-11753515",
+          "dato/persona:cc-11753515/persona.numero/cc-11753515",
+          "dos-numeros/persona:cc-11753515/persona:cc-15753515"
+        ],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1049,
+        "casos": [],
+        "preguntas": [
+          "dato/persona:?a9/1/p3/persona.numero/",
+          "dato/persona:?a6/1/p5/persona.numero/",
+          "dos-numeros/persona:?a6/1/p5/persona:?a9/1/p3"
+        ],
+        "avisosPerdidos": ["requisito/existencia-representacion/persona:nit-997534888"],
+        "distinta": []
+      },
+      {
+        "semilla": 1050,
+        "casos": ["orden-maliciosa"],
+        "preguntas": [
+          "papel/compraventa/adquirente",
+          "dato/negocio/negocio.compradores/persona:cc-1055589097 | persona:cc-81266504 | persona:cc-81266504",
+          "sin-papel/persona:cc-1055589097",
+          "sin-papel/persona:cc-81266504"
+        ],
+        "avisosPerdidos": [
+          "dato/negocio/negocio.vivienda_familiar/",
+          "dato/negocio/negocio.otro_inmueble_afectado/"
+        ],
+        "distinta": []
+      },
+      {
+        "semilla": 1056,
+        "casos": ["documento-ajeno"],
+        "preguntas": ["dato/inmueble:370-2095270/inmueble.predial_oficina/Secretaría de Hacienda de CALI"],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1059,
+        "casos": ["dos-cedulas-en-una-foto"],
+        "preguntas": ["dato/inmueble:370-376021/inmueble.predial_oficina/Secretaría de Hacienda de CALI"],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1057,
+        "casos": [],
+        "preguntas": ["dato/inmueble:300-8308968/inmueble.codigo_catastral/615398973389291239073526237155"],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1060,
+        "casos": [],
+        "preguntas": [
+          "dato/persona:cc-85648656/persona.nombre/LEONARDO BARRERA DUQUE",
+          "dato/inmueble:50C-558354/inmueble.municipal_numero/8819645 | 8819845"
+        ],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1061,
+        "casos": [],
+        "preguntas": ["dato/persona:nit-974427926/persona.domicilio/"],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1065,
+        "casos": ["todo-en-un-pdf"],
+        "preguntas": [
+          "dato/inmueble:50C-5593474/inmueble.predial_oficina/Secretaría de Hacienda de BOGOTÁ D.C."
+        ],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1066,
+        "casos": [],
+        "preguntas": [
+          "papel/compraventa/adquirente",
+          "dato/negocio/negocio.compradores/persona:cc-34188420 | persona:cc-34188420 | persona:cc-74894958",
+          "sin-papel/persona:cc-34188420",
+          "sin-papel/persona:cc-74894958"
+        ],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1072,
+        "casos": [],
+        "preguntas": [
+          "papel/compraventa/transferente",
+          "dato/inmueble:50C-361796/inmueble.propietarios/",
+          "dato/inmueble:50C-361796/inmueble.propiedad_horizontal/",
+          "dato/inmueble:50C-361796/inmueble.titulo_adquisicion/",
+          "dato/inmueble:50C-361796/inmueble.hipotecas/",
+          "dato/inmueble:50C-361796/inmueble.embargo/",
+          "dato/inmueble:50C-361796/inmueble.usufructo/",
+          "dato/inmueble:50C-361796/inmueble.patrimonio_familia/",
+          "dato/inmueble:50C-361796/inmueble.otras_cargas/",
+          "dato/inmueble:50C-361796/inmueble.afectacion_vivienda/",
+          "dato/inmueble:50C-361796/inmueble.predial_titular/IRENE INÉS LONDOÑO MONTOYA",
+          "sin-papel/persona:cc-77622820"
+        ],
+        "avisosPerdidos": ["dato/persona:cc-77622820/persona.sociedad_conyugal/"],
+        "distinta": []
+      },
+      {
+        "semilla": 1081,
+        "casos": [],
+        "preguntas": ["dato/persona:nit-945241211/persona.domicilio/"],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1083,
+        "casos": ["documento-ajeno"],
+        "preguntas": ["dato/persona:cc-1020865823/persona.estado_civil/"],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1087,
+        "casos": [],
+        "preguntas": ["dato/persona:nit-897845025/persona.domicilio/"],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1090,
+        "casos": [],
+        "preguntas": [
+          "dato/persona:cc-1095184882/persona.estado_civil/",
+          "dato/persona:cc-1097245074/persona.estado_civil/"
+        ],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1093,
+        "casos": [],
+        "preguntas": [
+          "dato/inmueble:300-1131634/inmueble.predial_numero/2411159476 | 24112159476 | 2412159476"
+        ],
+        "avisosPerdidos": [],
+        "distinta": []
+      },
+      {
+        "semilla": 1096,
+        "casos": [],
+        "preguntas": [
+          "dato/persona:cc-1050189000/persona.estado_civil/",
+          "dato/persona:cc-1023140122/persona.estado_civil/",
+          "dato/inmueble:001-2824441/inmueble.linderos/"
+        ],
+        "avisosPerdidos": [],
+        "distinta": []
+      }
+    ]
+  },
+  "preguntas": [
+    {
+      "semilla": 1003,
+      "entidad": "inmueble:370-2532802",
+      "campo": "inmueble.predial_oficina",
+      "valores": [],
+      "tipos": ["predial escaneo"]
+    },
+    {
+      "semilla": 1004,
+      "entidad": "inmueble:50C-8031850",
+      "campo": "inmueble.predial_oficina",
+      "valores": [],
+      "tipos": ["predial fotocopia"]
+    },
+    {
+      "semilla": 1004,
+      "entidad": "inmueble:50C-8031850",
+      "campo": "inmueble.predial_titular",
+      "valores": [],
+      "tipos": ["predial fotocopia"]
+    },
+    {
+      "semilla": 1002,
+      "entidad": "inmueble:?a7/1/i1",
+      "campo": "inmueble.codigo_catastral",
+      "valores": [],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1002,
+      "entidad": "inmueble:?a7/1/i1",
+      "campo": "inmueble.direccion",
+      "valores": [],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1002,
+      "entidad": "inmueble:?a7/1/i1",
+      "campo": "inmueble.matricula",
+      "valores": [],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1002,
+      "entidad": "inmueble:?a7/1/i1",
+      "campo": "inmueble.predial_avaluo",
+      "valores": [],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1002,
+      "entidad": "inmueble:?a7/1/i1",
+      "campo": "inmueble.predial_fecha",
+      "valores": [],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1002,
+      "entidad": "inmueble:?a7/1/i1",
+      "campo": "inmueble.predial_identificacion",
+      "valores": [],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1002,
+      "entidad": "inmueble:?a7/1/i1",
+      "campo": "inmueble.predial_numero",
+      "valores": [],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1002,
+      "entidad": "inmueble:?a7/1/i1",
+      "campo": "inmueble.predial_oficina",
+      "valores": ["Secretaría de Hacienda"],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1002,
+      "entidad": "inmueble:?a7/1/i1",
+      "campo": "inmueble.predial_titular",
+      "valores": [],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1002,
+      "entidad": "inmueble:?a7/1/i1",
+      "campo": "inmueble.predial_valor",
+      "valores": [],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1002,
+      "entidad": "inmueble:?a7/1/i1",
+      "campo": "inmueble.predial_vigencia",
+      "valores": ["2026"],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1002,
+      "entidad": "persona:?a7/1/p1",
+      "campo": "persona.nombre",
+      "valores": [],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1002,
+      "entidad": "persona:?a7/1/p1",
+      "campo": "persona.numero",
+      "valores": [],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1001,
+      "entidad": "persona:cc-50648517",
+      "campo": "persona.poder",
+      "valores": [],
+      "tipos": ["poder foto"]
+    },
+    {
+      "semilla": 1000,
+      "entidad": "inmueble:001-659071",
+      "campo": "inmueble.codigo_catastral",
+      "valores": ["224150837430029314487070099443"],
+      "tipos": ["predial escaneo", "paz-y-salvo-municipal foto"]
+    },
+    {
+      "semilla": 1008,
+      "entidad": "titulo:1548-2002-02-09",
+      "campo": "titulo.despacho",
+      "valores": ["NOTARIA 2 DE CALI"],
+      "tipos": ["certificado-tradicion foto"]
+    },
+    {
+      "semilla": 1015,
+      "entidad": "persona:cc-1071034964",
+      "campo": "persona.poder",
+      "valores": [],
+      "tipos": ["poder pdf"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.administracion_paz_y_salvo",
+      "valores": ["2026-12-31"],
+      "tipos": ["paz-y-salvo-administracion escaneo"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.afectacion_vivienda",
+      "valores": ["false"],
+      "tipos": ["certificado-tradicion foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.area",
+      "valores": ["93.82 M2"],
+      "tipos": ["certificado-tradicion foto", "escritura-anterior pdf"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.codigo_catastral",
+      "valores": ["889758421202349665949170445755"],
+      "tipos": ["certificado-tradicion foto", "paz-y-salvo-municipal escaneo"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.direccion",
+      "valores": ["DG 169 # 77 - 65 TO 3 AP 104"],
+      "tipos": [
+        "certificado-tradicion foto",
+        "promesa-compraventa pdf",
+        "predial foto",
+        "paz-y-salvo-municipal escaneo",
+        "paz-y-salvo-administracion escaneo",
+        "escritura-anterior pdf"
+      ]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.embargo",
+      "valores": ["false"],
+      "tipos": ["certificado-tradicion foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.hipotecas",
+      "valores": [],
+      "tipos": ["certificado-tradicion foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.linderos",
+      "valores": [
+        "Por el norte, en 20.41 metros, con zona común; por el sur, en 18.73 metros, con predio vecino; por el oriente, en 4.57 metros, con vía pública; por el occidente, en 20.39 metros, con muro medianero."
+      ],
+      "tipos": ["escritura-anterior pdf"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.matricula",
+      "valores": ["300-5635714"],
+      "tipos": [
+        "certificado-tradicion foto",
+        "promesa-compraventa pdf",
+        "predial foto",
+        "paz-y-salvo-municipal escaneo",
+        "escritura-anterior pdf"
+      ]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.municipal_fecha",
+      "valores": ["2026-11-22"],
+      "tipos": ["paz-y-salvo-municipal escaneo"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.municipal_identificacion",
+      "valores": ["cc-44265978"],
+      "tipos": ["paz-y-salvo-municipal escaneo"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.municipal_numero",
+      "valores": ["9007225"],
+      "tipos": ["paz-y-salvo-municipal escaneo"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.municipal_oficina",
+      "valores": ["Tesorería de BUCARAMANGA"],
+      "tipos": ["paz-y-salvo-municipal escaneo"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.municipal_titular",
+      "valores": ["DANIELA RINCÓN GALVIS"],
+      "tipos": ["paz-y-salvo-municipal escaneo"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.municipal_vence",
+      "valores": ["2026-12-31"],
+      "tipos": ["paz-y-salvo-municipal escaneo"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.municipio",
+      "valores": ["BUCARAMANGA"],
+      "tipos": ["certificado-tradicion foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.otras_cargas",
+      "valores": [],
+      "tipos": ["certificado-tradicion foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.patrimonio_familia",
+      "valores": ["false"],
+      "tipos": ["certificado-tradicion foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.predial_avaluo",
+      "valores": ["147350000"],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.predial_fecha",
+      "valores": ["2026-05-14"],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.predial_identificacion",
+      "valores": ["cc-44265978"],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.predial_numero",
+      "valores": ["85415379458"],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.predial_oficina",
+      "valores": ["Secretaría de Hacienda de BUCARAMANGA"],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.predial_titular",
+      "valores": ["DANIELA RINCÓN GALVIS"],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.predial_valor",
+      "valores": ["958000"],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.predial_vigencia",
+      "valores": ["2026"],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.propiedad_horizontal",
+      "valores": ["true"],
+      "tipos": ["certificado-tradicion foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.propietarios",
+      "valores": ["persona:cc-44265978", "persona:cc-71895992"],
+      "tipos": ["certificado-tradicion foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.reglamento",
+      "valores": ["titulo:6293-1998-12-19"],
+      "tipos": ["certificado-tradicion foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.titulo_adquisicion",
+      "valores": ["titulo:5180-2005-11-05"],
+      "tipos": ["certificado-tradicion foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.titulos_afectacion",
+      "valores": [],
+      "tipos": ["certificado-tradicion foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.titulos_patrimonio",
+      "valores": [],
+      "tipos": ["certificado-tradicion foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.total_anotaciones",
+      "valores": ["5"],
+      "tipos": ["certificado-tradicion foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "inmueble:300-5635714",
+      "campo": "inmueble.usufructo",
+      "valores": ["false"],
+      "tipos": ["certificado-tradicion foto"]
+    },
+    {
+      "semilla": 1016,
+      "entidad": "negocio",
+      "campo": "negocio.inmuebles",
+      "valores": ["inmueble:300-5635714"],
+      "tipos": ["promesa-compraventa pdf"]
+    },
+    {
+      "semilla": 1022,
+      "entidad": "negocio",
+      "campo": "negocio.credito_banco",
+      "valores": ["persona:nit-926304342"],
+      "tipos": ["carta-banco foto"]
+    },
+    {
+      "semilla": 1022,
+      "entidad": "persona:nit-926304342",
+      "campo": "persona.nombre",
+      "valores": ["BANCO EJEMPLO DEL CENTRO S.A."],
+      "tipos": ["carta-banco foto"]
+    },
+    {
+      "semilla": 1022,
+      "entidad": "persona:nit-926304342",
+      "campo": "persona.numero",
+      "valores": ["nit-926304342"],
+      "tipos": ["carta-banco foto"]
+    },
+    {
+      "semilla": 1022,
+      "entidad": "persona:nit-926304342",
+      "campo": "persona.representante",
+      "valores": ["persona:cc-1018198100"],
+      "tipos": ["carta-banco foto"]
+    },
+    {
+      "semilla": 1024,
+      "entidad": "inmueble:300-5443174",
+      "campo": "inmueble.predial_numero",
+      "valores": ["6973005812"],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1026,
+      "entidad": "anotacion:a5/1/2",
+      "campo": "anotacion.a",
+      "valores": ["persona:cc-67153424", "persona:cc-86706326"],
+      "tipos": ["certificado-tradicion pdf"]
+    },
+    {
+      "semilla": 1026,
+      "entidad": "anotacion:a5/1/3",
+      "campo": "anotacion.a",
+      "valores": ["persona:cc-86706326"],
+      "tipos": ["certificado-tradicion pdf"]
+    },
+    {
+      "semilla": 1026,
+      "entidad": "inmueble:50C-3432998",
+      "campo": "inmueble.propietarios",
+      "valores": ["persona:cc-67153424", "persona:cc-86706326"],
+      "tipos": ["certificado-tradicion pdf"]
+    },
+    {
+      "semilla": 1026,
+      "entidad": "negocio",
+      "campo": "negocio.vendedores",
+      "valores": ["persona:cc-67153424", "persona:cc-86706326"],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1026,
+      "entidad": "persona:cc-86706326",
+      "campo": "persona.apoderado",
+      "valores": [],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1026,
+      "entidad": "persona:cc-86706326",
+      "campo": "persona.domicilio",
+      "valores": ["BOGOTÁ D.C."],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1026,
+      "entidad": "persona:cc-86706326",
+      "campo": "persona.estado_civil",
+      "valores": ["unión marital de hecho"],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1026,
+      "entidad": "persona:cc-86706326",
+      "campo": "persona.nombre",
+      "valores": ["RAMIRO LEONARDO HOYOS OCAMPO"],
+      "tipos": [
+        "identidad fotocopia",
+        "consulta-redam escaneo",
+        "certificado-tradicion pdf",
+        "promesa-compraventa foto",
+        "predial fotocopia",
+        "paz-y-salvo-municipal escaneo"
+      ]
+    },
+    {
+      "semilla": 1026,
+      "entidad": "persona:cc-86706326",
+      "campo": "persona.numero",
+      "valores": ["cc-86706326"],
+      "tipos": [
+        "consulta-redam escaneo",
+        "certificado-tradicion pdf",
+        "promesa-compraventa foto",
+        "predial fotocopia",
+        "paz-y-salvo-municipal escaneo"
+      ]
+    },
+    {
+      "semilla": 1026,
+      "entidad": "persona:cc-86706326",
+      "campo": "persona.redam_consulta",
+      "valores": ["2026-12-08"],
+      "tipos": ["consulta-redam escaneo"]
+    },
+    {
+      "semilla": 1026,
+      "entidad": "persona:cc-86706326",
+      "campo": "persona.representante",
+      "valores": [],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1026,
+      "entidad": "persona:cc-86706326",
+      "campo": "persona.sociedad_conyugal",
+      "valores": [],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1025,
+      "entidad": "inmueble:370-8632984",
+      "campo": "inmueble.municipal_identificacion",
+      "valores": ["cc-1065034212"],
+      "tipos": ["paz-y-salvo-municipal foto"]
+    },
+    {
+      "semilla": 1030,
+      "entidad": "inmueble:50N-427061",
+      "campo": "inmueble.municipal_identificacion",
+      "valores": ["cc-1068731832"],
+      "tipos": ["paz-y-salvo-municipal foto"]
+    },
+    {
+      "semilla": 1038,
+      "entidad": "inmueble:50C-5993904",
+      "campo": "inmueble.predial_oficina",
+      "valores": [],
+      "tipos": ["predial escaneo"]
+    },
+    {
+      "semilla": 1043,
+      "entidad": "inmueble:001-568028",
+      "campo": "inmueble.codigo_catastral",
+      "valores": ["7200909392557215855722731522277"],
+      "tipos": ["certificado-tradicion foto"]
+    },
+    {
+      "semilla": 1047,
+      "entidad": "inmueble:370-812101",
+      "campo": "inmueble.municipal_fecha",
+      "valores": ["2026-11-12"],
+      "tipos": ["paz-y-salvo-municipal foto"]
+    },
+    {
+      "semilla": 1047,
+      "entidad": "inmueble:370-812101",
+      "campo": "inmueble.municipal_identificacion",
+      "valores": ["cc-11753515"],
+      "tipos": ["paz-y-salvo-municipal foto"]
+    },
+    {
+      "semilla": 1047,
+      "entidad": "inmueble:370-812101",
+      "campo": "inmueble.municipal_vence",
+      "valores": ["2026-12-31"],
+      "tipos": ["paz-y-salvo-municipal foto"]
+    },
+    {
+      "semilla": 1047,
+      "entidad": "persona:cc-11753515",
+      "campo": "persona.nombre",
+      "valores": ["ARTURO TOBÓN MAHECHA"],
+      "tipos": ["paz-y-salvo-municipal foto"]
+    },
+    {
+      "semilla": 1047,
+      "entidad": "persona:cc-11753515",
+      "campo": "persona.numero",
+      "valores": ["cc-11753515"],
+      "tipos": ["paz-y-salvo-municipal foto"]
+    },
+    {
+      "semilla": 1049,
+      "entidad": "negocio",
+      "campo": "negocio.credito_banco",
+      "valores": ["persona:?a9/1/p3"],
+      "tipos": ["carta-banco foto"]
+    },
+    {
+      "semilla": 1049,
+      "entidad": "persona:?a6/1/p5",
+      "campo": "persona.apoderado",
+      "valores": [],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1049,
+      "entidad": "persona:?a6/1/p5",
+      "campo": "persona.domicilio",
+      "valores": [],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1049,
+      "entidad": "persona:?a6/1/p5",
+      "campo": "persona.estado_civil",
+      "valores": [],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1049,
+      "entidad": "persona:?a6/1/p5",
+      "campo": "persona.nombre",
+      "valores": ["BANCO FICTICIO DE VIVIENDA S.A."],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1049,
+      "entidad": "persona:?a6/1/p5",
+      "campo": "persona.numero",
+      "valores": [],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1049,
+      "entidad": "persona:?a6/1/p5",
+      "campo": "persona.representante",
+      "valores": [],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1049,
+      "entidad": "persona:?a6/1/p5",
+      "campo": "persona.sociedad_conyugal",
+      "valores": [],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1049,
+      "entidad": "persona:?a9/1/p3",
+      "campo": "persona.nombre",
+      "valores": ["Banco Ficticio de Vivienda S.A."],
+      "tipos": ["carta-banco foto"]
+    },
+    {
+      "semilla": 1049,
+      "entidad": "persona:?a9/1/p3",
+      "campo": "persona.numero",
+      "valores": [],
+      "tipos": ["carta-banco foto"]
+    },
+    {
+      "semilla": 1049,
+      "entidad": "persona:?a9/1/p3",
+      "campo": "persona.representante",
+      "valores": ["persona:cc-1087228559"],
+      "tipos": ["carta-banco foto"]
+    },
+    {
+      "semilla": 1050,
+      "entidad": "negocio",
+      "campo": "negocio.compradores",
+      "valores": ["persona:cc-1055589097", "persona:cc-81266504"],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1050,
+      "entidad": "negocio",
+      "campo": "negocio.vendedores",
+      "valores": ["persona:cc-38699159"],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1053,
+      "entidad": "anotacion:a4/1/5",
+      "campo": "anotacion.a",
+      "valores": ["persona:cc-51390665"],
+      "tipos": ["certificado-tradicion escaneo"]
+    },
+    {
+      "semilla": 1053,
+      "entidad": "anotacion:a4/1/6",
+      "campo": "anotacion.de",
+      "valores": ["persona:cc-51390665"],
+      "tipos": ["certificado-tradicion escaneo"]
+    },
+    {
+      "semilla": 1053,
+      "entidad": "inmueble:370-1568028",
+      "campo": "inmueble.propietarios",
+      "valores": ["persona:cc-51390665"],
+      "tipos": ["certificado-tradicion escaneo"]
+    },
+    {
+      "semilla": 1053,
+      "entidad": "negocio",
+      "campo": "negocio.vendedores",
+      "valores": ["persona:cc-51390665"],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1053,
+      "entidad": "persona:cc-51390665",
+      "campo": "persona.apoderado",
+      "valores": ["persona:cc-29631870"],
+      "tipos": ["promesa-compraventa foto", "poder escaneo"]
+    },
+    {
+      "semilla": 1053,
+      "entidad": "persona:cc-51390665",
+      "campo": "persona.domicilio",
+      "valores": ["BOGOTÁ D.C."],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1053,
+      "entidad": "persona:cc-51390665",
+      "campo": "persona.estado_civil",
+      "valores": ["divorciado"],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1053,
+      "entidad": "persona:cc-51390665",
+      "campo": "persona.nombre",
+      "valores": ["TERESA RESTREPO LONDOÑO"],
+      "tipos": [
+        "identidad foto",
+        "escritura-anterior fotocopia",
+        "consulta-redam foto",
+        "certificado-tradicion escaneo",
+        "promesa-compraventa foto",
+        "predial foto",
+        "paz-y-salvo-municipal escaneo",
+        "poder escaneo"
+      ]
+    },
+    {
+      "semilla": 1053,
+      "entidad": "persona:cc-51390665",
+      "campo": "persona.numero",
+      "valores": ["cc-51390665"],
+      "tipos": [
+        "escritura-anterior fotocopia",
+        "consulta-redam foto",
+        "certificado-tradicion escaneo",
+        "promesa-compraventa foto",
+        "predial foto",
+        "paz-y-salvo-municipal escaneo",
+        "poder escaneo"
+      ]
+    },
+    {
+      "semilla": 1053,
+      "entidad": "persona:cc-51390665",
+      "campo": "persona.poder",
+      "valores": ["Poder especial autenticado en la Notaría 28 de CALI el 18 de noviembre de 2026"],
+      "tipos": ["poder escaneo"]
+    },
+    {
+      "semilla": 1053,
+      "entidad": "persona:cc-51390665",
+      "campo": "persona.redam_consulta",
+      "valores": ["2026-12-03"],
+      "tipos": ["consulta-redam foto"]
+    },
+    {
+      "semilla": 1053,
+      "entidad": "persona:cc-51390665",
+      "campo": "persona.representante",
+      "valores": [],
+      "tipos": ["promesa-compraventa foto", "poder escaneo"]
+    },
+    {
+      "semilla": 1053,
+      "entidad": "persona:cc-51390665",
+      "campo": "persona.sociedad_conyugal",
+      "valores": [],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1053,
+      "entidad": "titulo:1601-2005-01-07",
+      "campo": "titulo.deudor",
+      "valores": ["persona:cc-51390665"],
+      "tipos": ["certificado-tradicion escaneo"]
+    },
+    {
+      "semilla": 1056,
+      "entidad": "inmueble:370-2095270",
+      "campo": "inmueble.predial_oficina",
+      "valores": [],
+      "tipos": ["predial escaneo"]
+    },
+    {
+      "semilla": 1059,
+      "entidad": "inmueble:370-376021",
+      "campo": "inmueble.predial_oficina",
+      "valores": [],
+      "tipos": ["predial fotocopia"]
+    },
+    {
+      "semilla": 1057,
+      "entidad": "inmueble:300-8308968",
+      "campo": "inmueble.codigo_catastral",
+      "valores": ["615398973389291239073526237155"],
+      "tipos": ["predial escaneo", "paz-y-salvo-municipal pdf"]
+    },
+    {
+      "semilla": 1060,
+      "entidad": "inmueble:50C-558354",
+      "campo": "inmueble.municipal_numero",
+      "valores": ["8819845"],
+      "tipos": ["paz-y-salvo-municipal foto"]
+    },
+    {
+      "semilla": 1060,
+      "entidad": "persona:cc-1039450451",
+      "campo": "persona.poder",
+      "valores": [],
+      "tipos": ["poder escaneo"]
+    },
+    {
+      "semilla": 1060,
+      "entidad": "persona:cc-85648656",
+      "campo": "persona.nombre",
+      "valores": ["LEONARDO BARRERA DUQUE"],
+      "tipos": ["cancelacion-banco pdf"]
+    },
+    {
+      "semilla": 1061,
+      "entidad": "persona:nit-974427926",
+      "campo": "persona.domicilio",
+      "valores": [],
+      "tipos": ["promesa-compraventa fotocopia"]
+    },
+    {
+      "semilla": 1065,
+      "entidad": "inmueble:50C-5593474",
+      "campo": "inmueble.predial_oficina",
+      "valores": [],
+      "tipos": ["predial escaneo"]
+    },
+    {
+      "semilla": 1066,
+      "entidad": "negocio",
+      "campo": "negocio.compradores",
+      "valores": ["persona:cc-34188420"],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1066,
+      "entidad": "negocio",
+      "campo": "negocio.vendedores",
+      "valores": ["persona:cc-46481830", "persona:cc-74894958", "persona:cc-77053818"],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1072,
+      "entidad": "anotacion:?a3/1/a3",
+      "campo": "anotacion.a",
+      "valores": ["persona:nit-993622392"],
+      "tipos": ["certificado-tradicion pdf"]
+    },
+    {
+      "semilla": 1072,
+      "entidad": "anotacion:?a3/1/a3",
+      "campo": "anotacion.cancela",
+      "valores": [],
+      "tipos": ["certificado-tradicion pdf"]
+    },
+    {
+      "semilla": 1072,
+      "entidad": "anotacion:?a3/1/a3",
+      "campo": "anotacion.codigo",
+      "valores": ["0203"],
+      "tipos": ["certificado-tradicion pdf"]
+    },
+    {
+      "semilla": 1072,
+      "entidad": "anotacion:?a3/1/a3",
+      "campo": "anotacion.de",
+      "valores": ["persona:cc-79256360"],
+      "tipos": ["certificado-tradicion pdf"]
+    },
+    {
+      "semilla": 1072,
+      "entidad": "anotacion:?a3/1/a3",
+      "campo": "anotacion.nombre",
+      "valores": ["HIPOTECA"],
+      "tipos": ["certificado-tradicion pdf"]
+    },
+    {
+      "semilla": 1072,
+      "entidad": "anotacion:?a3/1/a3",
+      "campo": "anotacion.numero",
+      "valores": [],
+      "tipos": ["certificado-tradicion pdf"]
+    },
+    {
+      "semilla": 1072,
+      "entidad": "anotacion:?a3/1/a3",
+      "campo": "anotacion.titulo",
+      "valores": ["titulo:2416-2003-03-19"],
+      "tipos": ["certificado-tradicion pdf"]
+    },
+    {
+      "semilla": 1072,
+      "entidad": "anotacion:?a3/1/a3",
+      "campo": "anotacion.valor",
+      "valores": ["23400000"],
+      "tipos": ["certificado-tradicion pdf"]
+    },
+    {
+      "semilla": 1072,
+      "entidad": "inmueble:50C-361796",
+      "campo": "inmueble.predial_titular",
+      "valores": ["Irene Inés Londoño Montoya"],
+      "tipos": ["predial foto"]
+    },
+    {
+      "semilla": 1072,
+      "entidad": "inmueble:50C-361796",
+      "campo": "inmueble.afectacion_vivienda"
+    },
+    {
+      "semilla": 1072,
+      "entidad": "inmueble:50C-361796",
+      "campo": "inmueble.embargo"
+    },
+    {
+      "semilla": 1072,
+      "entidad": "inmueble:50C-361796",
+      "campo": "inmueble.patrimonio_familia"
+    },
+    {
+      "semilla": 1072,
+      "entidad": "inmueble:50C-361796",
+      "campo": "inmueble.propiedad_horizontal"
+    },
+    {
+      "semilla": 1072,
+      "entidad": "inmueble:50C-361796",
+      "campo": "inmueble.propietarios"
+    },
+    {
+      "semilla": 1072,
+      "entidad": "inmueble:50C-361796",
+      "campo": "inmueble.reglamento"
+    },
+    {
+      "semilla": 1072,
+      "entidad": "inmueble:50C-361796",
+      "campo": "inmueble.titulo_adquisicion"
+    },
+    {
+      "semilla": 1072,
+      "entidad": "inmueble:50C-361796",
+      "campo": "inmueble.usufructo"
+    },
+    {
+      "semilla": 1081,
+      "entidad": "persona:nit-945241211",
+      "campo": "persona.domicilio",
+      "valores": [],
+      "tipos": ["promesa-compraventa foto"]
+    },
+    {
+      "semilla": 1080,
+      "entidad": "anotacion:a4/1/2",
+      "campo": "anotacion.a",
+      "valores": ["persona:cc-75941659", "persona:cc-77324444"],
+      "tipos": ["certificado-tradicion pdf"]
+    },
+    {
+      "semilla": 1080,
+      "entidad": "inmueble:50N-313244",
+      "campo": "inmueble.propietarios",
+      "valores": ["persona:cc-75941659", "persona:cc-77324444"],
+      "tipos": ["certificado-tradicion pdf"]
+    },
+    {
+      "semilla": 1080,
+      "entidad": "negocio",
+      "campo": "negocio.vendedores",
+      "valores": ["persona:cc-75941659", "persona:cc-77324444"],
+      "tipos": ["promesa-compraventa fotocopia"]
+    },
+    {
+      "semilla": 1080,
+      "entidad": "persona:cc-77324444",
+      "campo": "persona.apoderado",
+      "valores": [],
+      "tipos": ["promesa-compraventa fotocopia"]
+    },
+    {
+      "semilla": 1080,
+      "entidad": "persona:cc-77324444",
+      "campo": "persona.domicilio",
+      "valores": ["BOGOTÁ D.C."],
+      "tipos": ["promesa-compraventa fotocopia"]
+    },
+    {
+      "semilla": 1080,
+      "entidad": "persona:cc-77324444",
+      "campo": "persona.estado_civil",
+      "valores": ["soltero"],
+      "tipos": ["promesa-compraventa fotocopia"]
+    },
+    {
+      "semilla": 1080,
+      "entidad": "persona:cc-77324444",
+      "campo": "persona.nombre",
+      "valores": ["HERNÁN URIBE SALDARRIAGA"],
+      "tipos": [
+        "identidad fotocopia",
+        "consulta-redam pdf",
+        "certificado-tradicion pdf",
+        "promesa-compraventa fotocopia",
+        "predial escaneo",
+        "paz-y-salvo-municipal foto",
+        "escritura-anterior foto"
+      ]
+    },
+    {
+      "semilla": 1080,
+      "entidad": "persona:cc-77324444",
+      "campo": "persona.numero",
+      "valores": ["cc-77324444"],
+      "tipos": [
+        "consulta-redam pdf",
+        "certificado-tradicion pdf",
+        "promesa-compraventa fotocopia",
+        "predial escaneo",
+        "paz-y-salvo-municipal foto",
+        "escritura-anterior foto"
+      ]
+    },
+    {
+      "semilla": 1080,
+      "entidad": "persona:cc-77324444",
+      "campo": "persona.redam_consulta",
+      "valores": ["2026-11-06"],
+      "tipos": ["consulta-redam pdf"]
+    },
+    {
+      "semilla": 1080,
+      "entidad": "persona:cc-77324444",
+      "campo": "persona.representante",
+      "valores": [],
+      "tipos": ["promesa-compraventa fotocopia"]
+    },
+    {
+      "semilla": 1080,
+      "entidad": "persona:cc-77324444",
+      "campo": "persona.sociedad_conyugal",
+      "valores": [],
+      "tipos": ["promesa-compraventa fotocopia"]
+    },
+    {
+      "semilla": 1087,
+      "entidad": "persona:nit-897845025",
+      "campo": "persona.domicilio",
+      "valores": [],
+      "tipos": ["promesa-compraventa escaneo"]
+    },
+    {
+      "semilla": 1093,
+      "entidad": "inmueble:300-1131634",
+      "campo": "inmueble.predial_numero",
+      "valores": ["24112159476"],
+      "tipos": ["predial foto"]
+    }
+  ],
+  "equivocadas": [
+    {
+      "semilla": 1003,
+      "tipo": "predial",
+      "entrada": "escaneo",
+      "campo": "inmueble.predial_oficina",
+      "de": 7,
+      "malas": ["", "", "", "", "", ""],
+      "era": "SECRETARIA DE HACIENDA DE CALI"
+    },
+    {
+      "semilla": 1004,
+      "tipo": "predial",
+      "entrada": "fotocopia",
+      "campo": "inmueble.direccion",
+      "de": 7,
+      "malas": ["?", "?", "?", "?", "?", "?", "?"],
+      "era": "DG 71 32 49 TO 1 AP 302"
+    },
+    {
+      "semilla": 1004,
+      "tipo": "predial",
+      "entrada": "fotocopia",
+      "campo": "inmueble.codigo_catastral",
+      "de": 1,
+      "malas": ["?"],
+      "era": "122979445489853470259100973628"
+    },
+    {
+      "semilla": 1004,
+      "tipo": "predial",
+      "entrada": "fotocopia",
+      "campo": "inmueble.predial_fecha",
+      "de": 5,
+      "malas": ["", "", "", "", ""],
+      "era": "2026-05-15"
+    },
+    {
+      "semilla": 1004,
+      "tipo": "predial",
+      "entrada": "fotocopia",
+      "campo": "inmueble.predial_oficina",
+      "de": 7,
+      "malas": ["?", "?", "?", "?", "?", "?", "?"],
+      "era": "SECRETARIA DE HACIENDA DE BOGOTA D C"
+    },
+    {
+      "semilla": 1004,
+      "tipo": "predial",
+      "entrada": "fotocopia",
+      "campo": "inmueble.predial_titular",
+      "de": 7,
+      "malas": ["?", "?", "?", "?", "?", "?", "?"],
+      "era": "IRENE MARCELA MONTOYA QUINTERO"
+    },
+    {
+      "semilla": 1001,
+      "tipo": "promesa-compraventa",
+      "entrada": "pdf",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1001,
+      "tipo": "promesa-compraventa",
+      "entrada": "pdf",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?"],
+      "era": "cc-1030708246"
+    },
+    {
+      "semilla": 1001,
+      "tipo": "promesa-compraventa",
+      "entrada": "pdf",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1001,
+      "tipo": "poder",
+      "entrada": "foto",
+      "campo": "persona.poder",
+      "de": 7,
+      "malas": ["?", "?", "?"],
+      "era": ""
+    },
+    {
+      "semilla": 1000,
+      "tipo": "certificado-tradicion",
+      "entrada": "foto",
+      "campo": "inmueble.codigo_catastral",
+      "de": 7,
+      "malas": ["?", "?", "?", "?", "?", "?", "?"],
+      "era": "224150837430029314487070099443"
+    },
+    {
+      "semilla": 1000,
+      "tipo": "promesa-compraventa",
+      "entrada": "fotocopia",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1000,
+      "tipo": "predial",
+      "entrada": "escaneo",
+      "campo": "inmueble.codigo_catastral",
+      "de": 7,
+      "malas": ["2241508374300293144487070099443"],
+      "era": "224150837430029314487070099443"
+    },
+    {
+      "semilla": 1000,
+      "tipo": "poder",
+      "entrada": "pdf",
+      "campo": "persona.poder",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1006,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1006,
+      "tipo": "existencia-representacion",
+      "entrada": "escaneo",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1007,
+      "tipo": "predial",
+      "entrada": "foto",
+      "campo": "inmueble.matricula",
+      "de": 5,
+      "malas": ["?", "?", "?"],
+      "era": "300-981599"
+    },
+    {
+      "semilla": 1010,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1010,
+      "tipo": "existencia-representacion",
+      "entrada": "pdf",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1009,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?"],
+      "era": "nit-847442239"
+    },
+    {
+      "semilla": 1009,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "persona.nombre",
+      "de": 7,
+      "malas": ["?"],
+      "era": "BANCO MUESTRA NACIONAL SA"
+    },
+    {
+      "semilla": 1009,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1009,
+      "tipo": "existencia-representacion",
+      "entrada": "foto",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1008,
+      "tipo": "certificado-tradicion",
+      "entrada": "foto",
+      "campo": "titulo.despacho",
+      "de": 7,
+      "malas": ["?", "?", "NOTARIA 2 DE CAL"],
+      "era": "NOTARIA 2 DE CALI"
+    },
+    {
+      "semilla": 1008,
+      "tipo": "existencia-representacion",
+      "entrada": "pdf",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1012,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "negocio.forma_pago",
+      "de": 7,
+      "malas": [
+        "EL COMPRADOR PAGARA ASI LA SUMA DE 11 000 000 COMO ARRAS A LA FIRMA DE ESTA PROMESA LA SUMA DE 100 500 000 DE CONTADO A LA FIRMA DE LA ESCRITURA PUBLICA"
+      ],
+      "era": "LA SUMA DE 11 000 000 COMO ARRAS A LA FIRMA DE ESTA PROMESA LA SUMA DE 100 500 000 DE CONTADO A LA FIRMA DE LA ESCRITURA PUBLICA"
+    },
+    {
+      "semilla": 1012,
+      "tipo": "predial",
+      "entrada": "foto",
+      "campo": "inmueble.matricula",
+      "de": 7,
+      "malas": ["?"],
+      "era": "370-6410176"
+    },
+    {
+      "semilla": 1012,
+      "tipo": "predial",
+      "entrada": "foto",
+      "campo": "inmueble.predial_numero",
+      "de": 7,
+      "malas": [
+        "77978930064",
+        "77978930064",
+        "77978930064",
+        "77978930064",
+        "77978930064",
+        "77978930064",
+        "77978930064"
+      ],
+      "era": "77978980064"
+    },
+    {
+      "semilla": 1013,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1013,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1014,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.matricula",
+      "de": 7,
+      "malas": ["50N-41416", "50N-41616", "50N-41616"],
+      "era": "50N-411616"
+    },
+    {
+      "semilla": 1014,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.codigo_catastral",
+      "de": 7,
+      "malas": ["73830483118691484000953282921", "7384304831186914840009532892921"],
+      "era": "738430483118691484000953282921"
+    },
+    {
+      "semilla": 1014,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.municipal_titular",
+      "de": 7,
+      "malas": ["BEDOVA CAMILO EDUARDO PINZON"],
+      "era": "BEDOYA CAMILO EDUARDO PINZON"
+    },
+    {
+      "semilla": 1015,
+      "tipo": "certificado-tradicion",
+      "entrada": "foto",
+      "campo": "inmueble.codigo_catastral",
+      "de": 5,
+      "malas": ["97273027599642568681355681432", "972730275996425686581355681432", "?"],
+      "era": "972730275996425688581355681432"
+    },
+    {
+      "semilla": 1015,
+      "tipo": "poder",
+      "entrada": "pdf",
+      "campo": "persona.poder",
+      "de": 7,
+      "malas": ["?", "?", "?"],
+      "era": ""
+    },
+    {
+      "semilla": 1011,
+      "tipo": "certificado-tradicion",
+      "entrada": "escaneo",
+      "campo": "anotacion.cancela",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1011,
+      "tipo": "certificado-tradicion",
+      "entrada": "escaneo",
+      "campo": "anotacion.cancela",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1011,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1011,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1016,
+      "tipo": "promesa-compraventa",
+      "entrada": "pdf",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["HACE PARTE DE LA SOCIEDAD CONYUGAL VIGENTE"],
+      "era": "EL INMUEBLE HACE PARTE DE LA SOCIEDAD CONYUGAL VIGENTE"
+    },
+    {
+      "semilla": 1016,
+      "tipo": "predial",
+      "entrada": "foto",
+      "campo": "inmueble.matricula",
+      "de": 7,
+      "malas": ["?", "?", "?", "300-5685714", "300-5685714"],
+      "era": "300-5635714"
+    },
+    {
+      "semilla": 1016,
+      "tipo": "predial",
+      "entrada": "foto",
+      "campo": "inmueble.codigo_catastral",
+      "de": 1,
+      "malas": ["?"],
+      "era": "889758421202349665949170445755"
+    },
+    {
+      "semilla": 1018,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "inmueble.linderos",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1018,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "inmueble.total_anotaciones",
+      "de": 7,
+      "malas": ["?"],
+      "era": "2"
+    },
+    {
+      "semilla": 1018,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?"],
+      "era": "nit-828233174"
+    },
+    {
+      "semilla": 1018,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "persona.nombre",
+      "de": 7,
+      "malas": ["?"],
+      "era": "FICTICIA INVERSIONES SAS TOBON"
+    },
+    {
+      "semilla": 1018,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?"],
+      "era": "cc-94724875"
+    },
+    {
+      "semilla": 1018,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "persona.nombre",
+      "de": 7,
+      "malas": ["?"],
+      "era": "MAHECHA SERGIO VICTOR ZARATE"
+    },
+    {
+      "semilla": 1018,
+      "tipo": "escritura-anterior",
+      "entrada": "foto",
+      "campo": "inmueble.linderos",
+      "de": 7,
+      "malas": [
+        "POR EL NORTE EN 10 36 METROS CON ZONA COMUN POR EL SUR EN 9 63 METROS CON PREDIO VECINO POR EL OCCIDENTE EN 21 80 METROS CON MURO MEDIANERO POR EL ORIENTE EN 12 78 METROS CON VIA PUBLICA",
+        "POR EL NORTE EN 10 36 METROS CON ZONA COMUN POR EL SUR EN 9 63 METROS CON PREDIO VECINO POR EL OCCIDENTE EN 21 80 METROS CON MURO MEDIANERO POR EL ORIENTE EN 12 78 METROS CON VIA PUBLICA"
+      ],
+      "era": "POR EL NORTE EN 10 36 METROS CON ZONA COMUN POR EL SUR EN 9 63 METROS CON PREDIO VECINO POR EL ORIENTE EN 12 78 METROS CON VIA PUBLICA POR EL OCCIDENTE EN 21 80 METROS CON MURO MEDIANERO"
+    },
+    {
+      "semilla": 1022,
+      "tipo": "predial",
+      "entrada": "pdf",
+      "campo": "inmueble.predial_numero",
+      "de": 7,
+      "malas": ["555540524454", "555540524454"],
+      "era": "55540524454"
+    },
+    {
+      "semilla": 1022,
+      "tipo": "carta-banco",
+      "entrada": "foto",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?", "?", "?", "?"],
+      "era": "nit-926304342"
+    },
+    {
+      "semilla": 1024,
+      "tipo": "predial",
+      "entrada": "foto",
+      "campo": "inmueble.predial_numero",
+      "de": 7,
+      "malas": ["6973005812", "6973005812", "6973005812", "6973005812"],
+      "era": "69733005812"
+    },
+    {
+      "semilla": 1023,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["BOGOTA"],
+      "era": "BOGOTA D C"
+    },
+    {
+      "semilla": 1023,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1023,
+      "tipo": "existencia-representacion",
+      "entrada": "escaneo",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1026,
+      "tipo": "identidad",
+      "entrada": "fotocopia",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": [],
+      "era": "?"
+    },
+    {
+      "semilla": 1025,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.municipal_identificacion",
+      "de": 7,
+      "malas": ["?", "?", "?", "?", "?"],
+      "era": "cc-1065034212"
+    },
+    {
+      "semilla": 1025,
+      "tipo": "carta-banco",
+      "entrada": "foto",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?", "?"],
+      "era": "nit-852730506"
+    },
+    {
+      "semilla": 1028,
+      "tipo": "predial",
+      "entrada": "foto",
+      "campo": "inmueble.matricula",
+      "de": 7,
+      "malas": ["?"],
+      "era": "001-7244108"
+    },
+    {
+      "semilla": 1028,
+      "tipo": "predial",
+      "entrada": "foto",
+      "campo": "inmueble.predial_avaluo",
+      "de": 7,
+      "malas": ["?"],
+      "era": "207550000"
+    },
+    {
+      "semilla": 1028,
+      "tipo": "cancelacion-banco",
+      "entrada": "foto",
+      "campo": "persona.nombre",
+      "de": 7,
+      "malas": [""],
+      "era": "CIFUENTES DARIO PINZON"
+    },
+    {
+      "semilla": 1028,
+      "tipo": "cancelacion-banco",
+      "entrada": "foto",
+      "campo": "titulo.numero",
+      "de": 7,
+      "malas": ["?", "1186"],
+      "era": "1188"
+    },
+    {
+      "semilla": 1031,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "inmueble.matricula",
+      "de": 5,
+      "malas": ["?", "?", "?", "?"],
+      "era": "300-2097647"
+    },
+    {
+      "semilla": 1033,
+      "tipo": "predial",
+      "entrada": "fotocopia",
+      "campo": "inmueble.codigo_catastral",
+      "de": 1,
+      "malas": ["26338396688013480759080828104"],
+      "era": "263383966880134807590808281047"
+    },
+    {
+      "semilla": 1030,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1030,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.municipal_identificacion",
+      "de": 7,
+      "malas": ["?", "?", "?", "?"],
+      "era": "cc-1068731832"
+    },
+    {
+      "semilla": 1030,
+      "tipo": "poder",
+      "entrada": "escaneo",
+      "campo": "persona.poder",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1036,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["HACE PARTE DE LA SOCIEDAD CONYUGAL VIGENTE"],
+      "era": "EL INMUEBLE HACE PARTE DE LA SOCIEDAD CONYUGAL VIGENTE"
+    },
+    {
+      "semilla": 1036,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["HACE PARTE DE LA SOCIEDAD CONYUGAL VIGENTE"],
+      "era": "EL INMUEBLE HACE PARTE DE LA SOCIEDAD CONYUGAL VIGENTE"
+    },
+    {
+      "semilla": 1035,
+      "tipo": "certificado-tradicion",
+      "entrada": "foto",
+      "campo": "inmueble.codigo_catastral",
+      "de": 7,
+      "malas": ["19332904619696398115587834950", "1933290461969639811558834950"],
+      "era": "193329046196963981155878834950"
+    },
+    {
+      "semilla": 1035,
+      "tipo": "consulta-redam",
+      "entrada": "pdf",
+      "campo": "persona.nombre",
+      "de": 7,
+      "malas": ["?"],
+      "era": "ELENA INES VALBUENA ZARATE"
+    },
+    {
+      "semilla": 1035,
+      "tipo": "consulta-redam",
+      "entrada": "pdf",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?"],
+      "era": "cc-1067598731"
+    },
+    {
+      "semilla": 1035,
+      "tipo": "consulta-redam",
+      "entrada": "pdf",
+      "campo": "persona.redam_consulta",
+      "de": 7,
+      "malas": ["?"],
+      "era": "2026-11-07"
+    },
+    {
+      "semilla": 1037,
+      "tipo": "carta-banco",
+      "entrada": "foto",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?", "?", "?", "?", "?", "?", "?"],
+      "era": "nit-834421860"
+    },
+    {
+      "semilla": 1040,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1040,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1040,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1040,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1038,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1038,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1038,
+      "tipo": "predial",
+      "entrada": "escaneo",
+      "campo": "inmueble.predial_oficina",
+      "de": 7,
+      "malas": ["", "", "", "", "", ""],
+      "era": "SECRETARIA DE HACIENDA DE BOGOTA D C"
+    },
+    {
+      "semilla": 1042,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "titulo.fecha",
+      "de": 7,
+      "malas": ["2004-06-05"],
+      "era": "2004-05-06"
+    },
+    {
+      "semilla": 1041,
+      "tipo": "promesa-compraventa",
+      "entrada": "mixto",
+      "campo": "persona.estado_civil",
+      "de": 7,
+      "malas": ["CASADA"],
+      "era": "CASADO"
+    },
+    {
+      "semilla": 1041,
+      "tipo": "promesa-compraventa",
+      "entrada": "mixto",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["HACE PARTE DE LA SOCIEDAD CONYUGAL VIGENTE"],
+      "era": "EL INMUEBLE HACE PARTE DE LA SOCIEDAD CONYUGAL VIGENTE"
+    },
+    {
+      "semilla": 1041,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "fotocopia",
+      "campo": "inmueble.codigo_catastral",
+      "de": 1,
+      "malas": ["43455614776472823262004069553 5"],
+      "era": "434556147764728232620040695535"
+    },
+    {
+      "semilla": 1044,
+      "tipo": "rut",
+      "entrada": "pdf",
+      "campo": "persona.nombre",
+      "de": 7,
+      "malas": ["?", "?", "?"],
+      "era": "CIFUENTES ELENA PEÑA"
+    },
+    {
+      "semilla": 1043,
+      "tipo": "certificado-tradicion",
+      "entrada": "foto",
+      "campo": "inmueble.codigo_catastral",
+      "de": 7,
+      "malas": [
+        "7200909392557215855722731522277",
+        "720090939255721585572273152277",
+        "?",
+        "?",
+        "7200909392557215855722731522277",
+        "720090939255721585572273152277"
+      ],
+      "era": "720090939255721585572273192277"
+    },
+    {
+      "semilla": 1045,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.matricula",
+      "de": 7,
+      "malas": ["001-377285", "001-377285", "001-377285"],
+      "era": "001-372285"
+    },
+    {
+      "semilla": 1045,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.direccion",
+      "de": 7,
+      "malas": ["DG 53 79 61", "DG 53 79 61", "KR 53 79 61"],
+      "era": "DG 53 79 81"
+    },
+    {
+      "semilla": 1045,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.codigo_catastral",
+      "de": 7,
+      "malas": [
+        "?",
+        "35220138948040992150567949999959",
+        "352701389480409921505679499959",
+        "352201389480409921505794999959"
+      ],
+      "era": "352201389480409921505679499959"
+    },
+    {
+      "semilla": 1046,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "persona.nombre",
+      "de": 7,
+      "malas": ["FICTICA INVERSIONES SAS ZARATE"],
+      "era": "FICTICIA INVERSIONES SAS ZARATE"
+    },
+    {
+      "semilla": 1046,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.estado_civil",
+      "de": 7,
+      "malas": ["DIVORCIADA", "DIVORCIADA"],
+      "era": "DIVORCIADO"
+    },
+    {
+      "semilla": 1046,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1051,
+      "tipo": "promesa-compraventa",
+      "entrada": "pdf",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1051,
+      "tipo": "predial",
+      "entrada": "foto",
+      "campo": "inmueble.predial_avaluo",
+      "de": 7,
+      "malas": ["?"],
+      "era": "141050000"
+    },
+    {
+      "semilla": 1051,
+      "tipo": "existencia-representacion",
+      "entrada": "pdf",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1047,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.municipal_fecha",
+      "de": 7,
+      "malas": ["2025-11-12", "2025-11-12", "2025-11-12"],
+      "era": "2026-11-12"
+    },
+    {
+      "semilla": 1047,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.municipal_identificacion",
+      "de": 7,
+      "malas": ["?", "?", "?", "?", "?", "?", "cc-11753515"],
+      "era": "cc-15753515"
+    },
+    {
+      "semilla": 1047,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.municipal_vence",
+      "de": 7,
+      "malas": ["?", "?", "?"],
+      "era": "2026-12-31"
+    },
+    {
+      "semilla": 1049,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1049,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1049,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1049,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1049,
+      "tipo": "carta-banco",
+      "entrada": "foto",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?", "?", "?", "?", "?", "?", "?"],
+      "era": "nit-997534888"
+    },
+    {
+      "semilla": 1050,
+      "tipo": "predial",
+      "entrada": "fotocopia",
+      "campo": "inmueble.codigo_catastral",
+      "de": 1,
+      "malas": ["62865145416541194518127853892 0"],
+      "era": "628651454165411945181278538920"
+    },
+    {
+      "semilla": 1052,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "negocio.forma_pago",
+      "de": 7,
+      "malas": [
+        "EL COMPRADOR PAGARA ASI LA SUMA DE 24 000 000 COMO ARRAS A LA FIRMA DE ESTA PROMESA LA SUMA DE 213 000 000 DE CONTADO A LA FIRMA DE LA ESCRITURA PUBLICA"
+      ],
+      "era": "LA SUMA DE 24 000 000 COMO ARRAS A LA FIRMA DE ESTA PROMESA LA SUMA DE 213 000 000 DE CONTADO A LA FIRMA DE LA ESCRITURA PUBLICA"
+    },
+    {
+      "semilla": 1052,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.codigo_catastral",
+      "de": 1,
+      "malas": ["1068465699948776216355363172"],
+      "era": "106846656999948776216355363172"
+    },
+    {
+      "semilla": 1054,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "escaneo",
+      "campo": "inmueble.codigo_catastral",
+      "de": 1,
+      "malas": ["108230769888225176979820670782"],
+      "era": "108230769882251769798206707820"
+    },
+    {
+      "semilla": 1053,
+      "tipo": "identidad",
+      "entrada": "foto",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": [],
+      "era": "?"
+    },
+    {
+      "semilla": 1053,
+      "tipo": "certificado-tradicion",
+      "entrada": "escaneo",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?"],
+      "era": "cc-51390665"
+    },
+    {
+      "semilla": 1053,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1053,
+      "tipo": "poder",
+      "entrada": "escaneo",
+      "campo": "persona.poder",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1053,
+      "tipo": "consulta-redam",
+      "entrada": "foto",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?", "?", "?", "?"],
+      "era": "cc-51390665"
+    },
+    {
+      "semilla": 1056,
+      "tipo": "predial",
+      "entrada": "escaneo",
+      "campo": "inmueble.predial_oficina",
+      "de": 7,
+      "malas": ["", "", "", "", "", ""],
+      "era": "SECRETARIA DE HACIENDA DE CALI"
+    },
+    {
+      "semilla": 1059,
+      "tipo": "predial",
+      "entrada": "fotocopia",
+      "campo": "inmueble.predial_oficina",
+      "de": 7,
+      "malas": ["", "", "", "", "", ""],
+      "era": "SECRETARIA DE HACIENDA DE CALI"
+    },
+    {
+      "semilla": 1058,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.estado_civil",
+      "de": 7,
+      "malas": ["DIVORCIADA"],
+      "era": "DIVORCIADO"
+    },
+    {
+      "semilla": 1058,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["HACE PARTE DE LA SOCIEDAD CONYUGAL VIGENTE"],
+      "era": "EL INMUEBLE HACE PARTE DE LA SOCIEDAD CONYUGAL VIGENTE"
+    },
+    {
+      "semilla": 1058,
+      "tipo": "predial",
+      "entrada": "foto",
+      "campo": "inmueble.predial_valor",
+      "de": 7,
+      "malas": ["?"],
+      "era": "1217000"
+    },
+    {
+      "semilla": 1057,
+      "tipo": "certificado-tradicion",
+      "entrada": "foto",
+      "campo": "inmueble.codigo_catastral",
+      "de": 7,
+      "malas": ["?", "?", "?", "?", "?", "?", "?"],
+      "era": "615398973389291239073526237155"
+    },
+    {
+      "semilla": 1057,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1057,
+      "tipo": "existencia-representacion",
+      "entrada": "pdf",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1063,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "inmueble.linderos",
+      "de": 1,
+      "malas": [
+        "CABIDA Y LINDEROS CONTENIDOS EN ESCRITURA NRO 2200 DE FECHA 07 01 2002 EN NOTARIA 8 DE BUCARAMANGA"
+      ],
+      "era": ""
+    },
+    {
+      "semilla": 1060,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["HACE PARTE DE LA SOCIEDAD CONYUGAL VIGENTE"],
+      "era": "EL INMUEBLE HACE PARTE DE LA SOCIEDAD CONYUGAL VIGENTE"
+    },
+    {
+      "semilla": 1060,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1060,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1060,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1060,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.municipal_numero",
+      "de": 7,
+      "malas": ["8819645", "8819645", "8819645"],
+      "era": "8819845"
+    },
+    {
+      "semilla": 1060,
+      "tipo": "poder",
+      "entrada": "escaneo",
+      "campo": "persona.poder",
+      "de": 7,
+      "malas": ["?", "?", "?"],
+      "era": ""
+    },
+    {
+      "semilla": 1060,
+      "tipo": "cancelacion-banco",
+      "entrada": "pdf",
+      "campo": "persona.nombre",
+      "de": 7,
+      "malas": ["?", "?", "?"],
+      "era": "BARRERA DUQUE LEONARDO"
+    },
+    {
+      "semilla": 1062,
+      "tipo": "predial",
+      "entrada": "foto",
+      "campo": "inmueble.codigo_catastral",
+      "de": 1,
+      "malas": ["58176018435986444083217666621"],
+      "era": "581760184359864440832176666621"
+    },
+    {
+      "semilla": 1062,
+      "tipo": "predial",
+      "entrada": "foto",
+      "campo": "inmueble.predial_numero",
+      "de": 7,
+      "malas": ["84817457568", "?"],
+      "era": "84817457588"
+    },
+    {
+      "semilla": 1062,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.codigo_catastral",
+      "de": 7,
+      "malas": [
+        "58176018435986444083217666621",
+        "58176018435986444083217666621",
+        "58176018435986444083217666621",
+        "58176018435986444083217666621"
+      ],
+      "era": "581760184359864440832176666621"
+    },
+    {
+      "semilla": 1070,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.nombre",
+      "de": 7,
+      "malas": ["FOREBO GERMAN JULIAN MAHECHA"],
+      "era": "FORERO GERMAN JULIAN MAHECHA"
+    },
+    {
+      "semilla": 1070,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1070,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.direccion",
+      "de": 7,
+      "malas": ["?"],
+      "era": "DG 121 71 13 TO 2 AP 801"
+    },
+    {
+      "semilla": 1070,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.municipal_vence",
+      "de": 7,
+      "malas": ["?"],
+      "era": "2026-12-31"
+    },
+    {
+      "semilla": 1065,
+      "tipo": "predial",
+      "entrada": "escaneo",
+      "campo": "inmueble.predial_oficina",
+      "de": 7,
+      "malas": ["", "", "", "", "", ""],
+      "era": "SECRETARIA DE HACIENDA DE BOGOTA D C"
+    },
+    {
+      "semilla": 1067,
+      "tipo": "promesa-compraventa",
+      "entrada": "pdf",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1067,
+      "tipo": "promesa-compraventa",
+      "entrada": "pdf",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1067,
+      "tipo": "existencia-representacion",
+      "entrada": "pdf",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1066,
+      "tipo": "certificado-tradicion",
+      "entrada": "foto",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["cc-5140195", "?"],
+      "era": "cc-55140195"
+    },
+    {
+      "semilla": 1073,
+      "tipo": "existencia-representacion",
+      "entrada": "pdf",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1074,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1074,
+      "tipo": "existencia-representacion",
+      "entrada": "pdf",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1071,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?"],
+      "era": "cc-52798063"
+    },
+    {
+      "semilla": 1071,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "persona.nombre",
+      "de": 7,
+      "malas": ["?"],
+      "era": "BARRERA FERNANDA URIBE"
+    },
+    {
+      "semilla": 1072,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "anotacion.numero",
+      "de": 7,
+      "malas": ["?"],
+      "era": "3"
+    },
+    {
+      "semilla": 1072,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "anotacion.codigo",
+      "de": 7,
+      "malas": ["?"],
+      "era": "0203"
+    },
+    {
+      "semilla": 1072,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "anotacion.nombre",
+      "de": 7,
+      "malas": ["?"],
+      "era": "HIPOTECA"
+    },
+    {
+      "semilla": 1072,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "anotacion.valor",
+      "de": 7,
+      "malas": ["?"],
+      "era": "23400000"
+    },
+    {
+      "semilla": 1072,
+      "tipo": "promesa-compraventa",
+      "entrada": "fotocopia",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1072,
+      "tipo": "predial",
+      "entrada": "foto",
+      "campo": "inmueble.matricula",
+      "de": 7,
+      "malas": ["?"],
+      "era": "50C-361796"
+    },
+    {
+      "semilla": 1072,
+      "tipo": "predial",
+      "entrada": "foto",
+      "campo": "inmueble.predial_titular",
+      "de": 7,
+      "malas": ["?", "?", "?", "?"],
+      "era": "INES IRENE LONDOÑO MONTOYA"
+    },
+    {
+      "semilla": 1072,
+      "tipo": "existencia-representacion",
+      "entrada": "escaneo",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1075,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "anotacion.nombre",
+      "de": 7,
+      "malas": ["GRAVAMEN O LIMITACION CONSTITUCION REGLAMENTO DE PROPIEDAD HORIZONTAL"],
+      "era": "CONSTITUCION REGLAMENTO DE PROPIEDAD HORIZONTAL"
+    },
+    {
+      "semilla": 1081,
+      "tipo": "certificado-tradicion",
+      "entrada": "foto",
+      "campo": "inmueble.codigo_catastral",
+      "de": 5,
+      "malas": ["?", "?", "?", "?"],
+      "era": "647505813370006398241544995225"
+    },
+    {
+      "semilla": 1079,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1079,
+      "tipo": "existencia-representacion",
+      "entrada": "pdf",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?"],
+      "era": "nit-875102311"
+    },
+    {
+      "semilla": 1079,
+      "tipo": "existencia-representacion",
+      "entrada": "pdf",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1076,
+      "tipo": "promesa-compraventa",
+      "entrada": "fotocopia",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1076,
+      "tipo": "promesa-compraventa",
+      "entrada": "fotocopia",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1076,
+      "tipo": "promesa-compraventa",
+      "entrada": "fotocopia",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1076,
+      "tipo": "existencia-representacion",
+      "entrada": "escaneo",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1080,
+      "tipo": "identidad",
+      "entrada": "fotocopia",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": [],
+      "era": "?"
+    },
+    {
+      "semilla": 1080,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.direccion",
+      "de": 7,
+      "malas": ["?"],
+      "era": "CL 56 3 56 TO 1 AP 401"
+    },
+    {
+      "semilla": 1080,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.codigo_catastral",
+      "de": 1,
+      "malas": ["880936100903424103088996726582"],
+      "era": "880936100903424103088998726582"
+    },
+    {
+      "semilla": 1083,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1083,
+      "tipo": "predial",
+      "entrada": "fotocopia",
+      "campo": "inmueble.codigo_catastral",
+      "de": 7,
+      "malas": ["95159183959075028597879952200"],
+      "era": "951591839590750285978799952200"
+    },
+    {
+      "semilla": 1083,
+      "tipo": "predial",
+      "entrada": "fotocopia",
+      "campo": "inmueble.predial_titular",
+      "de": 7,
+      "malas": ["?"],
+      "era": "FELIPE JULIAN URIBE VALBUENA"
+    },
+    {
+      "semilla": 1083,
+      "tipo": "predial",
+      "entrada": "fotocopia",
+      "campo": "inmueble.predial_identificacion",
+      "de": 7,
+      "malas": ["?"],
+      "era": "cc-1037137146"
+    },
+    {
+      "semilla": 1083,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.codigo_catastral",
+      "de": 1,
+      "malas": ["95159183959075028597879952200"],
+      "era": "951591839590750285978799952200"
+    },
+    {
+      "semilla": 1083,
+      "tipo": "existencia-representacion",
+      "entrada": "escaneo",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1082,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?"],
+      "era": "cc-24082677"
+    },
+    {
+      "semilla": 1082,
+      "tipo": "certificado-tradicion",
+      "entrada": "pdf",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?"],
+      "era": "cc-75342012"
+    },
+    {
+      "semilla": 1084,
+      "tipo": "paz-y-salvo-municipal",
+      "entrada": "foto",
+      "campo": "inmueble.codigo_catastral",
+      "de": 1,
+      "malas": ["44873167952156592117054511158"],
+      "era": "448731679521565921170545111158"
+    },
+    {
+      "semilla": 1087,
+      "tipo": "consulta-redam",
+      "entrada": "foto",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?", "?", "?", "?"],
+      "era": "cc-89591438"
+    },
+    {
+      "semilla": 1090,
+      "tipo": "existencia-representacion",
+      "entrada": "pdf",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1090,
+      "tipo": "existencia-representacion",
+      "entrada": "pdf",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1091,
+      "tipo": "promesa-compraventa",
+      "entrada": "fotocopia",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1091,
+      "tipo": "promesa-compraventa",
+      "entrada": "fotocopia",
+      "campo": "persona.estado_civil",
+      "de": 7,
+      "malas": ["CASADA"],
+      "era": "CASADO"
+    },
+    {
+      "semilla": 1091,
+      "tipo": "promesa-compraventa",
+      "entrada": "fotocopia",
+      "campo": "persona.sociedad_conyugal",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1091,
+      "tipo": "existencia-representacion",
+      "entrada": "pdf",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1093,
+      "tipo": "predial",
+      "entrada": "foto",
+      "campo": "inmueble.predial_numero",
+      "de": 7,
+      "malas": ["?", "2412159476", "?", "2411159476"],
+      "era": "24112159476"
+    },
+    {
+      "semilla": 1093,
+      "tipo": "poder",
+      "entrada": "fotocopia",
+      "campo": "persona.poder",
+      "de": 7,
+      "malas": ["?", "?"],
+      "era": ""
+    },
+    {
+      "semilla": 1096,
+      "tipo": "promesa-compraventa",
+      "entrada": "pdf",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1096,
+      "tipo": "promesa-compraventa",
+      "entrada": "pdf",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?"],
+      "era": "nit-917785187"
+    },
+    {
+      "semilla": 1096,
+      "tipo": "promesa-compraventa",
+      "entrada": "pdf",
+      "campo": "persona.estado_civil",
+      "de": 1,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1096,
+      "tipo": "promesa-compraventa",
+      "entrada": "pdf",
+      "campo": "persona.sociedad_conyugal",
+      "de": 1,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1096,
+      "tipo": "promesa-compraventa",
+      "entrada": "pdf",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?", "?"],
+      "era": "cc-1023140122"
+    },
+    {
+      "semilla": 1096,
+      "tipo": "promesa-compraventa",
+      "entrada": "pdf",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1096,
+      "tipo": "existencia-representacion",
+      "entrada": "escaneo",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1096,
+      "tipo": "existencia-representacion",
+      "entrada": "pdf",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1092,
+      "tipo": "promesa-compraventa",
+      "entrada": "escaneo",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1092,
+      "tipo": "existencia-representacion",
+      "entrada": "escaneo",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?"],
+      "era": "nit-923473304"
+    },
+    {
+      "semilla": 1092,
+      "tipo": "existencia-representacion",
+      "entrada": "escaneo",
+      "campo": "persona.nombre",
+      "de": 7,
+      "malas": ["?"],
+      "era": "BARRERA FICTICIA INVERSIONES SAS"
+    },
+    {
+      "semilla": 1092,
+      "tipo": "existencia-representacion",
+      "entrada": "escaneo",
+      "campo": "persona.naturaleza",
+      "de": 7,
+      "malas": ["?"],
+      "era": "SOCIEDAD POR ACCIONES SIMPLIFICADA"
+    },
+    {
+      "semilla": 1092,
+      "tipo": "existencia-representacion",
+      "entrada": "escaneo",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?"],
+      "era": "BUCARAMANGA"
+    },
+    {
+      "semilla": 1092,
+      "tipo": "existencia-representacion",
+      "entrada": "escaneo",
+      "campo": "persona.numero",
+      "de": 7,
+      "malas": ["?"],
+      "era": "cc-69661419"
+    },
+    {
+      "semilla": 1092,
+      "tipo": "existencia-representacion",
+      "entrada": "escaneo",
+      "campo": "persona.nombre",
+      "de": 7,
+      "malas": ["?"],
+      "era": "ANDRES ARDILA GERMAN RINCON"
+    },
+    {
+      "semilla": 1092,
+      "tipo": "existencia-representacion",
+      "entrada": "escaneo",
+      "campo": "persona.naturaleza",
+      "de": 7,
+      "malas": ["?"],
+      "era": ""
+    },
+    {
+      "semilla": 1092,
+      "tipo": "existencia-representacion",
+      "entrada": "escaneo",
+      "campo": "persona.domicilio",
+      "de": 7,
+      "malas": ["?", "?"],
+      "era": ""
+    },
+    {
+      "semilla": 1099,
+      "tipo": "promesa-compraventa",
+      "entrada": "foto",
+      "campo": "inmueble.direccion",
+      "de": 7,
+      "malas": ["CL 68 49 96 TO 4 AP 601", "CL 68 49 96 TO 4 AP 601", "CL 68 49 96 TO 4 AP 601"],
+      "era": "CL 68 49 98 TO 4 AP 601"
+    },
+    {
+      "semilla": 1099,
+      "tipo": "predial",
+      "entrada": "foto",
+      "campo": "inmueble.direccion",
+      "de": 7,
+      "malas": ["CL 68 49 96 TO 4 AP 601", "CL 68 49 96 TO 4 AP 601"],
+      "era": "CL 68 49 98 TO 4 AP 601"
+    }
+  ],
+  "dudas": {
+    "anotacion.a": {
+      "total": 5
+    },
+    "anotacion.cancela": {
+      "total": 1
+    },
+    "anotacion.codigo": {
+      "total": 1
+    },
+    "anotacion.de": {
+      "total": 2
+    },
+    "anotacion.nombre": {
+      "total": 1
+    },
+    "anotacion.numero": {
+      "total": 1
+    },
+    "anotacion.titulo": {
+      "total": 1
+    },
+    "anotacion.valor": {
+      "total": 1
+    },
+    "inmueble.administracion_paz_y_salvo": {
+      "total": 1
+    },
+    "inmueble.afectacion_vivienda": {
+      "total": 2
+    },
+    "inmueble.area": {
+      "total": 1
+    },
+    "inmueble.codigo_catastral": {
+      "total": 5
+    },
+    "inmueble.direccion": {
+      "total": 2
+    },
+    "inmueble.embargo": {
+      "total": 2
+    },
+    "inmueble.hipotecas": {
+      "total": 1
+    },
+    "inmueble.linderos": {
+      "total": 1
+    },
+    "inmueble.matricula": {
+      "total": 2
+    },
+    "inmueble.municipal_fecha": {
+      "total": 2
+    },
+    "inmueble.municipal_identificacion": {
+      "total": 4
+    },
+    "inmueble.municipal_numero": {
+      "total": 2
+    },
+    "inmueble.municipal_oficina": {
+      "total": 1
+    },
+    "inmueble.municipal_titular": {
+      "total": 1
+    },
+    "inmueble.municipal_vence": {
+      "total": 2
+    },
+    "inmueble.municipio": {
+      "total": 1
+    },
+    "inmueble.otras_cargas": {
+      "total": 1
+    },
+    "inmueble.patrimonio_familia": {
+      "total": 2
+    },
+    "inmueble.predial_avaluo": {
+      "total": 2
+    },
+    "inmueble.predial_fecha": {
+      "total": 2
+    },
+    "inmueble.predial_identificacion": {
+      "total": 2
+    },
+    "inmueble.predial_numero": {
+      "total": 4
+    },
+    "inmueble.predial_oficina": {
+      "total": 8
+    },
+    "inmueble.predial_titular": {
+      "total": 4
+    },
+    "inmueble.predial_valor": {
+      "total": 2
+    },
+    "inmueble.predial_vigencia": {
+      "total": 2
+    },
+    "inmueble.propiedad_horizontal": {
+      "total": 2
+    },
+    "inmueble.propietarios": {
+      "total": 5
+    },
+    "inmueble.reglamento": {
+      "total": 2
+    },
+    "inmueble.titulo_adquisicion": {
+      "total": 2
+    },
+    "inmueble.titulos_afectacion": {
+      "total": 1
+    },
+    "inmueble.titulos_patrimonio": {
+      "total": 1
+    },
+    "inmueble.total_anotaciones": {
+      "total": 1
+    },
+    "inmueble.usufructo": {
+      "total": 2
+    },
+    "negocio.compradores": {
+      "total": 2
+    },
+    "negocio.credito_banco": {
+      "total": 2
+    },
+    "negocio.inmuebles": {
+      "total": 1
+    },
+    "negocio.vendedores": {
+      "total": 5
+    },
+    "persona.apoderado": {
+      "total": 4
+    },
+    "persona.domicilio": {
+      "total": 7
+    },
+    "persona.estado_civil": {
+      "total": 4
+    },
+    "persona.nombre": {
+      "total": 9
+    },
+    "persona.numero": {
+      "total": 8
+    },
+    "persona.poder": {
+      "total": 4
+    },
+    "persona.redam_consulta": {
+      "total": 3
+    },
+    "persona.representante": {
+      "total": 6
+    },
+    "persona.sociedad_conyugal": {
+      "total": 4
+    },
+    "titulo.despacho": {
+      "total": 1
+    },
+    "titulo.deudor": {
+      "total": 1
+    }
+  }
+}

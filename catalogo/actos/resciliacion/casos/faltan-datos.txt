@@ -8,6 +8,8 @@ PENDIENTES
 - advierte: Deben firmar todas las personas que vendieron y todas las que compraron en esa escritura. Verifica que estén.
 - advierte: Verifica en el certificado que ese título sea una compraventa. Si es donación, permuta, adjudicación u otro, esta minuta no sirve.
 - bloquea: Falta: impuesto predial o Paz y salvo municipal (300-3174379).
+- advierte: La ley no dice si la resciliación causa retención en la fuente. Si se retuvo en la compraventa, verifica con el notario si procede descontarla.
+- advierte: La ley pide la consulta del REDAM para enajenar y no aclara si incluye la resciliación. El notario decide si la pide a quien devuelve el inmueble.
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
 MINUTA

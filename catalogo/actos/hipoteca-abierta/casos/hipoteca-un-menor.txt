@@ -1,0 +1,72 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: parte acreedora (hipoteca abierta sin límite de cuantía).
+- bloquea: Falta: valor del crédito.
+- bloquea: Falta: estado civil (SARA EJEMPLO RINCÓN).
+- bloquea: Falta: domicilio (SARA EJEMPLO RINCÓN).
+- bloquea: Falta: documento de identidad (SARA EJEMPLO RINCÓN).
+- bloquea: Es menor de edad, y solo un juez puede autorizar que se hipotequen sus bienes. Esta minuta no lo cubre, tampoco para pagar el inmueble que compra (SARA EJEMPLO RINCÓN).
+- advierte: Verifica que quien hipoteca sea también quien debe. Garantizar una deuda ajena es posible, pero esta minuta aún no lo cubre.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** 370-555111
+
+**CÓDIGO CATASTRAL:** 760010002
+
+**UBICACIÓN DEL INMUEBLE:** CL 8 9 10 LOTE 4, CALI
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0219 HIPOTECA ABIERTA SIN LÍMITE DE CUANTÍA. **VALOR:** [PENDIENTE: Valor del crédito]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE HIPOTECANTE: **SARA EJEMPLO RINCÓN**, tarjeta de identidad número 1.029.384.756
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **SARA EJEMPLO RINCÓN**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con tarjeta de identidad número 1.029.384.756 y obra en nombre propio. En este instrumento se denomina **LA PARTE HIPOTECANTE**.
+
+**HIPOTECA ABIERTA SIN LÍMITE DE CUANTÍA**
+
+PRIMERA. **CONSTITUCIÓN DE LA HIPOTECA:** LA PARTE HIPOTECANTE constituye a favor de LA PARTE ACREEDORA hipoteca abierta de primer grado y sin límite de cuantía sobre el inmueble ubicado en CL 8 9 10 LOTE 4, municipio de CALI, con matrícula inmobiliaria 370-555111.
+
+SEGUNDA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en CL 8 9 10 LOTE 4, municipio de CALI, identificado con la matrícula inmobiliaria 370-555111 y con el código catastral 760010002, con un área de DOSCIENTOS METROS CUADRADOS (200 M2). Sus linderos son: POR EL NORTE, EN 10 METROS, CON EL LOTE 5.
+
+TERCERA. **TRADICIÓN:** LA PARTE HIPOTECANTE adquirió el inmueble con matrícula 370-555111 por el título número OCHOCIENTOS DOCE (812) del cuatro (4) de mayo de dos mil dieciocho (2018), de NOTARIA 2 DE CALI, inscrito en ese folio de matrícula inmobiliaria.
+
+CUARTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE HIPOTECANTE declara que el inmueble con matrícula 370-555111 está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio. Declara también que lo posee materialmente y que no lo ha enajenado antes.
+
+QUINTA. **OBLIGACIONES GARANTIZADAS:** La hipoteca garantiza las obligaciones que LA PARTE HIPOTECANTE tenga o llegue a contraer con LA PARTE ACREEDORA, por capital, intereses y gastos de cobranza, en los términos de los documentos en que consten.
+
+SEXTA. **VALOR DEL CRÉDITO:** Para liquidar el impuesto de registro se deja constancia de que el desembolso del crédito que hace LA PARTE ACREEDORA a LA PARTE HIPOTECANTE es de [PENDIENTE: Valor del crédito]. Este valor no limita la garantía.
+
+SÉPTIMA. **EXTENSIÓN:** La hipoteca se extiende a los aumentos y mejoras que reciba el inmueble.
+
+OCTAVA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE HIPOTECANTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de SARA EJEMPLO RINCÓN es [PENDIENTE: Estado civil], y que el inmueble con matrícula 370-555111 no está afectado a vivienda familiar.
+
+NOVENA. **ACEPTACIÓN:** LA PARTE ACREEDORA acepta la hipoteca que se constituye a su favor.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal; la hipoteca y el patrimonio de familia solo pueden inscribirse dentro de los noventa (90) días hábiles siguientes a su otorgamiento.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**SARA EJEMPLO RINCÓN**
+
+tarjeta de identidad número 1.029.384.756
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

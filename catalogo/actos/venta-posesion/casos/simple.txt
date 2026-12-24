@@ -1,7 +1,7 @@
 PENDIENTES
 - advierte: Verifica en el certificado la anotación de la posesión: el código 0608 es solo para la que ya está inscrita.
 - advierte: No está el impuesto predial ni el paz y salvo municipal. Verifica que el inmueble esté al día (370-555111).
-- constancia: Falta: consulta REDAM (ALBA RINCÓN MUESTRA).
+- constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla (ALBA RINCÓN MUESTRA).
 
 MINUTA
 
@@ -57,7 +57,7 @@ NOVENA. **SOCIEDAD CONYUGAL O PATRIMONIAL:** **ALBA RINCÓN MUESTRA** manifiesta
 
 DÉCIMA. **ACEPTACIÓN:** LA PARTE COMPRADORA acepta esta escritura y la venta que contiene, y recibirá lo vendido en la fecha de entrega.
 
-**REGISTRO DE DEUDORES ALIMENTARIOS MOROSOS:** No se aportó la consulta del Registro de Deudores Alimentarios Morosos de **ALBA RINCÓN MUESTRA**.
+**REGISTRO DE DEUDORES ALIMENTARIOS MOROSOS:** No fue posible verificar el Registro de Deudores Alimentarios Morosos respecto de **ALBA RINCÓN MUESTRA**, de lo cual se deja constancia.
 
 **OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
 

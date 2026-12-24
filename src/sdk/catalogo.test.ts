@@ -93,6 +93,13 @@ describe("rechaza", () => {
       /vendedor/,
     ],
     [
+      "un papel de menores que no existe",
+      "actos/donacion/acto.yaml",
+      "menores: [adquirente]",
+      "menores: [hijo]",
+      /papel hijo/,
+    ],
+    [
       "un título que no cabe en un renglón",
       "actos/compraventa/acto.yaml",
       "nombre: Compraventa",

@@ -3,6 +3,7 @@ PENDIENTES
 - bloquea: La misma sociedad aparece como absorbente y como absorbida. Corrige una de las dos (CICLAS DEL VALLE FICTICIA S.A.).
 - bloquea: La respuesta sobre los acreedores solo sirve para una escisión. Cámbiala.
 - advierte: Si hay bienes en especie que avaluar o acciones que emitir, verifica las autorizaciones que también deben insertarse.
+- advierte: Si alguna es S.A.S. y otra no, la ley exige el voto de todos los socios de la que cambia de clase. No hay doctrina que diga si también obliga a la que conserva la suya: confírmalo con el notario.
 
 MINUTA
 

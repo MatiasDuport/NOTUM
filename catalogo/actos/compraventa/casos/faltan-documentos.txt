@@ -1,7 +1,7 @@
 PENDIENTES
 - bloquea: Falta: certificado de tradición y libertad (300-3174379).
 - bloquea: Falta: impuesto predial o Paz y salvo municipal (300-3174379).
-- constancia: Falta: consulta REDAM.
+- constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla.
 - advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.
 
 MINUTA

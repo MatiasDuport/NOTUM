@@ -3,6 +3,7 @@ import { expect, test } from "vitest";
 import {
   area,
   documento,
+  edad,
   enLetras,
   estadoCivil,
   fecha,
@@ -44,7 +45,17 @@ test("escribe cantidades en letras y cifras, y las identificaciones solo en cifr
   expect(documento("cc-1012345678")).toBe("cédula de ciudadanía número 1.012.345.678");
   expect(documento("nit-900123456")).toBe("NIT 900.123.456-8");
   expect(documento("pa-AB12345")).toBe("pasaporte número AB12345");
+  expect(documento("rc-1140555666")).toBe("registro civil de nacimiento con NUIP 1.140.555.666");
 });
+
+test.each([
+  ["2015-12-23", 11],
+  ["2015-12-24", 10],
+  ["2008-12-23", 18],
+  ["2026-02-01", 0],
+])("quien nació el %s tiene %i años el 2026-12-23", (nacio, anios) =>
+  expect(edad(nacio, "2026-12-23")).toBe(anios),
+);
 
 test.each([
   ["72,50 M2", "SETENTA Y DOS PUNTO CINCUENTA METROS CUADRADOS (72,50 M2)"],
@@ -90,6 +101,9 @@ test("despues_de compara días con años de por medio, y no opina de una fecha q
     "true",
     "false",
   ]);
+  const mes = (fecha: string) =>
+    liquid.parseAndRenderSync("{{ f | despues_de: '2026-11-15', 0, 3 }}", { f: fecha });
+  expect([mes("2027-02-15"), mes("2027-02-16")]).toEqual(["false", "true"]);
   // Dos años cumplidos: la fecha de hace dos años exactos ya no es posterior.
   expect([pasa("2024-12-23", -2), pasa("2024-12-24", -2)]).toEqual(["false", "true"]);
 });

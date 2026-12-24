@@ -11,13 +11,22 @@ import {
 } from "#shared/caso.ts";
 import type { Catalogo } from "./catalogo.ts";
 import { claveDe, comprobar, recuento } from "./comprobar.ts";
+import { noAplica } from "./lectura.ts";
 import { clave, juntar, normalizar, partir } from "./valores.ts";
 
 /** Lecturas iguales que respaldan un dato por sí solas. Lo confirma la medición de la fase 1. */
 export const LECTURAS_IGUALES = 5;
 
 type Respaldo = Hecho["respaldo"];
-type Doc = { id: string; archivo: string; doc: Documento; tipo: Respaldo; fecha: Respaldo };
+/** `crudo`: como lo leyó Claude, con los "?" en su lugar. */
+type Doc = {
+  id: string;
+  archivo: string;
+  doc: Documento;
+  crudo: Documento | undefined;
+  tipo: Respaldo;
+  fecha: Respaldo;
+};
 type Ent = Entidad & { origen: Doc; clave: string };
 type Aporte = { origen: Doc; ent: Ent; dato: Dato };
 
@@ -108,6 +117,7 @@ function prepararDocumentos(caso: Caso, catalogo: Catalogo): Doc[] {
       id,
       archivo: id.slice(0, Math.max(0, id.lastIndexOf("/"))) || id,
       doc,
+      crudo: caso.documentos[id],
       tipo: correccion?.tipo || id === MANO ? "persona" : respaldoTipo(doc, catalogo),
       fecha: respaldoFecha(doc, correccion),
     };
@@ -276,12 +286,30 @@ function agrupar(entidades: Ent[], catalogo: Catalogo): Grupo[] {
   for (const ent of entidades)
     for (const dato of ent.datos) {
       if (!admite(ent.origen.doc, dato.campo, catalogo)) continue;
+      if (dato.lecturas && (dato.valor === null || dato.valor === ILEGIBLE) && soloMencionada(ent, catalogo))
+        continue;
       const k = `${ent.clave}\n${dato.campo}`;
       const grupo = grupos.get(k) ?? { entidad: ent.clave, campo: dato.campo, aportes: [] };
       grupo.aportes.push({ origen: ent.origen, ent, dato: traducir(dato, ent.origen) });
       grupos.set(k, grupo);
     }
   return [...grupos.values()];
+}
+
+/** Un tercero que una promesa menciona sin número y sin que sea parte, como el banco: lo que calle de él no dice nada. */
+function soloMencionada(e: Ent, catalogo: Catalogo): boolean {
+  const { doc } = e.origen;
+  return (
+    e.clase === "persona" &&
+    !e.clave.startsWith("persona:?") &&
+    Boolean(catalogo.documentos[doc.tipo]?.campos.includes("negocio.compradores")) &&
+    e.datos.some((d) => d.campo === "persona.numero" && d.valor === null) &&
+    !doc.entidades.some((x) =>
+      x.datos.some(
+        (d) => catalogo.campos[d.campo]?.tipo === "persona" && partir(d.valor ?? "").includes(e.ref),
+      ),
+    )
+  );
 }
 
 const dice = (a: Aporte): boolean => a.dato.valor !== null && a.dato.valor !== ILEGIBLE;
@@ -351,7 +379,8 @@ function mezcladas(entidades: Ent[], catalogo: Catalogo): Set<string> {
     const debil = e.clase === "persona" ? "persona.nombre" : "inmueble.direccion";
     const propios = [...IDENTIDAD].filter((c) => c.startsWith(`${e.clase}.`));
     // El documento sí trae el número, pero no se pudo leer: podría ser un homónimo.
-    if (e.datos.some((d) => propios.includes(d.campo) && d.valor === ILEGIBLE)) return false;
+    if (e.datos.some((d) => propios.includes(d.campo) && d.valor === ILEGIBLE) && !unDigitoTapado(e))
+      return false;
     const campos = fuerte ? propios : [debil];
     return campos.every((campo) => {
       const def = catalogo.campos[campo] as Def;
@@ -369,6 +398,26 @@ function mezcladas(entidades: Ent[], catalogo: Catalogo): Set<string> {
     });
   };
   return new Set(entidades.filter((e) => !segura(e)).map((e) => e.clave));
+}
+
+/** Si las lecturas de su número solo dejan un dígito sin distinguir y el resto es el de la entidad con ese nombre. */
+function unDigitoTapado(e: Ent): boolean {
+  const campo = { persona: "persona.numero", inmueble: "inmueble.matricula" }[e.clase as string];
+  const suyo = e.origen.crudo?.entidades.find((x) => x.clase === e.clase && x.ref === e.ref);
+  const lecturas = suyo?.datos.find((d) => d.campo === campo)?.lecturas ?? [];
+  const junto = (v: string) => v.toUpperCase().replace(/[^A-Z0-9?]/g, "");
+  const entero = junto(e.clave.slice(e.clave.indexOf(":") + 1));
+  const cabe = (l: string | null) => {
+    // El NIT se escribe con dígito de verificación, que no hace parte de la clave.
+    const v = junto((l ?? "").replace(/^(NIT.*)-.$/i, "$1"));
+    const distintos = [...v].filter((c, i) => c !== entero[i]);
+    return v.length === entero.length && distintos.every((c) => c === "?") && distintos.length <= 1;
+  };
+  return (
+    lecturas.length >= LECTURAS_IGUALES &&
+    lecturas.every((l) => l === ILEGIBLE || cabe(l)) &&
+    lecturas.filter(cabe).length >= LECTURAS_IGUALES
+  );
 }
 
 // --- Qué vale y con qué respaldo ------------------------------------------------------------------
@@ -406,6 +455,7 @@ function resolver(
   if (!dichos.length) {
     if (aportes.some((a) => a.origen.id === MANO && a.dato.valor === null))
       return hecho([], aportes, "persona");
+    if (noAplica(campo, /^persona:(.+)$/.exec(entidad)?.[1])) return hecho([], aportes, "calculo");
     const respaldos = aportes.map((a) => (a.dato.valor === null ? respaldoPropio(a, def, catalogo) : null));
     return hecho([], aportes, respaldos.includes(null) ? null : (respaldos[0] ?? null));
   }
@@ -464,7 +514,10 @@ function respaldoPropio(a: Aporte, def: Def, catalogo: Catalogo): Respaldo {
 
 function firme(dato: Dato, def: Def): boolean {
   if (!dato.lecturas) return dato.valor !== ILEGIBLE;
-  return (recuento(def, dato.lecturas)[0]?.veces ?? 0) >= LECTURAS_IGUALES;
+  const grupos = recuento(def, dato.lecturas);
+  // Si una sola lectura vio algo, las que dicen que no consta pudieron pasarlo por alto.
+  if (!grupos[0]?.valor && grupos.length > 1) return false;
+  return (grupos[0]?.veces ?? 0) >= LECTURAS_IGUALES;
 }
 
 /** Lo calculado vale lo que valga la más débil de las lecturas de que sale. */

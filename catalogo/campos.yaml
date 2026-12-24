@@ -6,27 +6,40 @@
 #   manda: qué documento vale si dos se contradicen; sin él, se pregunta · si_falta: null = si nadie lo trae, no existe; sin él, se pregunta
 
 persona.numero: { nombre: Documento de identidad, tipo: documento, identifica: true, pide: "clase y número del documento: CC, CE, TI, PA (pasaporte) o NIT, y el número; en un NIT, también su dígito de verificación" } # clase y número: cc-123, ce-123, ti-123, pa-AB123, nit-900123456
-persona.nombre: { nombre: Nombre, tipo: nombre, identifica: true, manda: [identidad, registro-civil, existencia-representacion], pide: "nombres y apellidos completos, o razón social con su sigla (S.A., S.A.S.)" }
+persona.nombre: { nombre: Nombre, tipo: nombre, identifica: true, manda: [identidad, registro-civil, existencia-representacion], pide: "primero los nombres y luego los apellidos, completos, aunque el documento imprima antes los apellidos; o la razón social con su sigla (S.A., S.A.S.)" }
 persona.tipo: { nombre: Persona natural o jurídica, tipo: texto } # natural o jurídica: lo deduce el código por la clase de número
 persona.mayor_edad: { nombre: Mayor de edad, tipo: booleano } # lo deduce el código de una cédula de ciudadanía; con otro documento, se pregunta
 persona.estado_civil: { nombre: Estado civil, tipo: texto, opciones: [soltero, casado, divorciado, viudo, unión marital de hecho], pide: "soltero, casado, divorciado, viudo o unión marital de hecho; siempre en masculino" } # soltero, casado, divorciado, viudo o unión marital de hecho, siempre en masculino para poder cruzarlo; Decreto 960 de 1970, art. 25; nadie manda: un registro civil puede ser anterior
-persona.sociedad_conyugal: { nombre: Situación del inmueble frente a la sociedad conyugal o patrimonial, tipo: texto, opciones: [Hace parte de la sociedad vigente, Es un bien propio y no hace parte de ella, Hace parte de una sociedad disuelta y sin liquidar, La sociedad está disuelta y liquidada], pide: "lo que el documento declara sobre si el inmueble pertenece a la sociedad conyugal o patrimonial de esta persona" } # cómo queda el inmueble frente a ella; solo si quien vende o hipoteca es o fue casado (Decreto 960, art. 27)
+persona.sociedad_conyugal: { nombre: Situación del inmueble frente a la sociedad conyugal o patrimonial, tipo: texto, opciones: [Hace parte de la sociedad vigente, Es un bien propio y no hace parte de ella, Hace parte de una sociedad disuelta y sin liquidar, La sociedad está disuelta y liquidada], pide: "lo que el documento declara sobre si el inmueble pertenece a la sociedad conyugal o patrimonial de esta persona, sin «declara que»" } # cómo queda el inmueble frente a ella; solo si quien vende o hipoteca es o fue casado (Decreto 960, art. 27)
 persona.conyuge: { nombre: Cónyuge o compañero(a) permanente, tipo: persona } # solo si debe consentir o si compran dos personas (Ley 258 de 1996, arts. 3 y 6)
 persona.hijos_menores: { nombre: Tiene hijos menores de edad, tipo: booleano } # Ley 70 de 1931, art. 23
 persona.curador: { nombre: Curador(a) de los hijos menores, tipo: persona } # lo nombra el juez de familia
 persona.defuncion_conyuge: { nombre: "Cónyuge o compañero(a) que murió: nombre completo y datos del registro civil de defunción", tipo: texto } # Ley 258 de 1996, art. 4, par. 2
 persona.domicilio: { nombre: Domicilio, tipo: texto, manda: [existencia-representacion], pide: "municipio donde está domiciliada; no el de expedición ni el de nacimiento" }
 persona.naturaleza: { nombre: Clase de persona jurídica, tipo: texto, pide: "clase de persona jurídica, como sociedad por acciones simplificada" } # de una persona jurídica (Decreto 960, art. 25)
-persona.poder: { nombre: Datos del poder, tipo: texto, pide: "en quien otorga el poder: ante quién y cuándo se autenticó o se otorgó" } # número, fecha y notaría, o quién lo autenticó; texto, porque uno privado no tiene número
+persona.poder: { nombre: Datos del poder, tipo: texto, pide: "en quien otorga el poder: qué poder es, ante quién y cuándo se autenticó o se otorgó, como en: Poder especial autenticado en la Notaría 2 de Cali el 5 de mayo de 2026" } # número, fecha y notaría, o quién lo autenticó; texto, porque uno privado no tiene número
 persona.poder_vivienda_familiar: { nombre: El poder declara sobre la afectación a vivienda familiar, tipo: booleano } # Instrucción SNR 01-46 de 2001: sin eso el notario no autoriza
 persona.apoderado: { nombre: Apoderado, tipo: persona, si_falta: null, manda: [poder], pide: "a quién le dio poder esta persona natural" } # de una persona natural: si no aparece, no hay
 persona.representante: { nombre: Representante, tipo: persona, manda: [poder, existencia-representacion], pide: "quién firma o representa a esta persona jurídica" } # quien firma por una persona jurídica
 
+# Un menor de edad que actúa por medio de sus padres
+persona.padres: { nombre: Padre y madre que representan al menor, tipo: persona, multiple: true } # la ejercen los dos (Código Civil, art. 307)
+persona.padre_unico: { nombre: Por qué representa al menor uno solo de sus padres, tipo: texto, opciones: [El otro le delegó la representación por escrito, El otro murió, Solo uno lo(a) reconoció, Lo decidió un juez] } # Código Civil, art. 307
+persona.padre_unico_prueba: { nombre: "Documento que prueba esa razón, con su artículo: el registro civil de defunción, serial…, de la Notaría…", tipo: texto }
+persona.autorizacion_venta: { nombre: Autorización para vender el inmueble del menor, tipo: texto, opciones: [La dio el juez, La dio el notario, Todavía no la tiene] } # Código Civil, art. 303; Código General del Proceso, art. 617, num. 1
+persona.autorizacion_venta_datos: { nombre: "Datos de esa autorización, con su artículo: la escritura pública número…, del…, de la Notaría…", tipo: texto }
+persona.autorizacion_venta_vence: { nombre: "Último día para usar esa autorización: seis meses desde la escritura del notario, o el plazo que fijó el juez", tipo: fecha } # Decreto 1069 de 2015, art. 2.2.6.15.2.1.5; Código General del Proceso, art. 581
+
+# Quien no puede leer o firmar: no se pregunta, se agrega en «Todos los datos». Las opciones que dicen «firmar» llevan firma a ruego.
+persona.firma_lectura: { nombre: Cómo lee y firma, tipo: texto, si_falta: Lee y firma, opciones: [Lee y firma, Lee y no puede firmar, No sabe leer y firma, No sabe leer ni firmar, No sabe leer ni puede firmar, Es ciega y firma, Es ciega y no puede firmar, Es sorda y no sabe leer] } # Decreto 960 de 1970, arts. 35, 36 y 39
+persona.rogado: { nombre: Persona a quien ruega que firme, tipo: persona }
+persona.huella: { nombre: Huella que imprime, tipo: texto, opciones: [índice derecho, índice izquierdo, pulgar derecho, pulgar izquierdo] }
+
 inmueble.matricula: { nombre: Matrícula inmobiliaria, tipo: matricula, identifica: true, manda: [certificado-tradicion], pide: "número de matrícula inmobiliaria con su círculo, como 50C-123456" }
-inmueble.direccion: { nombre: Dirección, tipo: direccion, identifica: true, manda: [certificado-tradicion], pide: "dirección del inmueble que se negocia, con torre, apartamento o lote" }
+inmueble.direccion: { nombre: Dirección, tipo: direccion, identifica: true, manda: [certificado-tradicion], pide: "dirección del inmueble que se negocia, con torre, apartamento o lote; sin el municipio ni el departamento" }
 inmueble.codigo_catastral: { nombre: Código catastral, tipo: texto, si_falta: null, manda: [certificado-tradicion, predial], pide: "código o cédula catastral actual, no el anterior" }
 inmueble.municipio: { nombre: Municipio, tipo: texto, manda: [certificado-tradicion], pide: "municipio donde está el inmueble" }
-inmueble.linderos: { nombre: Linderos, tipo: texto, manda: [escritura-anterior, certificado-tradicion], pide: "texto completo de los linderos; si solo remite a una escritura, no consta" }
+inmueble.linderos: { nombre: Linderos, tipo: texto, manda: [escritura-anterior, certificado-tradicion], pide: "texto completo de los linderos, sin el área; null si solo remite a una escritura" }
 inmueble.area: { nombre: Área, tipo: texto, manda: [escritura-anterior, certificado-tradicion], pide: "área o cabida, con su unidad" }
 inmueble.total_anotaciones: { nombre: Total de anotaciones, tipo: entero, pide: "el total de anotaciones impreso al final del certificado; no las cuentes" }
 
@@ -49,7 +62,7 @@ anotacion.numero: { nombre: Número de la anotación, tipo: entero, identifica: 
 anotacion.codigo: { nombre: Código de la anotación, tipo: codigo, pide: "código de la especificación, con todos sus ceros" }
 anotacion.nombre: { nombre: Acto de la anotación, tipo: texto, pide: "nombre del acto impreso junto al código, sin el modo que lo precede" } # especificación impresa junto al código
 anotacion.titulo: { nombre: Título de la anotación, tipo: titulo, pide: "la escritura, oficio, sentencia o resolución que se inscribió" }
-anotacion.valor: { nombre: Valor de la anotación, tipo: dinero, pide: "valor del acto; si es cero, no consta" }
+anotacion.valor: { nombre: Valor de la anotación, tipo: dinero, pide: "valor del acto; null si es cero" }
 anotacion.de: { nombre: Personas DE, tipo: persona, multiple: true, pide: "todas las personas marcadas DE" }
 anotacion.a: { nombre: Personas A, tipo: persona, multiple: true, pide: "todas las personas marcadas A" }
 anotacion.cancela: { nombre: Anotaciones que cancela, tipo: entero, multiple: true, pide: "números de las anotaciones que esta cancela" } # números de las anotaciones que cancela
@@ -62,18 +75,18 @@ titulo.deudor: { nombre: Deudor, tipo: persona, multiple: true } # quien constit
 titulo.credito_vivienda: { nombre: La hipoteca garantizaba un crédito de vivienda, tipo: booleano } # si lo era, cancelarla es un acto sin cuantía (Ley 546 de 1999, art. 23)
 titulo.cuantia: { nombre: Cuantía, tipo: dinero, si_falta: null } # sin límite de cuantía, el certificado no la trae: consta que no hay
 
-negocio.vendedores: { nombre: Vendedores, tipo: persona, multiple: true, pide: "quienes venden en este negocio, no en uno anterior" }
-negocio.compradores: { nombre: Compradores, tipo: persona, multiple: true, pide: "quienes compran en este negocio, no en uno anterior" }
+negocio.vendedores: { nombre: Vendedores, tipo: persona, multiple: true, pide: "todas las personas que venden en este negocio, no en uno anterior: el ref de cada una, aunque una sola frase las llame «el vendedor»" }
+negocio.compradores: { nombre: Compradores, tipo: persona, multiple: true, pide: "todas las personas que compran en este negocio, no en uno anterior: el ref de cada una, aunque una sola frase las llame «el comprador»" }
 negocio.inmuebles: { nombre: Inmuebles que se venden, tipo: inmueble, multiple: true, pide: "los inmuebles que se venden" }
 negocio.precio: { nombre: Precio, tipo: dinero, pide: "precio total de esta venta; no las arras, los abonos, el crédito ni el precio de una venta anterior" }
-negocio.forma_pago: { nombre: Forma de pago, tipo: texto, pide: "el texto que dice cómo y cuándo se paga el precio, sin la cláusula de arras" }
+negocio.forma_pago: { nombre: Forma de pago, tipo: texto, pide: "todos los pagos, copiados al pie de la letra y seguidos, con las palabras que presentan cada suma, como en: la suma de $9.000.000 como arras, hoy; la suma de $1.000.000 de contado, a la entrega. No copies quién paga ni la cláusula que explica las arras" }
 negocio.credito_banco: { nombre: Entidad que presta, tipo: persona, pide: "la entidad que presta" }
 negocio.credito_valor: { nombre: Valor del crédito, tipo: dinero, pide: "valor del crédito aprobado" }
 negocio.credito_condiciones: { nombre: "Origen, plazo, intereses y forma de pago de la deuda", tipo: literal } # solo en la hipoteca de cuantía determinada: se insertan tal cual
 negocio.deuda_de_hipotecante: { nombre: Todas las personas que hipotecan son deudoras, tipo: booleano } # Código Civil, art. 2439: también se hipoteca por una deuda ajena
 
 # Los escribe una persona: ningún documento los trae
-negocio.vivienda_familiar: { nombre: Afectación a vivienda familiar del inmueble que se compra, tipo: texto, opciones: [Queda afectado, Los cónyuges o compañeros acuerdan no afectarlo, No se destina a la vivienda de la familia, Ya tienen otro inmueble afectado, "No procede: se compra en común con otra persona", "No procede: es un lote"] } # Ley 258 de 1996, arts. 1 y 6; Instrucción SNR 01-46 de 2001
+negocio.vivienda_familiar: { nombre: Afectación a vivienda familiar del inmueble que se compra, tipo: texto, opciones: &vivienda [Queda afectado, Los cónyuges o compañeros acuerdan no afectarlo, No se destina a la vivienda de la familia, Ya tienen otro inmueble afectado, "No procede: se compra en común con otra persona", "No procede: es un lote"] } # Ley 258 de 1996, arts. 1 y 6; Instrucción SNR 01-46 de 2001
 negocio.inmueble_afectado: { nombre: Inmueble que queda afectado a vivienda familiar, tipo: inmueble } # solo si se compran varios
 negocio.otro_inmueble_afectado: { nombre: Quien compra tiene otro inmueble afectado a vivienda familiar, tipo: booleano } # Ley 258 de 1996, art. 6
 negocio.pareja_otro_afectado: { nombre: La pareja tiene otro inmueble afectado a vivienda familiar, tipo: booleano } # al afectar uno que ya es suyo: Ley 258 de 1996, arts. 1 y 6
@@ -206,6 +219,9 @@ negocio.exonera_caucion: { nombre: Se exonera de prestar caución a quien recibe
 negocio.otras_estipulaciones: { nombre: Otras estipulaciones de las partes, tipo: literal, si_falta: null }
 inmueble.usufructuarios: { nombre: Quienes tienen el usufructo, tipo: persona, multiple: true } # el certificado solo dice si lo hay
 inmueble.titulo_usufructo: { nombre: Título que constituyó el usufructo, tipo: titulo }
+negocio.usufructuario_vivo: { nombre: Alguno de los usufructuarios está vivo, tipo: booleano } # Código Civil, art. 839: su derecho sigue, y puede acrecer
+persona.defuncion_fecha: { nombre: Fecha en que falleció, tipo: fecha }
+persona.defuncion_registro: { nombre: "Registro civil de defunción: indicativo serial y oficina", tipo: texto }
 negocio.calidad_adquirente: { nombre: En qué calidad adquiere, tipo: texto, opciones: [Como locataria del contrato, "Como cesionaria de la opción, aceptada por la entidad"] } # Decreto 2555 de 2010, art. 2.28.1.2.1
 negocio.contrato_leasing: { nombre: Número y fecha del contrato de leasing, tipo: texto }
 negocio.leasing_familiar: { nombre: El leasing es para la vivienda de la familia, tipo: booleano } # Decreto 2555 de 2010, arts. 2.28.1.1.2 y 2.28.1.1.3
@@ -237,7 +253,7 @@ negocio.sustitutos: { nombre: Fideicomisarios sustitutos, tipo: persona, multipl
 # Comprobantes fiscales: Decreto 960 de 1970, art. 44
 inmueble.predial_numero: { nombre: Número del recibo predial, tipo: texto, pide: "número del recibo, factura o declaración del impuesto predial" }
 inmueble.predial_fecha: { nombre: Fecha de pago del predial, tipo: fecha, pide: "fecha en que se pagó el impuesto" }
-inmueble.predial_oficina: { nombre: Entidad que recauda el predial, tipo: texto, pide: "entidad que recauda el impuesto" }
+inmueble.predial_oficina: { nombre: Entidad que recauda el predial, tipo: texto, pide: "entidad que cobra el impuesto, casi siempre en el encabezado, con su municipio: Secretaría de Hacienda de Cali, Alcaldía de Cali; no el banco donde se pagó" }
 inmueble.predial_titular: { nombre: Contribuyente del predial, tipo: nombre, pide: "nombre del propietario o contribuyente" }
 inmueble.predial_identificacion: { nombre: Identificación del contribuyente del predial, tipo: documento, pide: "clase y número de identificación del propietario o contribuyente" }
 inmueble.predial_valor: { nombre: Valor pagado del predial, tipo: dinero, pide: "total pagado del impuesto; no el avalúo" }
@@ -251,8 +267,8 @@ inmueble.municipal_identificacion: { nombre: Identificación del contribuyente d
 inmueble.municipal_vence: { nombre: Vencimiento del paz y salvo municipal, tipo: fecha, pide: "hasta cuándo es válido" }
 inmueble.administracion_paz_y_salvo: { nombre: Fecha hasta la que cubre el paz y salvo de administración, tipo: fecha, pide: "fecha hasta la que está a paz y salvo por expensas comunes" } # hasta cuándo cubre
 
-inmueble.autorizacion_embargo: { nombre: Autorización para vender con embargo, tipo: texto, pide: "despacho que autoriza la venta y fecha de la autorización" } # autorización para vender con embargo: despacho y fecha
-persona.redam_consulta: { nombre: Fecha de la consulta REDAM, tipo: fecha, pide: "fecha en que se hizo la consulta; nunca su resultado" } # solo la fecha; su resultado no se extrae
+inmueble.autorizacion_embargo: { nombre: Autorización para vender con embargo, tipo: texto, pide: "despacho que autoriza la venta y fecha con el mes en letras, como en: Juzgado 2 Civil de Cali, 5 de mayo de 2026" } # autorización para vender con embargo: despacho y fecha
+persona.redam_consulta: { nombre: Fecha de la consulta REDAM, tipo: fecha, pide: "fecha en que se hizo la consulta o se expidió, aunque ya la hayas dado como fecha del documento; nunca su resultado" } # solo la fecha; su resultado no se extrae
 
 # Sociedades: Código de Comercio, Ley 222 de 1995. Los escribe una persona
 negocio.socios: { nombre: Socios que constituyen la sociedad, tipo: persona, multiple: true }
@@ -319,6 +335,19 @@ negocio.prueba_subsistencia: { nombre: Prueba de que quien dona conserva lo nece
 negocio.deuda: { nombre: "Obligación que se paga: qué documento la contiene, su fecha y su concepto", tipo: texto }
 negocio.deuda_valor: { nombre: "Valor de la obligación hoy, con sus intereses", tipo: dinero }
 negocio.dacion_alcance: { nombre: Qué parte de la obligación queda pagada, tipo: texto, opciones: [Toda la obligación, Solo hasta el valor de lo que se transfiere] }
+
+# Permuta: cada parte da y recibe, así que todo se responde por parte
+negocio.inmuebles_primera: { nombre: Inmuebles que da la primera parte, tipo: inmueble, multiple: true }
+negocio.inmuebles_segunda: { nombre: Inmuebles que da la segunda parte, tipo: inmueble, multiple: true }
+negocio.valor_primera: { nombre: Valor total de lo que da la primera parte, tipo: dinero } # Decreto 960 de 1970, art. 34
+negocio.valor_segunda: { nombre: Valor total de lo que da la segunda parte, tipo: dinero }
+negocio.saldo_pago: { nombre: Cómo y cuándo se paga en dinero la diferencia de valor, tipo: texto } # Código Civil, art. 1850
+negocio.vivienda_primera: { nombre: Afectación a vivienda familiar de lo que recibe la primera parte, tipo: texto, opciones: *vivienda } # Ley 258 de 1996, arts. 1 y 6
+negocio.vivienda_segunda: { nombre: Afectación a vivienda familiar de lo que recibe la segunda parte, tipo: texto, opciones: *vivienda }
+negocio.afectado_primera: { nombre: "Inmueble que queda afectado a vivienda familiar, de los que recibe la primera parte", tipo: inmueble } # solo si recibe varios
+negocio.afectado_segunda: { nombre: "Inmueble que queda afectado a vivienda familiar, de los que recibe la segunda parte", tipo: inmueble }
+negocio.otro_afectado_primera: { nombre: La primera parte tiene otro inmueble afectado a vivienda familiar, tipo: booleano } # Ley 258 de 1996, art. 6
+negocio.otro_afectado_segunda: { nombre: La segunda parte tiene otro inmueble afectado a vivienda familiar, tipo: booleano }
 
 # Venta parcial: la parte que se segrega y lo que queda (Ley 1579 de 2012, art. 16, par. 1)
 negocio.parte_nombre: { nombre: "Cómo se identifica la parte que se vende: lote, nombre o nomenclatura", tipo: texto }

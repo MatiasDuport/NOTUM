@@ -9,7 +9,7 @@ simple:
     negocio:
       valor_transferencia: "400000000"
       donacion_condicionada: "false"
-      salario_minimo: "1750000" # de ejemplo
+      salario_minimo: "1750905" # Decreto 159 de 2026
       donante_en_circulo: "true"
       prueba_valor: "avalúo comercial elaborado por Carla Ejemplo Ficticia, avaluadora, el 1 de diciembre de 2026"
       prueba_subsistencia: "certificación de ingresos y bienes suscrita por contador público el 1 de diciembre de 2026"
@@ -43,7 +43,7 @@ sin-insinuacion:
     persona:cc-51234568: { estado_civil: soltero, domicilio: CALI }
     persona:cc-51234570: { estado_civil: casado, domicilio: CALI, conyuge: "persona:cc-51234571" }
     persona:cc-51234571: { estado_civil: casado, domicilio: CALI, conyuge: "persona:cc-51234570" }
-    negocio: { valor_transferencia: "50000000", donacion_condicionada: "false", salario_minimo: "1750000", vivienda_familiar: Queda afectado }
+    negocio: { valor_transferencia: "50000000", donacion_condicionada: "false", salario_minimo: "1750905", vivienda_familiar: Queda afectado }
   papeles: { donacion: { adquirente: ["persona:cc-51234570", "persona:cc-51234571"] } }
 faltan-documentos: { actos: [donacion], expediente: 36, sin: [promesa-compraventa, certificado-tradicion, predial, paz-y-salvo-municipal] }
 # Requiere insinuación y quien dona tiene su domicilio en otro círculo.
@@ -54,7 +54,7 @@ insinuacion-en-otro-circulo:
   datos:
     persona:cc-28553605: { estado_civil: soltero, domicilio: PASTO }
     persona:cc-42177389: *recibe
-    negocio: { valor_transferencia: "400000000", donacion_condicionada: "false", salario_minimo: "1750000", donante_en_circulo: "false", prueba_valor: "avalúo comercial elaborado por Carla Ejemplo Ficticia, avaluadora, el 1 de diciembre de 2026", prueba_subsistencia: "certificación de ingresos y bienes suscrita por contador público el 1 de diciembre de 2026" }
+    negocio: { valor_transferencia: "400000000", donacion_condicionada: "false", salario_minimo: "1750905", donante_en_circulo: "false", prueba_valor: "avalúo comercial elaborado por Carla Ejemplo Ficticia, avaluadora, el 1 de diciembre de 2026", prueba_subsistencia: "certificación de ingresos y bienes suscrita por contador público el 1 de diciembre de 2026" }
   papeles: { donacion: { adquirente: ["persona:cc-42177389"] } }
 # Además, el valor declarado es menor que el avalúo catastral.
 con-reserva-de-usufructo:
@@ -64,5 +64,44 @@ con-reserva-de-usufructo:
   datos:
     persona:cc-28553605: *dona
     persona:cc-42177389: *recibe
-    negocio: { valor_transferencia: "80000000", donacion_condicionada: "true", salario_minimo: "1750000" }
+    negocio: { valor_transferencia: "80000000", donacion_condicionada: "true", salario_minimo: "1750905" }
   papeles: { donacion: { adquirente: ["persona:cc-42177389"] } }
+# Un lote de poco valor a una niña sin tarjeta de identidad; acepta su madre, por delegación del padre.
+a-una-menor:
+  actos: [donacion]
+  documentos: &dona-a-menor
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 LOTE 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 200 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        persona p2: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p2, a: p1, cancela: "" }
+    - tipo: predial
+      entidades:
+        inmueble i1: { matricula: 370-555111, predial_numero: "555001", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA, predial_titular: CARLA EJEMPLO FICTICIA, predial_vigencia: "2026", predial_avaluo: "45000000" }
+    - { tipo: consulta-redam, entidades: { persona p1: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA, redam_consulta: "2026-12-10" } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA } } }
+    - { tipo: registro-civil, entidades: { persona p1: { numero: rc-1140555666, nombre: LUCÍA EJEMPLO RINCÓN, nacimiento_fecha: "2025-11-20", nacimiento_lugar: "Cali, Valle del Cauca" } } }
+  datos:
+    persona:cc-51234569: &donante { estado_civil: soltero, domicilio: CALI }
+    persona:rc-1140555666: &donataria { mayor_edad: "false", estado_civil: soltero, domicilio: CALI, padres: "persona:cc-51234567", padre_unico: El otro le delegó la representación por escrito, padre_unico_prueba: "el documento autenticado en la Notaría 2 de Cali el 1 de diciembre de 2026" }
+    persona:cc-51234567: &madre { nombre: ALBA RINCÓN MUESTRA, estado_civil: casado, domicilio: CALI }
+    negocio: { valor_transferencia: "50000000", donacion_condicionada: "false", salario_minimo: "1750905" }
+  papeles: &recibe-menor { donacion: { adquirente: ["persona:rc-1140555666"] } }
+a-una-menor-con-insinuacion:
+  actos: [donacion]
+  documentos: *dona-a-menor
+  papeles: *recibe-menor
+  datos:
+    persona:cc-51234569: *donante
+    persona:rc-1140555666: *donataria
+    persona:cc-51234567: *madre
+    negocio: { valor_transferencia: "400000000", donacion_condicionada: "false", salario_minimo: "1750905", donante_en_circulo: "true", prueba_valor: "avalúo comercial del 1 de diciembre de 2026", prueba_subsistencia: "certificación de contador público del 1 de diciembre de 2026" }
+# Quien dona es la menor.
+dona-una-menor:
+  actos: [donacion]
+  documentos:
+    - { tipo: identidad, entidades: { persona p1: { numero: ti-1029384756, nombre: SARA EJEMPLO RINCÓN } } }
+  papeles: { donacion: { transferente: ["persona:ti-1029384756"], adquirente: ["persona:cc-51234567"] } }

@@ -5,7 +5,7 @@
 
 identidad:
   nombre: Documento de identidad
-  ancla: "C[EÉ]DULA|CONTRASE[NÑ]A|PASAPORTE"
+  ancla: "C[EÉ]DULA|CONTRASE[NÑ]A|PASAPORTE|TARJETA DE IDENTIDAD"
   campos: [persona.nombre, persona.numero]
 certificado-tradicion: # nunca negocio.precio: trae el de la venta anterior
   nombre: Certificado de tradición y libertad

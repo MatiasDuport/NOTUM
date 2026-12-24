@@ -4,6 +4,7 @@ PENDIENTES
 - advierte: Verifica que se cumple el número de socios de la nueva clase: entre dos y veinticinco en la limitada; cinco o más accionistas en la anónima y en la comandita por acciones.
 - advierte: No votaron a favor todos los socios. Verifica que se alcanzó la mayoría que exigen la ley y los estatutos para reformarlos (CICLAS DEL VALLE FICTICIA S.A.).
 - advierte: Los socios de la escindida participan en la beneficiaria en la misma proporción, salvo que todos los presentes en la asamblea o junta aprueben otra. Verifica el acta.
+- advierte: Si alguna es S.A.S. y otra no, la ley exige el voto de todos los socios de la que cambia de clase. No hay doctrina que diga si también obliga a la que conserva la suya: confírmalo con el notario.
 
 MINUTA
 

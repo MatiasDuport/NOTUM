@@ -1,5 +1,5 @@
 ---
 titulo: REGISTRO DE DEUDORES ALIMENTARIOS MOROSOS
-fuente: "Ley 2097 de 2021, art. 6, num. 3 (2026-12-23)"
+fuente: "Ley 2097 de 2021, art. 6, num. 3 y par. 2; Consejo de Estado, Sala de Consulta, Concepto 2508 de 2023 (2026-12-24)"
 ---
-{% if aportado %}Se protocoliza la consulta del Registro de Deudores Alimentarios Morosos de **{{ persona.nombre | mayusculas }}**, hecha el {{ persona.redam_consulta | fecha }}.{% else %}No se aportó la consulta del Registro de Deudores Alimentarios Morosos de **{{ persona.nombre | mayusculas }}**.{% endif %}
+{% if aportado %}Se protocoliza la consulta del Registro de Deudores Alimentarios Morosos de **{{ persona.nombre | mayusculas }}**, hecha el {{ persona.redam_consulta | fecha }}.{% else %}No fue posible verificar el Registro de Deudores Alimentarios Morosos respecto de **{{ persona.nombre | mayusculas }}**, de lo cual se deja constancia.{% endif %}

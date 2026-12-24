@@ -1,0 +1,7 @@
+---
+titulo: MUERTE Y EXTINCIÓN
+fuente: "Código Civil, art. 865; Ley 1579 de 2012, art. 62 (2026-12-24)"
+---
+{% assign fallecidos = '' | split: '' %}{% for inmueble in papeles.inmueble %}{% assign fallecidos = fallecidos | concat: inmueble.usufructuarios %}{% endfor %}{% assign fallecidos = fallecidos | uniq %}
+{% for persona in fallecidos %}**{{ persona.nombre | mayusculas }}**, quien se identificaba con {{ persona.numero | documento }}, falleció el {{ persona.defuncion_fecha | fecha }}, según su registro civil de defunción ({{ persona.defuncion_registro }}), que se protocoliza con este instrumento. {% endfor %}
+LA PARTE NUDA PROPIETARIA declara que {% if fallecidos.size > 1 %}no queda ningún usufructuario vivo y que, con la muerte de todos ellos,{% else %}con esa muerte{% endif %} el usufructo se extinguió en su totalidad.
