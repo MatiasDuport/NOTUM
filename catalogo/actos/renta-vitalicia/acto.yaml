@@ -5,7 +5,7 @@ codigo: "0151"
 valor: negocio.valor_transferencia
 orden: 25
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
-incluye: [disposicion, enajenacion-sin-precio, dominio]
+incluye: [disposicion, enajenacion-sin-precio, dominio, rural]
 requisitos:
   - { id: renta-varias-personas, mensaje: "Esta minuta cubre la renta de una sola persona. Si son varias, hay que pactar si gozan de ella a la vez o en orden, y si la parte de quien muera pasa a las demás", si: papeles.transferente.size > 1, efecto: bloquea, fuente: "Código Civil, arts. 2288 y 2289 (2026-12-23)" }
   - { id: renta-persona-juridica, mensaje: La renta dura lo que dure la vida de quien la recibe y una persona jurídica no puede serlo, cada: transferente, si: "persona.tipo == 'juridica'", efecto: bloquea, fuente: "Código Civil, art. 2287 (2026-12-23)" }

@@ -1,6 +1,6 @@
 PENDIENTES
 - advierte: Verifica y protocoliza los documentos de quien firma por la entidad pública: su nombramiento, su posesión y, si obra por delegación, el acto que la contiene (MUNICIPIO DE MUESTRA).
-- advierte: La venta de ejidos y baldíos urbanos del municipio sigue las normas de su concejo. Si se vende al dueño de las mejoras según la Ley 137 de 1959, verifica también el avalúo y el edicto publicado treinta días antes, sin el cual la venta es nula.
+- advierte: La venta de ejidos y baldíos urbanos del municipio sigue las normas de su concejo. Si es un baldío que cedió la Ley 137 de 1959, verifica el edicto con treinta días para reclamar, sin el cual la venta es nula, y el avalúo si compra el dueño de las mejoras.
 - advierte: Verifica que la escritura haya llegado por reparto notarial y que el avalúo comercial no tenga más de un año.
 
 MINUTA

@@ -5,7 +5,7 @@ codigo: "0195" # Resolución SNR 0826 de 2018: 01950000
 valor: negocio.valor_transferencia
 orden: 24
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
-incluye: [disposicion, enajenacion-sin-precio, dominio]
+incluye: [disposicion, enajenacion-sin-precio, dominio, rural]
 requisitos:
   - { id: deuda-no-compensable, mensaje: "Solo se compensan deudas de dinero, de valor cierto y que ya se pueden cobrar. Si la de quien transfiere no lo es, usa la dación en pago", si: negocio.compensacion_exigible == false, efecto: bloquea, fuente: "Código Civil, art. 1715 (2026-12-24)" }
   - { id: vale-mas-que-la-deuda, mensaje: "El inmueble vale más que la deuda y quedaría un saldo a cargo de quien lo recibe. Esta minuta no lo cubre: usa la compraventa", si: "negocio.valor_transferencia | mayor_que: negocio.deuda_valor", efecto: bloquea, fuente: "Código Civil, art. 1715 (2026-12-24)" }

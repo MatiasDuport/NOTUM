@@ -3,7 +3,7 @@ familia: Compraventas
 sinonimos: [poseedor, titulación, prescripción, saneamiento de la propiedad, estrato uno y dos, Ley 1183]
 codigo: "0619"
 orden: 50
-incluye: [disposicion-posesion]
+incluye: [predio]
 requisitos:
   - { documento: solicitud-notarial, inicial: true, efecto: bloquea, fuente: "Ley 1183 de 2008, art. 5 (2026-12-24)" }
   - { documento: planos, mensaje: "Faltan los planos catastrales del inmueble", inicial: true, efecto: bloquea, fuente: &anexos "Ley 1183 de 2008, art. 6 (2026-12-24)" }

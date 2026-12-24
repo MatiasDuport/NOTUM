@@ -5,7 +5,7 @@ codigo: "0128"
 valor: negocio.valor_acto
 orden: 22
 admite: [cancelacion-afectacion, cancelacion-patrimonio]
-incluye: [disposicion, traspaso]
+incluye: [disposicion, traspaso, rural]
 requisitos:
   - { id: fiduciaria-natural, mensaje: Solo una entidad autorizada puede ser fiduciaria y aquí es una persona natural, cada: fiduciaria, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: "Código de Comercio, art. 1226 (2026-12-23)" }
   - { id: fiduciaria-autorizada, mensaje: Verifica que la fiduciaria esté autorizada por la Superintendencia Financiera, cada: fiduciaria, si: "persona.tipo == 'juridica'", efecto: advierte, fuente: "Código de Comercio, art. 1226 (2026-12-23)" }

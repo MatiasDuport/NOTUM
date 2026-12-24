@@ -5,7 +5,7 @@ codigo: "0138"
 valor: negocio.valor_transferencia
 orden: 22
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
-incluye: [disposicion, enajenacion-sin-precio, dominio, donacion]
+incluye: [disposicion, enajenacion-sin-precio, dominio, donacion, rural]
 requisitos:
   - { id: donacion-condicionada, mensaje: "Esta minuta solo cubre la donación pura y simple de un inmueble determinado: sin plazo, condición, carga ni reserva de usufructo, y que no abarque todos los bienes de quien dona ni una cuota de ellos. Si quien dona se reserva el usufructo, usa la donación de la nuda propiedad", si: negocio.donacion_condicionada, efecto: bloquea, fuente: "Código Civil, arts. 1460, 1462, 1464 y 1465 (2026-12-23)" }
 papeles:

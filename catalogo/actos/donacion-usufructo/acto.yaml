@@ -5,7 +5,7 @@ codigo: "0323" # Resolución SNR 0826 de 2018: 03230000
 valor: negocio.valor_transferencia
 orden: 24
 admite: [cancelacion-afectacion, cancelacion-patrimonio]
-incluye: [disposicion, donacion]
+incluye: [disposicion, donacion, rural]
 requisitos:
   - { id: donacion-con-cargas, mensaje: "Esta minuta solo cubre la donación sin plazo, condición ni carga, de un inmueble determinado, que no abarque todos los bienes de quien dona ni una cuota de ellos", si: negocio.donacion_con_cargas, efecto: bloquea, fuente: "Código Civil, arts. 1460, 1462, 1464 y 1465 (2026-12-24)" }
   - { id: usufructo-vigente, mensaje: "El inmueble ya tiene un usufructo inscrito. Si quien dona es quien lo tiene y quiere cederlo, esta minuta no lo cubre", cada: inmueble, si: inmueble.usufructo, efecto: bloquea, fuente: "Código Civil, arts. 824, 828 y 852 (2026-12-24)" }
