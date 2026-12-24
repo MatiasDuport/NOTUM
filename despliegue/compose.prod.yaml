@@ -64,7 +64,7 @@ services:
     depends_on: { postgres: { condition: service_healthy } }
   postgres:
     <<: *comun
-    image: postgres:18.7-alpine
+    image: postgres:19.0-alpine
     environment: { POSTGRES_DB: notum, POSTGRES_USER: notum_dueno, POSTGRES_PASSWORD: "${CLAVE_DUENO:?}" }
     volumes: [datos:/var/lib/postgresql]
     networks: [interna]
