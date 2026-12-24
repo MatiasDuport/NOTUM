@@ -1,5 +1,5 @@
 // pnpm muestras [--desde 0] [--cuantos 50]: guarda expedientes ficticios en evals/muestras/<semilla>/.
-// Para ajustar se usan las semillas 0 a 49; para demostrar, otras que no se hayan visto: 1000 a 1299.
+// Para ajustar se usan las semillas 0 a 49; para demostrar, otras que no se hayan visto (usadas: 1000 a 1257 y 2000 a 2299).
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
