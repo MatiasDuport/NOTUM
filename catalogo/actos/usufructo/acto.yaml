@@ -1,0 +1,34 @@
+nombre: Constitución de usufructo
+familia: Usufructo, fideicomiso civil y servidumbres
+sinonimos: [usufructo vitalicio, usufructuario]
+codigo: "0314" # sin cuantía: Resolución SNR RES-2026-001726-6, art. 10, lit. i
+orden: 40
+admite: [cancelacion-afectacion, cancelacion-patrimonio]
+incluye: [disposicion]
+requisitos:
+  - { id: usufructo-vigente, mensaje: El inmueble ya tiene un usufructo inscrito. Cancélalo antes, cada: inmueble, si: inmueble.usufructo, efecto: bloquea, fuente: "Código Civil, arts. 824 y 828 (2026-12-23)" }
+  - { id: usufructo-con-precio, mensaje: "Si se paga un precio, es una compraventa de usufructo, con otro código y con cuantía, y esta minuta aún no la cubre", si: "negocio.contraprestacion == 'Se paga un precio'", efecto: bloquea, fuente: "Código Civil, art. 825; Resolución SNR 07448 de 2021, art. 6 (2026-12-23)" }
+  - { id: derecho-con-insinuacion, mensaje: "Lo que se da gratis y vale más de 50 salarios mínimos mensuales necesita insinuación ante notario, y esta minuta aún no la cubre", si: ["negocio.contraprestacion == 'No se paga nada'", negocio.supera_insinuacion], efecto: bloquea, fuente: "Código Civil, art. 1458; Decreto 1712 de 1989, art. 1 (2026-12-23)" }
+  - { id: derecho-de-persona-juridica, mensaje: "El derecho de una persona jurídica no puede ser vitalicio: escribe una fecha, a treinta años como máximo", cada: titular, si: ["persona.tipo == 'juridica'", "negocio.duracion_derecho == 'Por toda la vida de quien lo recibe'"], efecto: bloquea, fuente: "Código Civil, art. 829 (2026-12-23)" }
+  - { id: derecho-de-mas-de-treinta-anos, mensaje: El derecho de una persona jurídica no puede pasar de treinta años, cada: titular, si: ["persona.tipo == 'juridica'", "negocio.duracion_derecho == 'Hasta una fecha'", "negocio.fecha_terminacion | slice: 0, 4 | minus: anio | mayor_que: 30"], efecto: bloquea, fuente: "Código Civil, art. 829 (2026-12-23)" } # shortcut: cuenta años, no días; precisar si el motor suma fechas
+  - { id: derecho-vencido, mensaje: La fecha en que termina el derecho ya pasó, si: ["negocio.duracion_derecho == 'Hasta una fecha'", negocio.fecha_terminacion <= hoy], efecto: bloquea, fuente: "Código Civil, art. 829 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [certificado-tradicion] }
+  transferente: { etiqueta: Parte constituyente, tipo: persona, origen: [inmueble.propietarios] }
+  titular: { etiqueta: Parte usufructuaria, tipo: persona, origen: [negocio.otra_parte] }
+sugiere:
+  - { acto: cancelacion-afectacion, cada: inmueble, si: inmueble.afectacion_vivienda, efecto: bloquea, mensaje: "El inmueble está afectado a vivienda familiar, y otro derecho real sobre él exige la firma de los dos cónyuges o compañeros", fuente: "Ley 258 de 1996, art. 3 (2026-12-23)" }
+  - { acto: cancelacion-patrimonio, cada: inmueble, si: inmueble.patrimonio_familia, efecto: bloquea, mensaje: El inmueble tiene patrimonio de familia y esta minuta no cubre los consentimientos para disponer de él, fuente: "Ley 70 de 1931, art. 23 (2026-12-23)" }
+clausulas:
+  - usufructo-constitucion
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: dominio-tradicion, cada: inmueble }
+  - { usar: dominio-libertad, cada: inmueble }
+  - derecho-duracion
+  - usufructo-caucion
+  - usufructo-gastos
+  - { usar: sociedad-conyugal, cada: transferente, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - { usar: dominio-vivienda-familiar, cada: transferente, si: "persona.tipo == 'natural'" }
+  - { usar: otras-estipulaciones, si: negocio.otras_estipulaciones }
+  - aceptacion

@@ -195,6 +195,18 @@ negocio.ratificacion_otorgantes: { nombre: Quienes ratifican, tipo: persona, mul
 negocio.ratificacion_contrato: { nombre: Qué contrato se ratifica y entre quiénes se hizo, tipo: texto } # la compraventa de… a…
 negocio.ratificacion_motivo: { nombre: Por qué se ratifica, tipo: texto, opciones: [Alguien obró en su nombre sin poder o más allá del poder, Se vendió un inmueble suyo sin que interviniera, El contrato tiene un vicio que se puede sanear, El objeto o la causa del contrato son ilícitos] }
 negocio.ratificacion_vicio: { nombre: Vicio que se sanea, tipo: texto }
+# Derechos sobre un inmueble ajeno: usufructo, uso, habitación, servidumbre, leasing, comodato, arrendamiento y fiducia. Los escribe una persona
+negocio.otra_parte: { nombre: Quienes reciben el derecho o el inmueble, tipo: persona, multiple: true } # la contraparte del dueño; cada acto la llama por su papel
+negocio.valor_acto: { nombre: Valor que las partes dan al acto, tipo: dinero } # Decreto 960 de 1970, art. 34
+negocio.contraprestacion: { nombre: Qué se paga por el derecho, tipo: texto, opciones: [No se paga nada, Se paga un precio] }
+negocio.supera_insinuacion: { nombre: El derecho que se da gratis vale más de 50 salarios mínimos mensuales, tipo: booleano } # Código Civil, art. 1458
+negocio.duracion_derecho: { nombre: Hasta cuándo dura el derecho, tipo: texto, opciones: [Por toda la vida de quien lo recibe, Hasta una fecha] } # Código Civil, art. 829
+negocio.fecha_terminacion: { nombre: Fecha en que termina, tipo: fecha }
+negocio.parte_del_que_falte: { nombre: "Si falta uno de los titulares, qué pasa con su parte", tipo: texto, opciones: [Acrece a los demás titulares, Vuelve a la propiedad] } # Código Civil, art. 839
+negocio.exonera_caucion: { nombre: Se exonera de prestar caución a quien recibe el usufructo, tipo: booleano } # Código Civil, art. 834
+negocio.otras_estipulaciones: { nombre: Otras estipulaciones de las partes, tipo: literal, si_falta: null }
+inmueble.usufructuarios: { nombre: Quienes tienen el usufructo, tipo: persona, multiple: true } # el certificado solo dice si lo hay
+inmueble.titulo_usufructo: { nombre: Título que constituyó el usufructo, tipo: titulo }
 
 # Comprobantes fiscales: Decreto 960 de 1970, art. 44
 inmueble.predial_numero: { nombre: Número del recibo predial, tipo: texto, pide: "número del recibo, factura o declaración del impuesto predial" }

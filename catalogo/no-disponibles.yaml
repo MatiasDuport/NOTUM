@@ -16,6 +16,14 @@ adicion-ph: { nombre: Adición al régimen de propiedad horizontal, familia: Pro
 usufructo: { nombre: Constitución de usufructo, familia: "Usufructo, fideicomiso civil y servidumbres" }
 cancelacion-usufructo: { nombre: Cancelación de usufructo, familia: "Usufructo, fideicomiso civil y servidumbres" }
 nuda-propiedad: { nombre: Venta de la nuda propiedad, familia: "Usufructo, fideicomiso civil y servidumbres" }
+reglamento-ph: { nombre: Reglamento de propiedad horizontal, familia: Propiedad horizontal }
+reforma-ph: { nombre: Reforma o adición del reglamento, familia: Propiedad horizontal }
+extincion-ph: { nombre: Extinción de la propiedad horizontal, familia: Propiedad horizontal }
+englobe: { nombre: Englobe, familia: "Englobe, desenglobe y loteo" }
+desenglobe: { nombre: Desenglobe, familia: "Englobe, desenglobe y loteo" }
+division-material: { nombre: División material, familia: "Englobe, desenglobe y loteo" }
+loteo: { nombre: "Loteo, urbanización o parcelación", familia: "Englobe, desenglobe y loteo" }
+declaracion-construccion: { nombre: Declaración de construcción, familia: "Englobe, desenglobe y loteo", sinonimos: [mejoras] }
 uso-habitacion: { nombre: Uso o habitación, familia: "Usufructo, fideicomiso civil y servidumbres" }
 fideicomiso-civil: { nombre: Fideicomiso civil, familia: "Usufructo, fideicomiso civil y servidumbres" }
 servidumbre: { nombre: Servidumbre, familia: "Usufructo, fideicomiso civil y servidumbres" }
