@@ -1,7 +1,7 @@
 PENDIENTES
 - bloquea: Falta: situación del inmueble frente a la sociedad conyugal o patrimonial (CLARA NATALIA RESTREPO VILLAMIZAR).
 - advierte: El inmueble tiene una hipoteca vigente (50C-225537). Marca cancelación de hipoteca.
-- bloquea: El inmueble está afectado a vivienda familiar (50C-225537). Otorga antes cancelación de afectación a vivienda familiar en otra escritura y carga el certificado nuevo.
+- bloquea: El inmueble está afectado a vivienda familiar (50C-225537). Marca cancelación de afectación a vivienda familiar.
 
 MINUTA
 

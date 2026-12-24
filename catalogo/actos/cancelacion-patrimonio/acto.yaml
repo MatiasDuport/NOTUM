@@ -1,0 +1,21 @@
+nombre: Cancelación de patrimonio de familia
+familia: Vivienda familiar y patrimonio de familia
+sinonimos: [levantar patrimonio, levantamiento, inembargable]
+codigo: "0843"
+orden: 12
+admite: [compraventa, hipoteca-abierta, cancelacion-hipoteca, cancelacion-afectacion]
+requisitos:
+  - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62; Decreto 19 de 2012, art. 86 (2026-12-23)" }
+  - { id: sin-patrimonio, mensaje: El certificado no muestra un patrimonio de familia vigente. Quita este acto o carga un certificado reciente, si: "papeles.inmueble | ninguno: 'patrimonio_familia'", efecto: bloquea, fuente: "Ley 70 de 1931, art. 23 (2026-12-23)" }
+  - { id: cancelacion-hijos, mensaje: "Falta el consentimiento de los hijos menores, dado por curador", cada: titular, si: ["not documentos contains 'consentimiento-patrimonio'", "persona.tipo == 'natural'", persona.hijos_menores], efecto: bloquea, fuente: "Ley 70 de 1931, art. 23 (2026-12-23)" }
+  - { id: cancelacion-anexos, mensaje: "Con hijos menores se protocolizan la solicitud, el registro civil de cada uno, la escritura que constituyó el patrimonio, el certificado de tradición, el avalúo catastral y la comunicación al Defensor de Familia. Verifica que estén", si: "papeles.titular | alguno: 'hijos_menores'", efecto: advierte, fuente: "Decreto 19 de 2012, arts. 86 a 88 (2026-12-23)" }
+  - { id: defensor-no-acepta, mensaje: El Defensor de Familia negó o condicionó la cancelación, si: ["papeles.titular | alguno: 'hijos_menores'", "negocio.defensor_familia == 'La negó o la condicionó'"], efecto: bloquea, fuente: "Decreto 19 de 2012, art. 87 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se libera, tipo: inmueble, origen: [compraventa.inmueble, hipoteca-abierta.inmueble, certificado-tradicion] }
+  titular: { etiqueta: Parte que cancela el patrimonio, tipo: persona, origen: [inmueble.propietarios] }
+  conyuge: { etiqueta: Parte que consiente la cancelación, tipo: persona, origen: [titular.conyuge], si: ["persona.tipo == 'natural'", "persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho'"] } # Ley 70 de 1931, art. 23
+clausulas:
+  - { usar: patrimonio-antecedente, cada: inmueble, si: inmueble.patrimonio_familia }
+  - patrimonio-cancelacion
+  - patrimonio-consentimientos
+  - patrimonio-cancelacion-registro

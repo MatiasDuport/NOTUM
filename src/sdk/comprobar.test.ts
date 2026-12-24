@@ -79,6 +79,14 @@ describe("certificado de tradición", () => {
     expect(valores(doc, "titulo")).toMatchObject({ "titulo.acreedor": "b", "titulo.cuantia": "50000000" });
   });
 
+  test("la afectación y el patrimonio traen la escritura que hay que citar al cancelarlos", () => {
+    const r = estado([
+      { ...VENTA, a: ["p1"] },
+      { codigo: "0304", nombre: "AFECTACION A VIVIENDA FAMILIAR", de: ["p1"] },
+    ]);
+    expect(r).toMatchObject({ "inmueble.titulos_afectacion": "t2", "inmueble.titulos_patrimonio": "" });
+  });
+
   test("una hipoteca cancelada ya no figura", () => {
     const r = estado([
       { ...VENTA, a: ["p1"] },

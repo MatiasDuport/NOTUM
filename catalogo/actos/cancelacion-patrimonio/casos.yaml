@@ -1,0 +1,34 @@
+# Expedientes 71 (una persona soltera, con apoderado), 58 (en unión marital, con hipoteca) y 61 (dos personas solteras).
+simple:
+  actos: [cancelacion-patrimonio]
+  expediente: 61
+  sin: [promesa-compraventa, consentimiento-patrimonio]
+  datos:
+    cancelacion-patrimonio.titular: { estado_civil: soltero, domicilio: CALI, hijos_menores: "false" }
+    negocio: { razon_cancelacion: ya no se necesita la protección }
+con-hijos-menores:
+  actos: [cancelacion-patrimonio]
+  expediente: 61
+  sin: [promesa-compraventa]
+  datos:
+    cancelacion-patrimonio.titular: { estado_civil: soltero, domicilio: CALI, hijos_menores: "true" }
+    negocio: { razon_cancelacion: ya no se necesita la protección, defensor_familia: No se pronunció dentro del plazo }
+con-hijos-menores-sin-consentimiento:
+  actos: [cancelacion-patrimonio]
+  expediente: 61
+  sin: [promesa-compraventa, consentimiento-patrimonio]
+  datos:
+    cancelacion-patrimonio.titular: { estado_civil: soltero, domicilio: CALI, hijos_menores: "true" }
+    negocio: { razon_cancelacion: ya no se necesita la protección, defensor_familia: La negó o la condicionó }
+sin-patrimonio: { actos: [cancelacion-patrimonio], expediente: 36, sin: [promesa-compraventa] }
+se-vende-con-conyuge:
+  actos: [compraventa, cancelacion-patrimonio, cancelacion-hipoteca]
+  expediente: 58
+  sin: [consentimiento-patrimonio]
+  documentos:
+    - tipo: identidad
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+  datos:
+    compraventa.transferente: { conyuge: "persona:cc-51234567", hijos_menores: "false", sociedad_conyugal: Hace parte de la sociedad vigente }
+    persona:cc-51234567: { estado_civil: unión marital de hecho, domicilio: MEDELLÍN }
