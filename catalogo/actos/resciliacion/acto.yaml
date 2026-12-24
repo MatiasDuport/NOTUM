@@ -1,0 +1,35 @@
+nombre: Resciliación de compraventa
+familia: "Aclaración, resciliación y ratificación"
+sinonimos: [deshacer la venta, mutuo acuerdo, mutuo disenso, dejar sin efecto]
+codigo: "0152"
+valor: negocio.resciliacion_precio
+orden: 51
+admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
+incluye: [disposicion]
+requisitos:
+  - { documento: escritura-anterior, cada: inmueble, inicial: true, efecto: advierte, fuente: "Decreto 960 de 1970, art. 46 (2026-12-23)" }
+  - { id: resciliar-varios-titulos, mensaje: Los inmuebles vienen de compraventas distintas. Deja una sola en compraventa que se deja sin efecto, si: papeles.contrato.size > 1, efecto: bloquea, fuente: "Decreto 960 de 1970, arts. 30 y 46 (2026-12-23)" }
+  - { id: resciliar-consigo, mensaje: Quien vendió y quien compró son la misma persona. Corrige a una de las partes, si: ["papeles.vendedor[0].numero == papeles.comprador[0].numero"], efecto: bloquea, fuente: "Código Civil, art. 1602 (2026-12-23)" }
+  - { id: resciliar-firman-todos, mensaje: Deben firmar todas las personas que vendieron y todas las que compraron en esa escritura. Verifica que estén, si: papeles.contrato.size > 0, efecto: advierte, fuente: "Código Civil, arts. 1602 y 1625; Decreto 960 de 1970, art. 46 (2026-12-23)" }
+  - { id: resciliar-sin-predial, mensaje: "Con la resciliación el dominio vuelve a quien vendió, y no se ha cargado el comprobante del impuesto predial. Verifica si el inmueble está al día", cada: inmueble, si: ["not inmueble.documentos contains 'predial'", "not inmueble.documentos contains 'paz-y-salvo-municipal'"], efecto: advierte, fuente: "Ley 1430 de 2010, art. 60 (2026-12-23)" }
+  - { documento: [predial, paz-y-salvo-municipal], cada: inmueble, si: "inmueble.documentos contains 'predial' or inmueble.documentos contains 'paz-y-salvo-municipal'", efecto: constancia, clausula: comprobantes-fiscales, fuente: "Decreto 960 de 1970, arts. 43 y 44 (2026-12-23)" }
+  - { id: usufructo-vigente, mensaje: "El inmueble tiene usufructo inscrito, y quien lo tiene no pierde su derecho por la resciliación", cada: inmueble, si: inmueble.usufructo, efecto: advierte, fuente: "Código Civil, art. 1602 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se devuelve, tipo: inmueble, origen: [certificado-tradicion] }
+  contrato: { etiqueta: Compraventa que se deja sin efecto, tipo: titulo, origen: [inmueble.titulo_adquisicion] }
+  vendedor: { etiqueta: Parte que vendió, tipo: persona, origen: [negocio.resciliacion_vendedores] }
+  comprador: { etiqueta: Parte que compró, tipo: persona, origen: [inmueble.propietarios] }
+sugiere:
+  - { acto: cancelacion-hipoteca, cada: inmueble, si: "inmueble.hipotecas.size > 0", mensaje: El inmueble tiene una hipoteca vigente y la resciliación no la cancela, fuente: "Código Civil, arts. 2443 y 2457; Decreto 960 de 1970, art. 33 (2026-12-23)" }
+  - { acto: cancelacion-afectacion, cada: inmueble, si: inmueble.afectacion_vivienda, efecto: bloquea, mensaje: El inmueble está afectado a vivienda familiar, fuente: "Ley 258 de 1996, arts. 3 y 4 (2026-12-23)" }
+  - { acto: cancelacion-patrimonio, cada: inmueble, si: inmueble.patrimonio_familia, efecto: bloquea, mensaje: El inmueble tiene patrimonio de familia, fuente: "Ley 70 de 1931, art. 23 (2026-12-23)" }
+clausulas:
+  - resciliacion-antecedente
+  - resciliacion-declaracion
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - resciliacion-restituciones
+  - { usar: resciliacion-gravamenes, cada: inmueble }
+  - { usar: sociedad-conyugal, cada: comprador, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - resciliacion-vivienda-familiar
+  - resciliacion-registro

@@ -8,7 +8,6 @@ venta-parcial: { nombre: Venta parcial de un inmueble, familia: Compraventas, si
 patrimonio-voluntario: { nombre: Patrimonio de familia voluntario, familia: Vivienda familiar y patrimonio de familia }
 sustitucion-patrimonio: { nombre: Sustitución de patrimonio de familia, familia: Vivienda familiar y patrimonio de familia }
 actualizacion-inmueble: { nombre: "Actualización de área, linderos o nomenclatura", familia: "Aclaración, resciliación y ratificación" }
-resciliacion: { nombre: Resciliación, familia: "Aclaración, resciliación y ratificación", sinonimos: [deshacer, mutuo acuerdo] }
 ratificacion: { nombre: Ratificación, familia: "Aclaración, resciliación y ratificación" }
 donacion: { nombre: Donación, familia: "Donación, permuta y dación", sinonimos: [insinuación] }
 permuta: { nombre: Permuta, familia: "Donación, permuta y dación" }

@@ -1,0 +1,73 @@
+PENDIENTES
+- bloquea: Falta: precio de la compraventa que se deja sin efecto.
+- bloquea: Falta: estado civil (BERNARDO IVÁN CIFUENTES QUINTERO).
+- bloquea: Falta: domicilio (BERNARDO IVÁN CIFUENTES QUINTERO).
+- bloquea: Falta: cómo se devuelven el precio y el inmueble.
+- bloquea: Falta decir quién o qué es: parte que vendió (resciliación de compraventa).
+- advierte: Falta: escritura anterior (300-3174379).
+- advierte: Deben firmar todas las personas que vendieron y todas las que compraron en esa escritura. Verifica que estén.
+- advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** 300-3174379
+
+**CÓDIGO CATASTRAL:** 698925934789026117350171896472
+
+**UBICACIÓN DEL INMUEBLE:** DG 125 # 71 - 53 TO 6 AP 404, BUCARAMANGA
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0152 RESCILIACIÓN DE COMPRAVENTA. **VALOR:** [PENDIENTE: Precio de la compraventa que se deja sin efecto]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE QUE COMPRÓ: **BERNARDO IVÁN CIFUENTES QUINTERO**, cédula de ciudadanía número 28.553.605
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **BERNARDO IVÁN CIFUENTES QUINTERO**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 28.553.605 y obra en nombre propio. En este instrumento se denomina **LA PARTE QUE COMPRÓ**.
+
+**RESCILIACIÓN DE COMPRAVENTA**
+
+PRIMERA. **ANTECEDENTE:** Por la escritura pública número TRESCIENTOS SESENTA Y SEIS (366) del quince (15) de septiembre de dos mil once (2011), de NOTARIA 27 DE BOGOTA D.C., LA PARTE QUE VENDIÓ transfirió a LA PARTE QUE COMPRÓ, a título de compraventa y por [PENDIENTE: Precio de la compraventa que se deja sin efecto], el inmueble ubicado en DG 125 # 71 - 53 TO 6 AP 404, municipio de BUCARAMANGA, con matrícula inmobiliaria 300-3174379. Esa escritura está inscrita en ese folio, donde LA PARTE QUE COMPRÓ sigue como propietaria.
+
+SEGUNDA. **RESCILIACIÓN:** LA PARTE QUE VENDIÓ y LA PARTE QUE COMPRÓ, de mutuo acuerdo, dejan sin efecto esa compraventa. En consecuencia, con la inscripción de esta escritura el dominio del inmueble vuelve a LA PARTE QUE VENDIÓ.
+
+TERCERA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en DG 125 # 71 - 53 TO 6 AP 404, municipio de BUCARAMANGA, identificado con la matrícula inmobiliaria 300-3174379 y con el código catastral 698925934789026117350171896472, con un área de SESENTA Y SEIS PUNTO QUINCE METROS CUADRADOS (66,15 M2). Sus linderos son: Por el norte, en 11.96 metros, con zona común; por el sur, en 5.36 metros, con predio vecino; por el oriente, en 15.57 metros, con vía pública; por el occidente, en 21.64 metros, con muro medianero.
+
+CUARTA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula 300-3174379 está sometido al régimen de propiedad horizontal, según la escritura pública número TRES MIL OCHOCIENTOS OCHENTA Y TRES (3.883) del veinte (20) de marzo de dos mil uno (2001), de NOTARIA 4 DE BUCARAMANGA. Comprende, además del bien privado, el derecho sobre los bienes comunes en la proporción que señala el reglamento.
+
+QUINTA. **RESTITUCIONES:** [PENDIENTE: Cómo se devuelven el precio y el inmueble].
+
+SEXTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE QUE COMPRÓ declara que el inmueble con matrícula 300-3174379 está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio, salvo las limitaciones propias del régimen de propiedad horizontal, y que no lo ha enajenado. La resciliación no perjudica los derechos que terceros tengan inscritos.
+
+SÉPTIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE QUE COMPRÓ sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de BERNARDO IVÁN CIFUENTES QUINTERO es [PENDIENTE: Estado civil] y que el inmueble con matrícula 300-3174379 no está afectado a vivienda familiar.
+
+OCTAVA. **NOTA DE REFERENCIA Y REGISTRO:** De esta resciliación se pondrá nota en la escritura que se deja sin efecto; si está en otra notaría, el notario expedirá con ese fin el certificado dirigido a ella. Se solicita al Registrador de Instrumentos Públicos inscribir la resciliación en el folio de matrícula 300-3174379.
+
+**COMPROBANTES FISCALES:** Sobre el inmueble con matrícula 300-3174379 se protocolizan estos comprobantes fiscales: impuesto predial, documento número 95458352635, pagado el once (11) de mayo de dos mil veintiséis (2026) ante Secretaría de Hacienda de BUCARAMANGA, a nombre de BERNARDO IVÁN CIFUENTES QUINTERO, cédula de ciudadanía número 28.553.605, por UN MILLÓN SETECIENTOS SETENTA MIL PESOS ($1.770.000) MONEDA CORRIENTE, vigencia 2026, avalúo catastral DOSCIENTOS SETENTA Y DOS MILLONES TRESCIENTOS MIL PESOS ($272.300.000) MONEDA CORRIENTE. Paz y salvo municipal número 9990077, expedido el veintiuno (21) de noviembre de dos mil veintiséis (2026) por Tesorería de BUCARAMANGA, a nombre de BERNARDO IVÁN CIFUENTES QUINTERO, cédula de ciudadanía número 28.553.605, válido hasta el treinta y uno (31) de diciembre de dos mil veintiséis (2026).
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**BERNARDO IVÁN CIFUENTES QUINTERO**
+
+cédula de ciudadanía número 28.553.605
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

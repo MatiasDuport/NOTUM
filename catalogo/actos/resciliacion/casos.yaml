@@ -1,0 +1,40 @@
+simple:
+  actos: [resciliacion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  documentos: &vendio
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+  datos:
+    "persona:cc-28553605": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio:
+      resciliacion_vendedores: "persona:cc-51234567"
+      resciliacion_precio: "210000000"
+      resciliacion_restituciones: "LA PARTE QUE VENDIÓ devuelve hoy el precio recibido, sin intereses. LA PARTE QUE COMPRÓ entrega hoy el inmueble desocupado.\nCada parte asume la mitad de los gastos de esta escritura."
+con-hipoteca-que-se-cancela:
+  actos: [resciliacion, cancelacion-hipoteca]
+  expediente: 19
+  sin: [promesa-compraventa, cancelacion-banco, predial, paz-y-salvo-municipal]
+  documentos:
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-950745037, nombre: BANCO MUESTRA NACIONAL S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-1060454781, nombre: EDUARDO TOMÁS YEPES MONTOYA }
+  datos:
+    resciliacion.comprador: { estado_civil: casado, domicilio: CALI, apoderado: null, sociedad_conyugal: Hace parte de la sociedad vigente }
+    "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    cancelacion-hipoteca.hipoteca: { credito_vivienda: "true" }
+    negocio:
+      resciliacion_vendedores: "persona:cc-51234567"
+      resciliacion_precio: "90000000"
+      resciliacion_restituciones: LA PARTE QUE VENDIÓ devuelve hoy el precio y LA PARTE QUE COMPRÓ entrega hoy el inmueble.
+con-patrimonio-de-familia: { actos: [resciliacion], expediente: 49, sin: [promesa-compraventa] }
+faltan-datos: { actos: [resciliacion], expediente: 36, sin: [promesa-compraventa] }
+la-misma-persona:
+  actos: [resciliacion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos: { negocio: { resciliacion_vendedores: "persona:cc-28553605" } }
