@@ -150,3 +150,12 @@ negocio.estatutos: { nombre: Estatutos completos, tipo: literal } # se insertan 
 negocio.transfiere_inmuebles: { nombre: Con este acto se transfieren inmuebles o derechos sobre ellos, tipo: booleano } # Código de Comercio, arts. 111 y 178; Ley 222 de 1995, art. 9
 persona.nacionalidad: { nombre: "Nacionalidad, en femenino: colombiana, española", tipo: texto } # de un socio persona natural (Código de Comercio, art. 110, num. 1)
 persona.origen_legal: { nombre: "Ley, decreto, escritura o documento que le dio existencia", tipo: texto } # de un socio persona jurídica (Código de Comercio, art. 110, num. 1)
+negocio.sociedad: { nombre: "Sociedad que reforma, se transforma, absorbe o se escinde", tipo: persona }
+persona.acta_organo: { nombre: Órgano que tomó la decisión, tipo: texto, opciones: [junta de socios, asamblea de accionistas] }
+persona.acta_numero: { nombre: Número del acta de la decisión, tipo: numero }
+persona.acta_fecha: { nombre: Fecha de la reunión, tipo: fecha }
+persona.acta_copia: { nombre: "Está la copia del acta, autorizada por el secretario o por un representante de la sociedad", tipo: booleano } # Código de Comercio, art. 189
+persona.autorizacion_vigilancia: { nombre: Autorización de la entidad que vigila a la sociedad, tipo: texto, opciones: [No requiere autorización previa, Se protocoliza la autorización, Falta la autorización] } # Ley 222 de 1995, art. 84, num. 7; Código de Comercio, art. 145
+negocio.reforma_texto: { nombre: "Artículos de los estatutos, como quedan después de la reforma", tipo: literal } # se insertan tal cual
+negocio.capital_reforma: { nombre: Qué pasa con el capital de la sociedad, tipo: texto, opciones: [No cambia, Aumenta, Disminuye] }
+negocio.aumento_capital: { nombre: En cuánto aumenta el capital, tipo: dinero, si_falta: null } # solo si aumenta

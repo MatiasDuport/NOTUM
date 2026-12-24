@@ -1,0 +1,9 @@
+---
+titulo: CAPITAL
+fuente: "Código de Comercio, arts. 122, 145, 147 y 354 (2026-12-23)"
+---
+{% if negocio.capital_reforma == 'Aumenta' %}
+El capital de **{{ persona.nombre | mayusculas }}** aumenta en {{ negocio.aumento_capital | pesos }}, en la forma que señalan el acta y los estatutos.
+{% else %}
+El capital de **{{ persona.nombre | mayusculas }}** disminuye en la forma que señalan el acta y los estatutos. {% if persona.autorizacion_vigilancia == 'Se protocoliza la autorización' %}La autorización de la Superintendencia de Sociedades para disminuirlo se protocoliza con este instrumento.{% else %}La sociedad declara, por medio de su representante legal, que esta disminución no requiere autorización previa y particular de la Superintendencia de Sociedades.{% endif %}
+{% endif %}

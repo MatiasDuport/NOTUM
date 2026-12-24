@@ -39,7 +39,6 @@ comodato: { nombre: Comodato, familia: "Leasing, comodato y fiducia", sinonimos:
 arrendamiento: { nombre: Arrendamiento, familia: "Leasing, comodato y fiducia" }
 fiducia-mercantil: { nombre: Fiducia mercantil, familia: "Leasing, comodato y fiducia" }
 restitucion-fiducia: { nombre: Restitución de fiducia mercantil, familia: "Leasing, comodato y fiducia" }
-reforma-sociedad: { nombre: Reforma de sociedad, familia: Sociedades, sinonimos: [estatutos] }
 cesion-cuotas: { nombre: Cesión de cuotas sociales, familia: Sociedades }
 transformacion-sociedad: { nombre: Transformación de sociedad, familia: Sociedades }
 fusion: { nombre: Fusión, familia: Sociedades }
