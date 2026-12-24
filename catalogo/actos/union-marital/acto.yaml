@@ -1,6 +1,7 @@
 nombre: Declaración de unión marital de hecho
 familia: Familia y estado civil
 sinonimos: [unión libre, compañeros permanentes, sociedad patrimonial]
+tarifa: { regla: sin-cuantia, norma: "Decreto 1069 de 2015, art. 2.2.6.15.2.5.11" }
 orden: 60
 admite: []
 requisitos:

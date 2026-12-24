@@ -2,6 +2,7 @@ nombre: Constitución de uso o habitación
 familia: Usufructo, fideicomiso civil y servidumbres
 sinonimos: [derecho de uso, derecho de habitación, contrato de uso de habitación]
 # Sin código en el encabezado: es 0320 (uso) o 0319 (habitación), y un acto solo admite uno. Lo dice la cláusula de registro.
+tarifa: { regla: sin-cuantia, nota: "Si la escritura le da un valor económico, se cobra como acto con cuantía" }
 orden: 42
 admite: [cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion]

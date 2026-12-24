@@ -3,6 +3,7 @@ familia: Hipotecas y cancelaciones
 sinonimos: [nudo propietario, hipoteca nuda propiedad]
 codigo: "0213"
 valor: negocio.hipoteca_valor
+tarifa: { regla: cuantia, norma: "arts. 24 y 25" }
 orden: 34
 admite: []
 incluye: [disposicion, deuda-ajena, hipoteca-especial]

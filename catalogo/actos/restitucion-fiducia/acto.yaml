@@ -3,6 +3,7 @@ familia: Leasing, comodato y fiducia
 sinonimos: [restitución fiduciaria, terminación de fiducia, cancelación de fiducia, patrimonio autónomo]
 codigo: "0155" # la cancelación (0717 de la tabla del notariado) no tiene código en el registro: el inmueble sale al restituirlo
 valor: negocio.valor_acto
+tarifa: transferencia
 orden: 23
 incluye: [disposicion, traspaso]
 requisitos:

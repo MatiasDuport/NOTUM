@@ -3,6 +3,7 @@ familia: Usufructo, fideicomiso civil y servidumbres
 sinonimos: [consolidación, murió el usufructuario, muerte del usufructuario, extinción del usufructo]
 # Sin cuantía: Resolución SNR RES-2026-001726-6, art. 11. La consolidación, 0127, sale en otra línea del encabezado.
 codigo: "0857" # lo extingue la ley, no la voluntad de las partes (0843)
+tarifa: sin-cuantia
 orden: 13
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62 (2026-12-24)" }

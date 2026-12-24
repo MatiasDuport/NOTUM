@@ -2,6 +2,7 @@ nombre: Sucursal de sociedad extranjera
 familia: Sociedades
 sinonimos: [abrir sucursal en Colombia, empresa extranjera, incorporar sucursal]
 valor: negocio.sucursal_capital
+tarifa: cuantia
 orden: 50 # Resolución SNR 0826 de 2018: 00000205
 requisitos:
   - { id: sucursal-otro-lugar, mensaje: Los documentos se protocolizan en una notaría del lugar elegido como domicilio de la sucursal, si: negocio.sucursal_en_circulo == false, efecto: bloquea, fuente: &c471 "Código de Comercio, art. 471, num. 1 (2026-12-24)" }

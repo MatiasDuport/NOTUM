@@ -2,6 +2,7 @@ nombre: Cancelación de afectación a vivienda familiar
 familia: Vivienda familiar y patrimonio de familia
 sinonimos: [levantar afectación, desafectar, levantamiento]
 codigo: "0843"
+tarifa: sin-cuantia
 orden: 11
 admite: [compraventa, permuta, hipoteca-abierta, cancelacion-hipoteca, cancelacion-patrimonio]
 requisitos:

@@ -2,6 +2,7 @@ nombre: Englobe
 familia: Englobe, desenglobe y loteo
 sinonimos: [unir lotes, unificar matrículas]
 codigo: "0919"
+tarifa: { regla: sin-cuantia, norma: "art. 36, lit. a" }
 orden: 50
 incluye: [predio]
 requisitos:

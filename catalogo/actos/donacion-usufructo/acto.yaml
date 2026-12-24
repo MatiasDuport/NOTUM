@@ -3,6 +3,7 @@ familia: Donación, permuta y dación
 sinonimos: [regalar el usufructo, usufructo gratuito, insinuación]
 codigo: "0323" # Resolución SNR 0826 de 2018: 03230000
 valor: negocio.valor_transferencia
+tarifa: { regla: cuantia, nota: "Si la parte proporcional del avalúo catastral es mayor que el valor pactado, la base es esa parte" }
 orden: 24
 admite: [cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, donacion, rural]

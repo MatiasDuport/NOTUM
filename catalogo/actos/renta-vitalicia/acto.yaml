@@ -3,6 +3,7 @@ familia: Donación, permuta y dación
 sinonimos: [pensión de por vida, entregar la casa a cambio de una renta]
 codigo: "0151"
 valor: negocio.valor_transferencia
+tarifa: transferencia
 orden: 25
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, enajenacion-sin-precio, dominio, rural]

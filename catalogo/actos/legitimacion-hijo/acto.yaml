@@ -1,6 +1,7 @@
 nombre: Legitimación de hijos
 familia: Familia y estado civil
 sinonimos: [matrimonio posterior, filiación]
+tarifa: { regla: exento, norma: "art. 37, lit. b" }
 orden: 67
 admite: []
 requisitos:

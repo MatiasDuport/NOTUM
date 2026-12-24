@@ -3,6 +3,7 @@ familia: Familia y estado civil
 sinonimos: [adición a la liquidación de la sociedad conyugal, liquidación adicional, bienes nuevos, compañeros permanentes, gananciales]
 codigo: "0112" # 0113 si es patrimonial
 valor: negocio.sucesion_valor
+tarifa: { regla: herencia, norma: "art. 12" }
 orden: 63
 admite: []
 incluye: [adjudicacion]

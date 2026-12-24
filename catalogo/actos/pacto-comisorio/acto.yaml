@@ -1,6 +1,7 @@
 nombre: Pacto comisorio
 familia: Compraventas
 codigo: "0326"
+tarifa: { regla: incluido, nota: "Garantía accesoria de la venta entre las mismas partes" }
 orden: 40
 solo_con: [compraventa, compraventa-rural]
 requisitos:

@@ -4,6 +4,7 @@ nombre: Sustitución de patrimonio de familia
 familia: Vivienda familiar y patrimonio de familia
 sinonimos: [pasar el patrimonio a otra casa, cambiar el inmueble protegido, reemplazar, inembargable, Ley 70]
 codigo: "0843" # el encabezado agrega la constitución sobre el inmueble nuevo, 0315
+tarifa: { regla: sin-cuantia, norma: "art. 36, lit. g" }
 orden: 43
 admite: []
 requisitos:

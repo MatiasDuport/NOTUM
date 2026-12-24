@@ -3,6 +3,7 @@ familia: "Aclaración, resciliación y ratificación"
 sinonimos: [resolución de contrato, condición resolutoria cumplida, no pagó el precio]
 codigo: "0154"
 valor: negocio.resciliacion_precio # Resolución SNR RES-2026-001726-6, art. 11, par.
+tarifa: { regla: sin-cuantia, norma: "art. 36, lit. a" }
 orden: 51
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, deshacer-compraventa]

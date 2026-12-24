@@ -1,6 +1,7 @@
 nombre: Testamento abierto
 familia: Sucesión y testamento
 sinonimos: [última voluntad, heredar, legado, testador, revocar testamento, revocación]
+tarifa: { regla: sin-cuantia, norma: "art. 36, lit. a" }
 orden: 26
 admite: []
 requisitos:

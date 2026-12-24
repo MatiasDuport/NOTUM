@@ -3,6 +3,7 @@ familia: Hipotecas y cancelaciones
 sinonimos: [cupo de crédito, hipoteca con tope, garantía real]
 codigo: "0204"
 valor: negocio.hipoteca_valor
+tarifa: hipoteca
 orden: 30
 admite: []
 incluye: [disposicion, deuda-ajena, hipoteca-especial]

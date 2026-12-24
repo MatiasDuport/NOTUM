@@ -104,6 +104,35 @@ export type PendienteVista = Pendiente & {
   datos?: { entidad: string; campo: string; valores: string[] }[];
 };
 
+export type LineaTarifa = {
+  /** Sin él, es un concepto que se suma a la escritura. */
+  acto?: string;
+  concepto: string;
+  /** Sobre qué se calculó. */
+  base?: number;
+  /** null = falta un dato para saberlo. */
+  valor: number | null;
+  /** Por qué es cero. */
+  cobro?: "exento" | "incluido";
+  norma: string;
+  nota?: string;
+};
+/** Lo que cobra la notaría por la escritura: la minuta no se cobra (Ley 1 de 1962, art. 8). */
+export type TarifaVista = {
+  resolucion: string;
+  enlace: string;
+  anio: number;
+  /** Ya es otro año: los valores pueden haber cambiado. */
+  vencida: boolean;
+  lineas: LineaTarifa[];
+  iva: number | null;
+  recaudo: number | null;
+  normas: { iva: string; recaudo: string };
+  total: number | null;
+  faltan: { entidad: string; campo: string }[];
+  aparte: { concepto: string; valor: number; norma: string }[];
+};
+
 export type SolicitudVista = {
   id: string;
   version: number;
@@ -118,6 +147,7 @@ export type SolicitudVista = {
   pendientes: PendienteVista[];
   entidades: EntidadVista[];
   minuta: Bloque[];
+  tarifa: TarifaVista;
 };
 
 export type ActoVista = {

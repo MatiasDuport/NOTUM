@@ -1,6 +1,7 @@
 nombre: Condición resolutoria expresa
 familia: Compraventas
 codigo: "0311" # sin cuantía: Resolución SNR RES-2026-001726-6, art. 10, lit. f
+tarifa: { regla: incluido, nota: "Garantía accesoria de la venta entre las mismas partes" }
 orden: 40
 solo_con: [compraventa, compraventa-rural]
 requisitos:

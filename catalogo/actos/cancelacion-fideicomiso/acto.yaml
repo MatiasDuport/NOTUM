@@ -2,6 +2,7 @@ nombre: Cancelación de fideicomiso civil
 familia: Usufructo, fideicomiso civil y servidumbres
 sinonimos: [revocar fideicomiso, levantar fideicomiso, renuncia al fideicomiso, propiedad fiduciaria]
 codigo: "0843" # sin cuantía: Resolución SNR RES-2026-001726-6, art. 10, lit. u
+tarifa: sin-cuantia
 orden: 13
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62 (2026-12-24)" }

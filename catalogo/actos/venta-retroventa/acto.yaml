@@ -3,6 +3,7 @@ familia: Compraventas
 sinonimos: [recomprar, recobrar, pacto de recompra]
 codigo: "0125" # el pacto se inscribe además como 0329
 valor: negocio.precio
+tarifa: transferencia
 orden: 20
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, enajenacion, dominio, rural]

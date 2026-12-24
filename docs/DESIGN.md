@@ -17,4 +17,6 @@ Interfaz profesional, moderna, responsive y en modo oscuro. Clara, rápida e int
 3. **Verificar:** solo preguntas, cada una con su imagen y sus opciones. Sin preguntas, el paso se salta; los datos con su origen siguen a la vista.
 4. **Descargar:** edición por cláusula, sobre papel claro y con la letra del documento final; descarga en Word o PDF, también como borrador con pendientes.
 
+La **tarifa** va en una pestaña junto a la minuta: cada valor con su norma y el total; lo que dependa del otorgamiento, aparte y sin sumar.
+
 Mostrar progreso real, estados claros, guardado de borradores y reintentos accesibles. Mantener el flujo en una misma vista cuando sea práctico. No usar chat como interfaz principal ni desplegar cientos de variantes simultáneamente.

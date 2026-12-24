@@ -2,6 +2,7 @@ nombre: Capitulaciones matrimoniales
 familia: Familia y estado civil
 sinonimos: [separación de bienes, prematrimonial, régimen]
 valor: negocio.capitulaciones_valor
+tarifa: { regla: cuantia, norma: "art. 10" }
 orden: 66
 admite: []
 requisitos:

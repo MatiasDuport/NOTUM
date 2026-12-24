@@ -2,6 +2,7 @@ nombre: Modificación de hipoteca
 familia: Hipotecas y cancelaciones
 sinonimos: [reducir la hipoteca, ampliar el plazo, cambiar condiciones del crédito, novación]
 # Sin código: la tabla registral no trae uno para modificar una hipoteca. Aumentar la cuantía es la ampliación (0201).
+tarifa: sin-cuantia
 orden: 32
 admite: []
 requisitos:

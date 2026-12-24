@@ -2,6 +2,7 @@ nombre: Escisión parcial de sociedad
 familia: Sociedades
 sinonimos: [escisión, dividir una sociedad, separar patrimonio]
 # Sin `valor`: es un acto sin cuantía (Decreto 1069 de 2015, art. 2.2.6.13.2.3.1, lit. d).
+tarifa: { regla: sin-cuantia, norma: "art. 16, lit. d" }
 orden: 55
 incluye: [reorganizacion, retiro, estatutos, clase-nueva]
 requisitos:

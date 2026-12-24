@@ -3,6 +3,7 @@ familia: Compraventas
 sinonimos: [poseedor, falsa tradición, derechos de posesión]
 codigo: "0608" # solo se imprime si la posesión ya está inscrita
 valor: negocio.precio
+tarifa: cuantia
 orden: 21
 admite: []
 incluye: [disposicion-posesion, rural]

@@ -3,6 +3,7 @@ familia: Donación, permuta y dación
 sinonimos: [arreglo de un pleito, acuerdo para terminar un litigio, transacción]
 codigo: "0163"
 valor: negocio.valor_transferencia
+tarifa: transferencia
 orden: 26
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, enajenacion-sin-precio, dominio, rural]

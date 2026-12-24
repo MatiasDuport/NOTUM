@@ -2,6 +2,7 @@ nombre: Patrimonio de familia voluntario
 familia: Vivienda familiar y patrimonio de familia
 sinonimos: [inembargable, proteger la casa, Ley 70, unidad agrícola familiar]
 codigo: "0315"
+tarifa: { regla: sin-cuantia, norma: "art. 36, lit. f" }
 orden: 42
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Decreto 1069 de 2015, arts. 2.2.6.9.4 y 2.2.6.9.6 (2026-12-23)" }

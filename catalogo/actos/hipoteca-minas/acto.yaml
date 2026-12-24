@@ -3,6 +3,7 @@ familia: Hipotecas y cancelaciones
 sinonimos: [mina con antecedente registral, título minero, subsuelo]
 codigo: "0209"
 valor: negocio.hipoteca_valor
+tarifa: { regla: cuantia, norma: "arts. 24 y 25" }
 orden: 37
 admite: []
 incluye: [disposicion, deuda-ajena, hipoteca-especial]

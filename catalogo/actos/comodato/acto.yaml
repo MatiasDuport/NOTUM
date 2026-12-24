@@ -2,6 +2,7 @@ nombre: Comodato
 familia: Leasing, comodato y fiducia
 sinonimos: [préstamo de uso]
 codigo: "0503" # sin cuantía: Resolución SNR RES-2026-001726-6, art. 10, lit. a; el precario es 0504
+tarifa: { regla: sin-cuantia, nota: "Si la escritura le da un valor económico, se cobra como acto con cuantía" }
 orden: 50
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 4, 8 y 16 (2026-12-23)" }

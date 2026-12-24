@@ -3,6 +3,7 @@ familia: Sucesión y testamento
 sinonimos: [cesión, gananciales, derechos y acciones, herencia]
 codigo: "0607"
 valor: negocio.precio
+tarifa: cuantia
 orden: 27
 admite: []
 incluye: [cesion-herencia]

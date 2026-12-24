@@ -3,6 +3,7 @@ familia: Sociedades
 sinonimos: [liquidación de sociedad, liquidador, cuenta final, reparto a los socios]
 codigo: "0111"
 valor: negocio.valor_adjudicado
+tarifa: { regla: cuantia, norma: "art. 16, lit. f", nota: "La base es el activo líquido del balance: confirma que sea este valor" }
 orden: 29
 incluye: [disposicion, decision-social]
 requisitos:

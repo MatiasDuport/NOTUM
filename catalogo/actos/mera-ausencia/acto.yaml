@@ -1,6 +1,7 @@
 nombre: Declaración de mera ausencia
 familia: Familia y estado civil
 sinonimos: [desaparecido, desaparición, administrador de bienes]
+tarifa: { regla: sin-cuantia, norma: "Decreto 1069 de 2015, art. 2.2.6.15.2.2.8" }
 orden: 69
 admite: []
 requisitos:

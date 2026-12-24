@@ -2,6 +2,7 @@ nombre: Ratificación de contrato
 familia: "Aclaración, resciliación y ratificación"
 sinonimos: [convalidar, sanear, venta de cosa ajena, obró sin poder, ratificación de hipoteca]
 codigo: "0146"
+tarifa: sin-cuantia
 orden: 52
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 8 y 29 (2026-12-23)" }

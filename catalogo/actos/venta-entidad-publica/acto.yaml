@@ -3,6 +3,7 @@ familia: Compraventas
 sinonimos: [bien fiscal, ejido, ejidos y baldíos, municipio vende, enajenación de bienes del Estado, subasta]
 codigo: "0125" # en la tabla de ocho cifras, 01250003 si es un ejido o un baldío
 valor: negocio.precio
+tarifa: venta
 orden: 20
 admite: [cancelacion-hipoteca]
 incluye: [disposicion, enajenacion, dominio]

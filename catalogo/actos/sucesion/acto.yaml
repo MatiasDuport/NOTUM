@@ -3,6 +3,7 @@ familia: Sucesión y testamento
 sinonimos: [sucesión, herederos, causante, gananciales]
 codigo: "0109"
 valor: negocio.sucesion_valor
+tarifa: herencia
 orden: 25
 admite: []
 incluye: [herencia, adjudicacion]

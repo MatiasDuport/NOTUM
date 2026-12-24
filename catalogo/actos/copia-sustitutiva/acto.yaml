@@ -1,6 +1,7 @@
 nombre: Copia sustitutiva de la que presta mérito
 familia: "Aclaración, resciliación y ratificación"
 sinonimos: [primera copia, mérito ejecutivo, copia perdida, hipoteca]
+tarifa: { regla: sin-cuantia, nota: "La copia se cobra aparte, por hojas (art. 5)" }
 orden: 72
 admite: []
 requisitos:

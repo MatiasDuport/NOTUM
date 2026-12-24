@@ -2,6 +2,7 @@ nombre: Constitución de fundación
 familia: Sociedades
 sinonimos: [sin ánimo de lucro, beneficencia, asistencia pública, entidad]
 valor: negocio.fundacion_patrimonio
+tarifa: { regla: cuantia, nota: "Si el Estado la reconoce como de asistencia o beneficencia, paga máximo $ 300.000 (art. 35)" }
 orden: 51
 admite: []
 requisitos:

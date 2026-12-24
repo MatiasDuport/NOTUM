@@ -3,6 +3,7 @@ familia: Leasing, comodato y fiducia
 sinonimos: [opción de compra, locatario, leasing financiero, leasing de local u oficina]
 codigo: "0194" # el de vivienda es 0168 o 0169
 valor: negocio.precio
+tarifa: { regla: transferencia, norma: "arts. 22 y 23", nota: "Si el leasing consta en escritura pública, la base es solo el saldo por pagar (art. 22)" }
 orden: 21
 incluye: [disposicion, enajenacion, dominio]
 requisitos:

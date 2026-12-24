@@ -3,6 +3,7 @@ familia: Hipotecas y cancelaciones
 sinonimos: [derechos herenciales, heredero, herencia sin liquidar]
 codigo: "0207"
 valor: negocio.hipoteca_valor
+tarifa: { regla: cuantia, norma: "arts. 24 y 25" }
 orden: 36
 admite: []
 incluye: [disposicion, deuda-ajena, hipoteca-especial]

@@ -4,6 +4,7 @@ sinonimos: [mayor extensión, liberación, liberar una unidad]
 codigo: "0855"
 valor: negocio.hipoteca_liberada
 sin_cuantia: titulo.credito_vivienda # Ley 546 de 1999, art. 23
+tarifa: { regla: cancelacion-hipoteca, norma: "art. 28 y art. 51, lit. c" }
 orden: 13
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 51, 61 y 62 (2026-12-23)" }

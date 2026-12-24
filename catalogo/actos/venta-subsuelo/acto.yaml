@@ -3,6 +3,7 @@ familia: Compraventas
 sinonimos: [minas de propiedad privada, propiedad privada del subsuelo, minerales]
 codigo: "0309"
 valor: negocio.precio
+tarifa: cuantia
 orden: 21
 admite: []
 incluye: [disposicion, enajenacion-sin-avaluo]

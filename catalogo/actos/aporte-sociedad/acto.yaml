@@ -3,6 +3,7 @@ familia: Sociedades
 sinonimos: [aportar un inmueble, capital en especie, pagar cuotas o acciones con un inmueble]
 codigo: "0118" # Resolución SNR 0826 de 2018: 01180000
 valor: negocio.valor_transferencia
+tarifa: aporte-sociedad
 orden: 55 # después de la reforma que aumenta el capital
 admite: [reforma-sociedad, cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, enajenacion-sin-precio, decision-social]

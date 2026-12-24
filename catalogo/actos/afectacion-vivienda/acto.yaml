@@ -2,6 +2,7 @@ nombre: Afectación a vivienda familiar
 familia: Vivienda familiar y patrimonio de familia
 sinonimos: [afectar vivienda, doble firma, Ley 258]
 codigo: "0304"
+tarifa: { regla: sin-cuantia, norma: "art. 36, lit. a" }
 orden: 41
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 258 de 1996, arts. 1 y 5; Ley 1579 de 2012, art. 8 (2026-12-23)" }

@@ -388,7 +388,7 @@ export class Contexto {
       codigo: a.codigo ?? null,
       // Hay actos sobre un inmueble que se inscriben y no tienen código propio en la tabla.
       registra: Boolean(a.codigo) || Object.values(a.papeles).some((p) => p.tipo === "inmueble"),
-      valor: a.valor ? this.#valorDelActo(id, a.valor, a.sin_cuantia) : null,
+      valor: a.valor ? this.valorDelActo(id, a.valor, a.sin_cuantia) : null,
       papeles: Object.entries(a.papeles)
         .filter(([, p]) => p.tipo === "persona")
         .map(([papel, p]) => ({
@@ -416,7 +416,8 @@ export class Contexto {
     };
   }
 
-  #valorDelActo(acto: string, ruta: string, sinCuantia: string | undefined): unknown {
+  /** Lo que vale el acto; null = sin cuantía. */
+  valorDelActo(acto: string, ruta: string, sinCuantia: string | undefined): unknown {
     const [primero = "", campo = ""] = ruta.split(".");
     if (primero === "negocio") {
       // El valor es uno solo: deja de contar si a todas las entidades del acto se les aplica la excepción.

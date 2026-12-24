@@ -2,6 +2,7 @@ nombre: Constitución de urbanización
 familia: Englobe, desenglobe y loteo
 sinonimos: [loteo, urbanizar, lotes, manzanas]
 codigo: "0909"
+tarifa: { regla: sin-cuantia, norma: "art. 36, lit. a" }
 orden: 54
 admite: [division-comunidad]
 incluye: [predio, fraccionamiento, cesion-publica]

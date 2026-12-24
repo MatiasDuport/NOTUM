@@ -3,6 +3,7 @@ familia: Sucesión y testamento
 sinonimos: [repartir los bienes en vida, herencia en vida, adjudicar a los hijos, licencia judicial]
 codigo: "01004"
 valor: negocio.sucesion_valor
+tarifa: { regla: herencia, norma: "Decreto 1069 de 2015, art. 2.2.6.15.2.11.4" }
 orden: 28.5
 admite: []
 incluye: [adjudicacion]

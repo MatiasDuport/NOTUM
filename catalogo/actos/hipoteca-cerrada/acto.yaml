@@ -3,6 +3,7 @@ familia: Hipotecas y cancelaciones
 sinonimos: [hipoteca cerrada, préstamo con hipoteca, saldo del precio con hipoteca, hipoteca entre las mismas partes, sustitución de garantía]
 codigo: "0203"
 valor: negocio.credito_valor
+tarifa: hipoteca
 orden: 31
 admite: [compraventa, compraventa-rural, cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, deuda-ajena]

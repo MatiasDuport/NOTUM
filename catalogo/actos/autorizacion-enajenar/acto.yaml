@@ -1,6 +1,7 @@
 nombre: Autorización para enajenar bienes de menores
 familia: Familia y estado civil
 sinonimos: [incapaces, vender bienes de un hijo, licencia, guardador]
+tarifa: { regla: sin-cuantia, norma: "Decreto 1069 de 2015, art. 2.2.6.15.2.1.6" }
 orden: 58
 admite: []
 requisitos:

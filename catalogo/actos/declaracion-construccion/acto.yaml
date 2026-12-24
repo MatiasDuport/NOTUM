@@ -3,6 +3,7 @@ familia: Englobe, desenglobe y loteo
 sinonimos: [mejoras, obra nueva, casa construida, edificación]
 codigo: "0911"
 valor: negocio.construccion_valor
+tarifa: { regla: cuantia, nota: "Sin cuantía si es vivienda de interés social de una persona natural, en un predio legalizado (art. 36, lit. h)" }
 orden: 53
 incluye: [predio]
 requisitos:

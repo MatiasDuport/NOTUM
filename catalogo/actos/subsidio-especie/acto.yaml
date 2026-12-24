@@ -3,6 +3,7 @@ familia: Compraventas
 sinonimos: [subsidio familiar de vivienda en especie, SFVE, vivienda de interés prioritario, VIP, programa de vivienda gratuita, Fonvivienda, prohibición de transferencia]
 codigo: "0186"
 valor: negocio.valor_acto
+tarifa: { regla: exento, norma: "art. 37, lit. t", nota: "Exige el certificado municipal de que es vivienda de interés prioritario (Decreto 1069 de 2015, art. 2.2.6.7.1)" }
 orden: 20
 admite: [patrimonio-familia]
 incluye: [disposicion, traspaso, dominio]

@@ -2,6 +2,7 @@
 nombre: Cesación de efectos civiles de la unión marital
 familia: Familia y estado civil
 sinonimos: [disolución de la unión marital de hecho, terminar la unión libre, separación de compañeros permanentes, sociedad patrimonial]
+tarifa: { regla: sin-cuantia, norma: "Decreto 1069 de 2015, art. 2.2.6.15.2.5.11" }
 orden: 61.5
 admite: [liquidacion-conyugal] # Decreto 1069 de 2015, art. 2.2.6.15.2.5.10
 requisitos:

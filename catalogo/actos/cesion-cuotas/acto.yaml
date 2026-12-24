@@ -2,6 +2,7 @@ nombre: Cesión de cuotas sociales
 familia: Sociedades
 sinonimos: [venta de cuotas, cambio de socios, limitada]
 valor: negocio.precio
+tarifa: cuantia
 orden: 52
 incluye: [decision-social, mayoria]
 requisitos:

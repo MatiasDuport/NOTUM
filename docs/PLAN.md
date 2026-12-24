@@ -118,7 +118,7 @@ Las fases 1 y 2 avanzan en paralelo. La 6 puede avanzar junto a la 3, la 4 y la 
 | server4you no publica contrato de datos, SLA ni copias | Consulta previa por tique, copias propias fuera del servidor y despliegue portable: cambiar de VPS no toca código |
 | Cambian normas o códigos | Fecha de consulta en cada fuente; una corrección llega a todas las solicitudes abiertas y marca las cláusulas afectadas |
 
-**Fuera por ahora:** segundo factor para Notario y trabajadores (antes de sumar una segunda notaría), repetir un mismo acto en una escritura (dos ventas seguidas), firma electrónica (sin base legal tras la sentencia C-159 de 2021), biometría, liquidación de derechos e impuestos, fotos HEIC, correo, tema claro y aplicación móvil.
+**Fuera por ahora:** segundo factor para Notario y trabajadores (antes de sumar una segunda notaría), repetir un mismo acto en una escritura (dos ventas seguidas), firma electrónica (sin base legal tras la sentencia C-159 de 2021), biometría, liquidación de la retención, el impuesto y los derechos de registro, fotos HEIC, correo, tema claro y aplicación móvil.
 
 ## 6. Lo que necesito de ti
 

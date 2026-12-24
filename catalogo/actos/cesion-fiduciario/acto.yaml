@@ -2,6 +2,7 @@ nombre: Cesión de posición contractual de fiduciario
 familia: Leasing, comodato y fiducia
 sinonimos: [cambio de fiduciaria, sustitución de fiduciaria, patrimonio autónomo]
 codigo: "0957" # sin cuantía: Resolución SNR RES-2026-001726-6, art. 10, lit. q
+tarifa: sin-cuantia
 orden: 24
 incluye: [predio]
 requisitos:

@@ -2,6 +2,7 @@ nombre: Reforma del reglamento de propiedad horizontal
 familia: Propiedad horizontal
 sinonimos: [reforma de estatutos del edificio, cambio de reglamento, modificación de coeficientes, reforma de condominio, cambio de régimen de copropiedad, adaptar el reglamento a la Ley 675]
 codigo: "0331" # también reforma un condominio (0330) y pasa un reglamento antiguo a la Ley 675 de 2001 (0306): arts. 86 y 87
+tarifa: sin-cuantia
 orden: 56
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 8 y 52 (2026-12-23)" }
