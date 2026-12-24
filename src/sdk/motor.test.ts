@@ -374,3 +374,26 @@ describe("lo que exige la ley y no se puede dejar pasar", () => {
     expect(cancela("false").match(/declara ser titular actual del crédito/g)).toHaveLength(2);
   });
 });
+
+describe("un acto sin inmueble", () => {
+  const cedula = (numero: string, nombre: string) => ({
+    tipo: "identidad",
+    entidades: { "persona p1": { numero, nombre } },
+  });
+  const ANA = cedula("cc-51234567", "ALBA RINCÓN MUESTRA");
+  const poder = (documentos: Definicion["documentos"], datos: Definicion["datos"] = {}) =>
+    armarCaso({ actos: ["poder-especial"], documentos: documentos ?? [], datos: datos ?? {} }, catalogo);
+  const poderdante = (c: Caso) => asignarPapeles(c, catalogo, NOTARIA)[0]?.papeles?.poderdante;
+
+  test("si hay una sola cédula, es la de quien otorga; entre varias, se pregunta", () => {
+    expect(poderdante(poder([ANA]))).toEqual(["persona:cc-51234567"]);
+    const dos = poder([ANA, cedula("cc-79111222", "DARÍO PEÑA EJEMPLO")]);
+    expect(poderdante(dos)).toEqual([]);
+    expect(ids(dos)[0]).toBe("papel/poder-especial/poderdante");
+  });
+  test("no se puede decir que nadie recibe el poder", () => {
+    const c = poder([ANA]);
+    const nadie = () => responder(c, catalogo, { entidad: "negocio", campo: "negocio.apoderados" }, []);
+    expect(nadie).toThrow(/apoderado/i);
+  });
+});

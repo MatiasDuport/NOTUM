@@ -61,6 +61,12 @@ export function escribir(
   return corregir(salida, MANO, claseDe(entidad), entidad, juntarDatos(identidad(entidad), datos));
 }
 
+/** Si "no hay" responde ese dato. Una lista del negocio, como a quién se da un poder, siempre tiene a alguien. */
+export const puedeFaltar = (catalogo: Catalogo, campo: string): boolean => {
+  const def = catalogo.campos[campo];
+  return def?.si_falta === null || Boolean(def?.multiple && !campo.startsWith("negocio."));
+};
+
 /** Responde un dato que falta, está en duda o se contradice. Sin valores = no consta. */
 export function responder(
   caso: Caso,
@@ -68,6 +74,8 @@ export function responder(
   { entidad, campo }: { entidad: string; campo: string },
   valores: string[],
 ): Caso {
+  if (!valores.length && catalogo.campos[campo]?.multiple && !puedeFaltar(catalogo, campo))
+    throw new Error(`Falta decir al menos uno: ${catalogo.campos[campo]?.nombre}`);
   const suyos = dichos(caso, catalogo).filter((d) => d.entidad === entidad && d.campo === campo);
   if (!suyos.length) return escribir(caso, catalogo, entidad, { [campo]: valores });
   // Un número se corrige donde se leyó: así cada documento queda unido a quien corresponde.

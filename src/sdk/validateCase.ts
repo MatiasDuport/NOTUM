@@ -31,12 +31,15 @@ export function validateCase(caso: Caso, catalogo: Catalogo, notaria: Entorno): 
   const ctx = new Contexto(caso, catalogo, notaria);
   const requisitos = revisar(ctx);
   const dicho = dichos(caso, catalogo);
+  const papeles = dePapeles(ctx, requisitos);
   const todos = [
     ...actos,
+    // Primero quién es quién, si ningún documento lo dice: de eso dependen las demás preguntas.
+    ...papeles.filter((p) => p.id.startsWith("papel/")),
     ...deDatos(ctx, requisitos, dicho),
-    // Quién es quién sale de los documentos: primero se confirman ellos.
+    // Lo demás de los papeles sale de los documentos: antes se confirman ellos.
     ...deConfirmar(ctx, caso),
-    ...dePapeles(ctx, requisitos),
+    ...papeles.filter((p) => !p.id.startsWith("papel/")),
     ...deRequisitos(ctx, requisitos),
     ...deSugerencias(ctx),
     ...advertencias(ctx, dicho),
@@ -204,13 +207,13 @@ function dePapeles(ctx: Contexto, requisitos: Requisito[]): Pendiente[] {
       }
       const fijado = ctx.fijado(acto, papel);
       // Lo que cambió una persona se compara con su origen; lo asignado, con lo que debe coincidir.
-      const contra = fijado ? [...p.origen, ...p.coincide] : p.coincide;
+      const contra = [...(fijado ? p.origen.filter(contradice(ctx, p.tipo)) : []), ...p.coincide];
       for (const o of contra) {
-        const otros = ctx.origen(acto, o, false);
+        const otros = ctx.origen(acto, o, false, p.tipo);
         // Lo que puso una persona se avisa también si su origen dice que no hay ninguno.
         if (!otros || (!otros.length && !fijado) || juntar(otros) === juntar(quienes)) continue;
         // Otro origen que no aplicaba no contradice: solo cuenta el primero.
-        if (fijado && p.origen.includes(o) && o !== primeroQueAplica(ctx, acto, p.origen)) continue;
+        if (fijado && p.origen.includes(o) && o !== primeroQueAplica(ctx, acto, p)) continue;
         const nombres = (es: string[]) => es.map((e) => nombrar(ctx, e)).join(", ");
         salida.push({
           id: `coincide/${acto}/${papel}/${juntar(quienes)}/${juntar(otros)}`,
@@ -225,8 +228,14 @@ function dePapeles(ctx: Contexto, requisitos: Requisito[]): Pendiente[] {
   return salida;
 }
 
-const primeroQueAplica = (ctx: Contexto, acto: string, origenes: string[]) =>
-  origenes.find((o) => ctx.origen(acto, o, false) !== null);
+const primeroQueAplica = (
+  ctx: Contexto,
+  acto: string,
+  { origen, tipo }: { origen: string[]; tipo: string },
+) => origen.find((o) => ctx.origen(acto, o, false, tipo) !== null);
+/** Que se haya cargado una cédula no contradice que otorgue otra persona. */
+const contradice = (ctx: Contexto, tipo: string) => (origen: string) =>
+  tipo === "inmueble" || !ctx.catalogo.documentos[origen];
 
 // --- Requisitos y actos sugeridos -----------------------------------------------------------------
 
@@ -397,8 +406,9 @@ function advertencias(ctx: Contexto, dicho: Dicho[]): Pendiente[] {
   }
 
   const intervienen = new Set(ctx.actos.length ? ctx.cada("persona") : personas);
+  // A un apoderado la minuta lo nombra aunque no comparezca.
   for (const e of personas)
-    if (!intervienen.has(e) && ctx.tiposDe(e).has("identidad"))
+    if (!intervienen.has(e) && !usados.has(e) && ctx.tiposDe(e).has("identidad"))
       advierte(
         `sin-papel/${e}`,
         `${nombrar(ctx, e)} tiene documento de identidad y no interviene en la minuta.`,

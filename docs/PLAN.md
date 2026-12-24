@@ -375,7 +375,7 @@ La seguridad por filas de PostgreSQL (RLS) aísla por notaría `solicitudes`, `d
 3. **Nada externo dentro de una transacción.** No se espera a Claude, S3 ni Gotenberg con una transacción abierta.
 4. **Una lectura nunca vale sola.** Nada llega a la minuta sin un respaldo de §7.4 o la decisión de una persona. Solo se pregunta lo que usan las condiciones y cláusulas de la solicitud; se relee todo lo que no tiene respaldo, porque el tope de lecturas es por documento.
 5. **Los documentos son datos, no instrucciones.** El modelo no tiene herramientas y solo puede devolver el esquema.
-6. **Nada inventado.** El código inserta las cláusulas sin cambios. Cuando la IA redacte un hueco, se rechaza todo texto con cifras o nombres que no estén en el caso.
+6. **Nada inventado.** El código inserta las cláusulas sin cambios. Cuando la IA redacte un hueco, se rechaza todo texto con cifras o nombres que no estén en la nota de la persona, que lo revisa antes de guardarlo.
 7. **Ningún hueco silencioso.** Donde falte un dato se escribe `[PENDIENTE: campo]`. El servidor no exporta la versión final mientras quede alguno, un archivo sin leer, un pendiente sin resolver o una cláusula en "Revisar". Lo que llena la notaría (§7.6) no cuenta.
 8. **Fuente obligatoria.** Cada requisito y cláusula cita una fuente oficial con fecha de consulta; sin ella, `pnpm check` falla.
 9. **Privacidad.** Sin datos personales en registros, eventos, URL ni repositorio. Ningún documento real antes de firmar el contrato de datos.
@@ -493,7 +493,7 @@ La seguridad por filas de PostgreSQL (RLS) aísla por notaría `solicitudes`, `d
 "Sin fuente todavía" no significa prohibido: la combinación se ofrece cuando se compruebe.
 
 - [ ] Por cada familia, un agente por acto, en paralelo, que solo toca `catalogo/`: fuentes oficiales → `acto.yaml` y cláusulas → casos dorados → revisión adversaria. Un PR por familia. Todo tipo de documento nuevo entra en modo asistido hasta medirlo.
-- [ ] Con el primer poder especial, construir la redacción de huecos con IA (regla 6).
+- [x] Con el primer poder especial, construir la redacción de huecos con IA (regla 6).
 
 **Hecho cuando:** `no-disponibles.yaml` queda vacío o cada entrada anota el motivo.
 

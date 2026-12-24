@@ -38,7 +38,7 @@ export function EditorDato({
 }) {
   const def = catalogo.campos[campo];
   const id = useId();
-  const { ocupado, error, correr } = useAccion();
+  const { ocupado, error, setError, correr } = useAccion();
   const [marcados, setMarcados] = useState(actuales);
   const [texto, setTexto] = useState(def && !def.multiple && !esEntidad(def.tipo) ? (actuales[0] ?? "") : "");
   if (!def) return null;
@@ -61,6 +61,7 @@ export function EditorDato({
   const enviar = (e: FormEvent) => {
     e.preventDefault();
     const otro = texto.trim();
+    if (def.multiple && !marcados.length && !otro && !def.puedeFaltar) return setError("Di al menos uno.");
     void responder(def.multiple ? [...marcados, ...(otro ? [otro] : [])] : otro ? [otro] : []);
   };
   const largo =

@@ -13,6 +13,7 @@ import {
   nitidez,
   type Recuadro,
 } from "#sdk/paginas.ts";
+import { puedeFaltar } from "#sdk/responder.ts";
 import { resumen, searchActs } from "#sdk/searchActs.ts";
 import {
   Buscar,
@@ -412,7 +413,7 @@ export function vistaCatalogo(catalogo: Catalogo): Omit<CatalogoVista, "frecuent
           nombre: c.nombre,
           tipo: c.tipo,
           multiple: c.multiple,
-          puedeFaltar: c.multiple || c.si_falta === null,
+          puedeFaltar: puedeFaltar(catalogo, id),
           ...(c.opciones ? { opciones: c.opciones } : {}),
           ...(c.redacta ? { seRedacta: true } : {}),
         },

@@ -1,5 +1,5 @@
 # Diccionario de datos. Un campo nuevo se agrega aquí; el código no cambia.
-#   tipo: texto, nombre, direccion, documento, matricula, dinero, fecha, entero, codigo, booleano; literal (se pega a mano y se imprime igual, con sus párrafos); o persona, inmueble, titulo (apuntan a otra entidad)
+#   tipo: texto, nombre, direccion, documento, matricula, dinero, fecha, entero, codigo, booleano; literal (se pega a mano y se imprime igual, con sus párrafos; con `redacta`, la IA puede escribirlo a partir de una nota); o persona, inmueble, titulo (apuntan a otra entidad)
 #   multiple: varios valores · identifica: sirve para reconocer a la entidad y se admite en cualquier documento
 #   nombre: cómo lo ve el trabajador · opciones: respuestas posibles cuando se pregunta
 #   pide: lo que se le pregunta a Claude; obligatorio en los campos que se leen
@@ -92,10 +92,10 @@ negocio.facultad_autoridades: { nombre: "El apoderado puede hacer trámites ante
 negocio.facultad_judicial: { nombre: El apoderado puede representar en procesos judiciales, tipo: booleano } # Código General del Proceso, art. 74
 negocio.facultad_transigir: { nombre: "El apoderado puede transigir, conciliar, desistir, allanarse y recibir en procesos y reclamaciones", tipo: booleano } # Código General del Proceso, art. 77
 negocio.facultad_herencias: { nombre: El apoderado puede aceptar o repudiar herencias e intervenir en sucesiones, tipo: booleano } # solo si da el poder una persona natural
-negocio.otras_facultades: { nombre: Otras facultades o límites del poder, tipo: literal, si_falta: null }
+negocio.otras_facultades: { nombre: Otras facultades o límites del poder, tipo: literal, redacta: "Otras facultades que LA PARTE PODERDANTE da a LA PARTE APODERADA, o los límites que le pone.", si_falta: null }
 negocio.poder_asunto: { nombre: Asunto del poder especial, tipo: texto } # determinado y claramente identificado (Código General del Proceso, art. 74)
-negocio.facultades: { nombre: Facultades del apoderado, tipo: literal }
-negocio.poder_condiciones: { nombre: "Condiciones del negocio encargado, como precio mínimo o plazo", tipo: literal, si_falta: null }
+negocio.facultades: { nombre: Facultades del apoderado, tipo: literal, redacta: "Las facultades que LA PARTE PODERDANTE da a LA PARTE APODERADA para el asunto del poder." }
+negocio.poder_condiciones: { nombre: "Condiciones del negocio encargado, como precio mínimo o plazo", tipo: literal, redacta: "Las condiciones que LA PARTE APODERADA debe respetar en el negocio que se le encarga.", si_falta: null }
 negocio.poder_inmueble: { nombre: El poder se refiere a un inmueble, tipo: texto, opciones: ["No", "Sí, para venderlo, gravarlo o limitarlo", "Sí, para otro fin"] }
 negocio.inmuebles_poder: { nombre: Inmueble o inmuebles a que se refiere el poder, tipo: inmueble, multiple: true } # Decreto 19 de 2012, art. 89
 negocio.poder_revocado: { nombre: Clase del poder que se revoca, tipo: texto, opciones: [general, especial] }
@@ -107,7 +107,7 @@ negocio.ajustes_razonables: { nombre: Ajustes razonables que se hicieron, tipo: 
 negocio.titular_puede_firmar: { nombre: El titular puede firmar, tipo: booleano } # si no, firma a ruego o con otro mecanismo
 negocio.apoyo_vigente: { nombre: El titular ya tiene un acuerdo de apoyo o una directiva anticipada vigente, tipo: booleano }
 negocio.actos_apoyo: { nombre: Actos jurídicos para los que se formaliza el acuerdo de apoyo o la directiva, tipo: literal } # Ley 1996 de 2019, arts. 15 y 21
-negocio.funciones_apoyo: { nombre: Funciones de la persona de apoyo y su alcance, tipo: literal }
+negocio.funciones_apoyo: { nombre: Funciones de la persona de apoyo y su alcance, tipo: literal, redacta: "Lo que hace LA PARTE DE APOYO para ayudar a LA PARTE TITULAR a decidir, y hasta dónde llega." }
 negocio.apoyo_representa: { nombre: La persona de apoyo puede representar al titular y firmar por él, tipo: booleano } # exige mandato expreso (Ley 1996 de 2019, art. 48)
 negocio.otras_obligaciones_apoyo: { nombre: Otras obligaciones acordadas con la persona de apoyo, tipo: literal, si_falta: null }
 negocio.apoyo_duracion: { nombre: Vigencia del apoyo, tipo: texto, opciones: [seis (6) meses, un (1) año, dos (2) años, tres (3) años, cuatro (4) años, cinco (5) años] } # máximo cinco años (Ley 1996 de 2019, art. 18)

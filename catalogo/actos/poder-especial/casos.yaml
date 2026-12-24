@@ -3,6 +3,8 @@ simple:
   documentos:
     - tipo: identidad
       entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+    - tipo: identidad # la de quien recibe el poder: se nombra y no comparece
+      entidades: { persona p1: { numero: cc-79111222, nombre: DARÍO PEÑA EJEMPLO } }
   papeles: { poder-especial: { poderdante: ["persona:cc-51234567"] } }
   datos:
     persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }

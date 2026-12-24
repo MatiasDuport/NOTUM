@@ -10,7 +10,7 @@ import { Contexto, claseDeEntidad } from "#sdk/contexto.ts";
 import { generateMinute } from "#sdk/generateMinute.ts";
 import { porReleer } from "#sdk/releer.ts";
 import { requisitosDe } from "#sdk/resolveRequirements.ts";
-import { confirmar, responder } from "#sdk/responder.ts";
+import { confirmar, puedeFaltar, responder } from "#sdk/responder.ts";
 import { dichos, IDENTIDAD, unirHechos } from "#sdk/unirHechos.ts";
 import { asignarPapeles, nombrar, validateCase } from "#sdk/validateCase.ts";
 import { normalizar, partir, type TipoCampo } from "#sdk/valores.ts";
@@ -391,6 +391,8 @@ export async function cambiar(tx: Tx, a: Abierta, cambio: Cambio, usuarioId: str
       if (!def || claseDeEntidad(campo.replace(".", ":")) !== claseDeEntidad(entidad))
         throw invalido("Ese dato no existe.");
       if (!def.multiple && valores.length > 1) throw invalido("Ese dato admite un solo valor.");
+      if (def.multiple && !valores.length && !puedeFaltar(catalogo, campo))
+        throw invalido("Di al menos uno.");
       const hechos = unirHechos(caso, catalogo);
       const existen = new Set(hechos.map((x) => x.entidad));
       if (entidad !== "negocio" && !existen.has(entidad)) {

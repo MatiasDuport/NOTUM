@@ -26,10 +26,17 @@ const PALABRAS = /\d[\p{L}\d]*(?:[.,-]\d+)*|\p{L}[\p{L}\d]*/gu;
  * lo ve la persona, que revisa el texto antes de guardarlo.
  */
 export function agregado(texto: string, fuente: string): string[] {
+  // El 1, el 2 y el 3 con que empiezan los renglones de una lista no son datos.
+  let renglon = 0;
+  const sinLista = texto.replace(/^[ \t]*(\d+)[.)](?=\s)/gm, (todo, n) => {
+    if (Number(n) !== renglon + 1) return todo;
+    renglon++;
+    return "";
+  });
   const conocidas = new Set((fuente.match(PALABRAS) ?? []).map(simple));
-  const sobran = [...texto.matchAll(PALABRAS)].flatMap(({ 0: palabra, index }) => {
+  const sobran = [...sinLista.matchAll(PALABRAS)].flatMap(({ 0: palabra, index }) => {
     if (conocidas.has(simple(palabra))) return [];
-    const inicia = /(^|[.:;\n])\s*$/.test(texto.slice(0, index));
+    const inicia = /(^|[.:;\n])\s*$/.test(sinLista.slice(0, index));
     const nombre = /^\p{Lu}/u.test(palabra) && !inicia;
     return /^\d/.test(palabra) || NUMERALES.test(palabra) || nombre ? [palabra] : [];
   });

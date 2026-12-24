@@ -15,6 +15,8 @@ describe("lo que la IA agrega por su cuenta", () => {
     ["un número en letras", "Vender dentro de treinta días.", ["treinta"]],
     ["un nombre", "Vender a Ana Rincón Pérez.", ["Pérez"]],
     ["una entidad", "Firmar. Además, retirar dinero del Banco Agrario.", ["Banco", "Agrario"]],
+    ["los números de una lista", "1. Vender el apto.\n2. Firmar.", []],
+    ["una lista que se salta un número", "1. Vender el apto.\n30. Firmar.", ["30"]],
     ["parte de una cifra", "Firmar en la Notaría 50.", ["50"]],
   ])("%s", (_, texto, esperado) => expect(agregado(texto, `${GUIA}\n${NOTA}`)).toEqual(esperado));
 });

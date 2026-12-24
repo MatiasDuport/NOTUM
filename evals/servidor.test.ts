@@ -321,6 +321,28 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
       expect(s.control.llamadas).toEqual([]);
     });
 
+    test("redacta un campo a partir de una nota, sin guardar nada ni agregar datos", async () => {
+      const { correo, id: notaria } = await s.notaria();
+      const n = await adentro(correo);
+      const id = await crear(n, ["poder-especial"]);
+      const antes = await ver(n, id);
+      const redactar = async (redaccion: string, campo = "negocio.facultades") => {
+        s.control.redaccion = redaccion;
+        const nota = "que venda el carro y reciba 20 millones";
+        const r = await n.pedir("POST", `/api/solicitudes/${id}/redactar`, { campo, nota });
+        return [r.statusCode, r.json().texto ?? r.json().codigo];
+      };
+      const bien = "Vender el carro y recibir 20 millones.";
+      expect(await redactar(bien)).toEqual([200, bien]);
+      expect(await redactar("Vender el carro por 30 millones.")).toEqual([422, "redaccion"]);
+      expect(await redactar(bien, "negocio.precio")).toEqual([400, "campo"]);
+      expect((await ver(n, id)).version).toBe(antes.version);
+      await s.servicios.bd.execute(sql`update notarias set limite_usd = 0 where id = ${notaria}`);
+      s.control.llamadas = [];
+      expect(await redactar(bien)).toEqual([503, "ia"]);
+      expect(s.control.llamadas).toEqual([]);
+    });
+
     test("el mismo archivo en la misma notaría no se paga dos veces; en otra, sí", async () => {
       const una = await s.notaria();
       const n = await adentro(una.correo);

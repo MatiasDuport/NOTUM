@@ -35,6 +35,8 @@ export type Control = {
   antes?: (p: Peticion<unknown>) => Promise<void> | void;
   hallazgos: { mensaje: string; cita_a: string; cita_b: string }[];
   llamadas: string[];
+  /** Lo que Claude, simulado, redacta. */
+  redaccion?: string;
 };
 
 export async function servidorDePrueba(op: { catalogo?: Catalogo; puerto?: number } = {}) {
@@ -58,7 +60,11 @@ export async function servidorDePrueba(op: { catalogo?: Catalogo; puerto?: numbe
         control.llamadas.push(p.operacion);
         await control.antes?.(p as Peticion<unknown>);
         const r =
-          p.operacion === "revisar" ? p.esquema.parse({ hallazgos: control.hallazgos }) : await ia.pedir(p);
+          p.operacion === "revisar"
+            ? p.esquema.parse({ hallazgos: control.hallazgos })
+            : p.operacion === "redactar"
+              ? p.esquema.parse({ texto: control.redaccion ?? "" })
+              : await ia.pedir(p);
         await registrar({
           operacion: p.operacion,
           entrada: 1000,
