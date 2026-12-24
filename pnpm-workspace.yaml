@@ -1,1 +1,3 @@
 saveExact: true
+allowBuilds:
+  esbuild: false

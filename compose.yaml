@@ -8,3 +8,26 @@ services:
       test: [CMD, curl, -fsS, "http://localhost:3000/health"]
       interval: 2s
       retries: 30
+  postgres:
+    image: postgres:18.7-alpine
+    ports: ["127.0.0.1:5433:5432"]
+    environment:
+      POSTGRES_DB: notum
+      POSTGRES_USER: notum_dueno # solo migra; la aplicación usa notum_app, sin permisos sobre las tablas
+      POSTGRES_PASSWORD: desarrollo
+    volumes: [datos:/var/lib/postgresql]
+    healthcheck:
+      test: [CMD, pg_isready, -U, notum_dueno, -d, notum]
+      interval: 2s
+      retries: 30
+  archivos: # hace de Cloudflare R2
+    image: chrislusf/seaweedfs:4.59
+    ports: ["127.0.0.1:8333:8333"]
+    environment: { AWS_ACCESS_KEY_ID: desarrollo, AWS_SECRET_ACCESS_KEY: desarrollo }
+    command: [server, -dir=/data, -s3, -volume.max=20]
+    volumes: [archivos:/data]
+    healthcheck:
+      test: [CMD, wget, -q, --spider, "http://127.0.0.1:8333/healthz"]
+      interval: 2s
+      retries: 60
+volumes: { datos: {}, archivos: {} }

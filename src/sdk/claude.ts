@@ -36,6 +36,17 @@ const CERRADOS = new Set(["tipo", "clase", "campo"]);
 const leerJson = (texto: string): unknown =>
   JSON.parse(texto, (k, v) => (CERRADOS.has(k) && typeof v === "string" ? v.toLowerCase() : v));
 
+/** Si Anthropic acepta la clave y con ella se puede usar el modelo. No gasta. Lanza un error si no responde. */
+export async function probarClave(apiKey: string): Promise<boolean> {
+  try {
+    await new Anthropic({ apiKey, maxRetries: 1, timeout: 15_000 }).models.retrieve(MODELO);
+    return true;
+  } catch (e) {
+    if (e instanceof Anthropic.APIError && e.status && e.status < 500 && e.status !== 429) return false;
+    throw e;
+  }
+}
+
 /** El único lugar que llama a la API de Claude. Los reintentos por fallas de red son de quien lo usa. */
 export function crearClienteIA(op: {
   apiKey: string;

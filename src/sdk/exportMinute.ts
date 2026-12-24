@@ -15,6 +15,8 @@ function trozos(parrafo: Parrafo): Trozo[] {
   return parrafo.flatMap(({ texto, negrita }) =>
     texto
       .replace(/\s+/g, " ")
+      // Word no abre un archivo con caracteres de control.
+      .replace(/\p{Cc}/gu, "")
       .split(HUECO)
       .filter(Boolean)
       .map((t) => {
