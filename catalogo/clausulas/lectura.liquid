@@ -1,0 +1,9 @@
+---
+titulo: LECTURA
+fuente: "Decreto 960 de 1970, arts. 35 y 36 (2026-12-24)"
+---
+{% if persona.firma_lectura contains 'ciega' %}
+El notario leyó personalmente y en voz alta la totalidad de esta escritura a **{{ persona.nombre | mayusculas }}**, persona ciega, quien manifestó entenderla y aprobarla.
+{% else %}
+El notario leyó en voz alta la totalidad de esta escritura a **{{ persona.nombre | mayusculas }}**, quien manifestó que no sabe leer, y que la entiende y la aprueba.
+{% endif %}

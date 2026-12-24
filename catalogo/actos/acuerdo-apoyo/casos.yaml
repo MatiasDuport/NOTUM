@@ -43,3 +43,13 @@ titular-es-su-apoyo:
     persona:cc-51234567: { estado_civil: soltero, domicilio: CALI }
     persona:cc-79111222: { estado_civil: soltero, domicilio: CALI }
     negocio: *acuerdo
+# No puede firmar: firma por ella su hermana, a quien rogó.
+firma-a-ruego:
+  actos: [acuerdo-apoyo]
+  documentos: *dos
+  papeles: *papeles
+  datos:
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI, firma_lectura: Lee y no puede firmar, rogado: "persona:cc-52345678", huella: índice izquierdo }
+    persona:cc-79111222: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-52345678: { nombre: CLARA RINCÓN MUESTRA, domicilio: CALI }
+    negocio: { entrevista_fecha: "2026-12-18", entrevista_lugar: la sede de la notaría, entrevista_resultado: Confirmó su voluntad, ajustes_requeridos: "false", titular_puede_firmar: "false", apoyo_vigente: "false", actos_apoyo: "1. Abrir y manejar una cuenta de ahorros en un banco.\n2. Arrendar una vivienda para LA PARTE TITULAR.", funciones_apoyo: "1. Explicarle a LA PARTE TITULAR los contratos y sus consecuencias.\n2. Acompañarla a las reuniones con el banco y con quien arriende.", apoyo_representa: "false", apoyo_duracion: tres (3) años, apoyo_medio: mensaje de voz al teléfono de LA PARTE TITULAR }

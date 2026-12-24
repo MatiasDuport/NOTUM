@@ -32,7 +32,7 @@ export function digitoNit(numero: string): string {
 }
 
 const DOCUMENTO =
-  /^(c\.?c|c\.?e|t\.?i|pasaporte|p\.?a|n\.?i\.?t)(?![a-z])[\s.:-]*(?:(?:n[°º]|(?:no|nro|n[uú]m(?:ero)?)(?=[\s.:]))[\s.:]*)?(.+)$/i;
+  /^(c\.?c|c\.?e|t\.?i|r\.?c|pasaporte|p\.?a|n\.?i\.?t)(?![a-z])[\s.:-]*(?:(?:n[°º]|(?:no|nro|n[uú]m(?:ero)?)(?=[\s.:]))[\s.:]*)?(.+)$/i;
 
 function documento(v: string): string {
   const m = DOCUMENTO.exec(v.replace(/[–—]/g, "-"));

@@ -1,4 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
+import { parse } from "yaml";
 import type { Caso } from "#shared/caso.ts";
 import { MANO } from "#shared/caso.ts";
 import { enParrafos, ordinal, ordinales } from "#shared/minuta.ts";
@@ -395,5 +397,61 @@ describe("un acto sin inmueble", () => {
     const c = poder([ANA]);
     const nadie = () => responder(c, catalogo, { entidad: "negocio", campo: "negocio.apoderados" }, []);
     expect(nadie).toThrow(/apoderado/i);
+  });
+});
+
+describe("un menor de edad que actúa por sus padres", () => {
+  const casos = parse(readFileSync("catalogo/actos/compraventa/casos.yaml", "utf8"));
+  const MENOR = "persona:ti-1029384756";
+  const OTRO_MENOR = "persona:ti-1000111222";
+  const armado = (nombre: string) =>
+    escribir(armarCaso(casos[nombre], catalogo), catalogo, OTRO_MENOR, { "persona.nombre": ["LUIS PRUEBA"] });
+  const frenan = (c: Caso, hoy = NOTARIA.hoy as string) =>
+    validateCase(c, catalogo, { ...NOTARIA, hoy }).flatMap((p) => (p.efecto === "bloquea" ? [p.id] : []));
+
+  test("al cumplir dieciocho años debe comparecer por sí mismo", () => {
+    const c = armado("menor-que-compra-con-ambos-padres");
+    expect(frenan(c)).toEqual([]);
+    expect(frenan(c, "2033-04-11")).not.toContain(`requisito/menor-ya-mayor/${MENOR}`);
+    expect(frenan(c, "2033-04-12")).toContain(`requisito/menor-ya-mayor/${MENOR}`);
+  });
+  test("sin padres, con un padre menor o que actúa por apoderado, se bloquea", () => {
+    const c = armado("menor-que-compra-con-ambos-padres");
+    const padres = (...quienes: string[]) =>
+      frenan(responder(c, catalogo, { entidad: MENOR, campo: "persona.padres" }, quienes));
+    expect(padres()).toContain(`requisito/menor-sin-padres/${MENOR}`);
+    expect(padres(MENOR)).toContain(`requisito/menor-de-edad/${MENOR}`);
+    expect(padres(OTRO_MENOR)).toContain(`requisito/menor-de-edad/${OTRO_MENOR}`);
+    const conPoder = responder(c, catalogo, { entidad: "persona:cc-51234567", campo: "persona.apoderado" }, [
+      "persona:cc-79234568",
+    ]);
+    expect(frenan(conPoder)).toContain(`requisito/menor-padres-apoderado/${MENOR}`);
+  });
+  test("la autorización para vender vale máximo seis meses", () => {
+    const vence = (fecha: string) =>
+      frenan(
+        responder(
+          armado("menor-que-vende"),
+          catalogo,
+          { entidad: MENOR, campo: "persona.autorizacion_venta_vence" },
+          [fecha],
+        ),
+      );
+    expect(vence("2027-06-23")).toEqual([]);
+    expect(vence("2027-06-24")).toEqual([`requisito/menor-autorizacion-larga/${MENOR}`]);
+    expect(vence("2026-12-22")).toEqual([`requisito/menor-autorizacion-vencida/${MENOR}`]);
+  });
+  test("a quien se ruega la firma no puede ser menor ni quien no firma", () => {
+    const rogado = (quien: string) =>
+      frenan(
+        responder(
+          armado("firma-a-ruego"),
+          catalogo,
+          { entidad: "persona:cc-42177389", campo: "persona.rogado" },
+          [quien],
+        ),
+      );
+    expect(rogado(OTRO_MENOR)).toContain("requisito/rogado-menor/persona:cc-42177389");
+    expect(rogado("persona:cc-42177389")).toContain("requisito/rogado-es-el-mismo/persona:cc-42177389");
   });
 });

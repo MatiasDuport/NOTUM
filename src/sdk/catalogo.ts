@@ -127,6 +127,8 @@ const Acto = z.strictObject({
   incluye: z.array(z.string()).default([]),
   requisitos: z.array(Requisito).default([]),
   papeles: z.record(z.string(), Papel),
+  /** Papeles en que un menor de edad puede actuar por medio de sus padres. En los demás se bloquea. */
+  menores: z.array(z.string()).default([]),
   sugiere: z
     .array(
       z.strictObject({
@@ -179,7 +181,16 @@ export type Catalogo = {
 /** Para quién se repite un requisito o una cláusula, además de los papeles del acto. */
 const CADAS = new Set(["persona", "inmueble", "titulo", "compareciente", "firmante"]);
 /** Lo que el motor agrega a cada entidad (src/sdk/contexto.ts). */
-const PROPIAS = new Set(["id", "actos", "conocido", "firma", "calidades", "representa", "documentos"]);
+const PROPIAS = new Set([
+  "id",
+  "actos",
+  "conocido",
+  "firma",
+  "calidades",
+  "representa",
+  "por_padres",
+  "documentos",
+]);
 
 const CARPETA = fileURLToPath(new URL("../../catalogo", import.meta.url));
 
@@ -328,6 +339,7 @@ function revisarActos(catalogo: Catalogo): string[] {
       exige(!s.cada || cadas.has(s.cada), `${donde}: no existe el papel ${s.cada}`);
       for (const c of s.si) nombrados(donde, c);
     }
+    for (const p of a.menores) exige(p in a.papeles, `${donde}: no existe el papel ${p}`);
     exige(!a.sin_cuantia || a.sin_cuantia in campos, `${donde}: no existe el campo ${a.sin_cuantia}`);
     for (const p of Object.values(a.papeles)) for (const s of p.si ?? []) nombrados(donde, s);
     for (const [papel, p] of Object.entries(a.papeles))

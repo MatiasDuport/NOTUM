@@ -56,6 +56,7 @@ class EntidadLiquid extends Drop {
     if (k === "firma") return this.#ctx.firma(this.id);
     if (k === "calidades") return this.#ctx.calidades(this.id);
     if (k === "representa") return this.#ctx.representa(this.id);
+    if (k === "por_padres") return this.#ctx.porPadres(this.id);
     if (k === "documentos") return [...this.#ctx.tiposDe(this.id)];
     const campo = `${claseDeEntidad(this.id)}.${k}`;
     return this.#soloConocido ? this.#ctx.conocido(this.id, campo) : this.#ctx.leer(this.id, campo);
@@ -84,13 +85,13 @@ class PapelesLiquid extends Drop {
 
 /** Se resuelve al pedirlo: una condición que no lo usa no debe quedar en duda por el valor de un acto. */
 class EscrituraLiquid extends Drop {
-  readonly #actos: () => unknown;
-  constructor(actos: () => unknown) {
+  readonly #partes: Record<string, () => unknown>;
+  constructor(partes: Record<string, () => unknown>) {
     super();
-    this.#actos = actos;
+    this.#partes = partes;
   }
   override liquidMethodMissing(clave: string | number): unknown {
-    return clave === "actos" ? this.#actos() : undefined;
+    return this.#partes[clave]?.();
   }
 }
 
@@ -325,21 +326,34 @@ export class Contexto {
     return [...new Set(suyas)];
   }
 
-  /** Quien firma por esa persona: su representante o apoderado, o nadie si firma ella misma. */
-  firma(persona: string): unknown {
+  /** Menor de edad a quien representan sus padres, si todos sus papeles lo permiten. */
+  porPadres(persona: string): boolean {
+    const suyos = this.actos.flatMap(([id, a]) =>
+      Object.keys(a.papeles)
+        .filter((papel) => this.papel(id, papel).includes(persona))
+        .map((papel) => a.menores.includes(papel)),
+    );
+    return (
+      suyos.length > 0 &&
+      suyos.every(Boolean) &&
+      this.leer(persona, "persona.tipo") === "natural" &&
+      this.leer(persona, "persona.mayor_edad") === false
+    );
+  }
+
+  /** Quienes firman por esa persona: sus padres, su representante o su apoderado; nadie si firma ella misma. */
+  firma(persona: string): EntidadLiquid[] {
     const tipo = this.leer(persona, "persona.tipo");
-    if (tipo instanceof Hueco) return null;
-    return this.leer(persona, tipo === "juridica" ? "persona.representante" : "persona.apoderado");
+    if (tipo instanceof Hueco) return [];
+    const campo = tipo === "juridica" ? "representante" : this.porPadres(persona) ? "padres" : "apoderado";
+    return [this.leer(persona, `persona.${campo}`)].flat().filter((f) => f instanceof EntidadLiquid);
   }
 
   /** Las partes por las que firma. */
   representa(persona: string): EntidadLiquid[] {
     return this.comparecientes()
       .map((p) => this.entidad(p))
-      .filter((p) => {
-        const f = this.firma(p.id);
-        return f instanceof EntidadLiquid && f.id === persona;
-      });
+      .filter((p) => this.firma(p.id).some((f) => f.id === persona));
   }
 
   /** Para quiénes se repite un requisito o una cláusula. */
@@ -347,9 +361,9 @@ export class Contexto {
     if (acto && this.catalogo.actos[acto]?.papeles[cual]) return this.papel(acto, cual);
     if (cual === "compareciente") return this.comparecientes();
     if (cual === "firmante" || cual === "persona") {
-      const firmantes = this.comparecientes().map((p) => {
+      const firmantes = this.comparecientes().flatMap((p) => {
         const f = this.firma(p);
-        return f instanceof EntidadLiquid ? f.id : p;
+        return f.length ? f.map((e) => e.id) : [p];
       });
       return [...new Set(cual === "persona" ? [...this.comparecientes(), ...firmantes] : firmantes)];
     }
@@ -383,7 +397,12 @@ export class Contexto {
       aportado: aportado ?? false,
       ...(acto
         ? { papeles: new PapelesLiquid(this, acto) }
-        : { escritura: new EscrituraLiquid(() => this.actos.map(deActo)) }),
+        : {
+            escritura: new EscrituraLiquid({
+              actos: () => this.actos.map(deActo),
+              firmantes: () => this.cada("firmante").map((p) => this.entidad(p)),
+            }),
+          }),
       ...(entidad ? { [claseDeEntidad(entidad)]: this.entidad(entidad) } : {}),
     };
   }

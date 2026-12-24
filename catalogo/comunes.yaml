@@ -24,12 +24,28 @@ variantes:
 
 requisitos:
   todos:
-    - { documento: identidad, cada: compareciente, si: "persona.tipo == 'natural'", inicial: true, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 24 (2026-12-23)" }
+    # Hasta los siete años un menor solo tiene registro civil, que se exige aparte.
+    - { documento: identidad, cada: compareciente, si: ["persona.tipo == 'natural'", "persona.conocido.mayor_edad != false or not persona.id contains 'rc-'"], inicial: true, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 24 (2026-12-23)" }
     - { documento: identidad, cada: firmante, si: "persona.tipo == 'natural'", efecto: apoya, fuente: "Decreto 960 de 1970, art. 24 (2026-12-23)" }
     - { documento: poder, variante: apoderado, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 28 (2026-12-23)" }
     - { documento: existencia-representacion, variante: persona-juridica, efecto: bloquea, fuente: "Decreto 960 de 1970, arts. 28 y 99, num. 4 (2026-12-23)" }
     - { documento: poder, variante: persona-juridica, efecto: apoya, fuente: "Decreto 960 de 1970, art. 28 (2026-12-23)" }
-    - { id: menor-de-edad, mensaje: "Quien otorga es menor de edad y esta minuta aún no cubre su representación", cada: persona, si: ["persona.tipo == 'natural'", "persona.mayor_edad == false"], efecto: bloquea, fuente: "Decreto 960 de 1970, arts. 25 y 28 (2026-12-23)" }
+    # De las reglas con el mismo id, vale la primera que se cumpla.
+    - { id: menor-de-edad, mensaje: "Es menor de edad, y solo un juez puede autorizar que se hipotequen sus bienes. Esta minuta no lo cubre, tampoco para pagar el inmueble que compra", cada: compareciente, si: ["persona.tipo == 'natural'", "persona.mayor_edad == false", "persona.calidades contains 'Parte hipotecante'"], efecto: bloquea, fuente: "Código Civil, art. 303; Código General del Proceso, art. 577, num. 1 (2026-12-24)" }
+    - { id: menor-de-edad, mensaje: "Es menor de edad, y la ley prohíbe a sus padres donar sus bienes", cada: compareciente, si: ["persona.tipo == 'natural'", "persona.mayor_edad == false", "persona.calidades contains 'Parte donante'"], efecto: bloquea, fuente: "Código Civil, art. 304 (2026-12-24)" }
+    - { id: menor-de-edad, mensaje: "Quien otorga es menor de edad y esta minuta aún no cubre su representación", cada: persona, si: ["persona.tipo == 'natural'", "persona.mayor_edad == false", persona.por_padres == false], efecto: bloquea, fuente: "Decreto 960 de 1970, arts. 25 y 28 (2026-12-23)" }
+    - { id: menor-de-edad, mensaje: "Quien firma por otra persona es menor de edad", cada: firmante, si: ["persona.tipo == 'natural'", "persona.mayor_edad == false", "persona.representa.size > 0"], efecto: bloquea, fuente: "Decreto 960 de 1970, art. 28; Código Civil, art. 1504 (2026-12-24)" }
+    - { documento: registro-civil, mensaje: "Falta el registro civil de nacimiento del menor, que prueba quiénes son sus padres", cada: compareciente, si: persona.por_padres, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 28; Decreto 1260 de 1970, art. 105 (2026-12-24)" }
+    - { id: menor-sin-padres, mensaje: "Al menor lo representan sus padres: escribe a los dos, o a uno solo. Si no es así, debe actuar un guardador o un curador, y esta minuta no lo cubre", cada: compareciente, si: [persona.por_padres, persona.padres.size == 0 or persona.padres.size > 2], efecto: bloquea, fuente: "Código Civil, art. 307; Ley 1306 de 2009, art. 61 (2026-12-24)" }
+    - { id: menor-un-solo-padre, mensaje: "Al menor lo representa uno solo de sus padres. Verifica el documento que lo justifica y que el otro no intervenga por la otra parte", cada: compareciente, si: [persona.por_padres, persona.padres.size == 1], efecto: advierte, fuente: "Código Civil, art. 307 (2026-12-24)" }
+    - { id: menor-padres-apoderado, mensaje: "Los padres del menor deben comparecer en persona: esta minuta no cubre que actúen por apoderado", cada: compareciente, si: [persona.por_padres, "persona.padres | where_exp: 'p', 'p.conocido.apoderado' | size"], efecto: bloquea, fuente: "Decreto 960 de 1970, art. 28 (2026-12-24)" }
+    - { id: menor-emancipado, mensaje: "Un menor que no es soltero puede estar emancipado, y sus padres ya no lo representarían. Defínelo con el notario", cada: compareciente, si: [persona.por_padres, "persona.estado_civil != 'soltero'"], efecto: bloquea, fuente: "Código Civil, art. 314, num. 2 (2026-12-24)" }
+    - { id: menor-ya-mayor, mensaje: "Según su fecha de nacimiento ya cumplió dieciocho años y debe comparecer por sí mismo(a). Corrige la fecha o cambia su documento", cada: compareciente, si: [persona.por_padres, "persona.nacimiento_fecha | edad: hoy | mayor_que: 17"], efecto: bloquea, fuente: "Código Civil, art. 314, num. 3 (2026-12-24)" }
+    # Firmar por otro o que el notario lea. El testamento tiene reglas propias.
+    - { id: sorda-que-no-lee, mensaje: "Una persona sorda debe leer por sí misma la escritura. Requiere intérprete; defínelo con el notario", cada: firmante, si: "persona.firma_lectura == 'Es sorda y no sabe leer'", efecto: bloquea, fuente: "Decreto 960 de 1970, art. 36 (2026-12-24)" }
+    - { id: rogado-menor, mensaje: "La persona a quien se ruega la firma es menor de edad", cada: firmante, si: ["not actos contains 'testamento'", "persona.firma_lectura contains 'firmar'", persona.rogado.mayor_edad == false], efecto: bloquea, fuente: "Decreto 960 de 1970, art. 39 (2026-12-24)" }
+    - { id: rogado-es-parte, mensaje: "La persona a quien se ruega la firma también interviene en la escritura. Busca a alguien ajeno", cada: firmante, si: ["not actos contains 'testamento'", "persona.firma_lectura contains 'firmar'", persona.rogado.calidades.size > 0 or persona.rogado.representa.size > 0], efecto: advierte, fuente: "Decreto 960 de 1970, art. 39 (2026-12-24)" }
+    - { id: rogado-es-el-mismo, mensaje: "Quien no firma no puede ser la persona a quien se ruega la firma", cada: firmante, si: ["not actos contains 'testamento'", "persona.firma_lectura contains 'firmar'", persona.rogado.id == persona.id], efecto: bloquea, fuente: "Decreto 960 de 1970, art. 39 (2026-12-24)" }
   disposicion: # vender o gravar un inmueble
     - &certificado { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Decreto 960 de 1970, arts. 32 y 33 (2026-12-23)" }
     - { documento: autorizacion-embargo, cada: inmueble, si: inmueble.embargo, efecto: bloquea, fuente: "Código Civil, art. 1521, num. 3 (2026-12-23)" }
@@ -143,6 +159,8 @@ apertura:
   - { usar: comparecencia, cada: compareciente }
 
 cierre:
+  - { usar: lectura, cada: firmante, si: ["not actos contains 'testamento'", "persona.firma_lectura contains 'ciega' or persona.firma_lectura contains 'No sabe leer'"] }
+  - { usar: firma-ruego, cada: firmante, si: ["not actos contains 'testamento'", "persona.firma_lectura contains 'firmar'"] }
   - otorgamiento
   - derechos
   - { usar: firma, cada: firmante }

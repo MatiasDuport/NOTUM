@@ -21,3 +21,15 @@ segundo-grado:
   datos: { hipoteca-abierta.hipotecante: { sociedad_conyugal: Hace parte de la sociedad vigente } }
 falta-el-credito: { actos: [hipoteca-abierta], expediente: 36, sin: [promesa-compraventa] }
 con-patrimonio-de-familia: { actos: [hipoteca-abierta], expediente: 49 }
+# El dueño es menor de edad.
+hipoteca-un-menor:
+  actos: [hipoteca-abierta]
+  documentos:
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 LOTE 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5", area: 200 M2, total_anotaciones: "1" }
+        persona p1: { numero: ti-1029384756, nombre: SARA EJEMPLO RINCÓN }
+        persona p2: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2018-05-04", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p2, a: p1, cancela: "" }

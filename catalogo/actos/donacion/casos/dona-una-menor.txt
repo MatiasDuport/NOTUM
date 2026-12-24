@@ -1,0 +1,81 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble (donación).
+- bloquea: Falta: documento de identidad (CC-51234567).
+- bloquea: Falta: valor que las partes le dan a lo que se transfiere.
+- bloquea: Falta: nombre (CC-51234567).
+- bloquea: Falta: estado civil (SARA EJEMPLO RINCÓN).
+- bloquea: Falta: domicilio (SARA EJEMPLO RINCÓN).
+- bloquea: Falta: estado civil (CC-51234567).
+- bloquea: Falta: domicilio (CC-51234567).
+- bloquea: Falta: salario mínimo mensual vigente.
+- bloquea: Falta: la donación tiene plazo, condición, carga o reserva de usufructo, o abarca todos los bienes de quien dona o una cuota de ellos.
+- bloquea: Es menor de edad, y la ley prohíbe a sus padres donar sus bienes (SARA EJEMPLO RINCÓN).
+- bloquea: Falta: certificado de tradición y libertad.
+- bloquea: Falta: impuesto predial o Paz y salvo municipal.
+- constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla (SARA EJEMPLO RINCÓN).
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0138 DONACIÓN. **VALOR:** [PENDIENTE: Valor que las partes le dan a lo que se transfiere]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE DONANTE: **SARA EJEMPLO RINCÓN**, tarjeta de identidad número 1.029.384.756
+
+PARTE DONATARIA: **[PENDIENTE: Nombre]**, [PENDIENTE: Documento de identidad]
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **SARA EJEMPLO RINCÓN**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con tarjeta de identidad número 1.029.384.756 y obra en nombre propio. En este instrumento se denomina **LA PARTE DONANTE**.
+
+Comparece **[PENDIENTE: Nombre]**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con [PENDIENTE: Documento de identidad] y obra en nombre propio. En este instrumento se denomina **LA PARTE DONATARIA**.
+
+**DONACIÓN**
+
+PRIMERA. **DONACIÓN:** LA PARTE DONANTE transfiere gratuita e irrevocablemente, a título de donación entre vivos, a favor de LA PARTE DONATARIA, que adquiere al mismo título, el derecho de dominio y la posesión que tiene y ejerce sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria [PENDIENTE: Inmueble]. La donación es de presente y no tiene plazo, condición, carga ni reserva de usufructo.
+
+SEGUNDA. **VALOR:** El valor comercial de lo donado es [PENDIENTE: Valor que las partes le dan a lo que se transfiere].
+
+TERCERA. **ENTREGA:** El inmueble se entrega real y materialmente a quien lo recibe, con sus usos, costumbres y servidumbres, el día ________.
+
+CUARTA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a quien transfiere sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y este declaró bajo la gravedad de juramento que el estado civil de SARA EJEMPLO RINCÓN es [PENDIENTE: Estado civil], y que el inmueble con matrícula [PENDIENTE: Inmueble] estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento.
+
+QUINTA. **ACEPTACIÓN:** LA PARTE DONATARIA acepta la donación, y LA PARTE DONANTE queda notificada de la aceptación en este mismo acto. Por ser gratuita, la donación no da acción de saneamiento.
+
+**REGISTRO DE DEUDORES ALIMENTARIOS MOROSOS:** No fue posible verificar el Registro de Deudores Alimentarios Morosos respecto de **SARA EJEMPLO RINCÓN**, de lo cual se deja constancia.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**SARA EJEMPLO RINCÓN**
+
+tarjeta de identidad número 1.029.384.756
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**[PENDIENTE: Nombre]**
+
+[PENDIENTE: Documento de identidad]
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

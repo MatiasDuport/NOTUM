@@ -27,6 +27,8 @@ describe("normalizar", () => {
     ["documento", "PA No. AB123456", "pa-AB123456"],
     ["documento", "pa-NO123456", "pa-NO123456"],
     ["documento", "pa-AB123456", "pa-AB123456"],
+    ["documento", "T.I. 1.029.384.756", "ti-1029384756"],
+    ["documento", "RC 1.140.555.666", "rc-1140555666"],
     ["documento", "1234567", ILEGIBLE],
     ["matricula", "50c - 1234567", "50C-1234567"],
     ["matricula", "001-98765", "001-98765"],

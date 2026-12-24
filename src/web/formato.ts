@@ -1,7 +1,14 @@
 import { digitoNit } from "#sdk/valores.ts";
 import type { CatalogoVista, SolicitudVista } from "#shared/api.ts";
 
-const CLASES: Record<string, string> = { cc: "C.C.", ce: "C.E.", ti: "T.I.", pa: "Pasaporte", nit: "NIT" };
+const CLASES: Record<string, string> = {
+  cc: "C.C.",
+  ce: "C.E.",
+  ti: "T.I.",
+  rc: "Registro civil",
+  pa: "Pasaporte",
+  nit: "NIT",
+};
 const miles = (n: string) => n.replace(/\B(?=(\d{3})+$)/g, ".");
 const FECHA = new Intl.DateTimeFormat("es-CO", { dateStyle: "long", timeZone: "UTC" });
 
