@@ -1,0 +1,81 @@
+PENDIENTES
+- bloquea: Falta: nombre (CC-79234568).
+- bloquea: Falta: documento de identidad (CC-79234568).
+- bloquea: Falta: estado civil (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: domicilio (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: estado civil (CC-79234568).
+- bloquea: Falta: domicilio (CC-79234568).
+- bloquea: Falta: bienes que aporta al matrimonio, con su valor, y relación detallada de sus deudas, o que no tiene (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: bienes que aporta al matrimonio, con su valor, y relación detallada de sus deudas, o que no tiene (CC-79234568).
+- bloquea: Falta: acuerdos de los futuros contrayentes sobre sus bienes, donaciones y concesiones.
+- advierte: Si aportan inmuebles o constituyen derechos sobre ellos, identifícalos en el texto con su matrícula y verifica los títulos y si la escritura debe registrarse.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** CAPITULACIONES MATRIMONIALES. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE QUE PACTA CAPITULACIONES: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número 51.234.567
+
+PARTE QUE PACTA CAPITULACIONES: **[PENDIENTE: Nombre]**, [PENDIENTE: Documento de identidad]
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 51.234.567 y obra en nombre propio. En este instrumento se denomina **LA PARTE QUE PACTA CAPITULACIONES**.
+
+Comparece **[PENDIENTE: Nombre]**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con [PENDIENTE: Documento de identidad] y obra en nombre propio. En este instrumento se denomina **LA PARTE QUE PACTA CAPITULACIONES**.
+
+**CAPITULACIONES MATRIMONIALES**
+
+PRIMERA. **OBJETO:** **ALBA RINCÓN MUESTRA Y [PENDIENTE: NOMBRE]** se proponen contraer matrimonio entre sí y otorgan estas capitulaciones matrimoniales antes de celebrarlo.
+
+SEGUNDA. **BIENES Y DEUDAS:** **ALBA RINCÓN MUESTRA** declara lo siguiente sobre los bienes que aporta al matrimonio, su valor y sus deudas:
+
+[PENDIENTE: Bienes que aporta al matrimonio, con su valor, y relación detallada de sus deudas, o que no tiene]
+
+**[PENDIENTE: Nombre]** declara lo siguiente sobre los bienes que aporta al matrimonio, su valor y sus deudas:
+
+[PENDIENTE: Bienes que aporta al matrimonio, con su valor, y relación detallada de sus deudas, o que no tiene].
+
+TERCERA. **ACUERDOS:** LA PARTE QUE PACTA CAPITULACIONES acuerda lo siguiente:
+
+[PENDIENTE: Acuerdos de los futuros contrayentes sobre sus bienes, donaciones y concesiones].
+
+CUARTA. **ADVERTENCIAS DEL NOTARIO:** El notario hizo saber a LA PARTE QUE PACTA CAPITULACIONES que la ley manda designar en ellas los bienes que cada uno aporta al matrimonio, con su valor, y relacionar en detalle las deudas de cada uno, y que las omisiones o inexactitudes no las anulan. También le advirtió que los acuerdos no pueden ir contra la ley ni las buenas costumbres, que todo cambio debe hacerse antes del matrimonio y con las mismas solemnidades, y que desde su celebración las capitulaciones son irrevocables.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad y los demás datos.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número 51.234.567
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**[PENDIENTE: Nombre]**
+
+[PENDIENTE: Documento de identidad]
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

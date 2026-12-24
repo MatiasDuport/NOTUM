@@ -1,0 +1,9 @@
+---
+titulo: BIENES Y DEUDAS
+fuente: "Código Civil, art. 1780 (2026-12-23)"
+---
+{% for persona in papeles.pareja %}**{{ persona.nombre | mayusculas }}** declara lo siguiente sobre los bienes que aporta al matrimonio, su valor y sus deudas:
+
+{{ persona.capitulaciones_bienes | parrafos }}
+
+{% endfor %}

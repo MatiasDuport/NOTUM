@@ -413,3 +413,5 @@ negocio.testamento_disposiciones: { nombre: "Disposiciones del testador: hereder
 negocio.testamento_revoca: { nombre: Revoca los testamentos anteriores, tipo: booleano } # Código Civil, art. 1270
 negocio.testador: { nombre: Persona que otorga el testamento, tipo: persona }
 negocio.testigos: { nombre: Testigos del testamento, tipo: persona, multiple: true }
+persona.capitulaciones_bienes: { nombre: "Bienes que aporta al matrimonio, con su valor, y relación detallada de sus deudas, o que no tiene", tipo: literal } # Código Civil, art. 1780
+negocio.capitulaciones_acuerdos: { nombre: "Acuerdos de los futuros contrayentes sobre sus bienes, donaciones y concesiones", tipo: literal } # Código Civil, art. 1771; los redactan ellos o su abogado
