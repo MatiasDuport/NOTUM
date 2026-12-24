@@ -303,7 +303,8 @@ export function entender(def: Catalogo["campos"][string], escrito: string): stri
     case "inmueble":
       return `inmueble:${leer("matricula", id)}`;
     case "titulo": {
-      const [, numero = "", fecha = ""] = /^(.+?)[\s-]+(?:del?\s+)?(\d{4}-\d{2}-\d{2})$/.exec(id) ?? [];
+      const [, numero = "", fecha = ""] =
+        /^(.+?)[\s-]+(?:del?\s+)?(\d{4}-\d{2}-\d{2})$/.exec(id.slice(0, 200)) ?? [];
       return `titulo:${leer("numero", numero)}-${leer("fecha", fecha)}`;
     }
     default:

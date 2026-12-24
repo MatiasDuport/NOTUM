@@ -43,7 +43,7 @@ Cada noche a las 2:15 (Colombia) la base sale cifrada hacia `notum-copias/base/`
 age --decrypt --identity llave-copias.txt notum-AAAA-MM-DD….dump.age | ssh notum@servidor sh /srv/notum/restaurar.sh
 ```
 
-La base actual solo se reemplaza si la copia se restauró completa. Antes de abrir el servicio se repiten las eliminaciones posteriores a la copia y se purga lo vencido. En un servidor nuevo: §1, §2 y después restaurar, con la misma `CLAVE_MAESTRA`.
+La base actual solo se reemplaza si la copia se restauró completa. Antes de abrir el servicio se repiten las eliminaciones posteriores a la copia, se purga lo vencido y se cierran las sesiones. Al final sale la lista de accesos activos: los que se revocaron después de la copia vuelven activos y hay que revocarlos otra vez, igual que las notarías suspendidas. En un servidor nuevo: §1, §2 y después restaurar, con la misma `CLAVE_MAESTRA`.
 
 **Ensayarlo** antes del piloto y cada tres meses.
 

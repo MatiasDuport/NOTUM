@@ -4,7 +4,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vitest"
 import { purgar, repetirEliminaciones } from "#api/eliminar.ts";
 import { withNotaria } from "#db/contexto.ts";
 import { hayBD } from "#db/pruebas.ts";
-import { sesiones, solicitudes } from "#db/schema.ts";
+import { eventos, sesiones, solicitudes } from "#db/schema.ts";
 import type { Cambio, Rol, SolicitudVista } from "#shared/api.ts";
 import { expediente } from "./expediente.ts";
 import { CLAVE, enUnaFoto, foto, type Servidor, servidorDePrueba } from "./servidor.ts";
@@ -545,6 +545,66 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
     expect(await ids()).toEqual([nueva]);
     // Lo anotado no dice de quién era.
     expect((await copias.listar(`eliminados/${notaria}/`)).join("/")).not.toMatch(/[^\w/-]/);
+  });
+
+  test("si se borra la solicitud mientras sube un archivo, no queda nada guardado", async () => {
+    const { correo, id: notaria } = await s.notaria();
+    const n = await adentro(correo);
+    const id = await crear(n, ["compraventa"]);
+    const { almacen } = s.servicios;
+    const { guardar } = almacen;
+    almacen.guardar = async (...a) => {
+      almacen.guardar = guardar;
+      expect((await n.pedir("DELETE", `/api/solicitudes/${id}`)).statusCode).toBe(204);
+      await guardar(...a);
+    };
+    const contenido = await foto("CÉDULA", []);
+    const r = await n.subir(`/api/solicitudes/${id}/archivos`, [{ nombre: "cedula.jpg", contenido }]);
+    expect(r.statusCode).toBe(404);
+    expect(await almacen.listar(`${notaria}/`)).toEqual([]);
+  });
+
+  test("los archivos de una subida no pasan juntos del tope", async () => {
+    const { correo } = await s.notaria();
+    const n = await adentro(correo);
+    const id = await crear(n, ["compraventa"]);
+    const contenido = Buffer.alloc(30 * 1024 * 1024);
+    const r = await n.subir(`/api/solicitudes/${id}/archivos`, [
+      { nombre: "a.jpg", contenido },
+      { nombre: "b.jpg", contenido },
+    ]);
+    expect([r.statusCode, r.json().mensaje]).toEqual([422, expect.stringContaining("50 MB")]);
+  });
+
+  test("quien falla la contraseña desde otra dirección no bloquea a la persona", async () => {
+    const { correo } = await s.notaria();
+    const entrar = (clave: string, remoteAddress: string) =>
+      s.app.inject({
+        method: "POST",
+        url: "/api/entrar",
+        headers: ORIGEN,
+        remoteAddress,
+        payload: { correo, clave },
+      });
+    for (let i = 0; i < 6; i++) expect((await entrar("clave equivocada", "10.9.9.9")).statusCode).toBe(401);
+    expect((await entrar(CLAVE, "10.9.9.9")).statusCode).toBe(429);
+    expect((await entrar(CLAVE, "10.8.8.8")).statusCode).toBe(200);
+  });
+
+  test("restablecer el acceso cierra las sesiones abiertas y deja constancia", async () => {
+    const { id: notaria, correoNotario } = await s.notaria();
+    await s.usuario("desarrollador", null, "dev-enlaces@notum.test");
+    const dev = await adentro("dev-enlaces@notum.test");
+    const enlace = async () =>
+      (await dev.pedir("POST", `/api/notarias/${notaria}/enlace`)).json<{ token: string }>();
+    const activar = { token: (await enlace()).token, clave: CLAVE };
+    expect((await navegador().pedir("POST", "/api/activar", activar)).statusCode).toBeLessThan(300);
+    const notario = await adentro(correoNotario);
+    expect((await notario.pedir("GET", "/api/notaria")).statusCode).toBe(200);
+    await enlace();
+    expect((await notario.pedir("GET", "/api/notaria")).statusCode).toBe(401);
+    const hechos = await withNotaria(s.servicios.bd, notaria, (tx) => tx.select().from(eventos));
+    expect(hechos.map((e) => e.tipo)).toEqual(["dio enlace al notario", "dio enlace al notario"]);
   });
 
   test("los registros no llevan direcciones con datos ni cuerpos", async () => {

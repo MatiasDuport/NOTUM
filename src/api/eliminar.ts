@@ -1,7 +1,7 @@
 // Todo lo que borra expedientes. Antes de borrar se anota qué, junto a las copias: al restaurar una, se repite.
 import { and, eq, lt, sql } from "drizzle-orm";
 import { conectar, withNotaria } from "#db/contexto.ts";
-import { notarias, sesiones, solicitudes } from "#db/schema.ts";
+import { notarias, sesiones, solicitudes, usuarios } from "#db/schema.ts";
 import { type Almacen, abrirAlmacen } from "./almacen.ts";
 import { leerConfig } from "./config.ts";
 import type { Servicios } from "./server.ts";
@@ -26,6 +26,8 @@ export async function eliminarSolicitud(s: Con, notaria: string, solicitud: stri
 async function borrarSolicitud({ bd, almacen }: Con, notaria: string, solicitud: string): Promise<void> {
   await almacen.borrar(prefijo(notaria, solicitud));
   await withNotaria(bd, notaria, (tx) => tx.delete(solicitudes).where(eq(solicitudes.id, solicitud)));
+  // Lo que terminó de subir mientras tanto.
+  await almacen.borrar(prefijo(notaria, solicitud));
 }
 
 export async function eliminarNotaria(s: Con, notaria: string): Promise<void> {
@@ -35,6 +37,7 @@ export async function eliminarNotaria(s: Con, notaria: string): Promise<void> {
 async function borrarNotaria({ bd, almacen }: Con, notaria: string): Promise<void> {
   await almacen.borrar(`${notaria}/`);
   await bd.delete(notarias).where(eq(notarias.id, notaria));
+  await almacen.borrar(`${notaria}/`);
 }
 
 /** Borra lo que cumplió la conservación de su notaría, y las sesiones y enlaces vencidos. */
@@ -42,18 +45,22 @@ export async function purgar(s: Con): Promise<void> {
   const { bd } = s;
   await bd.delete(sesiones).where(lt(sesiones.vence, sql`now()`));
   for (const n of await bd.select({ id: notarias.id, dias: notarias.conservacionDias }).from(notarias)) {
-    const vencidas = await withNotaria(bd, n.id, (tx) =>
-      tx
-        .select({ id: solicitudes.id })
-        .from(solicitudes)
-        .where(
-          and(
-            eq(solicitudes.notariaId, n.id),
-            lt(solicitudes.actualizada, sql`now() - make_interval(days => ${n.dias})`),
+    const vencidas = (id?: string) =>
+      withNotaria(bd, n.id, (tx) =>
+        tx
+          .select({ id: solicitudes.id })
+          .from(solicitudes)
+          .where(
+            and(
+              eq(solicitudes.notariaId, n.id),
+              lt(solicitudes.actualizada, sql`now() - make_interval(days => ${n.dias})`),
+              id ? eq(solicitudes.id, id) : undefined,
+            ),
           ),
-        ),
-    );
-    for (const { id } of vencidas) await eliminarSolicitud(s, n.id, id);
+      );
+    // Se vuelve a mirar cada una: alguien pudo retomarla mientras se borraban las demás.
+    for (const { id } of await vencidas())
+      if ((await vencidas(id)).length) await eliminarSolicitud(s, n.id, id);
   }
 }
 
@@ -78,8 +85,17 @@ if (import.meta.main) {
   };
   const n = await repetirEliminaciones(s);
   await purgar(s);
+  // La copia trae las sesiones de entonces, y como activos los accesos que se revocaron después.
+  await bd.delete(sesiones);
+  const activos = await bd
+    .select({ notaria: usuarios.notariaId, rol: usuarios.rol, correo: usuarios.correo })
+    .from(usuarios)
+    .where(eq(usuarios.activo, true))
+    .orderBy(usuarios.notariaId, usuarios.correo);
   s.almacen.cerrar();
   s.copias.cerrar();
   await cerrar();
-  console.log(`Eliminaciones repetidas: ${n}. Purga hecha: ya se puede abrir el servicio.`);
+  console.log(`Eliminaciones repetidas: ${n}. Purga hecha y sesiones cerradas.
+Accesos activos: revoca los que se habían revocado después de la copia, y suspende lo que estuviera suspendido.`);
+  console.table(activos);
 }

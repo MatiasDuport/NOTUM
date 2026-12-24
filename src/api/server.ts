@@ -112,8 +112,15 @@ export async function crearApp(
   });
   const rutas = protegerRutas(app, bd);
 
+  // Es pública: por mucho que la llamen, comprueba la base y los archivos una vez cada 10 segundos.
+  let salud = { hasta: 0, prueba: Promise.resolve<unknown>(null) };
   app.get("/api/salud", { config: { roles: "nadie" } }, async () => {
-    await Promise.all([bd.execute(sql`select 1`), almacen.responde()]);
+    if (salud.hasta < Date.now())
+      salud = {
+        hasta: Date.now() + 10_000,
+        prueba: Promise.all([bd.execute(sql`select 1`), almacen.responde()]),
+      };
+    await salud.prueba;
     return { bien: true };
   });
   rutasSesion(app, servicios);

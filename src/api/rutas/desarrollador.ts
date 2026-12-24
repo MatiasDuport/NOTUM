@@ -1,6 +1,6 @@
 import { and, count, countDistinct, desc, eq, gte, max, sql, sum } from "drizzle-orm";
 import type { FastifyInstance, FastifyRequest } from "fastify";
-import { type BD, type Tx, withDesarrollador } from "#db/contexto.ts";
+import { type BD, type Tx, withDesarrollador, withNotaria } from "#db/contexto.ts";
 import { actos, consumo, eventos, notarias, usuarios } from "#db/schema.ts";
 import { searchActs } from "#sdk/searchActs.ts";
 import {
@@ -14,7 +14,7 @@ import {
   PonerClaveIA,
   type VersionVista,
 } from "#shared/api.ts";
-import { crearEnlace, crearUsuario, restablecer } from "../acceso.ts";
+import { crearEnlace, crearUsuario, restablecer, type Usuario } from "../acceso.ts";
 import { cifrar } from "../cifrado.ts";
 import { eliminarNotaria } from "../eliminar.ts";
 import { ErrorApi, noExiste } from "../errores.ts";
@@ -139,7 +139,13 @@ export function rutasDesarrollador(app: FastifyInstance, servicios: Servicios): 
       .from(usuarios)
       .where(and(eq(usuarios.notariaId, id), eq(usuarios.rol, "notario")));
     if (!u) throw noExiste();
-    return restablecer(bd, id, u.id, "notario");
+    const enlace = await restablecer(bd, id, u.id, "notario");
+    await withNotaria(bd, id, (tx) =>
+      tx
+        .insert(eventos)
+        .values({ notariaId: id, usuarioId: (req.usuario as Usuario).id, tipo: "dio enlace al notario" }),
+    );
+    return enlace;
   });
   /** Hay que escribir su nombre. Primero se corta el acceso; después se borran archivos y filas. */
   app.delete("/api/notarias/:id", desarrollador, async (req, res) => {

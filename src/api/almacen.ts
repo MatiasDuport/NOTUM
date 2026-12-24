@@ -63,7 +63,11 @@ export function abrirAlmacen(c: Config, Bucket: string) {
     async crearSiFalta(): Promise<void> {
       await s3
         .send(new HeadBucketCommand({ Bucket }))
-        .catch(() => s3.send(new CreateBucketCommand({ Bucket })));
+        .catch(() => s3.send(new CreateBucketCommand({ Bucket })))
+        // Otro proceso lo creó a la vez.
+        .catch((e) => {
+          if (!/^Bucket(AlreadyOwnedByYou|AlreadyExists)$/.test(e?.name)) throw e;
+        });
     },
     async responde(): Promise<void> {
       await s3.send(new HeadBucketCommand({ Bucket }));
