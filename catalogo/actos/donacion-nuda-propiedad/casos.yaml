@@ -1,0 +1,41 @@
+# Quien dona se reserva el usufructo, y el valor exige insinuación.
+simple:
+  actos: [donacion-nuda-propiedad, reserva-usufructo]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    persona:cc-28553605: &dona { estado_civil: casado, domicilio: CALI, sociedad_conyugal: Es un bien propio y no hace parte de ella }
+    persona:cc-42177389: &recibe { estado_civil: soltero, domicilio: BOGOTÁ D.C. }
+    negocio:
+      valor_transferencia: "250000000"
+      donacion_con_cargas: "false"
+      salario_minimo: "1750905" # Decreto 159 de 2026
+      donante_en_circulo: "true"
+      prueba_valor: "avalúo comercial elaborado por Carla Ejemplo Ficticia, avaluadora, el 1 de diciembre de 2026"
+      prueba_subsistencia: "certificación de ingresos y bienes suscrita por contador público el 1 de diciembre de 2026"
+      duracion_derecho: Por toda la vida de quien lo recibe
+  papeles: &a-quien { donacion-nuda-propiedad: { adquirente: ["persona:cc-42177389"] } }
+# El usufructo ya es de otra persona; recibe alguien casado y no hay insinuación.
+con-usufructo-de-otro:
+  actos: [donacion-nuda-propiedad]
+  expediente: 16
+  sin: [promesa-compraventa]
+  documentos:
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+  datos:
+    donacion-nuda-propiedad.inmueble: { usufructuarios: "persona:ce-966948", titulo_usufructo: "titulo:3068-2005-09-13" }
+    donacion-nuda-propiedad.transferente: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-51234567: { estado_civil: casado, domicilio: CALI }
+    negocio: { valor_transferencia: "60000000", donacion_con_cargas: "false", salario_minimo: "1750905", vivienda_familiar: No se destina a la vivienda de la familia, otro_inmueble_afectado: "false" }
+  papeles: { donacion-nuda-propiedad: { adquirente: ["persona:cc-51234567"] } }
+faltan-datos: { actos: [donacion-nuda-propiedad, reserva-usufructo], expediente: 36, sin: [promesa-compraventa, certificado-tradicion, predial, paz-y-salvo-municipal] }
+# No se reserva el usufructo, la donación tiene una carga y quien dona vive en otro círculo.
+sin-reserva-y-con-carga:
+  actos: [donacion-nuda-propiedad]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    persona:cc-28553605: { estado_civil: soltero, domicilio: PASTO }
+    persona:cc-42177389: *recibe
+    negocio: { valor_transferencia: "250000000", donacion_con_cargas: "true", salario_minimo: "1750905", donante_en_circulo: "false", prueba_valor: "avalúo comercial del 1 de diciembre de 2026", prueba_subsistencia: "certificación de contador público del 1 de diciembre de 2026" }
+  papeles: *a-quien

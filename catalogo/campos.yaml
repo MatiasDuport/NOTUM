@@ -332,6 +332,7 @@ negocio.salario_minimo: { nombre: Salario mínimo mensual vigente, tipo: dinero 
 negocio.donante_en_circulo: { nombre: "El domicilio de quien dona, o el asiento principal de sus negocios si tiene varios, está en el círculo de esta notaría", tipo: booleano } # Decreto 1712 de 1989, art. 2
 negocio.prueba_valor: { nombre: "Prueba del valor comercial: documento, quién lo hizo y fecha", tipo: texto } # Decreto 1712 de 1989, art. 3
 negocio.prueba_subsistencia: { nombre: Prueba de que quien dona conserva lo necesario para vivir, tipo: texto } # Decreto 1712 de 1989, art. 3
+negocio.donacion_con_cargas: { nombre: "La donación tiene un plazo, una condición o una carga, sin contar los del propio usufructo, o abarca todos los bienes de quien dona o una cuota de ellos", tipo: booleano } # Código Civil, arts. 1460 a 1465
 
 # Dación en pago
 negocio.deuda: { nombre: "Obligación que se paga: qué documento la contiene, su fecha y su concepto", tipo: texto }

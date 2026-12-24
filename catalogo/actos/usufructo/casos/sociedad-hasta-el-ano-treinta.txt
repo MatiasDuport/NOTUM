@@ -2,7 +2,7 @@ PENDIENTES
 - bloquea: Falta: estado civil (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: domicilio (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: existencia y representación legal (NIT-900123456).
-- bloquea: Lo que se da gratis y vale más de 50 salarios mínimos mensuales necesita insinuación ante notario, y esta minuta aún no la cubre.
+- bloquea: Lo que se da gratis y vale más de 50 salarios mínimos mensuales necesita insinuación ante notario: usa la donación de usufructo.
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
 MINUTA

@@ -1,0 +1,5 @@
+---
+titulo: DONACIÓN DEL USUFRUCTO
+fuente: "Código Civil, arts. 823 a 826, 1443, 1457 y 1460 (2026-12-24)"
+---
+LA PARTE DONANTE constituye gratuita e irrevocablemente, a título de donación entre vivos, derecho de usufructo a favor de LA PARTE DONATARIA, que en este acto es también LA PARTE USUFRUCTUARIA, sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}el inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}, y conserva la nuda propiedad. LA PARTE USUFRUCTUARIA puede usar {% if papeles.inmueble.size > 1 %}los inmuebles{% else %}el inmueble{% endif %} y percibir sus frutos, con cargo de conservar su forma y sustancia y de {% if papeles.inmueble.size > 1 %}restituirlos{% else %}restituirlo{% endif %} cuando el usufructo termine. Fuera de los deberes que la ley impone a quien tiene un usufructo, la donación no tiene condición ni carga.
