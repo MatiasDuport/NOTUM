@@ -262,7 +262,7 @@ negocio.sociedad_domicilio: { nombre: Domicilio principal de la sociedad que res
 negocio.capital: { nombre: "Capital social; en una sociedad por acciones, el suscrito", tipo: dinero }
 negocio.estatutos: { nombre: Estatutos completos, tipo: literal } # se insertan tal cual
 negocio.transfiere_inmuebles: { nombre: Con este acto se transfieren inmuebles o derechos sobre ellos, tipo: booleano } # Código de Comercio, arts. 111 y 178; Ley 222 de 1995, art. 9
-persona.nacionalidad: { nombre: "Nacionalidad, en femenino: colombiana, española", tipo: texto } # de un socio persona natural (Código de Comercio, art. 110, num. 1)
+persona.nacionalidad: { nombre: "Nacionalidad, en femenino: colombiana, española", tipo: texto } # Código de Comercio, art. 110, num. 1; Decreto 2668 de 1988, art. 6
 persona.origen_legal: { nombre: "Ley, decreto, escritura o documento que le dio existencia", tipo: texto } # de un socio persona jurídica (Código de Comercio, art. 110, num. 1)
 negocio.sociedad: { nombre: "Sociedad que se reforma, se transforma, absorbe o se escinde, o cuyas cuotas se ceden", tipo: persona }
 persona.acta_organo: { nombre: Órgano que tomó la decisión, tipo: texto, opciones: [junta de socios, asamblea de accionistas] }
@@ -389,7 +389,6 @@ negocio.sociedad_sin_bienes: { nombre: La sociedad no tiene bienes ni deudas, ti
 negocio.sociedad_valor: { nombre: "Valor líquido de la sociedad que se liquida (bienes menos deudas)", tipo: dinero, si_falta: null } # sin bienes, el acto no tiene cuantía
 negocio.sociedad_inventario: { nombre: Inventario de los bienes y deudas de la sociedad, tipo: literal } # lo redactan las partes
 negocio.sociedad_adjudicacion: { nombre: "Liquidación y adjudicación a cada uno, con el número de matrícula de cada inmueble", tipo: literal } # la redactan las partes
-persona.nacionalidad: { nombre: Nacionalidad, tipo: texto } # Decreto 2668 de 1988, art. 6
 negocio.matrimonio_edicto: { nombre: Fechas en que se fijó y se desfijó el edicto del matrimonio, tipo: texto } # Decreto 2668 de 1988, art. 4
 negocio.matrimonio_tramite: { nombre: "El edicto estuvo fijado cinco días hábiles, nadie se opuso y la solicitud tiene menos de seis meses", tipo: booleano } # Decreto 2668 de 1988, arts. 4, 8 y 9
 negocio.matrimonio_legitimados: { nombre: Hijos en común que se legitiman con el matrimonio, tipo: texto, si_falta: null } # Decreto 2668 de 1988, arts. 2 y 6
@@ -405,3 +404,5 @@ negocio.correccion_dice: { nombre: Lo que dice hoy el registro, tipo: literal }
 negocio.correccion_debe: { nombre: Lo que debe decir el registro, tipo: literal }
 negocio.correccion_razones: { nombre: Razones de la corrección, tipo: literal } # Decreto 1260 de 1970, art. 91
 negocio.correccion_pruebas: { nombre: Documentos que prueban el error y se protocolizan, tipo: literal } # Decreto 1260 de 1970, art. 91
+negocio.cesion_alcance: { nombre: Qué derechos se ceden, tipo: texto, opciones: [Todos los que le corresponden en la sucesión, Solo los que le corresponden sobre los inmuebles indicados] } # Código Civil, arts. 1857 y 1967
+negocio.sucesion_iliquida: { nombre: La sucesión aún no se ha liquidado, tipo: booleano }

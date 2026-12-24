@@ -1,0 +1,55 @@
+simple: # toda la cuota, sin nombrar bienes
+  actos: [derechos-herenciales]
+  documentos:
+    - &cedula1 { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &cedula2 { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }
+    - &defuncion { tipo: registro-civil, entidades: { persona p1: { numero: cc-2345678, nombre: DARÍO RINCÓN FICTICIO } } }
+  papeles: &partes { derechos-herenciales: { cedente: ["persona:cc-51234567"], cesionario: ["persona:cc-79234568"] } }
+  datos:
+    derechos-herenciales.cedente: { estado_civil: soltero, domicilio: CALI, interes_sucesion: hijo(a) }
+    derechos-herenciales.cesionario: { estado_civil: casado, domicilio: PALMIRA }
+    negocio:
+      causante: persona:cc-2345678
+      causante_fecha: "2026-01-15"
+      causante_lugar: Cali
+      sucesion_iliquida: "true"
+      cesion_alcance: Todos los que le corresponden en la sucesión
+      inmuebles_masa: null
+      precio: "25000000"
+      forma_pago: de contado, a la firma de esta escritura.
+sobre-un-inmueble: # certificado del expediente 61
+  actos: [derechos-herenciales]
+  expediente: 61
+  sin: &sobra [promesa-compraventa, consentimiento-patrimonio, consulta-redam]
+  documentos: [*cedula1, *cedula2, { tipo: registro-civil, entidades: { persona p1: { numero: cc-1044007070, nombre: EDUARDO DARÍO URIBE NARANJO } } }]
+  papeles: { derechos-herenciales: { cedente: ["persona:cc-1053117132", "persona:cc-51234567"], cesionario: ["persona:cc-79234568"] } }
+  datos:
+    persona:cc-1053117132: { estado_civil: viudo, domicilio: CALI, interes_sucesion: cónyuge sobreviviente }
+    persona:cc-51234567: { estado_civil: soltero, domicilio: CALI, interes_sucesion: hijo(a) }
+    persona:cc-79234568: { estado_civil: casado, domicilio: PALMIRA }
+    negocio:
+      causante: persona:cc-1044007070
+      causante_fecha: "2026-01-15"
+      causante_lugar: Cali
+      sucesion_iliquida: "true"
+      cesion_alcance: Solo los que le corresponden sobre los inmuebles indicados
+      inmuebles_masa: inmueble:300-5287387
+      precio: "80000000"
+      forma_pago: de contado, a la firma de esta escritura.
+faltantes: { actos: [derechos-herenciales], documentos: [*cedula1, *cedula2], papeles: *partes }
+contradicciones:
+  actos: [derechos-herenciales]
+  documentos: [*cedula1, *cedula2]
+  papeles: *partes
+  datos:
+    derechos-herenciales.cedente: { estado_civil: soltero, domicilio: CALI, interes_sucesion: hijo(a) }
+    derechos-herenciales.cesionario: { estado_civil: casado, domicilio: PALMIRA }
+    negocio:
+      causante: persona:cc-79234568
+      causante_fecha: "2026-01-15"
+      causante_lugar: Cali
+      sucesion_iliquida: "false"
+      cesion_alcance: Solo los que le corresponden sobre los inmuebles indicados
+      inmuebles_masa: null
+      precio: "25000000"
+      forma_pago: de contado, a la firma de esta escritura.
