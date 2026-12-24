@@ -1,0 +1,6 @@
+---
+titulo: RESTITUCIÓN
+fuente: "Código de Comercio, arts. 1234, 1240 y 1242 (2026-12-23)"
+---
+LA PARTE FIDUCIARIA transfiere a título de restitución en fiducia mercantil a favor de LA PARTE QUE RECIBE, que adquiere al mismo título, el derecho de dominio que tiene sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}el inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}.
+El motivo de la restitución es: {{ negocio.causa_restitucion }}. {% if papeles.inmueble.size > 1 %}Los inmuebles salen{% else %}El inmueble sale{% endif %} así del patrimonio autónomo.
