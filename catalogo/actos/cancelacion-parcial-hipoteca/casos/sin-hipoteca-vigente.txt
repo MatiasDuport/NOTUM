@@ -4,6 +4,7 @@ PENDIENTES
 - bloquea: Falta: valor de la garantía que corresponde a lo que se libera.
 - bloquea: Falta: documento de identidad.
 - advierte: Si la hipoteca solo grava este inmueble, o se pagó toda la deuda, corresponde la cancelación de hipoteca, no la parcial.
+- advierte: Si el crédito es de vivienda, cancelar la hipoteca es un acto sin cuantía y el valor de la minuta no sirve para liquidar los derechos.
 
 MINUTA
 

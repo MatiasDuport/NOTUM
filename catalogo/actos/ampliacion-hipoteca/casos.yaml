@@ -7,9 +7,11 @@ simple:
       entidades:
         persona p1: { numero: nit-950745037, nombre: BANCO MUESTRA NACIONAL S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
         persona p2: { numero: cc-1060454781, nombre: EDUARDO TOMÁS YEPES MONTOYA }
+    - tipo: carta-banco
+      entidades: { persona p1: { numero: nit-950745037, nombre: BANCO MUESTRA NACIONAL S.A. } }
   datos:
     ampliacion-hipoteca.hipotecante: { estado_civil: soltero, domicilio: CALI, apoderado: null }
-    negocio: { hipoteca_ampliacion: "40000000" }
+    negocio: { hipoteca_ampliacion: "40000000", deuda_de_hipotecante: "true" }
 casado-con-clausulas-del-banco:
   actos: [ampliacion-hipoteca]
   expediente: 19
@@ -17,7 +19,38 @@ casado-con-clausulas-del-banco:
   documentos: *banco
   datos:
     ampliacion-hipoteca.hipotecante: { estado_civil: casado, domicilio: CALI, apoderado: null, sociedad_conyugal: Hace parte de la sociedad vigente }
-    negocio: { hipoteca_ampliacion: "40000000", clausulas_banco: "Los seguros se ajustan a la nueva cuantía." }
+    negocio: { hipoteca_ampliacion: "40000000", deuda_de_hipotecante: "true", clausulas_banco: "Los seguros se ajustan a la nueva cuantía." }
+hipoteca-sin-cuantia: # abierta y sin límite: no hay cuantía que ampliar
+  actos: [ampliacion-hipoteca]
+  documentos:
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 CASA 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 200 M2, total_anotaciones: "2" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p2: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        persona p3: { numero: nit-950745037, nombre: BANCO MUESTRA NACIONAL S.A. }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        titulo t2: { numero: "930", fecha: "2015-08-20", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p2, a: p1, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0219", nombre: HIPOTECA ABIERTA SIN LIMITE DE CUANTIA, titulo: t2, valor: null, de: p1, a: p3, cancela: "" }
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-950745037, nombre: BANCO MUESTRA NACIONAL S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-1060454781, nombre: EDUARDO TOMÁS YEPES MONTOYA }
+    - tipo: carta-banco
+      entidades: { persona p1: { numero: nit-950745037, nombre: BANCO MUESTRA NACIONAL S.A. } }
+  datos:
+    ampliacion-hipoteca.hipotecante: { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio: { hipoteca_ampliacion: "40000000", deuda_de_hipotecante: "true" }
+deuda-ajena:
+  actos: [ampliacion-hipoteca]
+  expediente: 19
+  sin: [promesa-compraventa, cancelacion-banco]
+  documentos: *banco
+  datos: { negocio: { hipoteca_ampliacion: "40000000", deuda_de_hipotecante: "false" } }
 sin-hipoteca-vigente: { actos: [ampliacion-hipoteca], expediente: 36, sin: [promesa-compraventa] }
 con-patrimonio-de-familia: { actos: [ampliacion-hipoteca], expediente: 49, sin: [promesa-compraventa] }
 faltan-datos: { actos: [ampliacion-hipoteca], expediente: 53, sin: [promesa-compraventa] }

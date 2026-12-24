@@ -1,7 +1,6 @@
 PENDIENTES
 - bloquea: Falta: estado civil (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: domicilio (BERNARDO IVÁN CIFUENTES QUINTERO).
-- bloquea: Falta: avalúo catastral (300-3174379).
 - bloquea: Falta: beneficiarios: nombre, documento, domicilio, estado civil y parentesco con quien constituye.
 - bloquea: Falta: quien constituye tiene acreedores que pueden verse afectados.
 - bloquea: Falta: fecha en que se fijó el edicto.
@@ -11,6 +10,8 @@ PENDIENTES
 - bloquea: Falta: resultado del edicto.
 - bloquea: Falta: el avalúo catastral no pasa de 250 salarios mínimos mensuales.
 - bloquea: Falta: quien constituye tiene vigente otro patrimonio de familia.
+- bloquea: Falta: impuesto predial (300-3174379).
+- advierte: Verifica los beneficiarios. Se admite a la pareja, con o sin hijos menores; a un menor de edad, o a dos o más que sean parientes de quien constituye hasta el segundo grado de consanguinidad.
 - advierte: Se otorga ante notario del círculo donde está el inmueble, y se protocolizan el avalúo catastral vigente y los registros civiles del matrimonio y del nacimiento de los beneficiarios. Verifica que estén.
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
@@ -48,7 +49,9 @@ TERCERA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula 300-3174379 está 
 
 CUARTA. **ADQUISICIÓN:** **BERNARDO IVÁN CIFUENTES QUINTERO** adquirió el inmueble con matrícula 300-3174379 por el título número TRESCIENTOS SESENTA Y SEIS (366) del quince (15) de septiembre de dos mil once (2011), de NOTARIA 27 DE BOGOTA D.C., inscrito en ese folio de matrícula inmobiliaria.
 
-QUINTA. **BENEFICIARIOS:** El patrimonio de familia se constituye a favor de: [PENDIENTE: Beneficiarios: nombre, documento, domicilio, estado civil y parentesco con quien constituye].
+QUINTA. **BENEFICIARIOS:** El patrimonio de familia se constituye a favor de: [PENDIENTE: Beneficiarios: nombre, documento, domicilio, estado civil y parentesco con quien constituye]
+
+Se protocolizan los registros civiles del nacimiento de los beneficiarios.
 
 SEXTA. **DECLARACIONES:** LA PARTE CONSTITUYENTE declara bajo la gravedad de juramento que constituye este patrimonio únicamente para favorecer a los beneficiarios; que no tiene vigente otro patrimonio de familia inembargable; que el inmueble es de su propiedad y no lo posee proindiviso con otra persona; que el inmueble está libre de embargo, hipoteca, censo y anticresis; y que tiene acreedores que pueden verse afectados con esta constitución.
 

@@ -4,7 +4,6 @@ PENDIENTES
 - bloquea: Falta: lo que dice la escritura, tal como está.
 - bloquea: Falta: lo que debe decir.
 - bloquea: Falta: documentos que muestran el error.
-- advierte: Falta: escritura anterior (300-3174379).
 - bloquea: Con una aclaración no se cambia el inmueble del contrato: hay que dejar sin efecto la escritura y otorgar otra.
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
@@ -40,7 +39,7 @@ SEGUNDA. **ACLARACIÓN:** LA PARTE QUE ACLARA corrige esa escritura así. Donde 
 
 Debe decir: [PENDIENTE: Lo que debe decir].
 
-TERCERA. **SOPORTE Y OTORGANTES:** El error aparece de manifiesto en los documentos que se protocolizan con este instrumento: [PENDIENTE: Documentos que muestran el error]. LA PARTE QUE ACLARA otorga esta escritura como titular actual del derecho, calidad que acredita con el certificado de tradición, que también se protocoliza y del que el notario deja constancia.
+TERCERA. **SOPORTE Y OTORGANTES:** El error aparece de manifiesto en los comprobantes allegados a la escritura que se corrige, en los títulos antecedentes o en los documentos de identificación anotados en ella. Se protocolizan con este instrumento: [PENDIENTE: Documentos que muestran el error]. LA PARTE QUE ACLARA otorga esta escritura como titular actual del derecho, calidad que acredita con el certificado de tradición, que también se protocoliza y del que el notario deja constancia.
 
 CUARTA. **ALCANCE:** La corrección no cambia el inmueble ni el objeto del contrato. En lo demás, la escritura que se aclara queda como está.
 

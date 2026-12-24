@@ -15,7 +15,7 @@ simple:
 con-hipoteca-que-se-cancela:
   actos: [resciliacion, cancelacion-hipoteca]
   expediente: 19
-  sin: [promesa-compraventa, cancelacion-banco, predial, paz-y-salvo-municipal]
+  sin: [promesa-compraventa, cancelacion-banco]
   documentos:
     - tipo: identidad
       entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
@@ -32,7 +32,7 @@ con-hipoteca-que-se-cancela:
       resciliacion_precio: "90000000"
       resciliacion_restituciones: LA PARTE QUE VENDIÓ devuelve hoy el precio y LA PARTE QUE COMPRÓ entrega hoy el inmueble.
 con-patrimonio-de-familia: { actos: [resciliacion], expediente: 49, sin: [promesa-compraventa] }
-faltan-datos: { actos: [resciliacion], expediente: 36, sin: [promesa-compraventa] }
+faltan-datos: { actos: [resciliacion], expediente: 36, sin: [promesa-compraventa, predial, paz-y-salvo-municipal] }
 la-misma-persona:
   actos: [resciliacion]
   expediente: 36

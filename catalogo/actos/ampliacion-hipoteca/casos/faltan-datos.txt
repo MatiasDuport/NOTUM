@@ -2,7 +2,9 @@ PENDIENTES
 - bloquea: Falta: suma en que se amplía la hipoteca.
 - bloquea: Falta: estado civil (BEATRIZ TERESA DUQUE MAHECHA).
 - bloquea: Falta: domicilio (BEATRIZ TERESA DUQUE MAHECHA).
+- bloquea: Falta: todas las personas que hipotecan son deudoras.
 - bloquea: Falta: existencia y representación legal (BANCO MUESTRA NACIONAL S.A.).
+- bloquea: Falta: aprobación del crédito o minuta de hipoteca del banco (BANCO MUESTRA NACIONAL S.A.).
 - advierte: BERNARDO PABLO ARDILA URIBE tiene documento de identidad y no interviene en la minuta.
 
 MINUTA
@@ -51,7 +53,9 @@ SÉPTIMA. **ALCANCE:** La suma en que se amplía la hipoteca garantiza las oblig
 
 OCTAVA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE HIPOTECANTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de BEATRIZ TERESA DUQUE MAHECHA es [PENDIENTE: Estado civil], y que el inmueble con matrícula 370-298525 no está afectado a vivienda familiar.
 
-NOVENA. **REGISTRO:** La ampliación solo vale si se inscribe en el registro de instrumentos públicos, dentro de los noventa (90) días hábiles siguientes al otorgamiento de esta escritura. Se solicita al Registrador inscribirla en el folio de matrícula 370-298525.
+NOVENA. **VALOR DE LA AMPLIACIÓN:** Para liquidar los derechos notariales se toma como base [PENDIENTE: Suma en que se amplía la hipoteca], según la comunicación de LA PARTE ACREEDORA que se protocoliza con este instrumento.
+
+DÉCIMA. **REGISTRO:** La ampliación solo vale si se inscribe en el registro de instrumentos públicos, dentro de los noventa (90) días hábiles siguientes al otorgamiento de esta escritura. Se solicita al Registrador inscribirla en el folio de matrícula 370-298525.
 
 **OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
 

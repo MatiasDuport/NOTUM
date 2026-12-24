@@ -1,4 +1,6 @@
 PENDIENTES
+- advierte: El edicto se fija por quince días hábiles completos, sin contar los feriados ni los días sin despacho. Verifica las fechas.
+- advierte: Verifica los beneficiarios. Se admite a la pareja, con o sin hijos menores; a un menor de edad, o a dos o más que sean parientes de quien constituye hasta el segundo grado de consanguinidad.
 - advierte: Se otorga ante notario del círculo donde está el inmueble, y se protocolizan el avalúo catastral vigente y los registros civiles del matrimonio y del nacimiento de los beneficiarios. Verifica que estén.
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
@@ -37,6 +39,8 @@ TERCERA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula 300-3174379 está 
 CUARTA. **ADQUISICIÓN:** **BERNARDO IVÁN CIFUENTES QUINTERO** adquirió el inmueble con matrícula 300-3174379 por el título número TRESCIENTOS SESENTA Y SEIS (366) del quince (15) de septiembre de dos mil once (2011), de NOTARIA 27 DE BOGOTA D.C., inscrito en ese folio de matrícula inmobiliaria.
 
 QUINTA. **BENEFICIARIOS:** El patrimonio de familia se constituye a favor de: LUNA CIFUENTES MUESTRA, menor de edad, registro civil de nacimiento número 1098000001, con domicilio en BUCARAMANGA, de estado civil soltera, hija de quien constituye.
+
+Se protocolizan los registros civiles del nacimiento de los beneficiarios.
 
 SEXTA. **DECLARACIONES:** LA PARTE CONSTITUYENTE declara bajo la gravedad de juramento que constituye este patrimonio únicamente para favorecer a los beneficiarios; que no tiene vigente otro patrimonio de familia inembargable; que el inmueble es de su propiedad y no lo posee proindiviso con otra persona; que el inmueble está libre de embargo, hipoteca, censo y anticresis; y que no tiene acreedores que puedan verse afectados con esta constitución.
 

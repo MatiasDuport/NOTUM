@@ -1,0 +1,91 @@
+PENDIENTES
+- bloquea: Falta: estado civil (CLARA NATALIA RESTREPO VILLAMIZAR).
+- bloquea: Falta: domicilio (CLARA NATALIA RESTREPO VILLAMIZAR).
+- bloquea: Falta: origen, plazo, intereses y forma de pago de la deuda.
+- bloquea: Falta: todas las personas que hipotecan son deudoras.
+- bloquea: Falta: existencia y representación legal (BANCO EJEMPLO DEL CENTRO S.A.).
+- advierte: El inmueble tiene otra hipoteca vigente (50C-225537). Marca cancelación de hipoteca.
+- bloquea: El inmueble está afectado a vivienda familiar. La ley permite este acto si firman ambos cónyuges o compañeros, pero esta minuta aún no lo cubre (50C-225537). Marca cancelación de afectación a vivienda familiar.
+- advierte: TOMÁS GERMÁN HENAO ARDILA tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** 50C-225537
+
+**CÓDIGO CATASTRAL:** 519009291448361220682442804165
+
+**UBICACIÓN DEL INMUEBLE:** CL 117 # 99 - 21 TO 5 AP 401, BOGOTÁ D.C.
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0203 HIPOTECA DE CUANTÍA DETERMINADA. **VALOR:** CIENTO CUARENTA MILLONES DE PESOS ($140.000.000) MONEDA CORRIENTE
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE HIPOTECANTE: **CLARA NATALIA RESTREPO VILLAMIZAR**, cédula de ciudadanía número 99.700.041
+
+PARTE ACREEDORA: **BANCO EJEMPLO DEL CENTRO S.A.**, NIT 843.901.594-8
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **CLARA NATALIA RESTREPO VILLAMIZAR**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 99.700.041 y obra en nombre propio. En este instrumento se denomina **LA PARTE HIPOTECANTE**.
+
+Comparece **BERNARDO ALBERTO LONDOÑO GALVIS**, mayor de edad, de estado civil ________, con domicilio en ________, quien se identifica con cédula de ciudadanía número 28.011.833, y obra como representante legal de **BANCO EJEMPLO DEL CENTRO S.A.**, persona jurídica, NIT 843.901.594-8, con domicilio en [PENDIENTE: Domicilio], según certificado de existencia y representación legal que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE ACREEDORA**.
+
+**HIPOTECA DE CUANTÍA DETERMINADA**
+
+PRIMERA. **CONSTITUCIÓN DE LA HIPOTECA:** LA PARTE HIPOTECANTE constituye a favor de LA PARTE ACREEDORA hipoteca de cuantía determinada, por CIENTO CUARENTA MILLONES DE PESOS ($140.000.000) MONEDA CORRIENTE, sobre el inmueble ubicado en CL 117 # 99 - 21 TO 5 AP 401, municipio de BOGOTÁ D.C., con matrícula inmobiliaria 50C-225537.
+
+SEGUNDA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en CL 117 # 99 - 21 TO 5 AP 401, municipio de BOGOTÁ D.C., identificado con la matrícula inmobiliaria 50C-225537 y con el código catastral 519009291448361220682442804165, con un área de OCHENTA Y CUATRO PUNTO VEINTISIETE METROS CUADRADOS (84,27 M2). Sus linderos son: Por el norte, en 17.35 metros, con zona común; por el sur, en 20.91 metros, con predio vecino; por el oriente, en 15.19 metros, con vía pública; por el occidente, en 5.79 metros, con muro medianero.
+
+TERCERA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula 50C-225537 está sometido al régimen de propiedad horizontal, según la escritura pública número SEIS MIL CIENTO OCHENTA Y CUATRO (6.184) del veinticuatro (24) de septiembre de mil novecientos noventa y siete (1997), de NOTARIA 23 DE BOGOTA D.C. Comprende, además del bien privado, el derecho sobre los bienes comunes en la proporción que señala el reglamento.
+
+CUARTA. **TRADICIÓN:** LA PARTE HIPOTECANTE adquirió el inmueble con matrícula 50C-225537 por el título número MIL SESENTA Y NUEVE (1.069) del veintiuno (21) de marzo de dos mil (2000), de NOTARIA 8 DE MEDELLIN, inscrito en ese folio de matrícula inmobiliaria.
+
+QUINTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE HIPOTECANTE declara que el inmueble con matrícula 50C-225537 no tiene más gravámenes ni limitaciones del dominio que los siguientes: la hipoteca constituida por la escritura pública número MIL SESENTA Y NUEVE (1.069) del veintiuno (21) de marzo de dos mil (2000), de NOTARIA 8 DE MEDELLIN; fuera de ellos, está libre, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que lo posee materialmente y que no lo ha enajenado antes.
+
+SEXTA. **OBLIGACIÓN GARANTIZADA:** La hipoteca garantiza solo la obligación principal de CIENTO CUARENTA MILLONES DE PESOS ($140.000.000) MONEDA CORRIENTE a cargo de LA PARTE HIPOTECANTE y a favor de LA PARTE ACREEDORA, con sus intereses, si se pactan, y los gastos de su cobranza, sin que la garantía exceda del doble de esa obligación principal. No garantiza otras obligaciones, presentes ni futuras.
+
+SÉPTIMA. **CONDICIONES DE LA OBLIGACIÓN:** [PENDIENTE: Origen, plazo, intereses y forma de pago de la deuda].
+
+OCTAVA. **EXTENSIÓN:** La hipoteca se extiende a los aumentos y mejoras que reciba el inmueble.
+
+NOVENA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE HIPOTECANTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de CLARA NATALIA RESTREPO VILLAMIZAR es [PENDIENTE: Estado civil], y que el inmueble con matrícula 50C-225537 estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento.
+
+DÉCIMA. **REGISTRO:** La hipoteca solo vale si se inscribe en el registro de instrumentos públicos, y solo puede inscribirse dentro de los noventa (90) días hábiles siguientes al otorgamiento de esta escritura. Su fecha se cuenta desde la inscripción.
+
+UNDÉCIMA. **ACEPTACIÓN:** LA PARTE ACREEDORA acepta la hipoteca que se constituye a su favor.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**CLARA NATALIA RESTREPO VILLAMIZAR**
+
+cédula de ciudadanía número 99.700.041
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**BERNARDO ALBERTO LONDOÑO GALVIS**
+
+cédula de ciudadanía número 28.011.833
+
+En representación de BANCO EJEMPLO DEL CENTRO S.A.
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

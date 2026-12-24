@@ -12,6 +12,8 @@ PENDIENTES
 - bloquea: Quien constituye ya tiene vigente otro patrimonio de familia.
 - bloquea: Un acreedor se opuso y no dio su consentimiento. El notario lo deja en un acta y termina el trámite.
 - bloquea: La publicación en el periódico debe hacerse mientras el edicto está fijado. Revisa las fechas.
+- advierte: El edicto se fija por quince días hábiles completos, sin contar los feriados ni los días sin despacho. Verifica las fechas.
+- advierte: Verifica los beneficiarios. Se admite a la pareja, con o sin hijos menores; a un menor de edad, o a dos o más que sean parientes de quien constituye hasta el segundo grado de consanguinidad.
 - advierte: Se otorga ante notario del círculo donde está el inmueble, y se protocolizan el avalúo catastral vigente y los registros civiles del matrimonio y del nacimiento de los beneficiarios. Verifica que estén.
 - advierte: LAURA CAMILA VILLAMIZAR MUÑOZ tiene documento de identidad y no interviene en la minuta.
 - advierte: LUCÍA OLGA QUINTERO ECHEVERRI tiene documento de identidad y no interviene en la minuta.
@@ -54,7 +56,9 @@ TERCERA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula 50N-2492743 está 
 
 CUARTA. **ADQUISICIÓN:** **CÉSAR FORERO ARDILA** y **ÓSCAR SERGIO JARAMILLO GAITÁN** adquirieron el inmueble con matrícula 50N-2492743 por el título número MIL SETECIENTOS NOVENTA Y UNO (1.791) del ocho (8) de agosto de dos mil once (2011), de NOTARIA 2 DE CALI, inscrito en ese folio de matrícula inmobiliaria.
 
-QUINTA. **BENEFICIARIOS:** El patrimonio de familia se constituye a favor de: [PENDIENTE: Beneficiarios: nombre, documento, domicilio, estado civil y parentesco con quien constituye].
+QUINTA. **BENEFICIARIOS:** El patrimonio de familia se constituye a favor de: [PENDIENTE: Beneficiarios: nombre, documento, domicilio, estado civil y parentesco con quien constituye]
+
+Se protocolizan los registros civiles del nacimiento de los beneficiarios.
 
 SEXTA. **DECLARACIONES:** LA PARTE CONSTITUYENTE declara bajo la gravedad de juramento que constituye este patrimonio únicamente para favorecer a los beneficiarios; que no tiene vigente otro patrimonio de familia inembargable; que el inmueble es de su propiedad y no lo posee proindiviso con otra persona distinta de los cónyuges o compañeros que lo constituyen; que el inmueble está libre de embargo, hipoteca, censo y anticresis; y que tiene acreedores que pueden verse afectados con esta constitución.
 

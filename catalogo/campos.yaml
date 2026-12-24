@@ -70,6 +70,7 @@ negocio.forma_pago: { nombre: Forma de pago, tipo: texto, pide: "el texto que di
 negocio.credito_banco: { nombre: Entidad que presta, tipo: persona, pide: "la entidad que presta" }
 negocio.credito_valor: { nombre: Valor del crédito, tipo: dinero, pide: "valor del crédito aprobado" }
 negocio.credito_condiciones: { nombre: "Origen, plazo, intereses y forma de pago de la deuda", tipo: literal } # solo en la hipoteca de cuantía determinada: se insertan tal cual
+negocio.deuda_de_hipotecante: { nombre: Todas las personas que hipotecan son deudoras, tipo: booleano } # Código Civil, art. 2439: también se hipoteca por una deuda ajena
 
 # Los escribe una persona: ningún documento los trae
 negocio.vivienda_familiar: { nombre: Afectación a vivienda familiar del inmueble que se compra, tipo: texto, opciones: [Queda afectado, Los cónyuges o compañeros acuerdan no afectarlo, No se destina a la vivienda de la familia, Ya tienen otro inmueble afectado, "No procede: se compra en común con otra persona", "No procede: es un lote"] } # Ley 258 de 1996, arts. 1 y 6; Instrucción SNR 01-46 de 2001
@@ -165,7 +166,6 @@ negocio.patrimonio_beneficiarios: { nombre: "Beneficiarios: nombre, documento, d
 negocio.patrimonio_dentro_tope: { nombre: El avalúo catastral no pasa de 250 salarios mínimos mensuales, tipo: booleano }
 negocio.patrimonio_otro: { nombre: Quien constituye tiene vigente otro patrimonio de familia, tipo: booleano }
 negocio.patrimonio_acreedores: { nombre: Quien constituye tiene acreedores que pueden verse afectados, tipo: booleano }
-negocio.hipoteca_adquisicion: { nombre: La hipoteca vigente se constituyó para adquirir el inmueble, tipo: booleano }
 negocio.edicto_fijado: { nombre: Fecha en que se fijó el edicto, tipo: fecha }
 negocio.edicto_desfijado: { nombre: Fecha en que se desfijó el edicto, tipo: fecha }
 negocio.edicto_periodico: { nombre: Periódico en que se publicó el edicto, tipo: texto }

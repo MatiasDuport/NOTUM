@@ -6,6 +6,7 @@ PENDIENTES
 - advierte: Falta: escritura anterior (300-3174379).
 - bloquea: Quien vendió y quien compró son la misma persona. Corrige a una de las partes.
 - advierte: Deben firmar todas las personas que vendieron y todas las que compraron en esa escritura. Verifica que estén.
+- advierte: Verifica en el certificado que ese título sea una compraventa. Si es donación, permuta, adjudicación u otro, esta minuta no sirve.
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
 MINUTA
@@ -50,9 +51,11 @@ SEXTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE QUE COMPRÓ declara que el inmueble 
 
 SÉPTIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE QUE COMPRÓ sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de BERNARDO IVÁN CIFUENTES QUINTERO es [PENDIENTE: Estado civil] y que el inmueble con matrícula 300-3174379 no está afectado a vivienda familiar.
 
-OCTAVA. **NOTA DE REFERENCIA Y REGISTRO:** De esta resciliación se pondrá nota en la escritura que se deja sin efecto; si está en otra notaría, el notario expedirá con ese fin el certificado dirigido a ella. Se solicita al Registrador de Instrumentos Públicos inscribir la resciliación en el folio de matrícula 300-3174379.
+OCTAVA. **NOTA DE REFERENCIA Y REGISTRO:** De esta resciliación se pondrá nota en la escritura que se deja sin efecto; si está en otra notaría, el notario expedirá con ese fin el certificado dirigido a ella. El valor de este acto es el de la compraventa que se deja sin efecto. Se solicita al Registrador de Instrumentos Públicos inscribir la resciliación en el folio de matrícula 300-3174379.
 
 **COMPROBANTES FISCALES:** Sobre el inmueble con matrícula 300-3174379 se protocolizan estos comprobantes fiscales: impuesto predial, documento número 95458352635, pagado el once (11) de mayo de dos mil veintiséis (2026) ante Secretaría de Hacienda de BUCARAMANGA, a nombre de BERNARDO IVÁN CIFUENTES QUINTERO, cédula de ciudadanía número 28.553.605, por UN MILLÓN SETECIENTOS SETENTA MIL PESOS ($1.770.000) MONEDA CORRIENTE, vigencia 2026, avalúo catastral DOSCIENTOS SETENTA Y DOS MILLONES TRESCIENTOS MIL PESOS ($272.300.000) MONEDA CORRIENTE. Paz y salvo municipal número 9990077, expedido el veintiuno (21) de noviembre de dos mil veintiséis (2026) por Tesorería de BUCARAMANGA, a nombre de BERNARDO IVÁN CIFUENTES QUINTERO, cédula de ciudadanía número 28.553.605, válido hasta el treinta y uno (31) de diciembre de dos mil veintiséis (2026).
+
+**EXPENSAS COMUNES:** Se protocoliza el paz y salvo de las expensas comunes del inmueble con matrícula 300-3174379, expedido por la administración, con corte al treinta y uno (31) de diciembre de dos mil veintiséis (2026).
 
 **OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
 

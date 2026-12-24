@@ -1,5 +1,5 @@
 PENDIENTES
-- advierte: Sirve cuando la autoridad catastral cambió la dirección. Si la dirección quedó mal escrita en una escritura, corresponde una aclaración.
+- advierte: Sirve cuando la autoridad catastral cambió la dirección. Si la dirección quedó mal escrita en una escritura, corresponde una aclaración. Pregunta antes si la oficina de registro puede actualizarla sin escritura, con el certificado de la autoridad catastral.
 - advierte: LAURA CAMILA VILLAMIZAR MUÑOZ tiene documento de identidad y no interviene en la minuta.
 - advierte: LUCÍA OLGA QUINTERO ECHEVERRI tiene documento de identidad y no interviene en la minuta.
 

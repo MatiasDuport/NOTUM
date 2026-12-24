@@ -2,6 +2,9 @@ simple: # firma el titular actual
   actos: [aclaracion]
   expediente: 36
   sin: [promesa-compraventa]
+  documentos: &escritura
+    - tipo: escritura-anterior
+      entidades: { inmueble i1: { matricula: "300-3174379" } }
   datos:
     "persona:cc-28553605": { estado_civil: soltero, domicilio: CALI, apoderado: null }
     negocio:
@@ -9,11 +12,12 @@ simple: # firma el titular actual
       aclaracion_error: "Nomenclatura, descripción, código catastral, título citado o nombre, y se ve en los documentos"
       aclaracion_dice: "«Apartamento 440 de la torre 6»."
       aclaracion_correcto: "«Apartamento 404 de la torre 6»."
-      aclaracion_soporte: el recibo del impuesto predial y la escritura del reglamento de propiedad horizontal
+      aclaracion_soporte: el recibo del impuesto predial allegado a esa escritura y la escritura del reglamento de propiedad horizontal
 linderos: # con varios párrafos
   actos: [aclaracion]
   expediente: 36
   sin: [promesa-compraventa]
+  documentos: *escritura
   datos:
     "persona:cc-28553605": { estado_civil: soltero, domicilio: CALI, apoderado: null }
     negocio:
@@ -37,6 +41,21 @@ firman-todos: # el error no se ve en los documentos
       aclaracion_soporte: los comprobantes de los dos pagos
       aclaracion_firman_todos: "true"
   papeles: { aclaracion: { otorgante: ["persona:cc-28553605", "persona:cc-42177389"] } }
+firman-todos-sin-soporte: # si firman todos, la ley no pide documentos que muestren el error
+  actos: [aclaracion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    "persona:cc-28553605": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    "persona:cc-42177389": { estado_civil: divorciado, domicilio: BOGOTÁ D.C., apoderado: null }
+    negocio:
+      aclaracion_escritura: "titulo:366-2011-09-15"
+      aclaracion_error: "Otro error, o uno que no se ve en los documentos"
+      aclaracion_dice: "El precio se pagó de contado."
+      aclaracion_correcto: "El precio se pagó en dos cuotas iguales, ya recibidas."
+      aclaracion_firman_todos: "true"
+  papeles: { aclaracion: { otorgante: ["persona:cc-28553605", "persona:cc-42177389"] } }
+sin-la-escritura: { actos: [aclaracion], expediente: 36, sin: [promesa-compraventa], datos: { negocio: { aclaracion_error: "Linderos o área mal transcritos, y se ve en los documentos", aclaracion_escritura: "titulo:366-2011-09-15" } } }
 faltan-datos: { actos: [aclaracion], expediente: 36, sin: [promesa-compraventa, certificado-tradicion] }
 otro-inmueble:
   actos: [aclaracion]

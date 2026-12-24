@@ -1,6 +1,6 @@
 PENDIENTES
 - advierte: Deben firmar todas las personas que vendieron y todas las que compraron en esa escritura. Verifica que estén.
-- advierte: Con la resciliación el dominio vuelve a quien vendió, y no se ha cargado el comprobante del impuesto predial. Verifica si el inmueble está al día (370-5867171).
+- advierte: Verifica en el certificado que ese título sea una compraventa. Si es donación, permuta, adjudicación u otro, esta minuta no sirve.
 - advierte: IRENE FERNANDA CIFUENTES VALBUENA tiene documento de identidad y no interviene en la minuta.
 
 MINUTA
@@ -65,7 +65,11 @@ SÉPTIMA. **SOCIEDAD CONYUGAL O PATRIMONIAL:** **EDUARDO MAURICIO VALBUENA HENAO
 
 OCTAVA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE QUE COMPRÓ sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de EDUARDO MAURICIO VALBUENA HENAO es casado(a) y que el inmueble con matrícula 370-5867171 no está afectado a vivienda familiar.
 
-NOVENA. **NOTA DE REFERENCIA Y REGISTRO:** De esta resciliación se pondrá nota en la escritura que se deja sin efecto; si está en otra notaría, el notario expedirá con ese fin el certificado dirigido a ella. Se solicita al Registrador de Instrumentos Públicos inscribir la resciliación en el folio de matrícula 370-5867171.
+NOVENA. **NOTA DE REFERENCIA Y REGISTRO:** De esta resciliación se pondrá nota en la escritura que se deja sin efecto; si está en otra notaría, el notario expedirá con ese fin el certificado dirigido a ella. El valor de este acto es el de la compraventa que se deja sin efecto. Se solicita al Registrador de Instrumentos Públicos inscribir la resciliación en el folio de matrícula 370-5867171.
+
+**COMPROBANTES FISCALES:** Sobre el inmueble con matrícula 370-5867171 se protocolizan estos comprobantes fiscales: impuesto predial, documento número 95905664553, pagado el trece (13) de abril de dos mil veintiséis (2026) ante Secretaría de Hacienda de CALI, a nombre de EDUARDO MAURICIO VALBUENA HENAO, cédula de ciudadanía número 26.804.888, por SETECIENTOS SETENTA Y UN MIL PESOS ($771.000) MONEDA CORRIENTE, vigencia 2026, avalúo catastral CIENTO DIECIOCHO MILLONES SEISCIENTOS CINCUENTA MIL PESOS ($118.650.000) MONEDA CORRIENTE. Paz y salvo municipal número 1421846, expedido el dos (2) de diciembre de dos mil veintiséis (2026) por Tesorería de CALI, a nombre de EDUARDO MAURICIO VALBUENA HENAO, cédula de ciudadanía número 26.804.888, válido hasta el treinta y uno (31) de diciembre de dos mil veintiséis (2026).
+
+**EXPENSAS COMUNES:** Se protocoliza el paz y salvo de las expensas comunes del inmueble con matrícula 370-5867171, expedido por la administración, con corte al treinta y uno (31) de diciembre de dos mil veintiséis (2026).
 
 **OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
 

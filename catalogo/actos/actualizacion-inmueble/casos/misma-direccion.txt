@@ -3,7 +3,7 @@ PENDIENTES
 - bloquea: Falta: domicilio (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: certificado que trae la dirección nueva: quién lo expidió, número y fecha.
 - bloquea: La dirección nueva es la misma que ya aparece en el certificado (300-3174379).
-- advierte: Sirve cuando la autoridad catastral cambió la dirección. Si la dirección quedó mal escrita en una escritura, corresponde una aclaración.
+- advierte: Sirve cuando la autoridad catastral cambió la dirección. Si la dirección quedó mal escrita en una escritura, corresponde una aclaración. Pregunta antes si la oficina de registro puede actualizarla sin escritura, con el certificado de la autoridad catastral.
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
 MINUTA

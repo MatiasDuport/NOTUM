@@ -11,8 +11,9 @@ requisitos:
   - { id: resciliar-varios-titulos, mensaje: Los inmuebles vienen de compraventas distintas. Deja una sola en compraventa que se deja sin efecto, si: papeles.contrato.size > 1, efecto: bloquea, fuente: "Decreto 960 de 1970, arts. 30 y 46 (2026-12-23)" }
   - { id: resciliar-consigo, mensaje: Quien vendió y quien compró son la misma persona. Corrige a una de las partes, si: ["papeles.vendedor[0].numero == papeles.comprador[0].numero"], efecto: bloquea, fuente: "Código Civil, art. 1602 (2026-12-23)" }
   - { id: resciliar-firman-todos, mensaje: Deben firmar todas las personas que vendieron y todas las que compraron en esa escritura. Verifica que estén, si: papeles.contrato.size > 0, efecto: advierte, fuente: "Código Civil, arts. 1602 y 1625; Decreto 960 de 1970, art. 46 (2026-12-23)" }
-  - { id: resciliar-sin-predial, mensaje: "Con la resciliación el dominio vuelve a quien vendió, y no se ha cargado el comprobante del impuesto predial. Verifica si el inmueble está al día", cada: inmueble, si: ["not inmueble.documentos contains 'predial'", "not inmueble.documentos contains 'paz-y-salvo-municipal'"], efecto: advierte, fuente: "Ley 1430 de 2010, art. 60 (2026-12-23)" }
-  - { documento: [predial, paz-y-salvo-municipal], cada: inmueble, si: "inmueble.documentos contains 'predial' or inmueble.documentos contains 'paz-y-salvo-municipal'", efecto: constancia, clausula: comprobantes-fiscales, fuente: "Decreto 960 de 1970, arts. 43 y 44 (2026-12-23)" }
+  - { id: resciliar-no-compraventa, mensaje: "Verifica en el certificado que ese título sea una compraventa. Si es donación, permuta, adjudicación u otro, esta minuta no sirve", si: papeles.contrato.size > 0, efecto: advierte, fuente: "Decreto 960 de 1970, art. 46 (2026-12-23)" }
+  - { documento: [predial, paz-y-salvo-municipal], cada: inmueble, inicial: true, efecto: bloquea, clausula: comprobantes-fiscales, fuente: "Ley 1430 de 2010, art. 60 (2026-12-23)" }
+  - { documento: paz-y-salvo-administracion, variante: propiedad-horizontal, efecto: constancia, clausula: constancia-administracion, fuente: "Ley 675 de 2001, art. 29 (2026-12-23)" }
   - { id: usufructo-vigente, mensaje: "El inmueble tiene usufructo inscrito, y quien lo tiene no pierde su derecho por la resciliación", cada: inmueble, si: inmueble.usufructo, efecto: advierte, fuente: "Código Civil, art. 1602 (2026-12-23)" }
 papeles:
   inmueble: { etiqueta: Inmueble que se devuelve, tipo: inmueble, origen: [certificado-tradicion] }
@@ -21,7 +22,7 @@ papeles:
   comprador: { etiqueta: Parte que compró, tipo: persona, origen: [inmueble.propietarios] }
 sugiere:
   - { acto: cancelacion-hipoteca, cada: inmueble, si: "inmueble.hipotecas.size > 0", mensaje: El inmueble tiene una hipoteca vigente y la resciliación no la cancela, fuente: "Código Civil, arts. 2443 y 2457; Decreto 960 de 1970, art. 33 (2026-12-23)" }
-  - { acto: cancelacion-afectacion, cada: inmueble, si: inmueble.afectacion_vivienda, efecto: bloquea, mensaje: El inmueble está afectado a vivienda familiar, fuente: "Ley 258 de 1996, arts. 3 y 4 (2026-12-23)" }
+  - { acto: cancelacion-afectacion, cada: inmueble, si: inmueble.afectacion_vivienda, efecto: bloquea, mensaje: "El inmueble está afectado a vivienda familiar. La ley permite este acto si firman ambos cónyuges o compañeros, pero esta minuta aún no lo cubre", fuente: "Ley 258 de 1996, arts. 3 y 4 (2026-12-23)" }
   - { acto: cancelacion-patrimonio, cada: inmueble, si: inmueble.patrimonio_familia, efecto: bloquea, mensaje: El inmueble tiene patrimonio de familia, fuente: "Ley 70 de 1931, art. 23 (2026-12-23)" }
 clausulas:
   - resciliacion-antecedente
