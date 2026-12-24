@@ -7,7 +7,6 @@ venta-posesion: { nombre: Venta de posesión o de mejoras, familia: Compraventas
 venta-parcial: { nombre: Venta parcial de un inmueble, familia: Compraventas, sinonimos: [segregación] }
 ampliacion-hipoteca: { nombre: Ampliación o modificación de hipoteca, familia: Hipotecas y cancelaciones }
 cancelacion-parcial-hipoteca: { nombre: Cancelación parcial de hipoteca, familia: Hipotecas y cancelaciones, sinonimos: [mayor extensión, liberación] }
-afectacion-vivienda: { nombre: Afectación a vivienda familiar, familia: Vivienda familiar y patrimonio de familia }
 patrimonio-voluntario: { nombre: Patrimonio de familia voluntario, familia: Vivienda familiar y patrimonio de familia }
 sustitucion-patrimonio: { nombre: Sustitución de patrimonio de familia, familia: Vivienda familiar y patrimonio de familia }
 actualizacion-inmueble: { nombre: "Actualización de área, linderos o nomenclatura", familia: "Aclaración, resciliación y ratificación" }

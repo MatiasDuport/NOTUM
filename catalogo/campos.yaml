@@ -75,6 +75,8 @@ negocio.credito_condiciones: { nombre: "Origen, plazo, intereses y forma de pago
 negocio.vivienda_familiar: { nombre: Afectación a vivienda familiar del inmueble que se compra, tipo: texto, opciones: [Queda afectado, Los cónyuges o compañeros acuerdan no afectarlo, No se destina a la vivienda de la familia, Ya tienen otro inmueble afectado, "No procede: se compra en común con otra persona", "No procede: es un lote"] } # Ley 258 de 1996, arts. 1 y 6; Instrucción SNR 01-46 de 2001
 negocio.inmueble_afectado: { nombre: Inmueble que queda afectado a vivienda familiar, tipo: inmueble } # solo si se compran varios
 negocio.otro_inmueble_afectado: { nombre: Quien compra tiene otro inmueble afectado a vivienda familiar, tipo: booleano } # Ley 258 de 1996, art. 6
+negocio.pareja_otro_afectado: { nombre: La pareja tiene otro inmueble afectado a vivienda familiar, tipo: booleano } # al afectar uno que ya es suyo: Ley 258 de 1996, arts. 1 y 6
+negocio.union_dos_anos: { nombre: La unión marital de hecho lleva dos años o más, tipo: booleano } # Ley 258 de 1996, art. 12
 negocio.interes_social: { nombre: Es vivienda de interés social, tipo: booleano } # Ley 9 de 1989, art. 60
 negocio.razon_cancelacion: { nombre: Razón para cancelar el patrimonio de familia, tipo: texto } # Decreto 19 de 2012, art. 88, lit. c
 negocio.autorizacion_judicial: { nombre: "Decisión del juez de familia que nombra curador y autoriza cancelar (juzgado, número y fecha)", tipo: texto } # solo con hijos menores: Consejo de Estado, concepto 2151 de 2013

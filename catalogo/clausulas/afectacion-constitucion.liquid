@@ -1,0 +1,5 @@
+---
+titulo: CONSTITUCIÓN
+fuente: "Ley 258 de 1996, arts. 1, 2, 9 y 12 (Ley 854 de 2003, art. 1) (2026-12-23)"
+---
+LA PARTE QUE CONSTITUYE LA AFECTACIÓN, integrada por los cónyuges o compañeros permanentes, de común acuerdo afecta a vivienda familiar {% for inmueble in papeles.inmueble %}{% unless forloop.first %} y {% endunless %}el inmueble ubicado en {{ inmueble.direccion }}, municipio de {{ inmueble.municipio }}, con matrícula inmobiliaria {{ inmueble.matricula }}{% endfor %}, que se destina a la habitación de la familia.

@@ -1,0 +1,5 @@
+---
+titulo: REGISTRO
+fuente: "Ley 258 de 1996, art. 5; Ley 1579 de 2012, arts. 4 y 8 (2026-12-23)"
+---
+La afectación es oponible a terceros a partir de su registro. Se solicita al Registrador de Instrumentos Públicos inscribirla en {% if papeles.inmueble.size > 1 %}los folios{% else %}el folio{% endif %} de matrícula {{ papeles.inmueble | map: "matricula" | lista }}.
