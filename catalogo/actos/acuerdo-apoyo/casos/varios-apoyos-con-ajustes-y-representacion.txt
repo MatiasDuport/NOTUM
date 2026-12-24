@@ -1,5 +1,6 @@
 PENDIENTES
 - advierte: Ya hay otro acuerdo de apoyo o directiva anticipada vigente. Revisa si debe modificarse o terminarse y si se contradice con este documento.
+- advierte: Si la persona de apoyo va a firmar por el titular la venta o la hipoteca de un inmueble, los actos jurídicos deben identificarlo con ubicación, dirección, matrícula y cédula catastral, y decir bajo juramento si está afectado a vivienda familiar.
 
 MINUTA
 
@@ -61,11 +62,11 @@ DÉCIMA. **VIGENCIA:** El acuerdo de apoyo tiene una vigencia de cinco (5) años
 
 UNDÉCIMA. **COMUNICACIÓN:** LA PARTE DE APOYO comunicará a LA PARTE TITULAR las circunstancias que afecten el apoyo, y su decisión de modificarlo o ponerle fin, por este medio: visita al domicilio de LA PARTE TITULAR. Las comunicaciones a LA PARTE DE APOYO se enviarán a la dirección que anota junto a su firma.
 
-DUODÉCIMA. **MODIFICACIÓN Y TERMINACIÓN:** LA PARTE TITULAR puede terminar este acuerdo en cualquier momento, por su sola voluntad y por escritura pública. Las partes pueden modificarlo o terminarlo de común acuerdo, también por escritura pública. LA PARTE DE APOYO puede ponerle fin si comunica su decisión y las razones a LA PARTE TITULAR. El acuerdo termina por la muerte de LA PARTE TITULAR; si muere una de las personas de apoyo, termina o se modifica. El notario explicó estos trámites a las partes.
+DUODÉCIMA. **MODIFICACIÓN Y TERMINACIÓN:** LA PARTE TITULAR puede terminar este acuerdo en cualquier momento, por su sola voluntad y por escritura pública. Las partes pueden modificarlo o terminarlo de común acuerdo, también por escritura pública. LA PARTE DE APOYO puede ponerle fin si comunica su decisión y las razones a LA PARTE TITULAR, por el medio pactado, y presenta al notario la evidencia de esa comunicación. El acuerdo termina por la muerte de LA PARTE TITULAR; si muere una de las personas de apoyo, termina o se modifica. El notario explicó estos trámites a las partes.
 
 DÉCIMA TERCERA. **PUBLICIDAD:** Dentro de los ocho (8) días siguientes a la autorización de esta escritura, el notario incorporará el trámite en el Sistema de Información de la Conciliación, el Arbitraje y la Amigable Composición (SICAAC).
 
-**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes conocieron el contenido de esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad y los demás datos.
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes conocieron, por su lectura o por el mecanismo de comunicación que requirió LA PARTE TITULAR, el contenido de esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad y los demás datos.
 
 Esta escritura se otorgó en las hojas de papel notarial números ________.
 

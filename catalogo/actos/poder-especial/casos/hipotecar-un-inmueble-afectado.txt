@@ -1,5 +1,5 @@
 PENDIENTES
-- advierte: Un inmueble del poder está afectado a vivienda familiar: para venderlo o gravarlo deben consentir con su firma los dos cónyuges o compañeros. Verifica que los dos den poder o que el otro vaya a firmar.
+- advierte: Un inmueble del poder está afectado a vivienda familiar: para venderlo o gravarlo deben consentir con su firma los dos cónyuges o compañeros. Verifica que los dos den poder o que el otro vaya a firmar. Para venderlo, incluye también en las facultades la de levantar la afectación.
 
 MINUTA
 
@@ -33,7 +33,7 @@ TERCERA. **FACULTADES:** Para ese asunto, LA PARTE APODERADA tiene estas faculta
 
 Constituir hipoteca sobre el inmueble a favor de la entidad que apruebe el crédito, y firmar la escritura pública.
 
-CUARTA. **AFECTACIÓN A VIVIENDA FAMILIAR:** LA PARTE PODERDANTE declara bajo la gravedad de juramento que el estado civil de ALBA RINCÓN MUESTRA es casado(a), el estado civil de SERGIO HOYOS FICTICIO es casado(a), y que el inmueble con matrícula 370-777777 está afectado a vivienda familiar. Faculta a LA PARTE APODERADA para transmitir esta declaración al firmar la escritura pública.
+CUARTA. **AFECTACIÓN A VIVIENDA FAMILIAR:** LA PARTE PODERDANTE declara bajo la gravedad de juramento que el estado civil de ALBA RINCÓN MUESTRA es casado(a), el estado civil de SERGIO HOYOS FICTICIO es casado(a), y que el inmueble con matrícula 370-777777 está afectado a vivienda familiar. Faculta a LA PARTE APODERADA para transmitir esta declaración al firmar la escritura pública, y para declarar si tiene vigente sociedad conyugal, matrimonio o unión marital de hecho y cuál es la situación del inmueble frente a la sociedad conyugal o patrimonial.
 
 QUINTA. **PLURALIDAD DE APODERADOS:** Las personas que integran LA PARTE APODERADA pueden actuar cada una por separado.
 
