@@ -21,6 +21,7 @@ simple:
         persona p2: { numero: cc-79123456, nombre: DARÍO PINZÓN EJEMPLO }
     - &dario { tipo: identidad, entidades: { persona p1: { numero: cc-79123456, nombre: DARÍO PINZÓN EJEMPLO } } }
   datos:
+    inmueble:370-555111: { rural: "false" }
     persona:cc-51234567: &aporta { estado_civil: soltero, domicilio: CALI }
     persona:cc-79123456: &firma { estado_civil: casado, domicilio: CALI }
     persona:nit-900123456: &acta { acta_organo: asamblea de accionistas, acta_numero: "15", acta_fecha: "2026-12-10", acta_copia: "true" }
@@ -40,6 +41,7 @@ con-la-reforma-que-aumenta-el-capital:
         persona p2: { numero: cc-79123456, nombre: DARÍO PINZÓN EJEMPLO }
     - *dario
   datos:
+    inmueble:370-555111: { rural: "true" }
     persona:cc-51234567: { estado_civil: casado, domicilio: CALI, sociedad_conyugal: Es un bien propio y no hace parte de ella }
     persona:cc-79123456: *firma
     persona:nit-900123456: { acta_organo: junta de socios, acta_numero: "16", acta_fecha: "2026-12-11", acta_copia: "true", votos_reforma: Todos los socios o accionistas }
@@ -57,8 +59,9 @@ limitada-sin-reforma:
   actos: [aporte-sociedad]
   documentos: [*certificado, *predial, *alba, *limitada, *dario]
   datos:
+    inmueble:370-555111: { rural: "false" }
     persona:cc-51234567: *aporta
     persona:nit-900123456: { acta_organo: junta de socios, acta_numero: "16", acta_fecha: "2026-12-11", acta_copia: "false" }
     negocio: { sociedad: persona:nit-900123456, valor_transferencia: "40000000", aporte_participacion: "cuatro mil (4.000) cuotas.", transfiere_inmuebles: "false" }
 faltan-datos: { actos: [aporte-sociedad], documentos: [*certificado, *alba] }
-la-duena-es-la-sociedad: { actos: [aporte-sociedad], documentos: [*certificado, *predial, *redam, *alba], datos: { negocio: { sociedad: persona:cc-51234567, valor_transferencia: "60000000" } } }
+la-duena-es-la-sociedad: { actos: [aporte-sociedad], documentos: [*certificado, *predial, *redam, *alba], datos: { inmueble:370-555111: { rural: "false" }, negocio: { sociedad: persona:cc-51234567, valor_transferencia: "60000000" } } }

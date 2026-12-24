@@ -1,0 +1,89 @@
+PENDIENTES
+- advierte: Verifica que los estatutos digan: objeto, capital y aporte de cada socio, administración, reuniones y mayorías, balances y utilidades, duración, causales de disolución, liquidación, solución de diferencias, representante legal con su nombre y facultades, y revisor fiscal si lo hay.
+- bloquea: Pasar a una S.A.S., o crearla, se hace en documento privado y exige reglas que esta minuta no cubre.
+- advierte: Verifica que se cumple el número de socios de la nueva clase: entre dos y veinticinco en la limitada; cinco o más accionistas en la anónima y en la comandita por acciones.
+- bloquea: Faltan los estados financieros que sirven de base, certificados y aprobados.
+- bloquea: Los acreedores tienen treinta días hábiles desde el último aviso para pedir garantías, y la escritura no puede otorgarse antes de que venzan o de que se den.
+- bloquea: Solo se reconstituye una sociedad disuelta que está por liquidarse. Una sociedad activa se transforma, se fusiona o se escinde (TALLERES RINCÓN PINZÓN FICTICIA LTDA. EN LIQUIDACIÓN).
+- bloquea: Prescindir de la liquidación exige el acuerdo de todos los socios (TALLERES RINCÓN PINZÓN FICTICIA LTDA. EN LIQUIDACIÓN).
+- advierte: Verifica que comparezcan todos los socios de la sociedad anterior: son ellos quienes constituyen la nueva.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** RECONSTITUCIÓN DE SOCIEDAD. **VALOR:** CIEN MILLONES DE PESOS ($100.000.000) MONEDA CORRIENTE
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+SOCIEDAD ANTERIOR: **TALLERES RINCÓN PINZÓN FICTICIA LTDA. EN LIQUIDACIÓN**, NIT NOVECIENTOS MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS GUION OCHO (900.123.456-8)
+
+PARTE CONSTITUYENTE: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+PARTE CONSTITUYENTE: **DARÍO PINZÓN EJEMPLO**, cédula de ciudadanía número SETENTA Y NUEVE MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS (79.123.456)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **DARÍO PINZÓN EJEMPLO**, mayor de edad, de estado civil casado(a), con domicilio en PALMIRA, quien se identifica con cédula de ciudadanía número SETENTA Y NUEVE MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS (79.123.456), y obra como representante legal de **TALLERES RINCÓN PINZÓN FICTICIA LTDA. EN LIQUIDACIÓN**, sociedad de responsabilidad limitada, NIT NOVECIENTOS MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS GUION OCHO (900.123.456-8), con domicilio en CALI, según certificado de existencia y representación legal que se protocoliza con este instrumento. En este instrumento se denomina **LA SOCIEDAD ANTERIOR**.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil soltero(a), con domicilio en CALI, quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y obra en nombre propio. En este instrumento se denomina **LA PARTE CONSTITUYENTE**.
+
+Comparece **DARÍO PINZÓN EJEMPLO**, mayor de edad, de estado civil casado(a), con domicilio en PALMIRA, quien se identifica con cédula de ciudadanía número SETENTA Y NUEVE MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS (79.123.456) y obra en nombre propio. En este instrumento se denomina **LA PARTE CONSTITUYENTE**.
+
+**RECONSTITUCIÓN DE SOCIEDAD**
+
+PRIMERA. **EXISTENCIA Y REPRESENTACIÓN:** La constitución de **TALLERES RINCÓN PINZÓN FICTICIA LTDA. EN LIQUIDACIÓN** y las reformas anteriores de sus estatutos constan en el certificado de existencia y representación legal que se protocoliza con este instrumento.
+
+SEGUNDA. **DECISIÓN DE LA SOCIEDAD:** La junta de socios de **TALLERES RINCÓN PINZÓN FICTICIA LTDA. EN LIQUIDACIÓN** aprobó por unanimidad prescindir de la liquidación y constituir la nueva sociedad que contiene este instrumento, en la reunión del once (11) de septiembre de dos mil veintiséis (2026), según el acta número VEINTIDÓS (22). La copia del acta, autorizada por el secretario o por un representante de la sociedad, se protocoliza con este instrumento.
+
+TERCERA. **RECONSTITUCIÓN:** LA SOCIEDAD ANTERIOR está disuelta. Por acuerdo de todos sus socios no se liquida: la sociedad que se constituye en este instrumento continúa su empresa, recibe sus bienes y derechos y la sustituye en todas sus obligaciones, con todos sus privilegios y garantías.
+
+CUARTA. **CONSTITUCIÓN:** LA PARTE CONSTITUYENTE constituye una sociedad por acciones simplificada, de carácter comercial, denominada **NUEVOS TALLERES FICTICIOS S.A.S.**, con domicilio principal en CALI. La sociedad se rige por los estatutos que contiene este instrumento y, en lo que no prevean, por la ley.
+
+QUINTA. **SOCIOS:** Constituyen la sociedad: **ALBA RINCÓN MUESTRA**, de nacionalidad colombiana, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567), con domicilio en CALI; **DARÍO PINZÓN EJEMPLO**, de nacionalidad colombiana, cédula de ciudadanía número SETENTA Y NUEVE MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS (79.123.456), con domicilio en PALMIRA.
+
+SEXTA. **CAPITAL:** El capital autorizado es CIEN MILLONES DE PESOS ($100.000.000) MONEDA CORRIENTE y el suscrito es CIEN MILLONES DE PESOS ($100.000.000) MONEDA CORRIENTE. El capital pagado, la clase y el valor nominal de las acciones, y lo que suscribe y paga cada accionista, constan en los estatutos.
+
+SÉPTIMA. **ESTATUTOS:** Los estatutos de **NUEVOS TALLERES FICTICIOS S.A.S.** son los siguientes:
+
+ARTÍCULO 1. Siguen aquí los estatutos completos.
+
+OCTAVA. **AVISO Y ACREEDORES:** El acuerdo se dio a conocer al público por aviso en el diario El Ejemplo del VEINTICINCO (25) de septiembre de DOS MIL VEINTISÉIS (2026), y se comunicó a los acreedores sociales. Los comparecientes, en la representación en que obran, declaran que ________.
+
+NOVENA. **ANEXOS:** Se protocoliza con este instrumento el balance general de LA SOCIEDAD ANTERIOR, con corte al treinta y uno (31) de agosto de dos mil veintiséis (2026). Los comparecientes declaran que este acto no requiere permiso de la autoridad de competencia.
+
+DÉCIMA. **REGISTRO MERCANTIL:** Una copia de esta escritura debe inscribirse en el registro mercantil de la cámara de comercio con jurisdicción en CALI y, si se abren sucursales en otros lugares, también en las cámaras de esos lugares. Antes de esa inscripción la sociedad no puede iniciar actividades y el contrato no es oponible a terceros.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, los datos de la sociedad y los demás datos, y que deben inscribirla en el registro mercantil, en la cámara de comercio del domicilio social.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**DARÍO PINZÓN EJEMPLO**
+
+cédula de ciudadanía número SETENTA Y NUEVE MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS (79.123.456)
+
+En nombre propio y en representación de TALLERES RINCÓN PINZÓN FICTICIA LTDA. EN LIQUIDACIÓN
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

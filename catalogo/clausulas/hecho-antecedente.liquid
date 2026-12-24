@@ -1,0 +1,5 @@
+---
+titulo: SOCIEDAD DE HECHO
+fuente: "Código de Comercio, arts. 241, 498, 499, 505 y 506; Decreto 1069 de 2015, art. 2.2.6.13.2.3.1, lit. f (2026-12-24)"
+---
+Las personas que integran LA PARTE ASOCIADA declaran que son las únicas socias de una sociedad comercial de hecho, con esta actividad: {{ negocio.hecho_actividad }}. De común acuerdo le ponen fin y la liquidan. Se protocoliza el balance de la liquidación, firmado por contador y con el pasivo declarado. Declaran también que {% case negocio.pasivo_externo %}{% when 'Están pagadas' %}las deudas de la sociedad con terceros están pagadas{% when 'No hay' %}la sociedad no tiene deudas con terceros{% when 'Quedan deudas y solo se adjudica lo que excede del doble de ellas' %}lo que se adjudica es parte de los activos que exceden del doble de las deudas con terceros inventariadas y no pagadas{% when 'Quedan deudas sin cubrir' %}________{% else %}{{ negocio.pasivo_externo }}{% endcase %}.

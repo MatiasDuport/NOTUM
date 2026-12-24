@@ -17,6 +17,7 @@ simple:
     - &dario { tipo: identidad, entidades: { persona p1: { numero: cc-79123456, nombre: DARÍO PINZÓN EJEMPLO } } }
   papeles: &dos { constitucion-sociedad: { socio: ["persona:cc-51234567", "persona:cc-79123456"] } }
   datos:
+    inmueble:370-555111: { rural: "false" }
     persona:cc-51234567: &de-alba { estado_civil: soltero, domicilio: CALI, nacionalidad: colombiana }
     persona:cc-79123456: &de-dario { estado_civil: casado, domicilio: PALMIRA, nacionalidad: colombiana }
     negocio:
@@ -36,6 +37,7 @@ sas-de-una-accionista:
   documentos: [*certificado, *predial, *redam, *alba]
   papeles: { constitucion-sociedad: { socio: ["persona:cc-51234567"] } }
   datos:
+    inmueble:370-555111: { rural: "false" }
     persona:cc-51234567: { estado_civil: casado, domicilio: CALI, nacionalidad: colombiana, sociedad_conyugal: Es un bien propio y no hace parte de ella }
     negocio: { sociedad_tipo: sociedad por acciones simplificada, sociedad_nombre: RINCÓN FICTICIA S.A.S., sociedad_domicilio: CALI, capital: "100000000", capital_suscrito: "60000000", transfiere_inmuebles: "true", valor_transferencia: "60000000", aporte_participacion: "sesenta mil (60.000) acciones ordinarias, de mil pesos ($1.000) cada una.", estatutos: "ARTÍCULO 1. Siguen aquí los estatutos completos." }
 faltan-datos: { actos: [constitucion-sociedad, aporte-constitucion], documentos: [*certificado, *alba, *dario], papeles: *dos }
@@ -45,6 +47,7 @@ aporta-quien-no-es-socio:
   documentos: [*certificado, *predial, *redam, *alba, *dario]
   papeles: { constitucion-sociedad: { socio: ["persona:cc-79123456"] } }
   datos:
+    inmueble:370-555111: { rural: "false" }
     persona:cc-51234567: *de-alba
     persona:cc-79123456: *de-dario
     negocio: { sociedad_tipo: sociedad de responsabilidad limitada, sociedad_nombre: TALLERES FICTICIOS, sociedad_domicilio: CALI, capital: "60000000", transfiere_inmuebles: "false", valor_transferencia: "60000000", aporte_participacion: "todas las cuotas.", estatutos: "ARTÍCULO 1. Siguen aquí los estatutos completos." }

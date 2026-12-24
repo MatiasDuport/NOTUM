@@ -4,6 +4,7 @@ PENDIENTES
 - bloquea: Falta: estado civil (ALBA RINCÓN MUESTRA).
 - bloquea: Falta: domicilio (ALBA RINCÓN MUESTRA).
 - bloquea: Falta: qué recibe quien aporta: número de cuotas o acciones y su valor nominal; si son varios, cuántas para cada uno.
+- bloquea: Falta: es un predio rural (370-555111).
 - bloquea: Falta: impuesto predial o Paz y salvo municipal (370-555111).
 - constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla (ALBA RINCÓN MUESTRA).
 

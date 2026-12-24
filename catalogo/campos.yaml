@@ -292,9 +292,21 @@ negocio.capital_resultante: { nombre: "Capital de la sociedad absorbente o trans
 negocio.estatutos: { nombre: Estatutos completos, tipo: literal } # se insertan tal cual
 negocio.transfiere_inmuebles: { nombre: Con este acto se transfieren inmuebles o derechos sobre ellos, tipo: booleano } # Código de Comercio, arts. 111 y 178; Ley 222 de 1995, art. 9
 negocio.aporte_participacion: { nombre: "Qué recibe quien aporta: número de cuotas o acciones y su valor nominal; si son varios, cuántas para cada uno", tipo: texto } # Código de Comercio, art. 110, num. 5
+negocio.socios_hecho: { nombre: Todos los socios de la sociedad de hecho, tipo: persona, multiple: true } # Código de Comercio, art. 506
+negocio.hecho_actividad: { nombre: "Actividad de la sociedad de hecho, y su nombre si lo usaba", tipo: texto }
+negocio.sucursal_solicitante: { nombre: "Quien representa a la sociedad extranjera y firma la escritura", tipo: persona }
+negocio.sucursal_sociedad: { nombre: Nombre de la sociedad extranjera, tipo: texto }
+negocio.sucursal_sociedad_domicilio: { nombre: "Ciudad y país del domicilio principal de la sociedad extranjera", tipo: texto } # Código de Comercio, art. 469
+negocio.sucursal_nombre: { nombre: Nombre de la sucursal en Colombia, tipo: texto }
+negocio.sucursal_domicilio: { nombre: Ciudad de Colombia donde tendrá su domicilio la sucursal, tipo: texto }
+negocio.sucursal_en_circulo: { nombre: "La notaría queda en la ciudad donde tendrá su domicilio la sucursal", tipo: booleano } # Código de Comercio, art. 471, num. 1
+negocio.sucursal_capital: { nombre: Capital asignado a la sucursal, tipo: dinero } # Código de Comercio, art. 472, num. 2
+negocio.sucursal_acto: { nombre: "Acto que acordó abrir la sucursal: negocios, capital, domicilio, duración, mandatario general y suplentes, y revisor fiscal", tipo: literal } # Código de Comercio, art. 472
+negocio.sucursal_documentos: { nombre: "Están las copias del documento de fundación, los estatutos, el acto que acordó la sucursal y las pruebas de existencia y representación", tipo: booleano } # Código de Comercio, art. 471
+negocio.sucursal_legalizados: { nombre: "Los documentos del exterior traen apostilla o la autenticación del cónsul de Colombia", tipo: booleano } # Código de Comercio, art. 480
 persona.nacionalidad: { nombre: "Nacionalidad, en femenino: colombiana, española", tipo: texto } # Código de Comercio, art. 110, num. 1; Decreto 2668 de 1988, art. 6
 persona.origen_legal: { nombre: "Ley, decreto, escritura o documento que le dio existencia", tipo: texto } # de un socio persona jurídica (Código de Comercio, art. 110, num. 1)
-negocio.sociedad: { nombre: "Sociedad que se reforma, se transforma, absorbe, se escinde o recibe un aporte, o cuyas cuotas se ceden", tipo: persona }
+negocio.sociedad: { nombre: "Sociedad que se reforma, se transforma, absorbe, se escinde, recibe un aporte o se reconstituye, o cuyas cuotas se ceden", tipo: persona }
 persona.acta_organo: { nombre: Órgano que tomó la decisión, tipo: texto, opciones: [junta de socios, asamblea de accionistas] }
 persona.acta_numero: { nombre: Número del acta de la decisión, tipo: numero }
 persona.acta_fecha: { nombre: Fecha de la reunión, tipo: fecha }
