@@ -59,8 +59,6 @@ fusion: { nombre: Fusión, familia: Sociedades }
 escision: { nombre: Escisión, familia: Sociedades }
 liquidacion-sociedad: { nombre: Liquidación de sociedad, familia: Sociedades }
 capitulaciones: { nombre: Capitulaciones matrimoniales, familia: Familia y estado civil }
-cambio-nombre: { nombre: Cambio de nombre, familia: Familia y estado civil }
-correccion-registro: { nombre: Corrección del registro civil, familia: Familia y estado civil }
 particion-adicional: { nombre: Partición adicional, familia: Sucesión y testamento }
 testamento: { nombre: Testamento abierto, familia: Sucesión y testamento }
 derechos-herenciales: { nombre: Venta de derechos herenciales, familia: Sucesión y testamento }

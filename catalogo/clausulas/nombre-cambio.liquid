@@ -1,0 +1,7 @@
+---
+titulo: CAMBIO DE NOMBRE
+fuente: "Decreto 1260 de 1970, art. 94 (Decreto 999 de 1988, art. 6); Sentencia C-114 de 2017 (2026-12-23)"
+---
+LA PARTE QUE CAMBIA SU NOMBRE dispone, con el fin de fijar su identidad personal, que en adelante su nombre sea **{{ negocio.nombre_nuevo | mayusculas }}**. {% if negocio.nombre_cambiado_antes == false %}Declara que no ha cambiado antes su nombre por escritura pública.{% elsif negocio.nombre_cambiado_antes == true %}Declara que ya cambió antes su nombre por escritura pública y que lo cambia de nuevo por estas razones:
+
+{{ negocio.nombre_razon | parrafos }}{% else %}{{ negocio.nombre_cambiado_antes }}{% endif %}

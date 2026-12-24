@@ -393,3 +393,15 @@ persona.nacionalidad: { nombre: Nacionalidad, tipo: texto } # Decreto 2668 de 19
 negocio.matrimonio_edicto: { nombre: Fechas en que se fijó y se desfijó el edicto del matrimonio, tipo: texto } # Decreto 2668 de 1988, art. 4
 negocio.matrimonio_tramite: { nombre: "El edicto estuvo fijado cinco días hábiles, nadie se opuso y la solicitud tiene menos de seis meses", tipo: booleano } # Decreto 2668 de 1988, arts. 4, 8 y 9
 negocio.matrimonio_legitimados: { nombre: Hijos en común que se legitiman con el matrimonio, tipo: texto, si_falta: null } # Decreto 2668 de 1988, arts. 2 y 6
+negocio.inscrito: { nombre: Persona que otorga la escritura sobre el registro civil, tipo: persona }
+negocio.registro_civil: { nombre: "Registro civil que cambia: de nacimiento, matrimonio o defunción, con su indicativo serial y oficina", tipo: texto }
+negocio.nombre_nuevo: { nombre: "Nombre completo que llevará, con apellidos", tipo: nombre }
+negocio.nombre_cambiado_antes: { nombre: Ya cambió antes su nombre por escritura pública, tipo: booleano } # Decreto 1260 de 1970, art. 94
+negocio.nombre_razon: { nombre: Razón por la que necesita cambiar otra vez su nombre, tipo: literal } # Sentencia C-114 de 2017
+negocio.correccion_clase: { nombre: Qué se corrige, tipo: texto, opciones: [Un error que se prueba con documentos, "Un error de escritura u ortografía, que se nota al leer el folio o compararlo con su antecedente", El sexo de la persona inscrita, Un dato que cambia el estado civil] } # Decreto 1260 de 1970, arts. 91 y 95; Decreto 1069 de 2015, art. 2.2.6.12.4.1
+negocio.correccion_calidad: { nombre: Calidad de quien pide la corrección, tipo: texto, opciones: [la persona inscrita, representante legal de la persona inscrita, heredero(a) de la persona inscrita] } # Decreto 1260 de 1970, art. 90
+negocio.correccion_titular: { nombre: Persona a la que se refiere el registro, tipo: nombre }
+negocio.correccion_dice: { nombre: Lo que dice hoy el registro, tipo: literal }
+negocio.correccion_debe: { nombre: Lo que debe decir el registro, tipo: literal }
+negocio.correccion_razones: { nombre: Razones de la corrección, tipo: literal } # Decreto 1260 de 1970, art. 91
+negocio.correccion_pruebas: { nombre: Documentos que prueban el error y se protocolizan, tipo: literal } # Decreto 1260 de 1970, art. 91
