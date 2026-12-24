@@ -48,7 +48,7 @@ SEGUNDA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en CL 8 9 10 LOTE 4,
 
 TERCERA. **TRADICIÓN:** LA PARTE VENDEDORA adquirió su derecho sobre el inmueble con matrícula 370-555111 por el título número OCHOCIENTOS DOCE (812) del cuatro (4) de mayo de dos mil doce (2012), de NOTARIA 2 DE CALI, inscrito en ese folio de matrícula inmobiliaria.
 
-CUARTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE VENDEDORA declara que el inmueble con matrícula 370-555111 está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio. Declara también que lo posee materialmente y que no lo ha enajenado antes.
+CUARTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE VENDEDORA declara que el inmueble con matrícula 370-555111 está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio. Declara también que ejerce la posesión en proporción a su derecho y que no ha enajenado antes la cuota que vende.
 
 QUINTA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es [PENDIENTE: Precio], que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: [PENDIENTE: Forma de pago].
 
@@ -59,6 +59,8 @@ SÉPTIMA. **ENTREGA:** LA PARTE VENDEDORA entrega real y materialmente lo vendid
 OCTAVA. **SANEAMIENTO:** LA PARTE VENDEDORA se obliga al saneamiento por evicción y por vicios redhibitorios en los términos de la ley.
 
 NOVENA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE VENDEDORA sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de CARLA EJEMPLO FICTICIA es [PENDIENTE: Estado civil], y que el inmueble con matrícula 370-555111 no está afectado a vivienda familiar.
+
+El notario hizo la misma indagación a LA PARTE COMPRADORA, que declaró bajo la gravedad de juramento su estado civil: BRUNO RINCÓN MUESTRA, [PENDIENTE: Estado civil]; y que no tiene sociedad conyugal, matrimonio ni unión marital de hecho vigentes, ni otro inmueble afectado a vivienda familiar.
 
 Lo que adquiere LA PARTE COMPRADORA es una cuota y no la totalidad del inmueble, por lo que no queda afectado a vivienda familiar.
 

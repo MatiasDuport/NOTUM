@@ -12,6 +12,10 @@ requisitos:
   - { id: parcial-propiedad-horizontal, mensaje: "El inmueble está en propiedad horizontal: dividirlo exige reformar el reglamento, y esta minuta no lo cubre", cada: inmueble, si: inmueble.propiedad_horizontal, efecto: bloquea, fuente: "Ley 675 de 2001, arts. 4 y 5 (2026-12-23)" }
   - { id: sin-licencia, mensaje: Sin licencia ni otro acto que la supla no se puede dividir el inmueble, si: "negocio.subdivision == 'Ninguna de las anteriores'", efecto: bloquea, fuente: "Decreto 1077 de 2015, art. 2.2.6.1.1.6 (Decreto 1783 de 2021, art. 9); Ley 388 de 1997, art. 99 (2026-12-23)" }
   - { id: revisar-licencia, mensaje: "Agrega a la escritura el acto que permite la división y verifica que las áreas y los linderos sean los que aprobó", si: "negocio.subdivision != 'Ninguna de las anteriores'", efecto: advierte, fuente: "Decreto 1077 de 2015, art. 2.2.6.1.1.6 (Decreto 1783 de 2021, art. 9); Ley 388 de 1997, art. 99 (2026-12-23)" }
+  - { documento: licencia-urbanistica, si: "negocio.subdivision | dice: 'licencia'", efecto: bloquea, fuente: "Ley 810 de 2003, art. 7 (2026-12-23)" }
+  - { id: licencia-de-otra-clase, mensaje: "La licencia no es de subdivisión, reloteo, urbanización ni parcelación y no sirve para esta división", si: ["negocio.subdivision | dice: 'licencia'", "negocio.licencia_clase | no_dice: 'subdivisi'", "negocio.licencia_clase | no_dice: 'urbanizaci'", "negocio.licencia_clase | no_dice: 'parcelaci'", "negocio.licencia_clase | no_dice: 'relote'"], efecto: bloquea, fuente: "Ley 810 de 2003, art. 7; Decreto 1077 de 2015, art. 2.2.6.1.1.6 (2026-12-23)" }
+  - { id: licencia-vencida, mensaje: "La licencia de subdivisión venció y solo sirve para autorizar y registrar la escritura mientras está vigente", si: ["negocio.subdivision | dice: 'licencia'", "negocio.licencia_clase | dice: 'subdivisi'", negocio.licencia_vence < hoy], efecto: bloquea, fuente: "Decreto 1077 de 2015, art. 2.2.6.1.2.4.1 (2026-12-23)" }
+  - { id: excepcion-unidad-agricola, mensaje: "Verifica que la licencia de subdivisión autorice expresamente la excepción a la unidad agrícola familiar", si: ["negocio.subdivision | dice: 'licencia'", "negocio.suelo != 'Urbano'", "negocio.parcial_unidad_agricola | dice: 'fin principal distinto'"], efecto: advierte, fuente: "Decreto 1077 de 2015, art. 2.2.6.1.1.6; Ley 160 de 1994, art. 45 (2026-12-23)" }
   - { id: menos-de-una-unidad-agricola, mensaje: "La división deja una parte por debajo de la unidad agrícola familiar, y sería nula, o usa una excepción que esta minuta no cubre", si: ["negocio.suelo != 'Urbano'", "negocio.parcial_unidad_agricola == 'Otro caso'"], efecto: bloquea, fuente: "Ley 160 de 1994, arts. 44 y 45 (2026-12-23)" }
 papeles:
   inmueble: { etiqueta: Inmueble de mayor extensión, tipo: inmueble, origen: [negocio.inmuebles, certificado-tradicion] }
@@ -27,6 +31,7 @@ clausulas:
   - parcial-mayor-extension
   - parcial-restante
   - parcial-division
+  - { usar: licencia-urbanistica, si: "negocio.subdivision | dice: 'licencia'" }
   - { usar: tradicion, cada: inmueble, una_vez: true }
   - { usar: compraventa-libertad, cada: inmueble }
   - precio

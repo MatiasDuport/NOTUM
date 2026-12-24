@@ -2,7 +2,7 @@ PENDIENTES
 - bloquea: Falta decir quién o qué es: inmueble (donación).
 - bloquea: Falta decir quién o qué es: parte donataria (donación).
 - bloquea: Falta: valor que las partes le dan a lo que se transfiere.
-- bloquea: Falta: el valor de lo donado supera 50 salarios mínimos mensuales.
+- bloquea: Falta: salario mínimo mensual vigente.
 - bloquea: Falta: la donación tiene plazo, condición, carga o reserva de usufructo, o abarca todos los bienes de quien dona o una cuota de ellos.
 - bloquea: Falta: certificado de tradición y libertad.
 - bloquea: Falta: impuesto predial o Paz y salvo municipal.

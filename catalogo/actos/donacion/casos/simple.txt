@@ -1,5 +1,5 @@
 PENDIENTES
-- advierte: La insinuación se pide ante un notario del domicilio de quien dona, personalmente o por apoderado. Verifica que corresponda a esta notaría y agrega las pruebas que cita la minuta.
+- advierte: La donación requiere insinuación. Agrega a la escritura las pruebas que cita la minuta.
 
 MINUTA
 
@@ -43,7 +43,7 @@ QUINTA. **LIBERTAD Y GRAVÁMENES:** Quien transfiere el inmueble con matrícula 
 
 SEXTA. **VALOR:** El valor comercial de lo donado es CUATROCIENTOS MILLONES DE PESOS ($400.000.000) MONEDA CORRIENTE.
 
-SÉPTIMA. **INSINUACIÓN:** El valor de lo donado excede de cincuenta (50) salarios mínimos mensuales. Por eso LA PARTE DONANTE y LA PARTE DONATARIA, plenamente capaces, solicitan al notario, conjuntamente y de común acuerdo, que autorice esta donación.
+SÉPTIMA. **INSINUACIÓN:** El valor de lo donado excede de cincuenta (50) salarios mínimos mensuales. Por eso LA PARTE DONANTE y LA PARTE DONATARIA, plenamente capaces, solicitan al notario, conjuntamente y de común acuerdo, que autorice esta donación. LA PARTE DONANTE declara que su domicilio pertenece al círculo de esta notaría.
 
 Para la autorización se acreditan, con los documentos que se protocolizan: el valor comercial de lo donado, con avalúo comercial elaborado por Carla Ejemplo Ficticia, avaluadora, el 1 de diciembre de 2026; la propiedad de LA PARTE DONANTE, con el certificado de tradición y libertad; y que LA PARTE DONANTE conserva lo necesario para su congrua subsistencia, con certificación de ingresos y bienes suscrita por contador público el 1 de diciembre de 2026.
 

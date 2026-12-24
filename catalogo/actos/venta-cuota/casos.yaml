@@ -33,7 +33,7 @@ vende-uno-de-los-duenos:
     persona:cc-51234567: { cuota_vendida: LA MITAD (1/2), sociedad_conyugal: Es un bien propio y no hace parte de ella }
     persona:cc-51234570: { cuota_adquirida: UNA CUARTA PARTE (1/4) }
     persona:cc-51234571: { cuota_adquirida: UNA CUARTA PARTE (1/4) }
-    negocio: { completa_dominio: "false" }
+    negocio: { completa_dominio: "false", otro_inmueble_afectado: "false" }
 # El otro dueño, casado, compra y queda con todo.
 compra-el-otro-dueno:
   actos: [venta-cuota]

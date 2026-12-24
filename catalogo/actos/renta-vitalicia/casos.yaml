@@ -8,7 +8,7 @@ simple:
     persona:cc-42177389: { estado_civil: divorciado, domicilio: BOGOTÁ D.C. }
     negocio: { valor_transferencia: "390000000", renta_valor: "3000000", renta_periodo: Cada mes, renta_momento: "Por anticipado, al comenzar cada período", renta_reajuste: Sube cada año con el índice de precios al consumidor, renta_incumplimiento: Solo se cobra lo atrasado y se piden garantías }
   papeles: { renta-vitalicia: { adquirente: ["persona:cc-42177389"] } }
-# Quien recibe es casado y acuerda no afectar el inmueble; se pacta la resolución.
+# Quien recibe es casado y acuerda no afectar el inmueble; se pacta la resolución, y cinco años de pensión superan el valor.
 con-resolucion:
   actos: [renta-vitalicia]
   expediente: 36
@@ -19,7 +19,7 @@ con-resolucion:
     persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
     persona:cc-42177389: { estado_civil: casado, domicilio: BOGOTÁ D.C., conyuge: "persona:cc-51234567" }
     persona:cc-51234567: { estado_civil: casado, domicilio: BOGOTÁ D.C. }
-    negocio: { valor_transferencia: "390000000", renta_valor: "9000000", renta_periodo: Cada tres meses, renta_momento: "Vencida, al terminar cada período", renta_reajuste: No se reajusta, renta_incumplimiento: También se puede deshacer el contrato y recobrar el inmueble, vivienda_familiar: Los cónyuges o compañeros acuerdan no afectarlo, otro_inmueble_afectado: "false" }
+    negocio: { valor_transferencia: "390000000", renta_valor: "20000000", renta_periodo: Cada tres meses, renta_momento: "Vencida, al terminar cada período", renta_reajuste: No se reajusta, renta_incumplimiento: También se puede deshacer el contrato y recobrar el inmueble, vivienda_familiar: Los cónyuges o compañeros acuerdan no afectarlo, otro_inmueble_afectado: "false" }
   papeles: { renta-vitalicia: { adquirente: ["persona:cc-42177389"] } }
 faltan-documentos: { actos: [renta-vitalicia], expediente: 36, sin: [promesa-compraventa, certificado-tradicion, predial, paz-y-salvo-municipal] }
 # El inmueble es de dos personas y tiene patrimonio de familia y usufructo.

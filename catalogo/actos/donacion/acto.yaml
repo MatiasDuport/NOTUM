@@ -9,7 +9,8 @@ incluye: [disposicion, enajenacion-sin-precio, dominio]
 requisitos:
   - { id: dona-persona-juridica, mensaje: "Quien dona es una persona jurídica y esta minuta solo cubre la donación que hace una persona natural", cada: transferente, si: "persona.tipo == 'juridica'", efecto: bloquea, fuente: "Decreto 1712 de 1989, art. 3 (2026-12-23)" }
   - { id: donacion-condicionada, mensaje: "Esta minuta solo cubre la donación pura y simple de un inmueble determinado: sin plazo, condición, carga ni reserva de usufructo, y que no abarque todos los bienes de quien dona ni una cuota de ellos", si: negocio.donacion_condicionada, efecto: bloquea, fuente: "Código Civil, arts. 1460, 1462, 1464 y 1465 (2026-12-23)" }
-  - { id: insinuacion-domicilio, mensaje: "La insinuación se pide ante un notario del domicilio de quien dona, personalmente o por apoderado. Verifica que corresponda a esta notaría y agrega las pruebas que cita la minuta", si: negocio.requiere_insinuacion, efecto: advierte, fuente: "Decreto 1712 de 1989, arts. 2 y 3 (2026-12-23)" }
+  - { id: insinuacion-otro-circulo, mensaje: "La donación requiere insinuación y solo puede autorizarla un notario del domicilio de quien dona o, si tiene varios, del asiento principal de sus negocios", si: ["negocio.valor_transferencia | divided_by: 50 | mayor_que: negocio.salario_minimo", negocio.donante_en_circulo == false], efecto: bloquea, fuente: "Decreto 1712 de 1989, art. 2 (2026-12-23)" }
+  - { id: insinuacion-pruebas, mensaje: "La donación requiere insinuación. Agrega a la escritura las pruebas que cita la minuta", si: "negocio.valor_transferencia | divided_by: 50 | mayor_que: negocio.salario_minimo", efecto: advierte, fuente: "Decreto 1712 de 1989, arts. 1 y 3 (2026-12-23)" }
   - { id: poder-para-aceptar, mensaje: El poder de quien recibe debe ser especial para aceptar la donación o general para administrar sus bienes. Verifícalo, cada: adquirente, si: ["persona.tipo == 'natural'", persona.apoderado], efecto: advierte, fuente: "Código Civil, art. 1468 (2026-12-23)" }
 papeles:
   inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [negocio.inmuebles, certificado-tradicion] }
@@ -27,7 +28,7 @@ clausulas:
   - { usar: transferencia-tradicion, cada: inmueble }
   - { usar: transferencia-libertad, cada: inmueble }
   - donacion-valor
-  - { usar: donacion-insinuacion, si: negocio.requiere_insinuacion }
+  - { usar: donacion-insinuacion, si: "negocio.valor_transferencia | divided_by: 50 | mayor_que: negocio.salario_minimo" }
   - transferencia-entrega
   - { usar: sociedad-conyugal, cada: transferente, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
   - transferencia-vivienda-familiar

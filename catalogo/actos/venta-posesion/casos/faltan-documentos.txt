@@ -3,6 +3,7 @@ PENDIENTES
 - bloquea: Falta decir quién o qué es: parte vendedora (venta de posesión).
 - bloquea: Falta decir quién o qué es: parte compradora (venta de posesión).
 - bloquea: Falta: precio.
+- bloquea: Falta: la posesión de quien vende, o de aquel de quien la recibió, está inscrita en el folio.
 - bloquea: Falta: de dónde viene la posesión: cómo la obtuvo quien vende, de quién y con qué documento.
 - bloquea: Falta: fecha desde la que posee.
 - bloquea: Falta: forma de pago.
@@ -18,7 +19,7 @@ MINUTA
 
 **NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
 
-**NATURALEZA JURÍDICA DEL ACTO:** 0608 VENTA DE POSESIÓN. **VALOR:** [PENDIENTE: Precio]
+**NATURALEZA JURÍDICA DEL ACTO:** VENTA DE POSESIÓN. **VALOR:** [PENDIENTE: Precio]
 
 **PERSONAS QUE INTERVIENEN EN EL ACTO:**
 
@@ -27,6 +28,8 @@ En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría
 **VENTA DE POSESIÓN**
 
 PRIMERA. **OBJETO:** LA PARTE VENDEDORA transfiere a título de compraventa a favor de LA PARTE COMPRADORA, que adquiere al mismo título, la posesión que ejerce sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria [PENDIENTE: Inmueble]. No se transfiere el derecho de dominio, del que LA PARTE VENDEDORA no es titular, y así lo acepta LA PARTE COMPRADORA.
+
+La posesión es un hecho y no un derecho real. LA PARTE COMPRADORA conoce que esta escritura no la hace dueña y que la oficina de registro solo la inscribe si la posesión tiene antecedente registral.
 
 LA PARTE COMPRADORA puede sumar a su posesión la de LA PARTE VENDEDORA, con sus calidades y vicios.
 
@@ -42,7 +45,7 @@ SEXTA. **ALCANCE DE LA VENTA:** LA PARTE VENDEDORA responde de la existencia de 
 
 SÉPTIMA. **ACEPTACIÓN:** LA PARTE COMPRADORA acepta esta escritura y la venta que contiene, y recibirá lo vendido en la fecha de entrega.
 
-**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos.
 
 Esta escritura se otorgó en las hojas de papel notarial números ________.
 

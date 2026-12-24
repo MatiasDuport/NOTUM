@@ -1,16 +1,18 @@
 nombre: Venta de posesión
 familia: Compraventas
 sinonimos: [poseedor, falsa tradición, derechos de posesión]
-codigo: "0608"
+codigo: "0608" # solo se imprime si la posesión ya está inscrita
 valor: negocio.precio
 orden: 21
 admite: []
-incluye: [disposicion]
+incluye: [disposicion-posesion]
 requisitos:
   - { documento: promesa-compraventa, inicial: true, efecto: apoya, fuente: "Decreto 960 de 1970, arts. 25, 27 y 34 (2026-12-23)" }
   - { id: posesion-un-inmueble, mensaje: Esta minuta vende la posesión de un solo inmueble. Deja solo ese, si: papeles.inmueble.size > 1, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 32 (2026-12-23)" }
   - { id: posee-quien-es-dueno, mensaje: "Quien vende aparece como propietario en el certificado de tradición: corresponde una compraventa, no una venta de posesión", cada: transferente, si: "papeles.inmueble[0].conocido.propietarios contains persona", efecto: bloquea, fuente: "Decreto 960 de 1970, art. 32 (2026-12-23)" }
-  - { id: posesion-registro, mensaje: "Verifica en el certificado que la posesión de quien vende tenga antecedente: el código 0608 es para la que ya está inscrita. Esta venta no transfiere el dominio, y el registro solo recibe la falsa tradición en los casos que permite la ley", cada: inmueble, si: inmueble.matricula, efecto: advierte, fuente: "Ley 1579 de 2012, art. 8, par. 3 (2026-12-23)" }
+  - { id: posesion-registro, mensaje: "Verifica en el certificado la anotación de la posesión: el código 0608 es solo para la que ya está inscrita", si: negocio.posesion_inscrita, efecto: advierte, fuente: "Ley 1579 de 2012, art. 8, pars. 2 y 3; Instrucción SNR 01 de 2013 (2026-12-23)" }
+  - { id: posesion-sin-registro, mensaje: "Esta escritura no se puede inscribir: el registro solo recibe la venta de una posesión que ya tiene antecedente en el folio", si: negocio.posesion_inscrita == false, efecto: advierte, fuente: "Ley 1579 de 2012, art. 8, pars. 2 y 3; Instrucción SNR 01 de 2013 (2026-12-23)" }
+  - { id: posesion-embargada, mensaje: "El inmueble está embargado. Verifica si el embargo alcanza la posesión que se vende: en ese caso hace falta la autorización del juez o del acreedor", cada: inmueble, si: inmueble.embargo, efecto: advierte, fuente: "Código Civil, art. 1521, num. 3 (2026-12-23)" }
   # La ley exige los comprobantes al transferir el dominio; aquí se dejan escritos si se aportan.
   - { documento: [predial, paz-y-salvo-municipal], cada: inmueble, si: "inmueble.documentos contains 'predial' or inmueble.documentos contains 'paz-y-salvo-municipal'", efecto: constancia, clausula: comprobantes-fiscales, fuente: "Decreto 960 de 1970, art. 44 (2026-12-23)" }
   - { id: posesion-sin-predial, mensaje: No está el impuesto predial ni el paz y salvo municipal. Verifica que el inmueble esté al día, cada: inmueble, si: ["not inmueble.documentos contains 'predial'", "not inmueble.documentos contains 'paz-y-salvo-municipal'"], efecto: advierte, fuente: "Ley 1430 de 2010, art. 60 (2026-12-23)" }

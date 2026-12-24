@@ -1,6 +1,6 @@
 PENDIENTES
+- bloquea: Falta: la posesión de quien vende, o de aquel de quien la recibió, está inscrita en el folio.
 - bloquea: Quien vende aparece como propietario en el certificado de tradición: corresponde una compraventa, no una venta de posesión (BERNARDO IVÁN CIFUENTES QUINTERO).
-- advierte: Verifica en el certificado que la posesión de quien vende tenga antecedente: el código 0608 es para la que ya está inscrita. Esta venta no transfiere el dominio, y el registro solo recibe la falsa tradición en los casos que permite la ley (300-3174379).
 
 MINUTA
 
@@ -16,7 +16,7 @@ MINUTA
 
 **UBICACIÓN DEL INMUEBLE:** DG 125 # 71 - 53 TO 6 AP 404, BUCARAMANGA
 
-**NATURALEZA JURÍDICA DEL ACTO:** 0608 VENTA DE POSESIÓN. **VALOR:** TRESCIENTOS OCHENTA Y NUEVE MILLONES DE PESOS ($389.000.000) MONEDA CORRIENTE
+**NATURALEZA JURÍDICA DEL ACTO:** VENTA DE POSESIÓN. **VALOR:** TRESCIENTOS OCHENTA Y NUEVE MILLONES DE PESOS ($389.000.000) MONEDA CORRIENTE
 
 **PERSONAS QUE INTERVIENEN EN EL ACTO:**
 
@@ -33,6 +33,8 @@ Comparece **BERNARDO VÍCTOR ACOSTA CIFUENTES**, mayor de edad, de estado civil 
 **VENTA DE POSESIÓN**
 
 PRIMERA. **OBJETO:** LA PARTE VENDEDORA transfiere a título de compraventa a favor de LA PARTE COMPRADORA, que adquiere al mismo título, la posesión que ejerce sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria 300-3174379. No se transfiere el derecho de dominio, del que LA PARTE VENDEDORA no es titular, y así lo acepta LA PARTE COMPRADORA.
+
+La posesión es un hecho y no un derecho real. LA PARTE COMPRADORA conoce que esta escritura no la hace dueña y que la oficina de registro solo la inscribe si la posesión tiene antecedente registral.
 
 LA PARTE COMPRADORA puede sumar a su posesión la de LA PARTE VENDEDORA, con sus calidades y vicios.
 
@@ -58,7 +60,7 @@ DÉCIMA. **ACEPTACIÓN:** LA PARTE COMPRADORA acepta esta escritura y la venta q
 
 **REGISTRO DE DEUDORES ALIMENTARIOS MOROSOS:** Se protocoliza la consulta del Registro de Deudores Alimentarios Morosos de **BERNARDO IVÁN CIFUENTES QUINTERO**, hecha el veintiuno (21) de noviembre de dos mil veintiséis (2026).
 
-**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos.
 
 Esta escritura se otorgó en las hojas de papel notarial números ________.
 

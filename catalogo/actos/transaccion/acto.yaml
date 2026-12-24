@@ -9,8 +9,8 @@ incluye: [disposicion, enajenacion-sin-precio, dominio]
 requisitos:
   - { id: transaccion-materia, mensaje: "Verifica que el acuerdo no trate del estado civil de las personas, sobre el que no se puede transigir, ni de alimentos futuros debidos por ley, que necesitan aprobación judicial", si: papeles.inmueble.size > 0, efecto: advierte, fuente: "Código Civil, arts. 2473 y 2474 (2026-12-23)" }
   - { id: transaccion-proceso, mensaje: "Verifica que el proceso no haya terminado ya con una sentencia en firme: si alguna de las partes no lo sabe, la transacción es nula", si: "negocio.controversia_estado == 'Ya hay un proceso judicial'", efecto: advierte, fuente: "Código Civil, art. 2478 (2026-12-23)" }
-  - { id: transaccion-poder-transfiere, mensaje: El poder debe facultar de manera especial para transigir, cada: transferente, si: persona.apoderado, efecto: advierte, fuente: "Código Civil, art. 2471 (2026-12-23)" }
-  - { id: transaccion-poder-recibe, mensaje: El poder debe facultar de manera especial para transigir, cada: adquirente, si: persona.apoderado, efecto: advierte, fuente: "Código Civil, art. 2471 (2026-12-23)" }
+  - { id: transaccion-poder-transfiere, mensaje: "El poder debe ser especial para transigir y decir sobre qué bienes, derechos y acciones. Verifícalo", cada: transferente, si: persona.apoderado, efecto: advierte, fuente: "Código Civil, art. 2471 (2026-12-23)" }
+  - { id: transaccion-poder-recibe, mensaje: "El poder debe ser especial para transigir y decir sobre qué bienes, derechos y acciones. Verifícalo", cada: adquirente, si: persona.apoderado, efecto: advierte, fuente: "Código Civil, art. 2471 (2026-12-23)" }
 papeles:
   inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [negocio.inmuebles, certificado-tradicion] }
   transferente: { etiqueta: Parte que transfiere, tipo: persona, origen: [inmueble.propietarios] }
@@ -32,7 +32,6 @@ clausulas:
   - transaccion-valor
   - valor-real
   - transferencia-entrega
-  - transferencia-saneamiento
   - { usar: sociedad-conyugal, cada: transferente, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
   - transferencia-vivienda-familiar
   - transaccion-aceptacion

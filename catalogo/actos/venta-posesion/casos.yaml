@@ -27,11 +27,23 @@ simple:
   datos:
     persona:cc-51234567: &vendedora { sociedad_conyugal: Hace parte de la sociedad vigente }
     inmueble:370-555111: { hipotecas: null, embargo: "false", afectacion_vivienda: "false", patrimonio_familia: "false", usufructo: "false", propiedad_horizontal: "false", otras_cargas: null }
-    negocio: { posesion_origen: "compró la posesión a Bruno Rincón Muestra por la escritura pública 95 del 11 de febrero de 2014 de la Notaría 2 de Cali", posesion_desde: "2014-02-11" }
-con-predial-y-usufructo:
+    negocio: { posesion_origen: "compró la posesión a Bruno Rincón Muestra por la escritura pública 95 del 11 de febrero de 2014 de la Notaría 2 de Cali", posesion_desde: "2014-02-11", posesion_inscrita: "true" }
+# La posesión no está en el folio, así que la venta no se inscribe; el embargo del dominio solo se advierte.
+sin-inscribir-con-embargo:
   actos: [venta-posesion]
   documentos:
-    - *certificado
+    - tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: LOTE LA PRADERA, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 20 METROS, CON LA VÍA; POR EL SUR, EN 20 METROS, CON EL RÍO", area: 200 M2, total_anotaciones: "3" }
+        persona p2: { numero: cc-51234568, nombre: BRUNO RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2002-05-04", despacho: NOTARIA 2 DE CALI }
+        titulo t2: { numero: "95", fecha: "2003-02-11", despacho: NOTARIA 2 DE CALI }
+        titulo t3: { numero: "310", fecha: "2020-08-05", despacho: JUZGADO 3 CIVIL MUNICIPAL DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: p2, cancela: "" }
+        anotacion a2: { numero: "2", codigo: "0314", nombre: CONSTITUCIÓN DE USUFRUCTO, titulo: t2, de: p2, a: p3, cancela: "" }
+        anotacion a3: { numero: "3", codigo: "0427", nombre: EMBARGO EJECUTIVO CON ACCIÓN PERSONAL, titulo: t3, de: p3, a: p2, cancela: "" }
     - *promesa
     - *vende
     - *compra
@@ -39,8 +51,7 @@ con-predial-y-usufructo:
       entidades:
         inmueble i1: { matricula: 370-555111, predial_numero: "555001", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA, predial_titular: BRUNO RINCÓN MUESTRA, predial_vigencia: "2026", predial_avaluo: "45000000" }
   datos:
-    inmueble:370-555111: { hipotecas: null, embargo: "false", afectacion_vivienda: "false", patrimonio_familia: "false", usufructo: "true", propiedad_horizontal: "false", otras_cargas: null }
     persona:cc-51234567: *vendedora
-    negocio: { posesion_origen: "ocupa el lote desde la muerte de su dueño, sin documento", posesion_desde: "2004-01-01" }
+    negocio: { posesion_origen: "ocupa el lote desde la muerte de su dueño, sin documento", posesion_desde: "2004-01-01", posesion_inscrita: "false" }
 faltan-documentos: { actos: [venta-posesion], expediente: 36, sin: [certificado-tradicion, predial, paz-y-salvo-municipal, promesa-compraventa] }
 vende-el-dueno-inscrito: { actos: [venta-posesion], expediente: 36, datos: { negocio: { posesion_origen: "escritura pública 366 de 2011", posesion_desde: "2011-09-15" } } }

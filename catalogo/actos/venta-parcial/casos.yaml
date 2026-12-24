@@ -24,13 +24,20 @@ simple:
         negocio n: { vendedores: p1, compradores: p2, inmuebles: i1, precio: "80000000", forma_pago: "de contado, a la firma de la escritura pública" }
     - &vende { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
     - &compra { tipo: identidad, entidades: { persona p1: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO } } }
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de subdivisión urbana, licencia_numero: 76001-1-26-0100, licencia_fecha: "2026-11-03", licencia_autoridad: CURADURÍA URBANA 1 DE CALI, licencia_vence: "2027-11-20" } } }
   datos:
-    negocio: { parte_nombre: LOTE A, parte_area: 5000 M2, parte_linderos: "POR EL NORTE, EN 50 METROS, CON LA VÍA; POR EL SUR, EN 50 METROS, CON EL RÍO", resto_area: 15000 M2, resto_linderos: "POR EL NORTE, EN 150 METROS, CON LA VÍA; POR EL SUR, EN 150 METROS, CON EL RÍO", subdivision: Licencia de subdivisión, subdivision_acto: "Resolución 100 del 3 de noviembre de 2026 de la Curaduría Urbana 1 de Cali", suelo: Urbano, vivienda_familiar: "No procede: es un lote", otro_inmueble_afectado: "false" }
+    negocio: { parte_nombre: LOTE A, parte_area: 5000 M2, parte_linderos: "POR EL NORTE, EN 50 METROS, CON LA VÍA; POR EL SUR, EN 50 METROS, CON EL RÍO", resto_area: 15000 M2, resto_linderos: "POR EL NORTE, EN 150 METROS, CON LA VÍA; POR EL SUR, EN 150 METROS, CON EL RÍO", subdivision: Licencia de subdivisión, suelo: Urbano, vivienda_familiar: "No procede: es un lote", otro_inmueble_afectado: "false" }
 rural-con-otro-destino:
   actos: [venta-parcial]
-  documentos: [*certificado, *predial, *promesa, *vende, *compra]
+  documentos:
+    - *certificado
+    - *predial
+    - *promesa
+    - *vende
+    - *compra
+    - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de subdivisión rural, licencia_numero: 76001-0-26-0100, licencia_fecha: "2026-11-03", licencia_autoridad: SECRETARÍA DE PLANEACIÓN DE CALI, licencia_vence: "2027-11-20" } } }
   datos:
-    negocio: { parte_nombre: LOTE A, parte_area: 5000 M2, parte_linderos: "POR EL NORTE, EN 50 METROS, CON LA VÍA; POR EL SUR, EN 50 METROS, CON EL RÍO", resto_area: 15000 M2, resto_linderos: "POR EL NORTE, EN 150 METROS, CON LA VÍA; POR EL SUR, EN 150 METROS, CON EL RÍO", subdivision: Licencia de subdivisión, subdivision_acto: "Resolución 100 del 3 de noviembre de 2026 de la Secretaría de Planeación de Cali", suelo: Rural, parcial_unidad_agricola: La parte que se vende se destina a un fin principal distinto a la explotación agrícola, parte_destino: vivienda campestre, vivienda_familiar: No se destina a la vivienda de la familia, otro_inmueble_afectado: "false" }
+    negocio: { parte_nombre: LOTE A, parte_area: 5000 M2, parte_linderos: "POR EL NORTE, EN 50 METROS, CON LA VÍA; POR EL SUR, EN 50 METROS, CON EL RÍO", resto_area: 15000 M2, resto_linderos: "POR EL NORTE, EN 150 METROS, CON LA VÍA; POR EL SUR, EN 150 METROS, CON EL RÍO", subdivision: Licencia de subdivisión, suelo: Rural, parcial_unidad_agricola: "La parte que se vende se destina a un fin principal distinto a la explotación agrícola, y la restante no queda por debajo de ella", parte_destino: vivienda campestre, vivienda_familiar: No se destina a la vivienda de la familia, otro_inmueble_afectado: "false" }
 faltan-documentos: { actos: [venta-parcial], expediente: 36, sin: [certificado-tradicion, predial, paz-y-salvo-municipal] }
 # Un apartamento, sin licencia, y rural por debajo de la unidad agrícola familiar.
 sin-licencia:
@@ -38,3 +45,21 @@ sin-licencia:
   expediente: 36
   datos:
     negocio: { parte_nombre: PARTE NORTE, parte_area: 30 M2, subdivision: Ninguna de las anteriores, suelo: Rural, parcial_unidad_agricola: Otro caso }
+# La licencia pasó sus doce meses.
+licencia-vencida:
+  actos: [venta-parcial]
+  documentos: [*certificado, *predial, *promesa, *vende, *compra, { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de subdivisión urbana, licencia_numero: 76001-1-25-0100, licencia_fecha: "2025-11-03", licencia_autoridad: CURADURÍA URBANA 1 DE CALI, licencia_vence: "2026-11-20" } } }]
+  datos:
+    negocio: { parte_nombre: LOTE A, parte_area: 5000 M2, parte_linderos: "POR EL NORTE, EN 50 METROS, CON LA VÍA; POR EL SUR, EN 50 METROS, CON EL RÍO", resto_area: 15000 M2, resto_linderos: "POR EL NORTE, EN 150 METROS, CON LA VÍA; POR EL SUR, EN 150 METROS, CON EL RÍO", subdivision: Licencia de subdivisión, suelo: Urbano, vivienda_familiar: "No procede: es un lote", otro_inmueble_afectado: "false" }
+# Dice que hay licencia y no la aporta.
+falta-la-licencia:
+  actos: [venta-parcial]
+  documentos: [*certificado, *predial, *promesa, *vende, *compra]
+  datos:
+    negocio: { parte_nombre: LOTE A, parte_area: 5000 M2, parte_linderos: "POR EL NORTE, EN 50 METROS, CON LA VÍA; POR EL SUR, EN 50 METROS, CON EL RÍO", resto_area: 15000 M2, resto_linderos: "POR EL NORTE, EN 150 METROS, CON LA VÍA; POR EL SUR, EN 150 METROS, CON EL RÍO", subdivision: Licencia de subdivisión, suelo: Urbano, vivienda_familiar: "No procede: es un lote", otro_inmueble_afectado: "false" }
+# Una sentencia no necesita licencia.
+por-sentencia:
+  actos: [venta-parcial]
+  documentos: [*certificado, *predial, *promesa, *vende, *compra]
+  datos:
+    negocio: { parte_nombre: LOTE A, parte_area: 5000 M2, parte_linderos: "POR EL NORTE, EN 50 METROS, CON LA VÍA; POR EL SUR, EN 50 METROS, CON EL RÍO", resto_area: 15000 M2, resto_linderos: "POR EL NORTE, EN 150 METROS, CON LA VÍA; POR EL SUR, EN 150 METROS, CON EL RÍO", subdivision: Sentencia judicial en firme, subdivision_acto: "Sentencia 45 del 3 de agosto de 2026 del Juzgado 3 Civil del Circuito de Cali", suelo: Urbano, vivienda_familiar: "No procede: es un lote", otro_inmueble_afectado: "false" }
