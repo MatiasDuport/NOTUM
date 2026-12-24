@@ -1,0 +1,20 @@
+nombre: Reforma del reglamento de propiedad horizontal
+familia: Propiedad horizontal
+sinonimos: [reforma de estatutos del edificio, cambio de reglamento, modificación de coeficientes]
+codigo: "0331"
+orden: 56
+requisitos:
+  - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 8 y 52 (2026-12-23)" }
+  - { documento: acta-asamblea, inicial: true, efecto: bloquea, fuente: "Ley 675 de 2001, arts. 46, 47 y 51, num. 9 (2026-12-23)" }
+  - { id: sin-propiedad-horizontal, mensaje: El certificado no muestra un reglamento de propiedad horizontal vigente. Carga el del folio general del edificio o conjunto, cada: inmueble, si: inmueble.propiedad_horizontal == false, efecto: bloquea, fuente: "Ley 675 de 2001, art. 4; Ley 1579 de 2012, art. 52 (2026-12-23)" }
+  - { id: mayoria-insuficiente, mensaje: "Reformar el reglamento exige el 70 % de los coeficientes de todo el edificio o conjunto, no solo de quienes asistieron", si: "negocio.asamblea_mayoria == 'Menos del 70 %'", efecto: bloquea, fuente: "Ley 675 de 2001, art. 46, num. 5 (2026-12-23)" }
+  - { id: reunion-no-presencial, mensaje: La reforma del reglamento no se puede aprobar en una reunión no presencial, si: "negocio.asamblea_clase | downcase | dice: 'no presencial'", efecto: bloquea, fuente: "Ley 675 de 2001, art. 46, par. (2026-12-23)" }
+  - { id: adicion-al-regimen, mensaje: "Integrar una etapa o agregar unidades es una adición al régimen, con licencia y planos, que esta minuta aún no cubre", si: negocio.reforma_adiciona, efecto: bloquea, fuente: "Ley 675 de 2001, arts. 6 y 7 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble del edificio o conjunto, tipo: inmueble, origen: [certificado-tradicion] }
+  copropiedad: { etiqueta: Parte que reforma el reglamento, tipo: persona, origen: [negocio.copropiedad] }
+clausulas:
+  - { usar: copropiedad-antecedente, cada: inmueble }
+  - asamblea-decision
+  - reforma-texto
+  - reforma-registro

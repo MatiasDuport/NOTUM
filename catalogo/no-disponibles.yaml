@@ -20,7 +20,7 @@ permuta: { nombre: Permuta, familia: "Donación, permuta y dación" }
 dacion-pago: { nombre: Dación en pago, familia: "Donación, permuta y dación" }
 renta-vitalicia: { nombre: Renta vitalicia, familia: "Donación, permuta y dación" }
 transaccion: { nombre: Transacción, familia: "Donación, permuta y dación" }
-reforma-ph: { nombre: Reforma o adición del reglamento, familia: Propiedad horizontal }
+adicion-ph: { nombre: Adición al régimen de propiedad horizontal, familia: Propiedad horizontal, sinonimos: [etapas, integrar una etapa], motivo: "La otorga el propietario inicial por etapas, con licencia, planos y coeficientes provisionales" }
 extincion-ph: { nombre: Extinción de la propiedad horizontal, familia: Propiedad horizontal }
 loteo: { nombre: "Loteo, urbanización o parcelación", familia: "Englobe, desenglobe y loteo" }
 usufructo: { nombre: Constitución de usufructo, familia: "Usufructo, fideicomiso civil y servidumbres" }
