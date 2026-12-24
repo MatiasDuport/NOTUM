@@ -1,4 +1,5 @@
 PENDIENTES
+- advierte: Si algún documento está en otro idioma, verifica que traiga la traducción del Ministerio de Relaciones Exteriores o de un intérprete oficial.
 - advierte: Verifica que el acto diga: los negocios, claros y concretos; el capital asignado y el de otras fuentes; el domicilio; la duración y las causales para terminar; el mandatario general con uno o más suplentes, y el revisor fiscal, con residencia permanente en Colombia.
 - advierte: Si va a prestar un servicio público o una actividad de interés para la seguridad nacional, el mandatario y sus suplentes deben ser ciudadanos colombianos.
 - advierte: Verifica si por su actividad necesita permiso para funcionar en el país.
@@ -20,7 +21,7 @@ PARTE QUE PROTOCOLIZA: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número 
 
 En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
 
-Comparece **BRUNO RINCÓN MUESTRA**, mayor de edad, de estado civil soltero(a), con domicilio en PALMIRA, quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (51.234.568), y obra como apoderado(a) de **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil soltero(a), con domicilio en CALI, quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567), según poder (documento privado autenticado en la Notaría CINCO (5) de Cali el UNO (1) de diciembre de DOS MIL VEINTISÉIS (2026)) que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE QUE PROTOCOLIZA**.
+Comparece **BRUNO RINCÓN MUESTRA**, mayor de edad, de estado civil soltero(a), con domicilio en PALMIRA, quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y OCHO (51.234.568), y obra como apoderado(a) de **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil soltero(a), con domicilio en CALI, quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y representa a **MUESTRA CYCLES LLC**, según poder (documento privado autenticado en la Notaría CINCO (5) de Cali el UNO (1) de diciembre de DOS MIL VEINTISÉIS (2026)) que se protocoliza con este instrumento. En este instrumento se denomina **LA PARTE QUE PROTOCOLIZA**.
 
 **SUCURSAL DE SOCIEDAD EXTRANJERA**
 

@@ -43,8 +43,18 @@ sin-insinuacion:
     persona:cc-51234568: { estado_civil: soltero, domicilio: CALI }
     persona:cc-51234570: { estado_civil: casado, domicilio: CALI, conyuge: "persona:cc-51234571" }
     persona:cc-51234571: { estado_civil: casado, domicilio: CALI, conyuge: "persona:cc-51234570" }
-    negocio: { valor_transferencia: "50000000", donacion_condicionada: "false", salario_minimo: "1750905", vivienda_familiar: Queda afectado }
+    negocio: { valor_transferencia: "50000000", donacion_condicionada: "false", donacion_entre_conyuges: "false", salario_minimo: "1750905", vivienda_familiar: Queda afectado }
   papeles: { donacion: { adquirente: ["persona:cc-51234570", "persona:cc-51234571"] } }
+# Quien dona y quien recibe están casados entre sí.
+entre-conyuges:
+  actos: [donacion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    persona:cc-28553605: { estado_civil: casado, domicilio: CALI, sociedad_conyugal: Es un bien propio y no hace parte de ella }
+    persona:cc-42177389: { estado_civil: casado, domicilio: CALI }
+    negocio: { valor_transferencia: "60000000", donacion_condicionada: "false", donacion_entre_conyuges: "true", salario_minimo: "1750905", vivienda_familiar: Queda afectado }
+  papeles: { donacion: { adquirente: ["persona:cc-42177389"] } }
 faltan-documentos: { actos: [donacion], expediente: 36, sin: [promesa-compraventa, certificado-tradicion, predial, paz-y-salvo-municipal] }
 # Requiere insinuación y quien dona tiene su domicilio en otro círculo.
 insinuacion-en-otro-circulo:
