@@ -1,0 +1,34 @@
+nombre: Aporte de un inmueble a la sociedad que nace
+familia: Sociedades
+sinonimos: [aportar un inmueble, capital en especie, pagar cuotas o acciones con un inmueble]
+codigo: "0118" # Resolución SNR 0826 de 2018: 01180000
+valor: negocio.valor_transferencia
+orden: 55 # después de la constitución
+solo_con: [constitucion-sociedad]
+admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
+incluye: [disposicion, enajenacion-sin-precio]
+requisitos:
+  - { id: aporta-quien-no-es-socio, mensaje: Quien aporta el inmueble no figura entre los socios que constituyen la sociedad. Agrégalo, cada: transferente, si: "persona.calidades | join | no_dice: 'constituyente'", efecto: bloquea, fuente: "Código de Comercio, arts. 98 y 110, nums. 1 y 5 (2026-12-23)" }
+  - { id: avaluo-del-aporte, mensaje: "Verifica que todos los socios aprobaron el avalúo del aporte. Pregunta también si la Superintendencia de Sociedades debe aprobarlo: si es así, sin esa aprobación no puede otorgarse la escritura", si: negocio.conocido.valor_transferencia, efecto: advierte, fuente: "Código de Comercio, arts. 132, 133 y 398 (2026-12-24)" }
+  - { id: usufructo-vigente, mensaje: El inmueble tiene usufructo inscrito y esta minuta no cubre el aporte de la sola nuda propiedad, cada: inmueble, si: inmueble.usufructo, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 33 (2026-12-24)" }
+  - { id: aporte-que-se-niega, mensaje: "Se respondió que con la sociedad no se transfieren inmuebles, y aquí se aporta uno. Corrige esa respuesta o quita el aporte", si: negocio.conocido.transfiere_inmuebles == false, efecto: bloquea, fuente: "Código de Comercio, art. 111 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble que se aporta, tipo: inmueble, origen: [certificado-tradicion] }
+  transferente: { etiqueta: Parte aportante, tipo: persona, origen: [inmueble.propietarios] }
+sugiere:
+  - { acto: cancelacion-hipoteca, cada: inmueble, si: "inmueble.hipotecas.size > 0", mensaje: El inmueble tiene una hipoteca vigente, fuente: "Decreto 960 de 1970, art. 33 (2026-12-23)" }
+  - { acto: cancelacion-afectacion, cada: inmueble, si: inmueble.afectacion_vivienda, efecto: bloquea, mensaje: El inmueble está afectado a vivienda familiar, fuente: "Ley 258 de 1996, arts. 3 y 6 (2026-12-23)" }
+  - { acto: cancelacion-patrimonio, cada: inmueble, si: inmueble.patrimonio_familia, efecto: bloquea, mensaje: El inmueble tiene patrimonio de familia y esta minuta solo cubre cancelarlo en la misma escritura, fuente: "Ley 70 de 1931, art. 23 (2026-12-23)" }
+clausulas:
+  - aporte-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: transferencia-tradicion, cada: inmueble }
+  - { usar: dominio-libertad, cada: inmueble }
+  - aporte-valor
+  - valor-real
+  - transferencia-entrega
+  - transferencia-saneamiento
+  - { usar: sociedad-conyugal, cada: transferente, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - { usar: dominio-vivienda-familiar, cada: transferente, si: "persona.tipo == 'natural'" }
+  - aporte-registro

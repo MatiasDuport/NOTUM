@@ -1,0 +1,118 @@
+PENDIENTES
+- bloquea: Falta: capital social; en una sociedad por acciones, el autorizado.
+- bloquea: Falta: valor que las partes le dan a lo que se transfiere.
+- bloquea: Falta: estado civil (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: domicilio (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: estado civil (DARÍO PINZÓN EJEMPLO).
+- bloquea: Falta: domicilio (DARÍO PINZÓN EJEMPLO).
+- bloquea: Falta: clase de sociedad que resulta (una S.A.S. solo exige escritura si recibe un inmueble).
+- bloquea: Falta: nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.).
+- bloquea: Falta: domicilio principal de la sociedad que resulta.
+- bloquea: Falta: nacionalidad, en femenino: colombiana, española (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: nacionalidad, en femenino: colombiana, española (DARÍO PINZÓN EJEMPLO).
+- bloquea: Falta: estatutos completos.
+- bloquea: Falta: qué recibe quien aporta: número de cuotas o acciones y su valor nominal; si son varios, cuántas para cada uno.
+- bloquea: Falta: impuesto predial o Paz y salvo municipal (370-555111).
+- constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla (ALBA RINCÓN MUESTRA).
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111)
+
+**CÓDIGO CATASTRAL:** SETECIENTOS SESENTA MILLONES DIEZ MIL DOS (760010002)
+
+**UBICACIÓN DEL INMUEBLE:** CL OCHO (8) NUEVE (9) DIEZ (10) LOTE CUATRO (4), CALI
+
+**NATURALEZA JURÍDICA DEL ACTO:** CONSTITUCIÓN DE SOCIEDAD. **VALOR:** [PENDIENTE: Capital social; en una sociedad por acciones, el autorizado]
+
+**NATURALEZA JURÍDICA DEL ACTO:** CERO UNO UNO OCHO (0118) APORTE DE UN INMUEBLE A LA SOCIEDAD QUE NACE. **VALOR:** [PENDIENTE: Valor que las partes le dan a lo que se transfiere]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE CONSTITUYENTE: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+PARTE CONSTITUYENTE: **DARÍO PINZÓN EJEMPLO**, cédula de ciudadanía número SETENTA Y NUEVE MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS (79.123.456)
+
+PARTE APORTANTE: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567) y obra en nombre propio. En este instrumento se denomina **LA PARTE CONSTITUYENTE** y **LA PARTE APORTANTE**.
+
+Comparece **DARÍO PINZÓN EJEMPLO**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número SETENTA Y NUEVE MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS (79.123.456) y obra en nombre propio. En este instrumento se denomina **LA PARTE CONSTITUYENTE**.
+
+**CONSTITUCIÓN DE SOCIEDAD**
+
+PRIMERA. **CONSTITUCIÓN:** LA PARTE CONSTITUYENTE constituye una [PENDIENTE: Clase de sociedad que resulta (una S.A.S. solo exige escritura si recibe un inmueble)], de carácter comercial, denominada **[PENDIENTE: Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)]**, con domicilio principal en [PENDIENTE: Domicilio principal de la sociedad que resulta]. La sociedad se rige por los estatutos que contiene este instrumento y, en lo que no prevean, por la ley.
+
+SEGUNDA. **SOCIOS:** Constituyen la sociedad: **ALBA RINCÓN MUESTRA**, de nacionalidad [PENDIENTE: Nacionalidad, en femenino: colombiana, española], cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567), con domicilio en [PENDIENTE: Domicilio]; **DARÍO PINZÓN EJEMPLO**, de nacionalidad [PENDIENTE: Nacionalidad, en femenino: colombiana, española], cédula de ciudadanía número SETENTA Y NUEVE MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS (79.123.456), con domicilio en [PENDIENTE: Domicilio].
+
+TERCERA. **CAPITAL:** El capital social es [PENDIENTE: Capital social; en una sociedad por acciones, el autorizado]. El aporte de cada socio y la forma de pagarlo constan en los estatutos.
+
+CUARTA. **ESTATUTOS:** Los estatutos de **[PENDIENTE: Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)]** son los siguientes:
+
+[PENDIENTE: Estatutos completos].
+
+QUINTA. **REGISTRO MERCANTIL:** Una copia de esta escritura debe inscribirse en el registro mercantil de la cámara de comercio con jurisdicción en [PENDIENTE: Domicilio principal de la sociedad que resulta] y, si se abren sucursales en otros lugares, también en las cámaras de esos lugares. Antes de esa inscripción la sociedad no puede iniciar actividades y el contrato no es oponible a terceros.
+
+**APORTE DE UN INMUEBLE A LA SOCIEDAD QUE NACE**
+
+PRIMERA. **APORTE:** LA PARTE APORTANTE transfiere a título de aporte a favor de **[PENDIENTE: Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)]**, la sociedad que se constituye en este mismo instrumento, que adquiere al mismo título, el derecho de dominio y la posesión que tiene y ejerce sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111).
+
+SEGUNDA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en CL OCHO (8) NUEVE (9) DIEZ (10) LOTE CUATRO (4), municipio de CALI, identificado con la matrícula inmobiliaria TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111) y con el código catastral SETECIENTOS SESENTA MILLONES DIEZ MIL DOS (760010002), con un área de DOSCIENTOS METROS CUADRADOS (200 M2). Sus linderos son: POR EL NORTE, EN DIEZ (10) METROS, CON EL LOTE CINCO (5); POR EL SUR, EN DIEZ (10) METROS, CON LA CALLE OCHO (8).
+
+TERCERA. **TRADICIÓN:** ALBA RINCÓN MUESTRA adquirió el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111) por el título número OCHOCIENTOS DOCE (812) del cuatro (4) de mayo de dos mil doce (2012), de NOTARIA DOS (2) DE CALI, inscrito en ese folio de matrícula inmobiliaria.
+
+CUARTA. **LIBERTAD Y GRAVÁMENES:** **ALBA RINCÓN MUESTRA** declara que el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111) está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio. Declara también que no lo ha enajenado antes y que lo posee materialmente.
+
+QUINTA. **VALOR DEL APORTE:** El aporte se avalúa en [PENDIENTE: Valor que las partes le dan a lo que se transfiere]. A cambio, LA PARTE APORTANTE recibe: [PENDIENTE: Qué recibe quien aporta: número de cuotas o acciones y su valor nominal; si son varios, cuántas para cada uno].
+
+SEXTA. **DECLARACIÓN SOBRE EL VALOR:** Las partes declaran, bajo la gravedad de juramento, que el valor incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale uno diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
+
+SÉPTIMA. **ENTREGA:** El inmueble se entrega real y materialmente a quien lo recibe, con sus usos, costumbres y servidumbres, el día ________.
+
+OCTAVA. **SANEAMIENTO:** Quien transfiere el inmueble se obliga al saneamiento por evicción y por vicios redhibitorios en los términos de la ley.
+
+NOVENA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a **ALBA RINCÓN MUESTRA** sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y declaró bajo la gravedad de juramento que su estado civil es [PENDIENTE: Estado civil] y que el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111) no está afectado a vivienda familiar.
+
+DÉCIMA. **ACEPTACIÓN Y REGISTRO:** Quienes constituyen la sociedad aceptan el aporte. Se solicita al Registrador de Instrumentos Públicos inscribirlo en el folio de matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111). Este registro se suma al del registro mercantil.
+
+**COMPROBANTES FISCALES:** Sobre el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL CIENTO ONCE (370-555111) se protocolizan estos comprobantes fiscales:
+
+**REGISTRO DE DEUDORES ALIMENTARIOS MOROSOS:** No fue posible verificar el Registro de Deudores Alimentarios Morosos respecto de **ALBA RINCÓN MUESTRA**, de lo cual se deja constancia.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, los datos de la sociedad y los demás datos, y que deben inscribirla en el registro mercantil, en la cámara de comercio del domicilio social.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número CINCUENTA Y UN MILLONES DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE (51.234.567)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**DARÍO PINZÓN EJEMPLO**
+
+cédula de ciudadanía número SETENTA Y NUEVE MILLONES CIENTO VEINTITRÉS MIL CUATROCIENTOS CINCUENTA Y SEIS (79.123.456)
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

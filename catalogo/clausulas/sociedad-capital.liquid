@@ -1,8 +1,8 @@
 ---
 titulo: CAPITAL
-fuente: "Código de Comercio, arts. 110, num. 5, 345, 354 y 376 (2026-12-23)"
+fuente: "Código de Comercio, arts. 110, num. 5, 345, 354 y 376; Ley 1258 de 2008, art. 5, num. 6 (2026-12-24)"
 ---
-{% case negocio.sociedad_tipo %}{% when 'sociedad anónima', 'sociedad en comandita por acciones' %}
+{% case negocio.sociedad_tipo %}{% when 'sociedad anónima', 'sociedad en comandita por acciones', 'sociedad por acciones simplificada' %}
 El capital autorizado es {{ negocio.capital | pesos }} y el suscrito es {{ negocio.capital_suscrito | pesos }}. El capital pagado, la clase y el valor nominal de las acciones, y lo que suscribe y paga cada accionista, constan en los estatutos.
 {% when 'sociedad de responsabilidad limitada' %}
 El capital social es {{ negocio.capital | pesos }}. LA PARTE CONSTITUYENTE declara que está pagado en su totalidad. Las cuotas en que se divide y las que corresponden a cada socio constan en los estatutos.

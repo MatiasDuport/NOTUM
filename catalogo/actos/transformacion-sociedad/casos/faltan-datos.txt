@@ -4,7 +4,7 @@ PENDIENTES
 - bloquea: Falta: votos a favor de la decisión, sobre el total de la sociedad (TALLERES FICTICIOS S.A.S.).
 - bloquea: Falta: fecha de la reunión (TALLERES FICTICIOS S.A.S.).
 - bloquea: Falta: número del acta de la decisión (TALLERES FICTICIOS S.A.S.).
-- bloquea: Falta: clase de sociedad que resulta (una S.A.S. se hace en documento privado, no aquí).
+- bloquea: Falta: clase de sociedad que resulta (una S.A.S. solo exige escritura si recibe un inmueble).
 - bloquea: Falta: nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.).
 - bloquea: Falta: domicilio principal de la sociedad que resulta.
 - bloquea: Falta: fecha de corte del balance o de los estados financieros.
@@ -39,7 +39,7 @@ PRIMERA. **EXISTENCIA Y REPRESENTACIÓN:** La constitución de **TALLERES FICTIC
 
 SEGUNDA. **DECISIÓN DE LA SOCIEDAD:** La [PENDIENTE: Órgano que tomó la decisión] de **TALLERES FICTICIOS S.A.S.** aprobó [PENDIENTE: Votos a favor de la decisión, sobre el total de la sociedad] la transformación de la sociedad que contiene este instrumento, en la reunión del [PENDIENTE: Fecha de la reunión], según el acta número [PENDIENTE: Número del acta de la decisión]. La copia del acta, autorizada por el secretario o por un representante de la sociedad, se protocoliza con este instrumento.
 
-TERCERA. **TRANSFORMACIÓN:** **TALLERES FICTICIOS S.A.S.**, sociedad por acciones simplificada, se transforma en [PENDIENTE: Clase de sociedad que resulta (una S.A.S. se hace en documento privado, no aquí)] y se denominará **[PENDIENTE: Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)]**, con domicilio principal en [PENDIENTE: Domicilio principal de la sociedad que resulta]. La transformación no disuelve la sociedad ni interrumpe su existencia: conserva sus actividades y su patrimonio. Tampoco cambia la responsabilidad de los socios por las obligaciones que la sociedad contrajo antes de la inscripción de esta escritura.
+TERCERA. **TRANSFORMACIÓN:** **TALLERES FICTICIOS S.A.S.**, sociedad por acciones simplificada, se transforma en [PENDIENTE: Clase de sociedad que resulta (una S.A.S. solo exige escritura si recibe un inmueble)] y se denominará **[PENDIENTE: Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)]**, con domicilio principal en [PENDIENTE: Domicilio principal de la sociedad que resulta]. La transformación no disuelve la sociedad ni interrumpe su existencia: conserva sus actividades y su patrimonio. Tampoco cambia la responsabilidad de los socios por las obligaciones que la sociedad contrajo antes de la inscripción de esta escritura.
 
 CUARTA. **BALANCE:** El balance con corte al [PENDIENTE: Fecha de corte del balance o de los estados financieros], aprobado por los socios y autorizado por contador público, que sirve de base para determinar el capital de la sociedad transformada, que es [PENDIENTE: Capital de la sociedad absorbente o transformada, después del acto; en una por acciones, el suscrito], se inserta en este instrumento, del que hace parte, y es el siguiente:
 

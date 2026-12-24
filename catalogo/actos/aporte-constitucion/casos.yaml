@@ -1,0 +1,50 @@
+# Una limitada de dos socios; una aporta un lote.
+simple:
+  actos: [constitucion-sociedad, aporte-constitucion]
+  documentos:
+    - &certificado
+      tipo: certificado-tradicion
+      fecha: "2026-12-01"
+      entidades:
+        inmueble i1: { matricula: 370-555111, direccion: CL 8 9 10 LOTE 4, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 10 METROS, CON EL LOTE 5; POR EL SUR, EN 10 METROS, CON LA CALLE 8", area: 200 M2, total_anotaciones: "1" }
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+        persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
+        titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }
+        anotacion a1: { numero: "1", codigo: "0125", nombre: COMPRAVENTA, titulo: t1, valor: "20000000", de: p3, a: p1, cancela: "" }
+    - &predial { tipo: predial, entidades: { inmueble i1: { matricula: 370-555111, predial_numero: "555001", predial_fecha: "2026-03-02", predial_oficina: SECRETARÍA DE HACIENDA, predial_titular: ALBA RINCÓN MUESTRA, predial_vigencia: "2026", predial_avaluo: "45000000" } } }
+    - &redam { tipo: consulta-redam, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, redam_consulta: "2026-12-10" } } }
+    - &alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - &dario { tipo: identidad, entidades: { persona p1: { numero: cc-79123456, nombre: DARÍO PINZÓN EJEMPLO } } }
+  papeles: &dos { constitucion-sociedad: { socio: ["persona:cc-51234567", "persona:cc-79123456"] } }
+  datos:
+    persona:cc-51234567: &de-alba { estado_civil: soltero, domicilio: CALI, nacionalidad: colombiana }
+    persona:cc-79123456: &de-dario { estado_civil: casado, domicilio: PALMIRA, nacionalidad: colombiana }
+    negocio:
+      sociedad_tipo: sociedad de responsabilidad limitada
+      sociedad_nombre: TALLERES RINCÓN PINZÓN FICTICIA LTDA.
+      sociedad_domicilio: CALI
+      capital: "100000000"
+      transfiere_inmuebles: "true"
+      valor_transferencia: "60000000"
+      aporte_participacion: "seis mil (6.000) cuotas, de diez mil pesos ($10.000) cada una."
+      estatutos: |-
+        ARTÍCULO 1. NOMBRE, CLASE Y DOMICILIO. Siguen aquí los estatutos completos.
+        ARTÍCULO 4. APORTES. Alba Rincón Muestra aporta un inmueble avaluado en $60.000.000. Darío Pinzón Ejemplo aporta $40.000.000 en dinero.
+# Una S.A.S. de una sola accionista, que por recibir un inmueble se constituye en escritura.
+sas-de-una-accionista:
+  actos: [constitucion-sociedad, aporte-constitucion]
+  documentos: [*certificado, *predial, *redam, *alba]
+  papeles: { constitucion-sociedad: { socio: ["persona:cc-51234567"] } }
+  datos:
+    persona:cc-51234567: { estado_civil: casado, domicilio: CALI, nacionalidad: colombiana, sociedad_conyugal: Es un bien propio y no hace parte de ella }
+    negocio: { sociedad_tipo: sociedad por acciones simplificada, sociedad_nombre: RINCÓN FICTICIA S.A.S., sociedad_domicilio: CALI, capital: "100000000", capital_suscrito: "60000000", transfiere_inmuebles: "true", valor_transferencia: "60000000", aporte_participacion: "sesenta mil (60.000) acciones ordinarias, de mil pesos ($1.000) cada una.", estatutos: "ARTÍCULO 1. Siguen aquí los estatutos completos." }
+faltan-datos: { actos: [constitucion-sociedad, aporte-constitucion], documentos: [*certificado, *alba, *dario], papeles: *dos }
+# Quien aporta no es socia, y se respondió que no se transfieren inmuebles.
+aporta-quien-no-es-socio:
+  actos: [constitucion-sociedad, aporte-constitucion]
+  documentos: [*certificado, *predial, *redam, *alba, *dario]
+  papeles: { constitucion-sociedad: { socio: ["persona:cc-79123456"] } }
+  datos:
+    persona:cc-51234567: *de-alba
+    persona:cc-79123456: *de-dario
+    negocio: { sociedad_tipo: sociedad de responsabilidad limitada, sociedad_nombre: TALLERES FICTICIOS, sociedad_domicilio: CALI, capital: "60000000", transfiere_inmuebles: "false", valor_transferencia: "60000000", aporte_participacion: "todas las cuotas.", estatutos: "ARTÍCULO 1. Siguen aquí los estatutos completos." }

@@ -274,7 +274,7 @@ persona.redam_consulta: { nombre: Fecha de la consulta REDAM, tipo: fecha, pide:
 
 # Sociedades: Código de Comercio, Ley 222 de 1995. Los escribe una persona
 negocio.socios: { nombre: Socios que constituyen la sociedad, tipo: persona, multiple: true }
-negocio.sociedad_tipo: { nombre: "Clase de sociedad que resulta (una S.A.S. se hace en documento privado, no aquí)", tipo: texto, opciones: [sociedad de responsabilidad limitada, sociedad anónima, sociedad en comandita simple, sociedad en comandita por acciones, sociedad colectiva] } # Código de Comercio, art. 110; Ley 1258 de 2008, arts. 5 y 31
+negocio.sociedad_tipo: { nombre: "Clase de sociedad que resulta (una S.A.S. solo exige escritura si recibe un inmueble)", tipo: texto, opciones: [sociedad de responsabilidad limitada, sociedad anónima, sociedad en comandita simple, sociedad en comandita por acciones, sociedad colectiva, sociedad por acciones simplificada] } # Código de Comercio, art. 110; Ley 1258 de 2008, arts. 5 y 31
 negocio.sociedad_nombre: { nombre: "Nombre de la sociedad que resulta, con su sigla (LTDA., S.A., S. EN C., S.C.A.)", tipo: texto } # Código de Comercio, arts. 303, 324, 357 y 373
 negocio.sociedad_domicilio: { nombre: Domicilio principal de la sociedad que resulta, tipo: texto }
 negocio.capital: { nombre: "Capital social; en una sociedad por acciones, el autorizado", tipo: dinero } # Decreto 1069 de 2015, art. 2.2.6.13.2.3.1
@@ -282,9 +282,10 @@ negocio.capital_suscrito: { nombre: Capital suscrito de la sociedad por acciones
 negocio.capital_resultante: { nombre: "Capital de la sociedad absorbente o transformada, después del acto; en una por acciones, el suscrito", tipo: dinero } # Decreto 1069 de 2015, art. 2.2.6.13.2.3.1, lit. c
 negocio.estatutos: { nombre: Estatutos completos, tipo: literal } # se insertan tal cual
 negocio.transfiere_inmuebles: { nombre: Con este acto se transfieren inmuebles o derechos sobre ellos, tipo: booleano } # Código de Comercio, arts. 111 y 178; Ley 222 de 1995, art. 9
+negocio.aporte_participacion: { nombre: "Qué recibe quien aporta: número de cuotas o acciones y su valor nominal; si son varios, cuántas para cada uno", tipo: texto } # Código de Comercio, art. 110, num. 5
 persona.nacionalidad: { nombre: "Nacionalidad, en femenino: colombiana, española", tipo: texto } # Código de Comercio, art. 110, num. 1; Decreto 2668 de 1988, art. 6
 persona.origen_legal: { nombre: "Ley, decreto, escritura o documento que le dio existencia", tipo: texto } # de un socio persona jurídica (Código de Comercio, art. 110, num. 1)
-negocio.sociedad: { nombre: "Sociedad que se reforma, se transforma, absorbe o se escinde, o cuyas cuotas se ceden", tipo: persona }
+negocio.sociedad: { nombre: "Sociedad que se reforma, se transforma, absorbe, se escinde o recibe un aporte, o cuyas cuotas se ceden", tipo: persona }
 persona.acta_organo: { nombre: Órgano que tomó la decisión, tipo: texto, opciones: [junta de socios, asamblea de accionistas] }
 persona.acta_numero: { nombre: Número del acta de la decisión, tipo: numero }
 persona.acta_fecha: { nombre: Fecha de la reunión, tipo: fecha }
