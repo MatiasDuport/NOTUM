@@ -26,7 +26,7 @@ USER node
 EXPOSE 3000
 CMD ["node", "src/api/principal.ts"]
 
-FROM postgres:18.7-alpine AS copias
+FROM postgres:19.0-alpine AS copias
 RUN apk add --no-cache age rclone curl
 COPY despliegue/copia.sh /usr/local/bin/copia
 RUN chmod +x /usr/local/bin/copia && echo "15 7 * * * copia" | crontab -u postgres - 
