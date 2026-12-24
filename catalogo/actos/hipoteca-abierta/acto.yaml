@@ -1,6 +1,6 @@
 nombre: Hipoteca abierta sin límite de cuantía
 familia: Hipotecas y cancelaciones
-sinonimos: [crédito hipotecario, gravamen, garantía real]
+sinonimos: [crédito hipotecario, gravamen, garantía real, sustitución de garantía]
 codigo: "0219"
 valor: negocio.credito_valor
 orden: 30

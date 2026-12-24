@@ -7,7 +7,7 @@ PENDIENTES
 - bloquea: Falta: origen, plazo, intereses y forma de pago de la deuda.
 - bloquea: Falta: se exonera a la parte acreedora de prestar caución y suscribir inventario.
 - bloquea: Falta: existencia y representación legal (BANCO EJEMPLO DEL CENTRO S.A.).
-- bloquea: El inmueble está afectado a vivienda familiar o tiene patrimonio de familia, y esta minuta no cubre entregarlo así en anticresis: cancélalos antes (50N-2492743).
+- bloquea: La ley prohíbe dar en anticresis un inmueble con patrimonio de familia. Cancélalo antes (50N-2492743).
 - bloquea: El inmueble tiene usufructo: quien es propietario no tiene el goce y no puede entregarlo en anticresis. Esta minuta no cubre la anticresis del usufructo (50N-2492743).
 - advierte: Verifica si hay hipotecas, arrendamientos u otros derechos anteriores: la anticresis no vale en perjuicio de ellos.
 - advierte: LAURA CAMILA VILLAMIZAR MUÑOZ tiene documento de identidad y no interviene en la minuta.

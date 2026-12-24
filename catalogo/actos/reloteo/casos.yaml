@@ -41,3 +41,12 @@ licencia-de-otra-clase-y-vencida:
   documentos:
     - *cedula
     - { tipo: licencia-urbanistica, entidades: { negocio n: { licencia_clase: licencia de urbanización, licencia_numero: 68001-1-24-0101, licencia_fecha: "2024-03-10", licencia_autoridad: CURADURÍA URBANA 1 DE BUCARAMANGA, licencia_vence: "2025-03-25" } } }
+predio-rural:
+  actos: [reloteo]
+  expediente: 51
+  sin: *venta
+  documentos: [*cedula, *licencia, *planos]
+  datos:
+    reloteo.propietario: { estado_civil: divorciado, domicilio: BUCARAMANGA }
+    reloteo.inmueble: { rural: "true", linderos: "POR EL SUR, EN 6 METROS, CON LA CALLE 97" }
+    negocio: { numero_lotes: "2", lotes: "LOTE 1, de 50 M2. Linderos: por el norte, con el lote 2.\nLOTE 2, de 50 M2. Linderos: por el sur, con el lote 1.", unidad_agricola: Todos igualan o superan la Unidad Agrícola Familiar }

@@ -40,4 +40,12 @@ reduccion-que-aumenta:
   datos:
     modificacion-hipoteca.hipotecante: *soltero
     negocio: { hipoteca_cambio: Se reduce la cuantía, hipoteca_reducida: "9000000000" }
+reduccion-que-aumenta-con-mas-cifras:
+  actos: [modificacion-hipoteca]
+  expediente: 19
+  sin: *sobra
+  documentos: *banco
+  datos:
+    modificacion-hipoteca.hipotecante: *soltero
+    negocio: { hipoteca_cambio: Se reduce la cuantía, hipoteca_reducida: "100000000" }
 faltan-datos: { actos: [modificacion-hipoteca], expediente: 36, sin: [promesa-compraventa] }
