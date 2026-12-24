@@ -4,14 +4,14 @@ sinonimos: [crédito hipotecario, gravamen, garantía real]
 codigo: "0219"
 valor: negocio.credito_valor
 orden: 30
-admite: [compraventa, cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio, patrimonio-familia]
+admite: [compraventa, compraventa-rural, cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio, patrimonio-familia]
 incluye: [disposicion, deuda-ajena]
 requisitos:
   - { id: usufructo-vigente, mensaje: El inmueble tiene usufructo vigente, cada: inmueble, si: inmueble.usufructo, efecto: advierte, fuente: "Decreto 960 de 1970, art. 33 (2026-12-23)" }
   - { documento: carta-banco, cada: acreedor, inicial: true, efecto: apoya, fuente: "Ley 788 de 2002, art. 58 (2026-12-23)" }
 papeles:
-  inmueble: { etiqueta: Inmueble que se hipoteca, tipo: inmueble, origen: [compraventa.inmueble, certificado-tradicion] }
-  hipotecante: { etiqueta: Parte hipotecante, tipo: persona, origen: [compraventa.adquirente, inmueble.propietarios] }
+  inmueble: { etiqueta: Inmueble que se hipoteca, tipo: inmueble, origen: [compraventa.inmueble, compraventa-rural.inmueble, certificado-tradicion] }
+  hipotecante: { etiqueta: Parte hipotecante, tipo: persona, origen: [compraventa.adquirente, compraventa-rural.adquirente, inmueble.propietarios] }
   acreedor: { etiqueta: Parte acreedora, tipo: persona, origen: [negocio.credito_banco] }
 sugiere:
   - { acto: cancelacion-hipoteca, cada: inmueble, si: "inmueble.hipotecas.size > 0", mensaje: El inmueble tiene otra hipoteca vigente, fuente: "Decreto 960 de 1970, art. 33 (2026-12-23)" }
@@ -23,11 +23,11 @@ clausulas:
   - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
   - { usar: hipoteca-tradicion, cada: inmueble }
   - { usar: hipoteca-libertad, cada: inmueble }
-  - { usar: hipoteca-deuda-ajena, si: ["not actos contains 'compraventa'", negocio.deuda_de_hipotecante == false] }
+  - { usar: hipoteca-deuda-ajena, si: ["not actos contains 'compraventa'", "not actos contains 'compraventa-rural'", negocio.deuda_de_hipotecante == false] }
   - hipoteca-obligaciones
   - hipoteca-credito
   - hipoteca-extension
   - { usar: sociedad-conyugal, cada: hipotecante, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
-  - { usar: hipoteca-vivienda-familiar, si: "not actos contains 'compraventa'" }
+  - { usar: hipoteca-vivienda-familiar, si: ["not actos contains 'compraventa'", "not actos contains 'compraventa-rural'"] }
   - { usar: clausulas-banco, si: negocio.clausulas_banco }
   - hipoteca-aceptacion

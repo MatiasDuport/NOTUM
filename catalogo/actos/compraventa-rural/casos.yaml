@@ -43,4 +43,37 @@ sin-autorizacion-y-con-exceso:
   actos: [compraventa-rural]
   documentos: [*certificado, *predial, *promesa, *vende, *compra, *redam]
   datos: { compraventa-rural.inmueble: { origen_rural: Fue un baldío que adjudicó el Estado, autorizacion_tierras: Todavía no se tiene, supera_unidad: "true" } }
+# Se compra con crédito: quien compra, que tiene pareja, hipoteca el predio en la misma escritura.
+con-hipoteca-del-banco:
+  actos: [compraventa-rural, hipoteca-abierta]
+  documentos:
+    - *certificado
+    - *predial
+    - tipo: promesa-compraventa
+      entidades:
+        persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA, estado_civil: soltero, domicilio: CARTAGO, sociedad_conyugal: null, apoderado: null }
+        persona p2: { numero: cc-51234570, nombre: DARÍO SUPUESTO EJEMPLO, estado_civil: casado, domicilio: CALI, sociedad_conyugal: null, apoderado: null }
+        inmueble i1: { matricula: 375-444111 }
+        negocio n: { vendedores: p1, compradores: p2, inmuebles: i1, precio: "150000000", forma_pago: "la suma de $100.000.000 a la firma de la escritura pública; la suma de $50.000.000 con el crédito del banco" }
+    - *vende
+    - *compra
+    - *redam
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234571, nombre: ELENA SUPUESTO EJEMPLO } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-976288315, nombre: BANCO EJEMPLO DEL CENTRO S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO }
+    - { tipo: carta-banco, entidades: { persona p1: { numero: nit-976288315, nombre: BANCO EJEMPLO DEL CENTRO S.A. }, negocio n: { credito_banco: p1, credito_valor: "50000000" } } }
+  datos:
+    compraventa-rural.inmueble: { origen_rural: No viene de tierras ni de subsidios del Estado }
+    persona:cc-51234570: { conyuge: "persona:cc-51234571", sociedad_conyugal: Hace parte de la sociedad vigente }
+    persona:cc-51234571: { estado_civil: casado, domicilio: CALI }
+    negocio: { vivienda_familiar: Queda afectado }
+con-saldo-garantizado: # quien vende recibe hipoteca de cuantía determinada por el saldo
+  actos: [compraventa-rural, hipoteca-cerrada]
+  documentos: [*certificado, *predial, *promesa, *vende, *compra, *redam]
+  datos:
+    compraventa-rural.inmueble: { origen_rural: Fue un baldío que adjudicó el Estado, autorizacion_tierras: "No se necesita: la ley no la exige o ya pasó el plazo", supera_unidad: "false" }
+    negocio: { credito_banco: "persona:cc-51234567", credito_valor: "50000000", deuda_de_hipotecante: "true", credito_condiciones: "La obligación es el saldo del precio de la compraventa contenida en esta escritura.\nSe paga el 30 de junio de 2027, sin intereses." }
 faltan-datos: { actos: [compraventa-rural], expediente: 36, sin: [certificado-tradicion, promesa-compraventa, predial, paz-y-salvo-municipal, consulta-redam] }

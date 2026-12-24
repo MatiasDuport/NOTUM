@@ -1,5 +1,5 @@
 PENDIENTES
-- advierte: Parece un predio rural. Si lo es, cambia el tipo de minuta a compraventa de predio rural, que revisa si viene de tierras del Estado (375-444111).
+- advierte: Parece un predio rural. Si viene de tierras o subsidios del Estado, la ley puede exigir una autorización y limita cuánto se puede adquirir, y esta minuta no lo revisa: si es la venta de todo el predio, usa la compraventa de predio rural; si no, verifícalo en los títulos (375-444111).
 
 MINUTA
 

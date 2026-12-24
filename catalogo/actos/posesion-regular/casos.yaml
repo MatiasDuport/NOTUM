@@ -55,6 +55,16 @@ una-pareja:
       posesion_oposicion: "false"
       poseedores: "persona:cc-51234570 | persona:cc-51234571"
       estrato: Uno
+por-apoderado: # el poder no habla de vivienda familiar, y no hace falta: no se transfiere ni se grava
+  actos: [posesion-regular]
+  documentos:
+    - *certificado
+    - *planos
+    - { tipo: solicitud-notarial, entidades: { persona p1: { numero: cc-51234570, nombre: ELISA EJEMPLO FICTICIA, estado_civil: soltero, domicilio: CALI } } }
+    - *elisa
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+    - { tipo: poder, entidades: { persona p1: { numero: cc-51234570, nombre: ELISA EJEMPLO FICTICIA, apoderado: p2, representante: null, poder: "poder especial autenticado en la Notaría 5 de Cali el 1 de diciembre de 2026" }, persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+  datos: { inmueble:370-555444: *urbano, negocio: *posesion }
 faltan-datos: { actos: [posesion-regular], documentos: [*certificado] }
 no-procede:
   # rural, de otro estrato, con menos de un año, con oposición y pedida por el dueño

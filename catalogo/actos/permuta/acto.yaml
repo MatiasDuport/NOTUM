@@ -5,7 +5,7 @@ codigo: "0144"
 valor: negocio.valor_primera # en el encabezado sale el mayor de los dos: Resolución SNR RES-2026-001726-6, art. 2
 orden: 24
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
-incluye: [disposicion, enajenacion-inmuebles]
+incluye: [disposicion, enajenacion-inmuebles, rural]
 requisitos:
   - { documento: consulta-redam, mensaje: "Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla", cada: compareciente, si: ["papeles.primera contains persona or papeles.segunda contains persona", "persona.tipo == 'natural'"], inicial: true, efecto: constancia, clausula: constancia-redam, fuente: "Ley 2097 de 2021, art. 6, num. 3 (2026-12-24)" }
   - { id: redam-vencido, mensaje: "La consulta del REDAM tiene más de tres meses. Pide una nueva", cada: compareciente, si: ["papeles.primera contains persona or papeles.segunda contains persona", "persona.documentos contains 'consulta-redam'", "hoy | despues_de: persona.redam_consulta, 0, 3"], efecto: bloquea, fuente: "Ley 2097 de 2021, art. 4 (2026-12-24)" }

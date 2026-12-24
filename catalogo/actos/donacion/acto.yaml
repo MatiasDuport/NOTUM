@@ -5,7 +5,7 @@ codigo: "0138"
 valor: negocio.valor_transferencia
 orden: 22
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
-incluye: [disposicion, enajenacion-sin-precio, dominio]
+incluye: [disposicion, enajenacion-sin-precio, dominio, rural]
 requisitos:
   - { id: dona-persona-juridica, mensaje: "Quien dona es una persona jurídica y esta minuta solo cubre la donación que hace una persona natural", cada: transferente, si: "persona.tipo == 'juridica'", efecto: bloquea, fuente: "Decreto 1712 de 1989, art. 3 (2026-12-23)" }
   - { id: donacion-condicionada, mensaje: "Esta minuta solo cubre la donación pura y simple de un inmueble determinado: sin plazo, condición, carga ni reserva de usufructo, y que no abarque todos los bienes de quien dona ni una cuota de ellos", si: negocio.donacion_condicionada, efecto: bloquea, fuente: "Código Civil, arts. 1460, 1462, 1464 y 1465 (2026-12-23)" }

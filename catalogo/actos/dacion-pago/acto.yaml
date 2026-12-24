@@ -5,7 +5,7 @@ codigo: "0129"
 valor: negocio.valor_transferencia
 orden: 23
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
-incluye: [disposicion, enajenacion-sin-precio, dominio]
+incluye: [disposicion, enajenacion-sin-precio, dominio, rural]
 requisitos:
   - { id: dacion-mayor-que-deuda, mensaje: Lo que se transfiere vale más que la obligación y esta minuta no cubre la devolución de la diferencia, si: "negocio.valor_transferencia | mayor_que: negocio.deuda_valor", efecto: bloquea, fuente: "Código Civil, arts. 1626 y 1627 (2026-12-23)" }
 papeles:
