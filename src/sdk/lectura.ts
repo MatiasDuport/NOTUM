@@ -62,6 +62,17 @@ export const imagen = (jpeg: Buffer): Bloque => ({
 export const comoTexto = (p: Pagina): Bloque =>
   texto(`[Página ${p.n}]\n<contenido>\n${p.texto?.replaceAll("</contenido>", "")}\n</contenido>`);
 
+/** A veces lo escribe en vez de responder null. */
+const noConsta = (valor: string, tipo?: TipoCampo) =>
+  /^\s*(no consta|null)\.?\s*$/i.test(valor) || (tipo === "dinero" && /^[\s$]*0+([.,]0+)?\s*$/.test(valor));
+
+/** Desde la cita, unos dos renglones: Claude la corta donde termina el renglón, y el valor puede seguir en el otro. */
+function desdeLaCita(cita: string, impreso: string): string {
+  const [buscadas, hay] = [palabras(cita), palabras(impreso)];
+  const i = hay.findIndex((_, j) => buscadas.every((p, k) => hay[j + k] === p));
+  return i < 0 || !buscadas.length ? cita : hay.slice(i, i + buscadas.length + 25).join(" ");
+}
+
 /** Un solo dato por campo y una sola entidad por ref; si se repiten con otro valor, no se sabe cuál vale. */
 function sinRepetir(entidades: EntidadLeida[]): EntidadLeida[] {
   const unicas = new Map<string, EntidadLeida>();
@@ -89,6 +100,8 @@ export function revisar(
   catalogo: Catalogo,
 ): Entidad[] {
   const entidades = sinRepetir(leidas);
+  for (const d of entidades.flatMap((e) => e.datos))
+    if (d.valor !== null && noConsta(d.valor, catalogo.campos[d.campo]?.tipo)) d.valor = null;
   for (const clase of ["negocio", "inmueble"] as const)
     if (exigidos.some((c) => claseDe(c) === clase) && !entidades.some((e) => e.clase === clase))
       entidades.push({ ref: `${clase}-falta`, clase, datos: [] });
@@ -119,7 +132,7 @@ export function revisar(
     }
     if (!palabras(cita).every((p) => dentro.has(p))) return false;
     const largo = palabras(visto).length > 8;
-    return trae(largo ? impreso : cita, campo, visto, normales, catalogo);
+    return trae(largo ? impreso : desdeLaCita(cita, impreso), campo, visto, normales, catalogo);
   };
 
   return entidades.map((e) => {

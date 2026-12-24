@@ -10,6 +10,7 @@ import { abrirArchivo, nitidez } from "#sdk/paginas.ts";
 import { expediente } from "./expediente.ts";
 import { abrirImprenta } from "./imprimir.ts";
 import { comparar, conReintentos, type Entregado, type Medida, procesar } from "./medir.ts";
+import { conMemoria, turnos } from "./memoria.ts";
 import { iaSimulada } from "./simulado.ts";
 
 const { values } = parseArgs({
@@ -18,6 +19,7 @@ const { values } = parseArgs({
     cuantos: { type: "string", default: "300" },
     tope: { type: "string", default: "20" },
     esfuerzo: { type: "string", default: "medium" },
+    "a-la-vez": { type: "string", default: "16" },
     simulado: { type: "boolean", default: false },
   },
 });
@@ -33,6 +35,8 @@ if (!values.simulado && !apiKey)
 type Resultado = Medida & { semilla: number; casos: string[]; costo: number; ms: number; usos: Uso[] };
 const catalogo = cargarCatalogo();
 let gastado = 0;
+const enTurno = turnos(Number(values["a-la-vez"]));
+const caidas = new Map<string, number>();
 
 async function medir(semilla: number): Promise<Resultado> {
   const e = expediente(semilla);
@@ -56,18 +60,26 @@ async function medir(semilla: number): Promise<Resultado> {
         if ((error as { motivo?: string }).motivo !== a.rechazo || !a.rechazo) throw error;
       }
     }
-    const real = conReintentos(
-      crearClienteIA({
-        apiKey,
-        esfuerzo,
-        autorizar: async () => {
-          if (gastado >= tope) throw new Error(`Se llegó al tope de US$${tope}`);
-        },
-        registrar: async (u) => {
-          usos.push(u);
-          gastado += u.costo;
-        },
-      }),
+    // Los reintentos van por dentro: en la memoria queda una sola respuesta por petición.
+    const real = await conMemoria(
+      `${MODELO} ${esfuerzo}`,
+      (registrar) =>
+        conReintentos(
+          crearClienteIA({
+            apiKey,
+            esfuerzo,
+            autorizar: async () => {
+              if (gastado >= tope) throw new Error(`Se llegó al tope de US$${tope}`);
+            },
+            registrar: async (u) => registrar(u),
+          }),
+          (e) => caidas.set(e, (caidas.get(e) ?? 0) + 1),
+        ),
+      (u, deMemoria) => {
+        usos.push(u);
+        if (!deMemoria) gastado += u.costo;
+      },
+      enTurno,
     );
     const inicio = Date.now();
     const { caso, imposibles } = await procesar(entregados, catalogo, (x) =>
@@ -142,7 +154,8 @@ const resumen = {
   sinPreguntas: { de: legibles.length, son: legibles.filter((h) => !h.dudas.length).length },
   archivosImposibles: hechos.reduce((s, h) => s + h.imposibles, 0),
   costo: {
-    total: gastado,
+    total: hechos.reduce((s, h) => s + h.costo, 0),
+    pagado: gastado,
     mediana: cuantil(
       hechos.map((h) => h.costo),
       0.5,
@@ -162,6 +175,7 @@ const resumen = {
       0.9,
     ),
   },
+  caidas: Object.fromEntries(caidas),
   llamadas: Object.fromEntries(
     Object.entries(
       Object.groupBy(
@@ -239,7 +253,7 @@ await writeFile(join(carpeta, nombre), `${JSON.stringify(resumen, null, 1)}\n`);
 const { conErrorSinAviso, sinPreguntas, costo, segundos } = resumen;
 console.log(
   `${hechos.length} expedientes: ${conErrorSinAviso} con algún error sin aviso, ${sinPreguntas.son} de ${sinPreguntas.de} sin preguntas.
-Costo US$${costo.total.toFixed(2)} (mediana ${costo.mediana.toFixed(3)}), ${segundos.mediana.toFixed(0)} s por expediente. Detalle: evals/resultados/${nombre}`,
+Costo US$${costo.total.toFixed(2)}, pagado ahora US$${costo.pagado.toFixed(2)} (mediana ${costo.mediana.toFixed(3)}), ${segundos.mediana.toFixed(0)} s por expediente. Detalle: evals/resultados/${nombre}`,
 );
 if (fallas.length) {
   console.error(`${fallas.length} sin terminar:\n${fallas.slice(0, 5).join("\n")}`);

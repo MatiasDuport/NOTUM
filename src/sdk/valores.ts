@@ -105,6 +105,9 @@ function uno(tipo: TipoCampo, v: string): string {
       return /^\d{3,5}$/.test(v) ? v.padStart(4, "0") : ILEGIBLE;
     case "booleano":
       return v === "true" || v === "false" ? v : ILEGIBLE;
+    case "texto":
+      // Claude separa así las partes de una lista; en un texto corrido, como los pagos, se lee mal.
+      return v.replaceAll(" | ", "; ");
     default:
       return v;
   }

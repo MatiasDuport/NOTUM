@@ -77,6 +77,41 @@ test("en una página con texto no cuenta lo que el texto no dice", async () => {
   expect(await leer()).toEqual({ "persona.numero": "CC 1.234.567", "persona.nombre": "?" });
 });
 
+test("la cita puede terminar donde termina el renglón, y el valor seguir en el siguiente", async () => {
+  const lejos = "según consta en los documentos que reposan en esta oficina ".repeat(5);
+  const texto = `CÉDULA\nidentificada con el número\n1.234.567, IRENE\nPEREZ. ${lejos} 7.654.321`;
+  const leer = async (numero: string) => {
+    const { ia } = responde(
+      cedula([
+        dato("persona.numero", numero, "identificada con el número"),
+        dato("persona.nombre", "IRENE PEREZ", "1.234.567, IRENE"),
+      ]),
+    );
+    return valores((await extractDocuments(abierto(pagina(1, texto)), catalogo, ia))[0]);
+  };
+  expect(await leer("CC 1.234.567")).toEqual({
+    "persona.numero": "CC 1.234.567",
+    "persona.nombre": "IRENE PEREZ",
+  });
+  expect((await leer("CC 7.654.321"))["persona.numero"]).toBe("?");
+});
+
+test("escribir «No consta», o cero en dinero, es decir que no consta", async () => {
+  const anotacion = {
+    tipo: "certificado-tradicion",
+    titulo: "CERTIFICADO DE TRADICIÓN",
+    fecha: null,
+    paginas: [{ n: 1, recuadro: [] }],
+    entidades: [
+      { ref: "i1", clase: "inmueble", datos: [dato("inmueble.linderos", "No consta", "CABIDA")] },
+      { ref: "a1", clase: "anotacion", datos: [dato("anotacion.valor", "$0", "VALOR ACTO: $0")] },
+    ],
+  };
+  const { ia } = responde({ documentos: [anotacion] });
+  const [doc] = await extractDocuments(abierto(pagina(1, null)), catalogo, ia);
+  expect(valores(doc)).toMatchObject({ "inmueble.linderos": null, "anotacion.valor": null });
+});
+
 test("dar una página equivocada no evita comprobar la cita", async () => {
   const datos = [dato("persona.numero", "CC 7.654.321", "NÚMERO 7.654.321", 9)];
   const [doc] = await extractDocuments(

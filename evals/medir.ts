@@ -47,15 +47,16 @@ export type Medida = {
 };
 
 /** Reintenta lo pasajero; en la aplicación lo hace la cola. */
-export function conReintentos(ia: ClienteIA): ClienteIA {
+export function conReintentos(ia: ClienteIA, anotar: (falla: string) => void = () => {}): ClienteIA {
   return {
     async pedir(p) {
       for (let intento = 0; ; intento++) {
         try {
           return await ia.pedir(p);
         } catch (e) {
-          const { status, name } = e as { status?: number; name?: string };
+          const { status, name, message } = e as { status?: number; name?: string; message?: string };
           const pasajero = status === 429 || (status ?? 0) >= 500 || /Connection/.test(name ?? "");
+          anotar(`${status ?? name}: ${message?.slice(0, 120)}`);
           if (!pasajero || intento === 5) throw e;
           await new Promise((r) => setTimeout(r, 2000 * 2 ** intento));
         }

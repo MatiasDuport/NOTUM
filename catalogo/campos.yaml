@@ -39,7 +39,7 @@ inmueble.matricula: { nombre: Matrícula inmobiliaria, tipo: matricula, identifi
 inmueble.direccion: { nombre: Dirección, tipo: direccion, identifica: true, manda: [certificado-tradicion], pide: "dirección del inmueble que se negocia, con torre, apartamento o lote; sin el municipio ni el departamento" }
 inmueble.codigo_catastral: { nombre: Código catastral, tipo: texto, si_falta: null, manda: [certificado-tradicion, predial], pide: "código o cédula catastral actual, no el anterior" }
 inmueble.municipio: { nombre: Municipio, tipo: texto, manda: [certificado-tradicion], pide: "municipio donde está el inmueble" }
-inmueble.linderos: { nombre: Linderos, tipo: texto, manda: [escritura-anterior, certificado-tradicion], pide: "texto completo de los linderos; si solo remite a una escritura, no consta" }
+inmueble.linderos: { nombre: Linderos, tipo: texto, manda: [escritura-anterior, certificado-tradicion], pide: "texto completo de los linderos, sin el área; null si solo remite a una escritura" }
 inmueble.area: { nombre: Área, tipo: texto, manda: [escritura-anterior, certificado-tradicion], pide: "área o cabida, con su unidad" }
 inmueble.total_anotaciones: { nombre: Total de anotaciones, tipo: entero, pide: "el total de anotaciones impreso al final del certificado; no las cuentes" }
 
@@ -62,7 +62,7 @@ anotacion.numero: { nombre: Número de la anotación, tipo: entero, identifica: 
 anotacion.codigo: { nombre: Código de la anotación, tipo: codigo, pide: "código de la especificación, con todos sus ceros" }
 anotacion.nombre: { nombre: Acto de la anotación, tipo: texto, pide: "nombre del acto impreso junto al código, sin el modo que lo precede" } # especificación impresa junto al código
 anotacion.titulo: { nombre: Título de la anotación, tipo: titulo, pide: "la escritura, oficio, sentencia o resolución que se inscribió" }
-anotacion.valor: { nombre: Valor de la anotación, tipo: dinero, pide: "valor del acto; si es cero, no consta" }
+anotacion.valor: { nombre: Valor de la anotación, tipo: dinero, pide: "valor del acto; null si es cero" }
 anotacion.de: { nombre: Personas DE, tipo: persona, multiple: true, pide: "todas las personas marcadas DE" }
 anotacion.a: { nombre: Personas A, tipo: persona, multiple: true, pide: "todas las personas marcadas A" }
 anotacion.cancela: { nombre: Anotaciones que cancela, tipo: entero, multiple: true, pide: "números de las anotaciones que esta cancela" } # números de las anotaciones que cancela
@@ -79,7 +79,7 @@ negocio.vendedores: { nombre: Vendedores, tipo: persona, multiple: true, pide: "
 negocio.compradores: { nombre: Compradores, tipo: persona, multiple: true, pide: "quienes compran en este negocio, no en uno anterior" }
 negocio.inmuebles: { nombre: Inmuebles que se venden, tipo: inmueble, multiple: true, pide: "los inmuebles que se venden" }
 negocio.precio: { nombre: Precio, tipo: dinero, pide: "precio total de esta venta; no las arras, los abonos, el crédito ni el precio de una venta anterior" }
-negocio.forma_pago: { nombre: Forma de pago, tipo: texto, pide: "solo la lista de pagos, tal como está escrita: cada suma con su medio y su momento, incluida la que se entrega como arras; empieza en la primera suma, sin la frase que la presenta, y no copies la cláusula que explica las arras" }
+negocio.forma_pago: { nombre: Forma de pago, tipo: texto, pide: "todos los pagos, copiados al pie de la letra y seguidos, con las palabras que presentan cada suma, como en: la suma de $9.000.000 como arras, hoy; la suma de $1.000.000 de contado, a la entrega. No copies quién paga ni la cláusula que explica las arras" }
 negocio.credito_banco: { nombre: Entidad que presta, tipo: persona, pide: "la entidad que presta" }
 negocio.credito_valor: { nombre: Valor del crédito, tipo: dinero, pide: "valor del crédito aprobado" }
 negocio.credito_condiciones: { nombre: "Origen, plazo, intereses y forma de pago de la deuda", tipo: literal } # solo en la hipoteca de cuantía determinada: se insertan tal cual
