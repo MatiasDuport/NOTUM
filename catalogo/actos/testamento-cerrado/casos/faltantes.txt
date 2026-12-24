@@ -9,7 +9,7 @@ PENDIENTES
 - bloquea: Falta: nacionalidad, en femenino: colombiana, española (ALBA RINCÓN MUESTRA).
 - bloquea: Falta: cubierta del testamento: clase, estado y forma de los sellos, marcas y señales.
 - bloquea: Se necesitan cinco testigos.
-- advierte: Verifica que ningún testigo esté inhabilitado: menores de edad, extranjeros sin domicilio en Colombia, quienes no entienden el idioma del testador, su confesor, parientes cercanos, cónyuge o empleados del testador o del notario, herederos o legatarios, ni parientes entre sí. Dos deben vivir en este municipio y uno debe saber leer y escribir.
+- advierte: Verifica que ningún testigo esté inhabilitado: menores de edad, extranjeros sin domicilio en Colombia, quienes no entienden el idioma del testador, su confesor, parientes cercanos, cónyuge o empleados del testador o del notario, herederos o legatarios, ni parientes entre sí. Dos deben vivir en este municipio y dos deben saber leer y escribir.
 - advierte: Esta minuta supone que el testador declara de viva voz. Si no puede entender o ser entendido así, debe escribir de su letra sobre la cubierta y la minuta no lo cubre.
 
 MINUTA
