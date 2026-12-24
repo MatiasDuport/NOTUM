@@ -286,12 +286,30 @@ function agrupar(entidades: Ent[], catalogo: Catalogo): Grupo[] {
   for (const ent of entidades)
     for (const dato of ent.datos) {
       if (!admite(ent.origen.doc, dato.campo, catalogo)) continue;
+      if (dato.lecturas && (dato.valor === null || dato.valor === ILEGIBLE) && soloMencionada(ent, catalogo))
+        continue;
       const k = `${ent.clave}\n${dato.campo}`;
       const grupo = grupos.get(k) ?? { entidad: ent.clave, campo: dato.campo, aportes: [] };
       grupo.aportes.push({ origen: ent.origen, ent, dato: traducir(dato, ent.origen) });
       grupos.set(k, grupo);
     }
   return [...grupos.values()];
+}
+
+/** Un tercero que una promesa menciona sin número y sin que sea parte, como el banco: lo que calle de él no dice nada. */
+function soloMencionada(e: Ent, catalogo: Catalogo): boolean {
+  const { doc } = e.origen;
+  return (
+    e.clase === "persona" &&
+    !e.clave.startsWith("persona:?") &&
+    Boolean(catalogo.documentos[doc.tipo]?.campos.includes("negocio.compradores")) &&
+    e.datos.some((d) => d.campo === "persona.numero" && d.valor === null) &&
+    !doc.entidades.some((x) =>
+      x.datos.some(
+        (d) => catalogo.campos[d.campo]?.tipo === "persona" && partir(d.valor ?? "").includes(e.ref),
+      ),
+    )
+  );
 }
 
 const dice = (a: Aporte): boolean => a.dato.valor !== null && a.dato.valor !== ILEGIBLE;

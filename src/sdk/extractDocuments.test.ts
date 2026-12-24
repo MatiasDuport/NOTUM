@@ -414,6 +414,36 @@ describe("qué se relee", () => {
     const c = caso({ "a/1": una("cc-1234567", "persona.domicilio", "CALI"), "b/1": cedula });
     expect(porReleer(c, catalogo)["b/1"]).toContain("persona.numero");
   });
+  test("el estado civil de quien solo firma por una empresa: la minuta también lo usa", () => {
+    const doc = documento("promesa-compraventa", [
+      {
+        ref: "e",
+        clase: "persona",
+        datos: [visto("persona.numero", "NIT 899.999.090-2", 5), visto("persona.representante", "p", 5)],
+      },
+      {
+        ref: "p",
+        clase: "persona",
+        datos: [visto("persona.numero", "CC 1.234.567", 5), visto("persona.estado_civil", null, 1)],
+      },
+    ]);
+    expect(pide(doc)).toContain("persona.estado_civil");
+  });
+  test("la oficina de un recibo, siempre con su número: sola, Claude no la encuentra", () => {
+    const pedidos: string[] = [];
+    const ia: ClienteIA = {
+      pedir: async (p: Peticion<unknown>) => {
+        pedidos.push(p.sistema);
+        return null;
+      },
+    } as ClienteIA;
+    const recibo = documento("predial", [
+      { ref: "i", clase: "inmueble", datos: [visto("inmueble.predial_oficina", "Hacienda", 1)] },
+    ]);
+    return releer(abierto(pagina(1, null)), recibo, ["inmueble.predial_oficina"], catalogo, ia).then(() =>
+      expect(pedidos[0]).toContain("inmueble.predial_numero"),
+    );
+  });
   test("no lo que no aplica a una empresa o a una persona natural", () => {
     expect(pide(una("nit-899999090", "persona.estado_civil", null))).not.toContain("persona.estado_civil");
     expect(pide(una("cc-1234567", "persona.estado_civil", null))).toContain("persona.estado_civil");

@@ -6,7 +6,7 @@ import { recuento } from "./comprobar.ts";
 import {
   claseDe,
   comoTexto,
-  conPartes,
+  conCompania,
   describir,
   entidadLeida,
   identificadores,
@@ -14,7 +14,6 @@ import {
   REFS,
   REGLAS,
   revisar,
-  soloFirman,
   texto,
 } from "./lectura.ts";
 import type { Abierto, Pagina, Recuadro } from "./paginas.ts";
@@ -49,7 +48,10 @@ export async function releer(
   ia: ClienteIA,
 ): Promise<Documento> {
   const suyos = catalogo.documentos[documento.tipo]?.campos ?? [];
-  const pedidos = conIdentidad([...campos, ...conPartes(campos).filter((c) => suyos.includes(c))], catalogo);
+  const pedidos = conIdentidad(
+    [...campos, ...conCompania(campos).filter((c) => suyos.includes(c))],
+    catalogo,
+  );
   // Un documento puede no traer con qué identificar a alguien: callarlo no es que esté ilegible.
   const exigidos = pedidos.filter((c) => suyos.includes(c));
   const esquema = z.object({
@@ -337,7 +339,6 @@ export function porReleer(caso: Caso, catalogo: Catalogo): Record<string, string
   const calculados = new Set(Object.values(catalogo.documentos).flatMap((d) => d.calcula));
 
   const hechos = unirHechos(caso, catalogo);
-  const soloFirma = soloFirman(hechos, catalogo);
   const listos = documentosListos(caso, catalogo);
   for (const h of hechos) {
     // Un número que no se entiende se relee aunque otro documento ya lo respalde: ese podría ser de otra persona.
@@ -346,7 +347,6 @@ export function porReleer(caso: Caso, catalogo: Catalogo): Record<string, string
         if (doc.entidades.some((e) => e.datos.some((d) => d.campo === h.campo && d.valor === ILEGIBLE)))
           pedir(id, h.campo);
     if (h.respaldo !== null || calculados.has(h.campo)) continue;
-    if (!h.valores.length && soloFirma(h.campo, h.entidad)) continue;
     if (h.campo.startsWith("documento.")) {
       for (const id of h.documentos) pedir(id);
       continue;

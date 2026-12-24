@@ -65,8 +65,12 @@ export const comoTexto = (p: Pagina): Bloque =>
 
 /** Con quiénes son las partes, a quién representa cada quien: sin eso no se sabe si alguien quedó por fuera. */
 const PARTES = ["negocio.vendedores", "negocio.compradores", "persona.apoderado", "persona.representante"];
-export const conPartes = (campos: string[]): string[] =>
-  PARTES.slice(0, 2).some((c) => campos.includes(c)) ? PARTES : [];
+/** Lo que hay que pedir junto con esos campos para que se lean bien. */
+export const conCompania = (campos: string[]): string[] => [
+  ...(PARTES.slice(0, 2).some((c) => campos.includes(c)) ? PARTES : []),
+  // La oficina de un recibo, pedida sola, Claude la da por ausente: es el encabezado.
+  ...campos.filter((c) => c.endsWith("_oficina")).map((c) => c.replace("_oficina", "_numero")),
+];
 
 /**
  * En una promesa todos venden, compran o representan a alguien, y Claude a veces olvida a uno de varios.
@@ -97,7 +101,7 @@ export const noAplica = (campo: string, numero: string | null | undefined): bool
   (numero.startsWith("nit-") ? SOLO_NATURAL : SOLO_EMPRESA).includes(campo);
 
 /** De quien solo firma por otro, la minuta no pide su estado civil ni su apoderado. Quienes representan a alguien y no son parte de nada, según lo que se dice de cada quien. */
-export function soloFirman(
+function soloFirman(
   dichos: { campo: string; valores: string[] }[],
   catalogo: Catalogo,
 ): (campo: string, quien: string) => boolean {

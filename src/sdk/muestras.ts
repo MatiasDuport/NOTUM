@@ -50,6 +50,7 @@ const TITULOS: Record<string, string> = {
   "carta-banco": "APROBACIÓN DE CRÉDITO",
   poder: "PODER ESPECIAL",
   rut: "REGISTRO ÚNICO TRIBUTARIO",
+  "existencia-representacion": "CERTIFICADO DE EXISTENCIA Y REPRESENTACIÓN LEGAL",
 };
 
 export function documento(tipo: string, entidades: Entidad[], fecha?: string): Documento {

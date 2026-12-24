@@ -220,6 +220,22 @@ test("un número ilegible no es lo mismo que no traer número: puede ser un hom�
   expect(h("persona:cc-1001", "persona.numero")?.respaldo).toBeNull();
 });
 
+test("lo que un documento calla de un tercero que solo menciona no pone en duda lo que otro dice de él", () => {
+  const con = (parte: boolean) =>
+    unir({
+      "a/1": documento("existencia-representacion", [
+        entidad("persona", "e", { numero: "nit-899999090", nombre: "BANCO UNO", domicilio: "CALI" }, 5),
+      ]),
+      "b/1": documento("promesa-compraventa", [
+        entidad("persona", "x", { nombre: "BANCO UNO", numero: null, apoderado: null, domicilio: "?" }, 1),
+        entidad("negocio", "n", parte ? { vendedores: "x" } : {}, 5),
+      ]),
+    });
+  expect(con(false)("persona:nit-899999090", "persona.apoderado")).toBeUndefined();
+  expect(con(false)("persona:nit-899999090", "persona.domicilio")?.respaldo).toBe("relectura");
+  expect(con(true)("persona:nit-899999090", "persona.apoderado")).toBeDefined();
+});
+
 test("un número con un solo dígito tapado, y el mismo nombre, es el que los demás leen entero", () => {
   const con = (numero: string, veces = 5, cedulas = 5) =>
     unir({

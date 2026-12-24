@@ -5,7 +5,6 @@ import type { ClienteIA } from "#sdk/claude.ts";
 import { claveDe } from "#sdk/comprobar.ts";
 import { extractDocuments, LecturaImposible } from "#sdk/extractDocuments.ts";
 import { generateMinute } from "#sdk/generateMinute.ts";
-import { soloFirman } from "#sdk/lectura.ts";
 import { caso } from "#sdk/muestras.ts";
 import type { Abierto } from "#sdk/paginas.ts";
 import { porReleer, releer } from "#sdk/releer.ts";
@@ -216,9 +215,7 @@ export function comparar(leido: Caso, entregados: Entregado[], catalogo: Catalog
   const entradaDe = (id: string) => entregados[Number(id.slice(1, id.indexOf("/"))) - 1]?.entrada ?? "";
   const medida: Medida = { errores: [], dudas: [], aceptados: [], lecturas: [], imposibles: 0 };
   const deduce = new Set(["persona.tipo", "persona.mayor_edad"]);
-  const soloFirma = soloFirman(hechos, catalogo);
   for (const h of hechos) {
-    if (!h.valores.length && soloFirma(h.campo, h.entidad)) continue;
     if (deduce.has(h.campo)) continue;
     if (!seUsa(h)) {
       medida.dudas.push({
