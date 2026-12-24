@@ -434,7 +434,7 @@ La seguridad por filas de PostgreSQL (RLS) aísla por notaría `solicitudes`, `d
 - **Los 300 con una sola versión no cumplen el criterio** (ni 0 errores ni 9 de cada 10 sin preguntas), que se fijó antes de medir:
   - Costo mediano de US$0,062 y 87 s por expediente, con 28 llamadas a la vez para todos los expedientes. Costó US$19,34.
   - En los PDF con texto no se aceptó ningún dato equivocado; casi todos los errores repetidos fueron de fotos (31 de 40).
-  - Una minuta equivocada viene de un código catastral de 30 cifras mal leído igual en un escaneo y en una foto: es el primer error de un cruce. La otra dejó por fuera un paz y salvo municipal, porque un dígito mal leído en la matrícula lo hacía parecer de otro inmueble. **Desde entonces se avisa** cuando un certificado, predial o paz y salvo es de un inmueble que no interviene en la minuta.
+  - Una minuta equivocada viene de un código catastral de 30 cifras mal leído igual en un escaneo y en una foto: es el primer error de un cruce. La otra dejó por fuera un paz y salvo municipal, porque un dígito mal leído en la matrícula lo hacía parecer de otro inmueble. **Desde entonces se avisa** cuando un certificado, predial o paz y salvo es de un inmueble que no interviene en la minuta. Recalculado sobre los mismos 300, ya leídos, las minutas equivocadas sin aviso pasan de 2 a 1 y los que llegan solos, de 232 a 231: solo se detuvo la equivocada. No lo demuestra, porque ese error se conocía al diseñarlo.
   - De los 59 con preguntas, 23 preguntan solo por el número del recibo del predial: en la foto no se distingue el dígito y se pregunta en vez de adivinar.
 - Las semillas 2000 a 2299 ya no sirven para demostrar otra versión.
 
