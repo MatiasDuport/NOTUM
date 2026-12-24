@@ -105,6 +105,8 @@ requisitos:
     - &administracion { documento: paz-y-salvo-administracion, variante: propiedad-horizontal, efecto: constancia, clausula: constancia-administracion, fuente: "Ley 675 de 2001, art. 29 (2026-12-23)" }
   enajenacion-sin-avaluo: # se transfiere solo una parte: su precio no se compara con el avalúo de todo el inmueble
     [*predial, *predial-ano, *municipal, *redam, *redam-vencido, *administracion]
+  enajenacion-inmuebles: # lo mismo, sin el REDAM: el acto lo pide para cada parte que transfiere
+    [*predial, *predial-ano, *municipal, *administracion]
   enajenacion-sin-precio: # se transfiere por un valor estimado, no por un precio
     - *predial
     - *predial-ano

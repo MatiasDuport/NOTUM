@@ -1,0 +1,53 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: inmuebles que da la primera parte (permuta).
+- bloquea: Falta decir quién o qué es: inmuebles que da la segunda parte (permuta).
+- bloquea: Falta: valor total de lo que da la primera parte.
+- bloquea: Falta: valor total de lo que da la segunda parte.
+- bloquea: Falta: documento de identidad.
+- bloquea: Falta: certificado de tradición y libertad.
+- bloquea: Falta: impuesto predial o Paz y salvo municipal.
+- constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0144 PERMUTA. **VALOR:** [PENDIENTE: Valor total de lo que da la primera parte]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**PERMUTA**
+
+PRIMERA. **PERMUTA:** LA PRIMERA PARTE PERMUTANTE transfiere a título de permuta a favor de LA SEGUNDA PARTE PERMUTANTE el derecho de dominio y la posesión que tiene y ejerce sobre el inmueble con matrícula inmobiliaria [PENDIENTE: Inmuebles que da la primera parte]. A cambio, LA SEGUNDA PARTE PERMUTANTE transfiere al mismo título a favor de LA PRIMERA PARTE PERMUTANTE el derecho de dominio y la posesión que tiene y ejerce sobre el inmueble con matrícula inmobiliaria [PENDIENTE: Inmuebles que da la segunda parte]. Los inmuebles se identifican en este instrumento y se permutan como cuerpos ciertos, sin perjuicio de la cabida y los linderos expresados.
+
+SEGUNDA. **VALOR DE LO QUE SE PERMUTA:** Las partes estiman lo que da LA PRIMERA PARTE PERMUTANTE en [PENDIENTE: Valor total de lo que da la primera parte], y lo que da LA SEGUNDA PARTE PERMUTANTE en [PENDIENTE: Valor total de lo que da la segunda parte].
+
+TERCERA. **DECLARACIÓN SOBRE EL VALOR:** Las partes declaran, bajo la gravedad de juramento, que el valor incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale uno diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
+
+CUARTA. **ENTREGA:** Cada parte entrega a la otra real y materialmente lo que da en permuta, con sus usos, costumbres y servidumbres, el día ________.
+
+QUINTA. **SANEAMIENTO:** Cada parte se considera vendedora de lo que da y se obliga a su saneamiento por evicción y por vicios redhibitorios en los términos de la ley.
+
+SEXTA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a cada parte sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes y sobre la afectación a vivienda familiar de los inmuebles que da y recibe.
+
+LA PRIMERA PARTE PERMUTANTE declaró bajo la gravedad de juramento que el inmueble con matrícula [PENDIENTE: Inmuebles que da la primera parte], que da en permuta, estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento.
+
+LA SEGUNDA PARTE PERMUTANTE declaró bajo la gravedad de juramento que el inmueble con matrícula [PENDIENTE: Inmuebles que da la segunda parte], que da en permuta, estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento.
+
+SÉPTIMA. **ACEPTACIÓN:** Cada parte acepta esta escritura, la permuta que contiene y la transferencia que se hace a su favor.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

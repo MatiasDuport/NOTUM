@@ -1,0 +1,60 @@
+PENDIENTES
+- bloquea: Falta: domicilio (TOMAS GALVIS ZARATE).
+- bloquea: Falta: título que constituyó el usufructo (300-1924592).
+- bloquea: Falta: quienes tienen el usufructo (300-1924592).
+- bloquea: Falta: alguno de los usufructuarios está vivo.
+- bloquea: Falta: documento de identidad (TOMAS GALVIS ZARATE).
+- bloquea: Falta el registro civil de defunción de quien tenía el usufructo.
+- advierte: Confirma los códigos con la oficina de registro. La consolidación (0127) consta en la tabla. Falta confirmar si la cancelación va con el 0857, por mandato legal, que es el que usa la minuta, o con el 0843, por voluntad de las partes.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**MATRÍCULA INMOBILIARIA:** 300-1924592
+
+**CÓDIGO CATASTRAL:** 390539632845036803466102666178
+
+**UBICACIÓN DEL INMUEBLE:** DG 168 # 21 - 49, BUCARAMANGA
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0857 CANCELACIÓN DE USUFRUCTO POR MUERTE. **VALOR:** SIN CUANTÍA
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0127 CONSOLIDACIÓN DE DOMINIO PLENO. **VALOR:** SIN CUANTÍA
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+PARTE NUDA PROPIETARIA: **TOMAS GALVIS ZARATE**, cédula de ciudadanía número 14.838.992
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **TOMAS GALVIS ZARATE**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 14.838.992 y obra en nombre propio. En este instrumento se denomina **LA PARTE NUDA PROPIETARIA**.
+
+**CANCELACIÓN DE USUFRUCTO POR MUERTE**
+
+PRIMERA. **ANTECEDENTE:** Por el título número [PENDIENTE: Título que constituyó el usufructo] del [PENDIENTE: Título que constituyó el usufructo], de [PENDIENTE: Título que constituyó el usufructo], inscrito en el folio de matrícula inmobiliaria 300-1924592, se constituyó usufructo a favor de **[PENDIENTE: Quienes tienen el usufructo]** sobre el inmueble ubicado en DG 168 # 21 - 49, municipio de BUCARAMANGA. La nuda propiedad es de **TOMAS GALVIS ZARATE**.
+
+SEGUNDA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos cancelar la inscripción del usufructo en el folio de matrícula 300-1924592.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**TOMAS GALVIS ZARATE**
+
+cédula de ciudadanía número 14.838.992
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

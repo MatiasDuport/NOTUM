@@ -73,7 +73,10 @@ export function armarCaso(d: Definicion, catalogo: Catalogo): Caso {
         catalogo,
         e,
         Object.fromEntries(
-          Object.entries(valores).map(([k, v]) => [`${claseDeEntidad(e)}.${k}`, v === null ? [] : [v]]),
+          Object.entries(valores).map(([k, v]) => [
+            `${claseDeEntidad(e)}.${k}`,
+            v === null ? [] : v.split(" | "),
+          ]),
         ),
       );
   }
