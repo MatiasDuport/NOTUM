@@ -72,6 +72,25 @@ describe("normalizar", () => {
     expect(normalizar(tipo, false, entrada)).toBe(salida);
   });
 
+  test("un dígito tapado de un NIT se calcula con el de verificación; dos, no", () => {
+    const n = (v: string) => normalizar("documento", false, v);
+    expect(n("NIT 985.987.?16-6")).toBe("nit-985987616");
+    expect(n("NIT 945.203.4?0-8")).toBe("nit-945203440");
+    expect(n("NIT 985.9?7.?16-6")).toBe(ILEGIBLE);
+    expect(n("NIT 985.987.?16")).toBe(ILEGIBLE);
+    // Con menos cifras, lo tapado era más de un dígito.
+    for (let d = 0; d < 10; d++) expect(n(`NIT 98?.616-${d}`)).toBe(ILEGIBLE);
+    expect(n("CC 1.0?5.581.784")).toBe(ILEGIBLE);
+  });
+  test("un código catastral se junta, y si le faltan o sobran cifras no se leyó bien", () => {
+    const n = (v: string) => normalizar("catastral", false, v);
+    expect(n("0100 0000 0123 0045 0000 0000 0000 00")).toBe("010000000123004500000000000000");
+    expect(n("01-02-0123-0045-000")).toBe("01-02-0123-0045-000");
+    expect(n("AAA0123ABCD")).toBe("AAA0123ABCD");
+    expect(n("1".repeat(25))).toBe("1".repeat(25));
+    for (const largo of [22, 28, 29, 31]) expect(n("1".repeat(largo))).toBe(ILEGIBLE);
+    expect(mismoValor("catastral", "01-02-0123", "01020123")).toBe(true);
+  });
   test("lo que el documento no dice sigue sin decirse", () => {
     expect(normalizar("texto", false, null)).toBeNull();
   });

@@ -38,6 +38,8 @@ function comprobarDato(dato: Dato, catalogo: Catalogo): Dato {
   const limpiar = (v: string | null) => {
     // "VALOR ACTO: $0" es un acto sin cuantía; en las listas, no decirlo es lo mismo que ninguno.
     if (dato.campo === "anotacion.valor" && v !== null && /^\$?\s*0+([.,]0+)?$/.test(v.trim())) return null;
+    // El código catastral no es una matrícula mal leída: el documento no la trae donde se buscó.
+    if (def.tipo === "matricula" && /^\d{15,}$/.test((v ?? "").replace(/[\s.-]/g, ""))) return null;
     if (def.multiple && v === null && dato.campo.startsWith("anotacion.")) return "";
     return normalizar(def.tipo, def.multiple, v);
   };

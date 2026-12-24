@@ -42,7 +42,7 @@ export function validateCase(caso: Caso, catalogo: Catalogo, notaria: Entorno): 
     ...papeles.filter((p) => !p.id.startsWith("papel/")),
     ...deRequisitos(ctx, requisitos),
     ...deSugerencias(ctx),
-    ...advertencias(ctx, dicho),
+    ...advertencias(ctx, dicho, caso),
     ...(caso.hallazgosIA ?? []),
   ];
   const cerrados = new Set(caso.cerrados);
@@ -338,7 +338,14 @@ function deConfirmar(ctx: Contexto, caso: Caso): Pendiente[] {
 
 // --- Advertencias ---------------------------------------------------------------------------------
 
-function advertencias(ctx: Contexto, dicho: Dicho[]): Pendiente[] {
+const YA_PASARON = new Set([
+  "titulo.fecha",
+  "inmueble.predial_fecha",
+  "inmueble.municipal_fecha",
+  "persona.redam_consulta",
+]);
+
+function advertencias(ctx: Contexto, dicho: Dicho[], caso: Caso): Pendiente[] {
   const salida: Pendiente[] = [];
   const advierte = (id: string, mensaje: string, resto: Partial<Pendiente> = {}) =>
     salida.push({ id, efecto: "advierte", mensaje, ...resto });
@@ -348,8 +355,9 @@ function advertencias(ctx: Contexto, dicho: Dicho[]): Pendiente[] {
 
   const usados = new Set([...ctx.leidos.values()].map((d) => d.entidad));
 
+  // Uno sin páginas suyas es un resto de otro documento: no quedó nada sin usar.
   for (const [id, tipo] of ctx.tipos)
-    if (tipo === "otro")
+    if (tipo === "otro" && caso.documentos[id]?.paginas.length)
       advierte(`otro/${id}`, "No se reconoció este documento y no se usó.", { documento: id });
 
   const personas = de("persona");
@@ -404,6 +412,66 @@ function advertencias(ctx: Contexto, dicho: Dicho[]): Pendiente[] {
         },
       );
   }
+
+  // Lo que un documento dice y otro niega, aunque la minuta solo tome uno.
+  const seguro = (e: string, campo: string) => {
+    const h = ctx.hecho(e, campo);
+    return h && sePuedeUsar(h) ? h.valores : [];
+  };
+  for (const e of de("inmueble")) {
+    if (!usados.has(e)) continue;
+    const duenos = seguro(e, "inmueble.propietarios");
+    for (const [papel, nombre] of [
+      ["predial", "El predial"],
+      ["municipal", "El paz y salvo municipal"],
+    ]) {
+      const [titular] = seguro(e, `inmueble.${papel}_titular`);
+      const [numero] = seguro(e, `inmueble.${papel}_identificacion`);
+      const esDueno = duenos.some(
+        (d) =>
+          (!numero || d === `persona:${numero}`) &&
+          (!titular || mismoValor("nombre", titular, v(d, "persona.nombre") ?? "")),
+      );
+      if (duenos.length && (titular || numero) && !esDueno)
+        advierte(
+          `titular/${e}/${papel}`,
+          `${nombre} está a nombre de ${[titular, numero?.toUpperCase()].filter(Boolean).join(", ")}, y el certificado de tradición dice que el dueño es otro.`,
+          { entidad: e, campo: `inmueble.${papel}_titular` },
+        );
+    }
+    // Un código antiguo y uno vigente del mismo predio son distintos sin contradecirse.
+    const completo = (x: string | null) =>
+      x && clave("catastral", x).length === 30 ? clave("catastral", x) : null;
+    const vale = completo(v(e, "inmueble.codigo_catastral") ?? null);
+    // En una foto, una o dos cifras de treinta se leen mal igual varias veces.
+    const deFoto = (id: string, otro: string) =>
+      caso.documentos[id]?.paginas.some((p) => !p.texto) &&
+      [...otro].filter((x, i) => x !== vale?.[i]).length < 3;
+    for (const d of dicho) {
+      const otro = completo(d.valor);
+      if (
+        d.firme &&
+        d.entidad === e &&
+        d.campo === "inmueble.codigo_catastral" &&
+        vale &&
+        otro &&
+        otro !== vale &&
+        !deFoto(d.documento, otro)
+      )
+        advierte(`catastral/${e}/${otro}`, `Otro documento trae el código catastral ${d.valor}.`, {
+          entidad: e,
+          campo: d.campo,
+          documento: d.documento,
+        });
+    }
+  }
+  for (const { entidad, campo } of ctx.leidos.values())
+    if (YA_PASARON.has(campo) && (seguro(entidad, campo)[0] ?? "") > ctx.hoy)
+      advierte(
+        `futura/${entidad}/${campo}`,
+        `${ctx.catalogo.campos[campo]?.nombre} (${nombrar(ctx, entidad)}): ${v(entidad, campo)} aún no ha llegado.`,
+        { entidad, campo },
+      );
 
   const intervienen = new Set(ctx.actos.length ? ctx.cada("persona") : personas);
   // A un apoderado la minuta lo nombra aunque no comparezca.

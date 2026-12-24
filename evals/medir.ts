@@ -164,6 +164,7 @@ function actosDe(verdadero: Caso, catalogo: Catalogo): Caso["actos"] {
 }
 
 export type EnMinuta = {
+  actos: Caso["actos"];
   preguntas: string[];
   avisosPerdidos: string[];
   distinta: { bloque: string; dice?: string; era?: string }[];
@@ -194,6 +195,7 @@ export function enMinuta(
   const preguntas = [...mio.pendientes].filter((p) => !suyo.pendientes.has(p));
   const ids = new Set([...mio.bloques.keys(), ...suyo.bloques.keys()]);
   return {
+    actos,
     preguntas,
     avisosPerdidos: [...suyo.pendientes].filter((p) => !mio.pendientes.has(p)),
     distinta: preguntas.length

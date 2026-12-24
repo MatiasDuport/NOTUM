@@ -352,7 +352,62 @@ describe("lo que exige la ley y no se puede dejar pasar", () => {
       `requisito/predial-de-otro-ano/${INMUEBLE}`,
     ]);
     const barato = responder(armar(), catalogo, { entidad: "negocio", campo: "negocio.precio" }, ["1000"]);
-    expect(ids(barato)).toEqual([`requisito/precio-menor-que-avaluo/${INMUEBLE}`]);
+    expect(ids(barato).sort()).toEqual([
+      "requisito/pagos-no-suman",
+      `requisito/precio-menor-que-avaluo/${INMUEBLE}`,
+    ]);
+  });
+  describe("lo que no cuadra entre documentos se avisa", () => {
+    test("un documento sin reconocer, salvo si no tiene ninguna página suya", () => {
+      const con = (paginas: { n: number; texto: boolean }[]) => {
+        const c = armar();
+        c.documentos["z/1"] = { tipo: "otro", paginas, entidades: [] };
+        return ids(c);
+      };
+      expect(con([{ n: 1, texto: false }])).toEqual(["otro/z/1"]);
+      expect(con([])).toEqual([]);
+    });
+    const predial = (campo: string, valor: string) =>
+      cambiar(armar(), "predial", `inmueble.${campo}`, Array(5).fill(valor));
+    test("los pagos que no pueden sumar el precio", () => {
+      const paga = (v: string) =>
+        ids(responder(armar(), catalogo, { entidad: "negocio", campo: "negocio.forma_pago" }, [v]));
+      expect(paga("$1.000.000 de contado y $2.000.000 a la entrega")).toEqual(["requisito/pagos-no-suman"]);
+      expect(paga("de contado, a la firma")).toEqual([]);
+    });
+    test("un comprobante a nombre de quien no es dueño", () => {
+      expect(ids(predial("predial_titular", "RAMIRO SUPUESTO AJENO"))).toEqual([
+        `titular/${INMUEBLE}/predial`,
+      ]);
+      expect(ids(predial("predial_identificacion", "cc-7654321"))).toEqual([`titular/${INMUEBLE}/predial`]);
+    });
+    test("otro código catastral completo; uno en el formato antiguo no contradice", () => {
+      expect(ids(predial("codigo_catastral", "9".repeat(30)))).toEqual([
+        `catastral/${INMUEBLE}/${"9".repeat(30)}`,
+      ]);
+      expect(ids(predial("codigo_catastral", "010203040050000"))).toEqual([]);
+      // Una o dos cifras distintas: en una foto se leyeron mal; en un PDF con texto, son otras.
+      const casi = (texto: boolean) => {
+        const c = armar();
+        const vale = Object.values(c.documentos)
+          .flatMap((d) => d.entidades.flatMap((e) => e.datos))
+          .find((d) => d.campo === "inmueble.codigo_catastral")?.valor;
+        const otro = `${vale?.slice(0, -1)}8`;
+        const con = cambiar(c, "predial", "inmueble.codigo_catastral", Array(5).fill(otro));
+        for (const d of Object.values(con.documentos)) d.paginas = [{ n: 1, texto }];
+        return ids(con);
+      };
+      expect(casi(true)).toEqual([expect.stringMatching(/^catastral\/.*8$/)]);
+      expect(casi(false)).toEqual([]);
+      // Leído distinto cada vez, puede ser solo un dígito mal visto.
+      const dudoso = ["9".repeat(30), "9".repeat(30), `${"9".repeat(29)}8`];
+      expect(ids(cambiar(armar(), "predial", "inmueble.codigo_catastral", dudoso))).toEqual([]);
+    });
+    test("un comprobante con fecha futura", () => {
+      expect(ids(predial("predial_fecha", "2027-03-15"))).toEqual([
+        `futura/${INMUEBLE}/inmueble.predial_fecha`,
+      ]);
+    });
   });
   test("cancelar un crédito de vivienda es un acto sin cuantía, y dos hipotecas suman la suya", () => {
     const hipotecas = ["titulo:100-2001-01-01", "titulo:200-2002-02-02"];

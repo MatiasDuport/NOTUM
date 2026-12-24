@@ -1,8 +1,9 @@
 # Diccionario de datos. Un campo nuevo se agrega aquí; el código no cambia.
-#   tipo: texto, nombre, direccion, documento, matricula, dinero, fecha, entero, codigo, booleano; literal (se pega a mano y se imprime igual, con sus párrafos; con `redacta`, la IA puede escribirlo a partir de una nota); o persona, inmueble, titulo (apuntan a otra entidad)
+#   tipo: texto, nombre, direccion, documento, matricula, dinero, fecha, entero, codigo, catastral, booleano; literal (se pega a mano y se imprime igual, con sus párrafos; con `redacta`, la IA puede escribirlo a partir de una nota); o persona, inmueble, titulo (apuntan a otra entidad)
 #   multiple: varios valores · identifica: sirve para reconocer a la entidad y se admite en cualquier documento
 #   nombre: cómo lo ve el trabajador · opciones: respuestas posibles cuando se pregunta
 #   pide: lo que se le pregunta a Claude; obligatorio en los campos que se leen
+#   cruza: lo respalda una persona ya respaldada que tenga ese mismo valor en ese campo
 #   manda: qué documento vale si dos se contradicen; sin él, se pregunta · si_falta: null = si nadie lo trae, no existe; sin él, se pregunta
 
 persona.numero: { nombre: Documento de identidad, tipo: documento, identifica: true, pide: "clase y número del documento: CC, CE, TI, PA (pasaporte) o NIT, y el número; en un NIT, también su dígito de verificación" } # clase y número: cc-123, ce-123, ti-123, pa-AB123, nit-900123456
@@ -18,7 +19,7 @@ persona.defuncion_conyuge: { nombre: "Cónyuge o compañero(a) que murió: nombr
 persona.domicilio: { nombre: Domicilio, tipo: texto, manda: [existencia-representacion], pide: "municipio donde está domiciliada; no el de expedición ni el de nacimiento" }
 persona.naturaleza: { nombre: Clase de persona jurídica, tipo: texto, pide: "clase de persona jurídica, como sociedad por acciones simplificada" } # de una persona jurídica (Decreto 960, art. 25)
 persona.poder: { nombre: Datos del poder, tipo: texto, pide: "en quien otorga el poder: qué poder es, ante quién y cuándo se autenticó o se otorgó, como en: Poder especial autenticado en la Notaría 2 de Cali el 5 de mayo de 2026" } # número, fecha y notaría, o quién lo autenticó; texto, porque uno privado no tiene número
-persona.poder_vivienda_familiar: { nombre: El poder declara sobre la afectación a vivienda familiar, tipo: booleano } # Instrucción SNR 01-46 de 2001: sin eso el notario no autoriza
+persona.poder_vivienda_familiar: { nombre: El poder trae la declaración que la ley exige sobre vivienda familiar, tipo: booleano } # Instrucción SNR 01-46 de 2001: sin eso el notario no autoriza
 persona.apoderado: { nombre: Apoderado, tipo: persona, si_falta: null, manda: [poder], pide: "a quién le dio poder esta persona natural" } # de una persona natural: si no aparece, no hay
 persona.representante: { nombre: Representante, tipo: persona, manda: [poder, existencia-representacion], pide: "quién firma o representa a esta persona jurídica" } # quien firma por una persona jurídica
 
@@ -37,7 +38,7 @@ persona.huella: { nombre: Huella que imprime, tipo: texto, opciones: [índice de
 
 inmueble.matricula: { nombre: Matrícula inmobiliaria, tipo: matricula, identifica: true, manda: [certificado-tradicion], pide: "número de matrícula inmobiliaria con su círculo, como 50C-123456" }
 inmueble.direccion: { nombre: Dirección, tipo: direccion, identifica: true, manda: [certificado-tradicion], pide: "dirección del inmueble que se negocia, con torre, apartamento o lote; sin el municipio ni el departamento" }
-inmueble.codigo_catastral: { nombre: Código catastral, tipo: texto, si_falta: null, manda: [certificado-tradicion, predial], pide: "código o cédula catastral actual, no el anterior" }
+inmueble.codigo_catastral: { nombre: Código catastral, tipo: catastral, si_falta: null, manda: [certificado-tradicion, predial], pide: "código o cédula catastral actual, no el anterior" }
 inmueble.municipio: { nombre: Municipio, tipo: texto, manda: [certificado-tradicion], pide: "municipio donde está el inmueble" }
 inmueble.linderos: { nombre: Linderos, tipo: texto, manda: [escritura-anterior, certificado-tradicion], pide: "texto completo de los linderos, sin el área; null si solo remite a una escritura" }
 inmueble.area: { nombre: Área, tipo: texto, manda: [escritura-anterior, certificado-tradicion], pide: "área o cabida, con su unidad" }
@@ -254,16 +255,16 @@ negocio.sustitutos: { nombre: Fideicomisarios sustitutos, tipo: persona, multipl
 inmueble.predial_numero: { nombre: Número del recibo predial, tipo: texto, pide: "número del recibo, factura o declaración del impuesto predial" }
 inmueble.predial_fecha: { nombre: Fecha de pago del predial, tipo: fecha, pide: "fecha en que se pagó el impuesto" }
 inmueble.predial_oficina: { nombre: Entidad que recauda el predial, tipo: texto, pide: "entidad que cobra el impuesto, casi siempre en el encabezado, con su municipio: Secretaría de Hacienda de Cali, Alcaldía de Cali; no el banco donde se pagó" }
-inmueble.predial_titular: { nombre: Contribuyente del predial, tipo: nombre, pide: "nombre del propietario o contribuyente" }
-inmueble.predial_identificacion: { nombre: Identificación del contribuyente del predial, tipo: documento, pide: "clase y número de identificación del propietario o contribuyente" }
+inmueble.predial_titular: { nombre: Contribuyente del predial, tipo: nombre, cruza: persona.nombre, pide: "nombre del propietario o contribuyente" }
+inmueble.predial_identificacion: { nombre: Identificación del contribuyente del predial, tipo: documento, cruza: persona.numero, pide: "clase y número de identificación del propietario o contribuyente" }
 inmueble.predial_valor: { nombre: Valor pagado del predial, tipo: dinero, pide: "total pagado del impuesto; no el avalúo" }
 inmueble.predial_vigencia: { nombre: Año gravable del predial, tipo: entero, pide: "año gravable" }
 inmueble.predial_avaluo: { nombre: Avalúo catastral, tipo: dinero, pide: "avalúo catastral; no el impuesto a pagar" }
 inmueble.municipal_numero: { nombre: Número del paz y salvo municipal, tipo: texto, pide: "número del paz y salvo municipal" } # paz y salvo municipal
 inmueble.municipal_fecha: { nombre: Fecha del paz y salvo municipal, tipo: fecha, pide: "fecha en que se expidió" }
 inmueble.municipal_oficina: { nombre: Entidad que expidió el paz y salvo municipal, tipo: texto, pide: "entidad que lo expidió" }
-inmueble.municipal_titular: { nombre: Contribuyente del paz y salvo municipal, tipo: nombre, pide: "nombre del propietario o contribuyente" }
-inmueble.municipal_identificacion: { nombre: Identificación del contribuyente del paz y salvo municipal, tipo: documento, pide: "clase y número de identificación del propietario o contribuyente" }
+inmueble.municipal_titular: { nombre: Contribuyente del paz y salvo municipal, tipo: nombre, cruza: persona.nombre, pide: "nombre del propietario o contribuyente" }
+inmueble.municipal_identificacion: { nombre: Identificación del contribuyente del paz y salvo municipal, tipo: documento, cruza: persona.numero, pide: "clase y número de identificación del propietario o contribuyente" }
 inmueble.municipal_vence: { nombre: Vencimiento del paz y salvo municipal, tipo: fecha, pide: "hasta cuándo es válido" }
 inmueble.administracion_paz_y_salvo: { nombre: Fecha hasta la que cubre el paz y salvo de administración, tipo: fecha, pide: "fecha hasta la que está a paz y salvo por expensas comunes" } # hasta cuándo cubre
 

@@ -414,6 +414,28 @@ describe("qué se relee", () => {
     const c = caso({ "a/1": una("cc-1234567", "persona.domicilio", "CALI"), "b/1": cedula });
     expect(porReleer(c, catalogo)["b/1"]).toContain("persona.numero");
   });
+  test("un nombre que otro documento contradice, mientras no se lea firme", () => {
+    const con = (veces: number, nombre: string) => {
+      const cedula = documento("identidad", [
+        {
+          ref: "p1",
+          clase: "persona",
+          datos: [visto("persona.numero", "CC 1.234.567", 5), visto("persona.nombre", "ANA UNO", 5)],
+        },
+      ]);
+      const consulta = documento("consulta-redam", [
+        {
+          ref: "p1",
+          clase: "persona",
+          datos: [visto("persona.numero", "CC 1.234.567", 5), visto("persona.nombre", nombre, veces)],
+        },
+      ]);
+      return porReleer(caso({ "a/1": cedula, "b/1": consulta }), catalogo)["b/1"] ?? [];
+    };
+    expect(con(1, "ANA DOS")).toContain("persona.nombre");
+    expect(con(5, "ANA DOS")).not.toContain("persona.nombre");
+    expect(con(1, "ANA UNO")).not.toContain("persona.nombre");
+  });
   test("el estado civil de quien solo firma por una empresa: la minuta también lo usa", () => {
     const doc = documento("promesa-compraventa", [
       {

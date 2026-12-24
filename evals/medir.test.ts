@@ -49,7 +49,7 @@ const semillas = Array.from({ length: 60 }, (_, i) => i).filter((i) => i % 27 !=
 test("si Claude lee bien, nada queda mal ni en duda", async () => {
   for (const s of semillas) {
     const { errores, dudas, llamadas, lecturas, minuta } = await medir(s);
-    expect({ s, ...minuta }).toEqual({ s, preguntas: [], avisosPerdidos: [], distinta: [] });
+    expect({ s, ...minuta }).toMatchObject({ s, preguntas: [], avisosPerdidos: [], distinta: [] });
     const malas = lecturas.filter((l) => l.mal || l.ilegibles);
     expect({ s, errores, dudas, malas }).toEqual({ s, errores: [], dudas: [], malas: [] });
     expect(llamadas.filter((l) => l === "releer").length).toBeGreaterThan(0);

@@ -69,6 +69,83 @@ describe("respaldo", () => {
       )?.respaldo,
     ).toBe("cruce");
   });
+  test("el titular de un comprobante lo respalda la persona ya respaldada con ese nombre o número", () => {
+    const predial = (predial_titular: string, predial_identificacion: string) =>
+      documento("predial", [
+        entidad("inmueble", "i1", { matricula: "50C-1", predial_titular, predial_identificacion }),
+      ]);
+    const de = (p: Documento, veces = 5) => {
+      const h = unir({ "a/1": cedula("cc-1001", "ANA UNO", veces), "b/1": p });
+      return ["predial_titular", "predial_identificacion"].map(
+        (c) => h("inmueble:50C-1", `inmueble.${c}`)?.respaldo,
+      );
+    };
+    expect(de(predial("Uno Ana", "cc-1001"))).toEqual(["calculo", "calculo"]);
+    expect(de(predial("ANA OTRA", "cc-1007"))).toEqual([null, null]);
+    expect(de(predial("ANA UNO", "cc-1001"), 1)).toEqual([null, null]);
+  });
+  test("un dígito tapado en el certificado no estorba si otro documento lo trae firme y cabe", () => {
+    const catastral = (tipo: string, lecturas: string[]) => {
+      const i = entidad("inmueble", "i1", { matricula: "50C-1" }, 5);
+      i.datos.push({ campo: "inmueble.codigo_catastral", valor: lecturas[0] ?? null, lecturas });
+      return documento(tipo, [i]);
+    };
+    const bien = "1".repeat(30);
+    const con = (certificado: string[]) =>
+      unir({
+        "a/1": catastral("certificado-tradicion", certificado),
+        "b/1": catastral("predial", Array(5).fill(bien)),
+        "c/1": catastral("paz-y-salvo-municipal", Array(5).fill(bien)),
+      })("inmueble:50C-1", "inmueble.codigo_catastral")?.respaldo;
+    const tapado = `${"1".repeat(12)}?${"1".repeat(17)}`;
+    expect(con([tapado, tapado, tapado, "?"])).toBe("relectura");
+    expect(con([tapado, "?", "?", "?"])).toBeNull();
+    expect(con(Array(4).fill(`${"2".repeat(12)}?${"1".repeat(17)}`))).toBeNull();
+  });
+  test("un código catastral puesto donde iba la matrícula no crea otro inmueble", () => {
+    const de = (tipo: string, matricula: string) =>
+      documento(tipo, [entidad("inmueble", "i1", { matricula, direccion: "CL 1 # 2 - 3 AP 4" }, 5)]);
+    const h = unirHechos(
+      caso({ "a/1": de("certificado-tradicion", "50C-1"), "b/1": de("predial", "1".repeat(30)) }),
+      catalogo,
+    );
+    expect(new Set(h.map((x) => x.entidad).filter((e) => e.startsWith("inmueble")))).toEqual(
+      new Set(["inmueble:50C-1"]),
+    );
+    expect(h.find((x) => x.campo === "inmueble.matricula")?.respaldo).toBe("relectura");
+  });
+  test("a quien unas lecturas ponen a vender y otras a comprar lo aclara el certificado", () => {
+    const venden = (dueno: string, venta = ["p1", "p1 | p2", "p1", "p1 | p2"]) => {
+      const p = promesa({}, { ...PERSONAS, p3: ["cc-1003", "EVA TRES"] }, 5);
+      p.entidades
+        .find((e) => e.clase === "negocio")
+        ?.datos.push(
+          { campo: "negocio.vendedores", valor: venta[0] ?? null, lecturas: venta },
+          { campo: "negocio.compradores", valor: "p3", lecturas: ["p2 | p3", "p3", "p2 | p3", "p3"] },
+        );
+      const c = certificado(
+        {
+          p9: ["cc-1009", "INES NUEVE"],
+          [dueno]: dueno === "p1" ? ["cc-1001", "ANA UNO"] : ["cc-1002", "LUIS DOS"],
+        },
+        [{ ...VENTA, de: ["p9"], a: [dueno] }],
+        { matricula: "50C-1" },
+      );
+      const h = unir({ "a/1": c, "b/1": p });
+      return { compran: h("negocio", "negocio.compradores"), venden: h("negocio", "negocio.vendedores") };
+    };
+    expect(venden("p1", ["p1 | p2", "p1", "p1 | p2", "p1 | p2"]).venden).toMatchObject({
+      valores: ["persona:cc-1001"],
+      respaldo: "calculo",
+    });
+    // Si que venden los dos se lee firme, la promesa se contradice de verdad.
+    expect(venden("p1", Array(5).fill("p1 | p2")).compran?.respaldo).toBeNull();
+    expect(venden("p1").compran).toMatchObject({
+      valores: ["persona:cc-1002", "persona:cc-1003"],
+      respaldo: "calculo",
+    });
+    expect(venden("p2").compran?.respaldo).toBeNull();
+  });
   test("un número que coincide con otro nombre no respalda a nadie", () => {
     const h = unir({ "a/1": cedula("cc-1001", "ROSA SEIS"), "b/1": promesa({}) });
     expect(h("persona:cc-1001", "persona.numero")?.respaldo).toBeNull();
@@ -221,18 +298,20 @@ test("un número ilegible no es lo mismo que no traer número: puede ser un hom�
 });
 
 test("lo que un documento calla de un tercero que solo menciona no pone en duda lo que otro dice de él", () => {
-  const con = (parte: boolean) =>
+  const con = (parte: boolean, numero: Record<string, null> = { numero: null }) =>
     unir({
       "a/1": documento("existencia-representacion", [
         entidad("persona", "e", { numero: "nit-899999090", nombre: "BANCO UNO", domicilio: "CALI" }, 5),
       ]),
       "b/1": documento("promesa-compraventa", [
-        entidad("persona", "x", { nombre: "BANCO UNO", numero: null, apoderado: null, domicilio: "?" }, 1),
-        entidad("negocio", "n", parte ? { vendedores: "x" } : {}, 5),
+        entidad("persona", "x", { nombre: "BANCO UNO", ...numero, apoderado: null, domicilio: "?" }, 1),
+        // Una promesa no dice qué banco presta: que lo nombre ahí no lo vuelve parte.
+        entidad("negocio", "n", parte ? { vendedores: "x" } : { credito_banco: "x" }, 5),
       ]),
     });
   expect(con(false)("persona:nit-899999090", "persona.apoderado")).toBeUndefined();
   expect(con(false)("persona:nit-899999090", "persona.domicilio")?.respaldo).toBe("relectura");
+  expect(con(false, {})("persona:nit-899999090", "persona.domicilio")?.respaldo).toBe("relectura");
   expect(con(true)("persona:nit-899999090", "persona.apoderado")).toBeDefined();
 });
 

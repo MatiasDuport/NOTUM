@@ -420,11 +420,13 @@ La seguridad por filas de PostgreSQL (RLS) aísla por notaría `solicitudes`, `d
 |---|---|---|---|
 | 100 (semillas 1000 a 1099) | 68 de 97 | 3 | 1 |
 | 50, tras corregir lo que mostraron los 100 (1100 a 1149) | 42 de 48 | 0 | 0 |
+| 100, tras mejorar los cruces y los avisos (1150 a 1249) | 80 de 96 | 7 | 2 |
 
-- En los 100, el cálculo y el cruce no fallaron en ningún dato. Los 3 errores fueron de relectura y en imágenes: el más grave, un 8 leído como 3 siete veces en el recibo del predial.
-- Costo mediano: US$0,10 a 0,11 por expediente y unos 3 minutos con 18 llamadas a la vez, repartidas entre varios expedientes.
-- La revisión con IA halló 76 de 80 contradicciones sembradas y no inventó ninguna en 20 casos limpios: cumple su meta.
-- Para demostrar hacen falta 300 nuevos con una sola versión (unos US$33). Quedan sin usar las semillas 1150 a 1299: habría que ampliar el rango.
+- El cálculo y el cruce no fallaron en ningún dato en los 250. Todos los errores fueron de relectura y en imágenes.
+- **Las 3 minutas equivocadas tienen la misma causa: el número del recibo del predial en una foto.** Ningún otro documento lo trae, así que un dígito leído mal cinco veces igual pasa sin aviso. Antes de activar la relectura del predial en imágenes hace falta otra comprobación, como leer ese número en un recorte ampliado.
+- Costo mediano: US$0,11 por expediente y unos 3 minutos con 16 a 18 llamadas a la vez, repartidas entre varios expedientes.
+- La revisión con IA y las reglas hallaron 97 de 100 contradicciones sembradas y no inventaron ninguna en 32 casos limpios o con trampas (`pnpm eval:revision --desde 200 --cuantos 6`). En los 70 expedientes de la última fila que llegaron a la revisión, avisó en 2: los dos señalaban frases imprecisas de la minuta, ya corregidas.
+- Para demostrar hacen falta 300 nuevos con una sola versión (unos US$33). Quedan sin usar las semillas 1250 a 1299: habría que ampliar el rango.
 
 **Hecho cuando:** `pnpm eval`, con 300 expedientes no usados al ajustar, da **0 errores sin aviso** (dato equivocado u omitido que se acepta sin preguntar; o 1 en 473, si ese tamaño se fija antes de medir) y 9 de cada 10 expedientes sin preguntas por dudas de lectura, sin contar los que traen a propósito un dato ilegible; pasan los casos de §10 de esta fase; y recibes los plazos de las siguientes. Se ajusta con otros 50 (unos US$2,50 por corrida), incluido cuántas lecturas iguales exigir. Si no llega, en este orden y midiendo cada paso: `effort: high` → recortes más pequeños → los tipos de documento que fallen quedan en modo asistido.
 

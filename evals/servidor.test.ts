@@ -221,7 +221,9 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
     });
 
     test("un dato que falta se pregunta, se responde y la revisión con IA llega después, una vez", async () => {
-      s.control.hallazgos = [{ mensaje: "No cuadra", cita_a: "MUESTRA que no existe", cita_b: "tampoco" }];
+      s.control.hallazgos = [
+        { mensaje: "No cuadra", cita_a: "MUESTRA que no existe", cita_b: "tampoco", incompatibles: true },
+      ];
       const { correo } = await s.notaria();
       const n = await adentro(correo);
       const id = await crear(n, ["compraventa"]);

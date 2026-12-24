@@ -37,6 +37,13 @@ describe("rechaza", () => {
       "[persona.apodo]",
       /persona\.apodo/,
     ],
+    [
+      "un campo que no existe en cruza",
+      "campos.yaml",
+      "cruza: persona.nombre",
+      "cruza: persona.apodo",
+      /apodo/,
+    ],
     ["un documento que no existe en manda", "campos.yaml", "manda: [poder]", "manda: [carta]", /carta/],
     ["un ancla mal escrita", "documentos.yaml", '"PROMESA"', '"PROMESA("', /ancla/],
     ["una clave desconocida", "campos.yaml", "si_falta: null, manda: [poder]", "si_flata: null", /si_flata/],

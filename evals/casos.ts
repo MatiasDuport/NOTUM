@@ -3,6 +3,7 @@ import { type Catalogo, cargarCatalogo } from "#sdk/catalogo.ts";
 import { Contexto, claseDeEntidad } from "#sdk/contexto.ts";
 import { caso, documento, entidad } from "#sdk/muestras.ts";
 import { escribir } from "#sdk/responder.ts";
+import { validateCase } from "#sdk/validateCase.ts";
 import { partir } from "#sdk/valores.ts";
 import type { Caso, Documento, Entidad } from "#shared/caso.ts";
 import type { Entorno } from "#shared/minuta.ts";
@@ -24,6 +25,36 @@ export function automatico(): Catalogo {
   for (const r of ["calculo", "cruce", "relectura"] as const) catalogo.fiabilidad[r].automatica = documentos;
   catalogo.fiabilidad.papeles.automatica = Object.keys(catalogo.actos);
   return catalogo;
+}
+
+/** Lo que una persona contestaría para que el caso quede sin preguntas. */
+const RESPUESTAS: Record<string, string> = {
+  "persona.sociedad_conyugal": "Hace parte de la sociedad vigente",
+  "persona.poder_vivienda_familiar": "true",
+  "persona.mayor_edad": "true",
+  "persona.hijos_menores": "false",
+  "titulo.credito_vivienda": "true",
+  "negocio.vivienda_familiar": "No se destina a la vivienda de la familia",
+  "negocio.otro_inmueble_afectado": "false",
+  "negocio.interes_social": "false",
+};
+
+/** Contesta lo que ningún documento trae y cierra los avisos: así llega un caso a la revisión con IA. */
+export function contestar(leido: Caso, catalogo: Catalogo): Caso | null {
+  let caso = leido;
+  for (let vuelta = 0; vuelta < 3; vuelta++)
+    for (const { id, entidad, campo = "" } of validateCase(caso, catalogo, NOTARIA)) {
+      const respuesta = RESPUESTAS[campo];
+      if (entidad && id.includes("sociedad-imposible"))
+        caso = escribir(caso, catalogo, entidad, {
+          "persona.sociedad_conyugal": ["La sociedad está disuelta y liquidada"],
+        });
+      else if (entidad && respuesta) caso = escribir(caso, catalogo, entidad, { [campo]: [respuesta] });
+    }
+  const quedan = validateCase(caso, catalogo, NOTARIA);
+  // Sin el acto que exige, la minuta sí se contradice.
+  if (quedan.some((p) => p.efecto === "bloquea" && p.id.startsWith("sugiere/"))) return null;
+  return { ...caso, cerrados: quedan.map((p) => p.id) };
 }
 
 type Valores = Record<string, string | null>;

@@ -7,8 +7,9 @@ import { parseArgs } from "node:util";
 import { cargarCatalogo } from "#sdk/catalogo.ts";
 import { crearClienteIA, MODELO, type Uso } from "#sdk/claude.ts";
 import { abrirArchivo, nitidez } from "#sdk/paginas.ts";
+import { reviewCase } from "#sdk/reviewCase.ts";
 import { Turnos } from "#sdk/turnos.ts";
-import { automatico, NOTARIA } from "./casos.ts";
+import { automatico, contestar, NOTARIA } from "./casos.ts";
 import { expediente } from "./expediente.ts";
 import { abrirImprenta } from "./imprimir.ts";
 import {
@@ -44,6 +45,8 @@ if (!values.simulado && !apiKey)
 
 type Resultado = Medida & {
   minuta: EnMinuta;
+  /** Lo que avisó la revisión con IA; undefined = no se hizo. */
+  hallazgos: string[] | undefined;
   semilla: number;
   casos: string[];
   costo: number;
@@ -108,9 +111,17 @@ async function medir(semilla: number): Promise<Resultado> {
         join(import.meta.dirname, "memoria", `caso-${semilla}.json`),
         JSON.stringify(caso, null, 1),
       );
+    const minuta = enMinuta(caso, entregados, automatico(), NOTARIA);
+    // Un aviso inventado también detiene el expediente: la revisión se mide sobre lo que Claude leyó de verdad.
+    const listo =
+      minuta.preguntas.length || values.simulado
+        ? null
+        : contestar({ ...caso, actos: minuta.actos }, automatico());
+    const hallazgos = listo ? await reviewCase(listo, automatico(), NOTARIA, real) : undefined;
     return {
       ...comparar(caso, entregados, catalogo),
-      minuta: enMinuta(caso, entregados, automatico(), NOTARIA),
+      minuta,
+      hallazgos: hallazgos === null ? ["(sin respuesta)"] : hallazgos?.map((h) => h.mensaje),
       imposibles,
       semilla,
       casos: e.casos,
@@ -257,6 +268,12 @@ const resumen = {
   // Lo que importa a la notaría, sobre una compraventa con los actos que cada expediente exige.
   enMinuta: {
     sinPreguntas: legibles.filter((h) => !h.minuta.preguntas.length).length,
+    // De los expedientes sin preguntas que se pudieron revisar, en cuántos avisó algo la revisión con IA.
+    revisados: hechos.filter((h) => h.hallazgos).length,
+    conHallazgos: hechos.filter((h) => h.hallazgos?.length).length,
+    hallazgos: hechos.flatMap((h) =>
+      h.hallazgos?.length ? { semilla: h.semilla, hallazgos: h.hallazgos } : [],
+    ),
     distintasSinAviso: hechos.filter((h) => h.minuta.distinta.length).length,
     detalle: hechos
       .filter((h) => h.minuta.preguntas.length || h.minuta.distinta.length || h.minuta.avisosPerdidos.length)

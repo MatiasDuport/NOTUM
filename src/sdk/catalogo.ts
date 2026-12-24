@@ -11,6 +11,8 @@ const Campo = z.strictObject({
   multiple: z.boolean().default(false),
   identifica: z.boolean().default(false),
   manda: z.array(z.string()).default([]),
+  /** Campo de persona con el que se respalda, si alguien ya respaldado tiene ese mismo valor. */
+  cruza: z.string().optional(),
   si_falta: z.string().nullable().optional(),
   pide: z.string().optional(),
   opciones: z.array(z.string()).optional(),
@@ -226,9 +228,11 @@ export function cargarCatalogo(carpeta = CARPETA): Catalogo {
 
   if (campos && documentos && codigos && fiabilidad && comunes && noDisponibles) {
     const exige = (existe: unknown, texto: string) => existe || problemas.push(texto);
-    for (const [id, c] of Object.entries(campos))
+    for (const [id, c] of Object.entries(campos)) {
+      if (c.cruza) exige(c.cruza in campos, `campos.yaml: ${id} nombra un campo que no existe: ${c.cruza}`);
       for (const d of c.manda)
         exige(d in documentos, `campos.yaml: ${id} nombra un documento que no existe: ${d}`);
+    }
     for (const [id, d] of Object.entries(documentos))
       for (const c of [...d.campos, ...d.calcula])
         exige(c in campos, `documentos.yaml: ${id} nombra un campo que no existe: ${c}`);

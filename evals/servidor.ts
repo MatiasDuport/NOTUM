@@ -33,7 +33,7 @@ export type Control = {
   falla?: Falla;
   /** Se ejecuta antes de cada respuesta: puede esperar o lanzar un error. */
   antes?: (p: Peticion<unknown>) => Promise<void> | void;
-  hallazgos: { mensaje: string; cita_a: string; cita_b: string }[];
+  hallazgos: { mensaje: string; cita_a: string; cita_b: string; incompatibles: boolean }[];
   llamadas: string[];
   /** Lo que Claude, simulado, redacta. */
   redaccion?: string;
