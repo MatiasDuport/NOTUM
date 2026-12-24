@@ -144,6 +144,12 @@ export function registrarFiltros(liquid: Liquid, falta: (v: unknown) => boolean)
   // Un texto que falta no "no dice" algo: se pregunta.
   liquid.registerFilter("no_dice", (v: unknown, x: string) => !falta(v) && Boolean(v) && !dice(v, x));
   liquid.registerFilter("mayor_que", (v: unknown, otro: unknown) => Number(v) > Number(otro));
+  // ¿La fecha es posterior a la otra más tantos años? AAAA-MM-DD se compara como texto.
+  liquid.registerFilter("despues_de", (v: unknown, otra: unknown, anios = 0) => {
+    if (falta(v) || falta(otra) || !v || !otra) return false;
+    const [anio = "", ...resto] = String(otra).split("-");
+    return String(v) > [Number(anio) + anios, ...resto].join("-");
+  });
   liquid.registerFilter(
     "menos_de_la_mitad_de",
     (v: unknown, total: unknown) => Number(v) * 2 < Number(total),
