@@ -11,7 +11,6 @@ import {
   entidadLeida,
   identificadores,
   imagen,
-  noAplica,
   REFS,
   REGLAS,
   revisar,
@@ -220,18 +219,25 @@ export function combinar(
   });
 
   // Lo que solo vio la minoría de las relecturas es un error de lectura, no otra entidad.
-  // Tampoco un tercero que se mencionó sin número, si nadie lo nombra y ninguna relectura volvió a verlo.
+  const vistos = registros.filter((r) => r.veces * 2 > relecturas.length);
+  const nuevos = (clase: string) =>
+    vistos.filter((r) => r.entidad.clase === clase && r.entidad.ref.startsWith("nueva-")).length;
   const nombrados = new Set(
     documento.entidades.flatMap((e) => e.datos.flatMap((d) => partir(d.valor ?? ""))),
   );
-  const sobra = (r: Registro) =>
-    r.entidad.clase === "persona" &&
-    r.entidad.datos.some((d) => d.campo === "persona.numero" && d.valor === null) &&
-    !nombrados.has(r.entidad.ref) &&
-    campos.some((c) => claseDe(c) === "persona") &&
-    relecturas.filter((l) => l.entidades.length).length >= 4 &&
-    emparejadas.every((usados) => !usados.has(r));
-  const validos = registros.filter((r) => r.veces * 2 > relecturas.length && !sobra(r));
+  const respondidas = relecturas.filter((l) => l.entidades.length).length;
+  const sobra = (r: Registro): boolean => {
+    const { clase, ref, datos } = r.entidad;
+    if (!["persona", "titulo"].includes(clase) || ref.startsWith("nueva-") || respondidas < 4) return false;
+    if (!campos.some((c) => claseDe(c) === clase)) return false;
+    const veces = emparejadas.filter((usados) => usados.has(r)).length;
+    // Alguien de quien la primera lectura no distinguió nada es el que las demás sí vieron.
+    if (!veces && !r.fuertes.size && !r.debiles.size && nuevos(clase)) return true;
+    // Un tercero mencionado sin número, que nadie nombra.
+    const sinNumero = datos.some((d) => d.campo === `${clase}.numero` && d.valor === null);
+    return sinNumero && !nombrados.has(ref) && veces * 2 <= respondidas;
+  };
+  const validos = vistos.filter((r) => !sobra(r));
   const previas = Math.max(1, documento.lecturas?.tipo.length ?? 1);
   const relleno = (n: number) => Array<string | null>(n).fill(ILEGIBLE);
 
@@ -334,14 +340,13 @@ export function porReleer(caso: Caso, catalogo: Catalogo): Record<string, string
   const soloFirma = soloFirman(hechos, catalogo);
   const listos = documentosListos(caso, catalogo);
   for (const h of hechos) {
-    const numero = /^persona:(.+)$/.exec(h.entidad)?.[1];
     // Un número que no se entiende se relee aunque otro documento ya lo respalde: ese podría ser de otra persona.
     if (h.campo === "persona.numero")
       for (const [id, doc] of listos)
         if (doc.entidades.some((e) => e.datos.some((d) => d.campo === h.campo && d.valor === ILEGIBLE)))
           pedir(id, h.campo);
     if (h.respaldo !== null || calculados.has(h.campo)) continue;
-    if (!h.valores.length && (noAplica(h.campo, numero) || soloFirma(h.campo, h.entidad))) continue;
+    if (!h.valores.length && soloFirma(h.campo, h.entidad)) continue;
     if (h.campo.startsWith("documento.")) {
       for (const id of h.documentos) pedir(id);
       continue;

@@ -327,30 +327,53 @@ test("una persona que solo ve la minoría de las relecturas no se agrega; la que
   expect([con(2, 1, 1, 1), con(2, 2, 2, 1)]).toEqual([1, 2]);
 });
 
-test("un tercero sin número que ninguna relectura vuelve a ver se quita; con número, o si otro dato lo nombra, no", () => {
-  const con = (numero: string | null, vistas = 4, nombrado = false) => {
+test("un tercero sin número que la mayoría de las relecturas no ve se quita; con número, o si otro dato lo nombra, no", () => {
+  const con = (numero: string | null, { respondidas = 4, ven = 0, nombrado = false } = {}) => {
     const doc = leido("ANA PEREZ", "CC 1234561");
-    doc.entidades.push({
+    const banco = {
       ref: "banco",
-      clase: "persona",
+      clase: "persona" as const,
       datos: [visto("persona.nombre", "BANCO MUESTRA S.A."), visto("persona.numero", numero)],
-    });
+    };
+    doc.entidades.push(banco);
     if (nombrado)
       doc.entidades.push({ ref: "n", clase: "negocio", datos: [visto("negocio.compradores", "banco")] });
     const ve = relectura("ANA PEREZ", "CC 1234561");
-    const relecturas = [0, 1, 2, 3].map((i) => (i < vistas ? ve : { ...ve, entidades: [] }));
+    const relecturas = [0, 1, 2, 3].map((i) =>
+      i >= respondidas
+        ? { ...ve, entidades: [] }
+        : i < ven
+          ? { ...ve, entidades: [...ve.entidades, banco] }
+          : ve,
+    );
     return combinar(doc, relecturas, ["persona.nombre", "persona.numero"], catalogo).entidades.some(
       (e) => e.ref === "banco",
     );
   };
-  expect(con(null)).toBe(false);
+  expect([con(null), con(null, { ven: 1 })]).toEqual([false, false]);
+  expect([con("NIT 900123456-8"), con(ILEGIBLE), con(null, { nombrado: true })]).toEqual([true, true, true]);
   // Una relectura sin respuesta no dice que no esté.
-  expect([con("NIT 900123456-8"), con(ILEGIBLE), con(null, 4, true), con(null, 3)]).toEqual([
-    true,
-    true,
-    true,
-    true,
-  ]);
+  expect([con(null, { ven: 3 }), con(null, { respondidas: 3 })]).toEqual([true, true]);
+});
+
+test("alguien de quien la primera lectura no distinguió nada es el que sí ven las relecturas", () => {
+  const doc = leido("ANA PEREZ", "CC 1234561");
+  doc.entidades.push({
+    ref: "p3",
+    clase: "persona",
+    datos: [visto("persona.nombre", ILEGIBLE), visto("persona.numero", ILEGIBLE)],
+  });
+  const personas = (otro: boolean) => {
+    const ana = relectura("ANA PEREZ", "CC 1234561");
+    const luis = relectura("LUIS ROJAS", "CC 1234562", "x2");
+    const una = otro ? { ...ana, entidades: [...ana.entidades, ...luis.entidades] } : ana;
+    return combinar(doc, Array(4).fill(una), ["persona.nombre", "persona.numero"], catalogo).entidades.map(
+      (e) => e.datos.find((d) => d.campo === "persona.nombre")?.valor,
+    );
+  };
+  expect(personas(true)).toEqual(["ANA PEREZ", "LUIS ROJAS"]);
+  // Si nadie más lo ve, sigue en duda.
+  expect(personas(false)).toEqual(["ANA PEREZ", ILEGIBLE]);
 });
 
 test("una relectura sin respuesta cuenta como ilegible", async () => {
