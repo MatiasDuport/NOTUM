@@ -2,33 +2,12 @@
 import { expect, test } from "vitest";
 import type { Caso, Dato, Documento, Entidad, Hecho } from "#shared/caso.ts";
 import { cargarCatalogo } from "./catalogo.ts";
-import { type Anotacion, caso, certificado, documento, entidad } from "./muestras.ts";
+import { type Anotacion, type Azar, azar, caso, certificado, documento, entidad } from "./muestras.ts";
 import { unirHechos } from "./unirHechos.ts";
 import { juntar, mismoValor } from "./valores.ts";
 
 const catalogo = cargarCatalogo();
 const EXPEDIENTES = Number(process.env.EXPEDIENTES ?? 3000);
-
-/** Generador con semilla (mulberry32): el mismo número repite el mismo expediente. */
-function azar(semilla: number) {
-  let s = semilla;
-  const siguiente = () => {
-    s = (s + 0x6d2b79f5) | 0;
-    let t = Math.imul(s ^ (s >>> 15), 1 | s);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32;
-  };
-  const entero = (n: number) => Math.floor(siguiente() * n);
-  const si = (p: number) => siguiente() < p;
-  const uno = <T>(lista: T[]): T => lista[entero(lista.length)] as T;
-  const mezclar = <T>(lista: T[]): T[] =>
-    lista
-      .map((v) => [siguiente(), v] as const)
-      .sort((a, b) => a[0] - b[0])
-      .map((p) => p[1]);
-  return { entero, si, uno, mezclar };
-}
-type Azar = ReturnType<typeof azar>;
 
 type Persona = { numero: string; nombre: string };
 const NOMBRES = ["ANA UNO", "LUIS DOS", "EVA TRES", "ANA UNO", "RAUL CINCO", "INES SEIS"];
