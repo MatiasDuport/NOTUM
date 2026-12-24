@@ -7,6 +7,21 @@ venta-parcial: { nombre: Venta parcial de un inmueble, familia: Compraventas, si
 sustitucion-patrimonio: { nombre: Sustitución de patrimonio de familia, familia: Vivienda familiar y patrimonio de familia, motivo: "Lleva dos inmuebles con papeles distintos, el que se libera y el que queda protegido, y NOTUM todavía no puede separarlos ni poner un código registral a cada uno (Decreto 19 de 2012, arts. 84 a 88)" }
 actualizacion-linderos: { nombre: Actualización de área o linderos, familia: "Aclaración, resciliación y ratificación", motivo: "La decide el gestor catastral con un acto administrativo, no una escritura (Resolución Conjunta IGAC 1101 y SNR 11344 de 2020). Un error de transcripción se corrige con una aclaración" }
 donacion: { nombre: Donación, familia: "Donación, permuta y dación", sinonimos: [insinuación] }
+hipoteca-cerrada: { nombre: Hipoteca de cuantía determinada, familia: Hipotecas y cancelaciones, sinonimos: [hipoteca cerrada] }
+ampliacion-hipoteca: { nombre: Ampliación o modificación de hipoteca, familia: Hipotecas y cancelaciones }
+cancelacion-parcial-hipoteca: { nombre: Cancelación parcial de hipoteca, familia: Hipotecas y cancelaciones, sinonimos: [mayor extensión, liberación] }
+afectacion-vivienda: { nombre: Afectación a vivienda familiar, familia: Vivienda familiar y patrimonio de familia }
+patrimonio-voluntario: { nombre: Patrimonio de familia voluntario, familia: Vivienda familiar y patrimonio de familia }
+sustitucion-patrimonio: { nombre: Sustitución de patrimonio de familia, familia: Vivienda familiar y patrimonio de familia }
+aclaracion: { nombre: Aclaración de escritura, familia: "Aclaración, resciliación y ratificación", sinonimos: [corrección] }
+actualizacion-inmueble: { nombre: "Actualización de área, linderos o nomenclatura", familia: "Aclaración, resciliación y ratificación" }
+resciliacion: { nombre: Resciliación, familia: "Aclaración, resciliación y ratificación", sinonimos: [deshacer, mutuo acuerdo] }
+ratificacion: { nombre: Ratificación, familia: "Aclaración, resciliación y ratificación" }
+poder-general: { nombre: Poder general, familia: Poderes }
+poder-especial: { nombre: Poder especial, familia: Poderes }
+revocatoria-poder: { nombre: Revocatoria de poder, familia: Poderes }
+acuerdo-apoyo: { nombre: Acuerdo de apoyo, familia: Poderes, sinonimos: [discapacidad] }
+directiva-anticipada: { nombre: Directiva anticipada, familia: Poderes }
 permuta: { nombre: Permuta, familia: "Donación, permuta y dación" }
 dacion-pago: { nombre: Dación en pago, familia: "Donación, permuta y dación" }
 renta-vitalicia: { nombre: Renta vitalicia, familia: "Donación, permuta y dación" }

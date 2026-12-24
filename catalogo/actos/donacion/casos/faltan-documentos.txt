@@ -1,0 +1,46 @@
+PENDIENTES
+- bloquea: Falta: valor que las partes le dan a lo que se transfiere.
+- bloquea: Falta: el valor de lo donado supera 50 salarios mínimos mensuales.
+- bloquea: Falta: la donación tiene plazo, condición, carga o reserva de usufructo, o abarca todos los bienes de quien dona o una cuota de ellos.
+- bloquea: Falta decir quién o qué es: inmueble (donación).
+- bloquea: Falta decir quién o qué es: parte donataria (donación).
+- bloquea: Falta: certificado de tradición y libertad.
+- bloquea: Falta: impuesto predial o Paz y salvo municipal.
+- advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.
+- advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** 0138 DONACIÓN. **VALOR:** [PENDIENTE: Valor que las partes le dan a lo que se transfiere]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**DONACIÓN**
+
+PRIMERA. **DONACIÓN:** LA PARTE DONANTE transfiere gratuita e irrevocablemente, a título de donación entre vivos, a favor de LA PARTE DONATARIA, que adquiere al mismo título, el derecho de dominio y la posesión que tiene y ejerce sobre el inmueble que se identifica en este instrumento con la matrícula inmobiliaria [PENDIENTE: Inmueble]. La donación es de presente y no tiene plazo, condición, carga ni reserva de usufructo.
+
+SEGUNDA. **VALOR:** El valor comercial de lo donado es [PENDIENTE: Valor que las partes le dan a lo que se transfiere].
+
+TERCERA. **ENTREGA:** El inmueble se entrega real y materialmente a quien lo recibe, con sus usos, costumbres y servidumbres, el día ________.
+
+CUARTA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a quien transfiere sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y este declaró bajo la gravedad de juramento que el inmueble con matrícula [PENDIENTE: Inmueble] estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento.
+
+QUINTA. **ACEPTACIÓN:** LA PARTE DONATARIA acepta la donación, y LA PARTE DONANTE queda notificada de la aceptación en este mismo acto. Por ser gratuita, la donación no da acción de saneamiento.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

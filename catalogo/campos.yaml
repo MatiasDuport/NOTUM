@@ -298,3 +298,10 @@ negocio.escision_patrimonio: { nombre: "Bienes, derechos y deudas que pasan a la
 persona.cuota_vendida: { nombre: "Cuota que vende, sobre todo el inmueble (en letras y cifras)", tipo: texto } # Código Civil, art. 1868; la cuantía de registro se liquida sobre ella
 persona.cuota_adquirida: { nombre: "Cuota que adquiere, sobre todo el inmueble (en letras y cifras)", tipo: texto } # solo si compran varios
 negocio.completa_dominio: { nombre: "Con esta compra, quien compra queda dueño de todo el inmueble", tipo: booleano } # Ley 258 de 1996, art. 1: solo se afecta lo adquirido en su totalidad
+
+# Transferencias que no son venta
+negocio.valor_transferencia: { nombre: Valor que las partes le dan a lo que se transfiere, tipo: dinero } # Decreto 960 de 1970, art. 34; en la donación, el comercial
+negocio.donacion_condicionada: { nombre: "La donación tiene plazo, condición, carga o reserva de usufructo, o abarca todos los bienes de quien dona o una cuota de ellos", tipo: booleano } # Código Civil, arts. 1460 a 1465
+negocio.requiere_insinuacion: { nombre: El valor de lo donado supera 50 salarios mínimos mensuales, tipo: booleano } # Código Civil, art. 1458
+negocio.prueba_valor: { nombre: "Prueba del valor comercial: documento, quién lo hizo y fecha", tipo: texto } # Decreto 1712 de 1989, art. 3
+negocio.prueba_subsistencia: { nombre: Prueba de que quien dona conserva lo necesario para vivir, tipo: texto } # Decreto 1712 de 1989, art. 3
