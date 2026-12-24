@@ -514,6 +514,8 @@ La seguridad por filas de PostgreSQL (RLS) aísla por notaría `solicitudes`, `d
 
 - [x] Por cada familia, un agente por acto, en paralelo, que solo toca `catalogo/`: fuentes oficiales → `acto.yaml` y cláusulas → casos dorados → revisión adversaria. Un PR por familia. Todo tipo de documento nuevo entra en modo asistido hasta medirlo.
 - [x] Con el primer poder especial, construir la redacción de huecos con IA (regla 6).
+- [x] Contrastar el catálogo con la tabla oficial de actos notariales (Resolución SNR 0826 de 2018), fila por fila: de 448, 336 tienen minuta, 30 están en `no-disponibles.yaml` con su motivo y 82 no son minutas. Otros 6 códigos no se alcanzan a leer en el escaneo y quedan sin comparar. Cada acto nuevo lo revisó contra su norma un agente distinto del que lo redactó; ninguna persona experta ha leído los textos.
+- [ ] Que la notaría piloto lea las minutas nuevas antes de usarlas con clientes.
 
 **Hecho cuando:** `no-disponibles.yaml` queda vacío o cada entrada anota el motivo.
 
