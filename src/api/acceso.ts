@@ -93,7 +93,7 @@ async function crearToken(bd: BD | Tx, usuarioId: string, tipo: "sesion" | "enla
 
 /** Un enlace de un solo uso para poner la clave. El anterior deja de servir. */
 export async function crearEnlace(bd: BD | Tx, usuarioId: string): Promise<Enlace> {
-  await bd.delete(sesiones).where(and(eq(sesiones.usuarioId, usuarioId), eq(sesiones.tipo, "enlace")));
+  await bd.delete(sesiones).where(eq(sesiones.usuarioId, usuarioId));
   return crearToken(bd, usuarioId, "enlace");
 }
 
@@ -188,7 +188,10 @@ export function crearAcceso(bd: BD, llave: Buffer) {
     ): Promise<Usuario> {
       const correo = d.correo.toLowerCase();
       intentos.contar(`ip ${req.ip}`, 40);
-      intentos.contar(`cuenta ${correo}`, 6);
+      // Por dirección, para que nadie bloquee una cuenta ajena; y en total, para frenar a quien use muchas.
+      const suyos = `cuenta ${correo} ${req.ip}`;
+      intentos.contar(suyos, 6);
+      intentos.contar(`cuenta ${correo}`, 60);
       const [u] = await bd
         .select({ ...fila, clave: usuarios.clave, totp: usuarios.totp })
         .from(usuarios)
@@ -208,6 +211,7 @@ export function crearAcceso(bd: BD, llave: Buffer) {
         pasosUsados.set(u.id, paso);
       }
       if (u.estado === "suspendida") throw suspendida();
+      intentos.olvidar(suyos);
       intentos.olvidar(`cuenta ${correo}`);
       const { token } = await crearToken(bd, u.id, "sesion");
       ponerCookie(res, token, HORAS_SESION * 3600);
@@ -270,7 +274,12 @@ export async function crearUsuario(bd: BD | Tx, u: NuevoUsuario): Promise<string
     .values({ ...datos, ...(clave ? { clave: await hashClave(clave) } : {}) })
     .onConflictDoNothing()
     .returning({ id: usuarios.id });
-  if (!r) throw new ErrorApi(409, "correo", "Ya hay una cuenta con ese correo.");
+  if (!r)
+    throw new ErrorApi(
+      409,
+      "correo",
+      "Ese correo no se puede usar. Prueba con otro o escribe a quien administra NOTUM.",
+    );
   return r.id;
 }
 

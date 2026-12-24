@@ -9,6 +9,7 @@ import { extractDocuments, LecturaImposible } from "#sdk/extractDocuments.ts";
 import { type Abierto, ArchivoRechazado, abrirArchivo } from "#sdk/paginas.ts";
 import { porReleer, releer } from "#sdk/releer.ts";
 import { reviewCase } from "#sdk/reviewCase.ts";
+import { Turnos } from "#sdk/turnos.ts";
 import type { Documento, Pendiente } from "#shared/caso.ts";
 import type { Almacen } from "./almacen.ts";
 import { descifrar } from "./cifrado.ts";
@@ -39,24 +40,6 @@ const MANO = "No se pudo leer. Súbelo de nuevo, en partes, o escribe sus datos.
 
 /** Llamadas a Claude a la vez por solicitud. */
 const A_LA_VEZ = 8;
-class Turnos {
-  #libres = A_LA_VEZ;
-  readonly #cola: (() => void)[] = [];
-  async usar<T>(fn: () => Promise<T>): Promise<T> {
-    if (this.#libres > 0) this.#libres--;
-    else await new Promise<void>((ok) => this.#cola.push(ok));
-    try {
-      return await fn();
-    } finally {
-      const siguiente = this.#cola.shift();
-      if (siguiente) siguiente();
-      else this.#libres++;
-    }
-  }
-  get ocioso(): boolean {
-    return this.#libres === A_LA_VEZ;
-  }
-}
 
 /** La solicitud se borró mientras tanto. Otro error no se tapa: se reintenta. */
 const noEsta = (e: unknown): null => {
@@ -101,7 +84,7 @@ export function crearTrabajos(op: {
   // shortcut: turnos en memoria, valen con un solo proceso; con dos, contarlos en PostgreSQL.
   const turnos = new Map<string, Turnos>();
   const conTurno = async <T>(solicitud: string, fn: () => Promise<T>): Promise<T> => {
-    const t = turnos.get(solicitud) ?? new Turnos();
+    const t = turnos.get(solicitud) ?? new Turnos(A_LA_VEZ);
     turnos.set(solicitud, t);
     try {
       return await t.usar(fn);
@@ -129,6 +112,7 @@ export function crearTrabajos(op: {
           .from(notarias)
           .where(eq(notarias.id, d.notaria));
         if (actual?.estado !== "activa") throw new IADetenida(SUSPENDIDA);
+        // shortcut: no reserva lo que ya está en curso, así que puede pasarse por unas 36 llamadas (centavos).
         if ((await gastoDelMes(bd, d.notaria)) >= actual.limite) throw new IADetenida(LIMITE);
       },
       registrar: async (uso) => {

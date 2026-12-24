@@ -1,7 +1,8 @@
-import { dirname, join } from "node:path";
+import { fork } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { getDocument, OPS, type PDFDocumentProxy, type PDFPageProxy } from "pdfjs-dist/legacy/build/pdf.mjs";
 import sharp, { type Sharp } from "sharp";
+import type { PedidoPdf, RespuestaPdf } from "./pdf.ts";
+import { Turnos } from "./turnos.ts";
 
 export type Archivo = { clase: "pdf"; contenido: Buffer } | { clase: "fotos"; contenidos: Buffer[] };
 
@@ -20,13 +21,15 @@ export type Pagina = {
 };
 export type Abierto = { paginas: Pagina[]; cerrar(): Promise<void> };
 
-export const LIMITES = { mb: 50, paginas: 200, fotos: 12 };
+export const LIMITES = { mb: 50, paginas: 200, fotos: 12, megapixeles: 64 };
 const MOTIVOS = {
   clave: "El PDF tiene clave. Quítala y vuelve a subirlo.",
   danado: "El PDF está dañado o incompleto. Descárgalo o escanéalo de nuevo.",
+  pesado: "El PDF es demasiado complejo para abrirlo. Imprímelo o escanéalo como PDF nuevo y súbelo.",
   paginas: `El PDF tiene más de ${LIMITES.paginas} páginas. Súbelo en partes.`,
   tamano: `El archivo pesa más de ${LIMITES.mb} MB. Súbelo en partes.`,
   formato: "La foto no es JPEG ni PNG. Cambia el formato en el teléfono o toma la foto desde NOTUM.",
+  pixeles: `La foto tiene más de ${LIMITES.megapixeles} megapíxeles. Bájale la resolución en la cámara y repítela.`,
   cantidad: `Son más de ${LIMITES.fotos} fotos. Súbelas en dos grupos.`,
 };
 export class ArchivoRechazado extends Error {
@@ -50,9 +53,12 @@ function medida(ancho: number, alto: number, maxTokens: number): [number, number
   return [a(ancho), a(alto)];
 }
 
+/** Lo que llega de fuera: una imagen que pesa poco puede ocupar gigas al abrirla. */
+const deFuera = (b: Buffer): Sharp => sharp(b, { limitInputPixels: LIMITES.megapixeles * 1_000_000 });
+
 /** Qué tan nítida es una foto; se mide a un tamaño fijo para poder comparar teléfonos. */
 export async function nitidez(foto: Buffer): Promise<number> {
-  const reducida = await sharp(foto).rotate().resize(1200, 1200, { fit: "inside" }).grayscale().toBuffer();
+  const reducida = await deFuera(foto).rotate().resize(1200, 1200, { fit: "inside" }).grayscale().toBuffer();
   return (await sharp(reducida).stats()).sharpness;
 }
 
@@ -120,93 +126,73 @@ async function abrirFotos(contenidos: Buffer[]): Promise<Abierto> {
   if (contenidos.length > LIMITES.fotos) throw new ArchivoRechazado("cantidad");
   const paginas = await Promise.all(
     contenidos.map(async (c, i) => {
-      const { format } = await sharp(c)
+      // Solo la cabecera: el tope se comprueba aquí, con su motivo.
+      const { format, width, height } = await sharp(c, { limitInputPixels: false })
         .metadata()
-        .catch(() => ({ format: null }));
+        .catch(() => ({ format: null, width: 0, height: 0 }));
       if (format !== "jpeg" && format !== "png") throw new ArchivoRechazado("formato");
+      if (width * height > LIMITES.megapixeles * 1_000_000) throw new ArchivoRechazado("pixeles");
       return pagina(i + 1, null, () =>
-        sharp(c).rotate().flatten({ background: "#fff" }).jpeg({ quality: 92 }).toBuffer(),
+        deFuera(c).rotate().flatten({ background: "#fff" }).jpeg({ quality: 92 }).toBuffer(),
       );
     }),
   );
   return { paginas, cerrar: async () => {} };
 }
 
-const RECURSOS = join(dirname(fileURLToPath(import.meta.resolve("pdfjs-dist/package.json"))), "/");
-/** Lado mayor con que se dibuja una página: más que lo que ve Claude, para que una mitad gane detalle. */
-const LADO_ORIGINAL = 3300;
+/** El proceso de cada PDF: lo que puede ocupar y tardar. Uno hecho para agotar el servidor se corta aquí. */
+const PDF = { heapMb: 512, aLaVez: 3, abrirMs: 45_000, dibujarMs: 30_000 };
+const turnosPdf = new Turnos(PDF.aLaVez);
 
 async function abrirPdf(contenido: Buffer, solo?: number[]): Promise<Abierto> {
-  const carga = getDocument({
-    data: new Uint8Array(contenido),
-    verbosity: 0,
-    cMapUrl: `${RECURSOS}cmaps/`,
-    standardFontDataUrl: `${RECURSOS}standard_fonts/`,
-    wasmUrl: `${RECURSOS}wasm/`,
+  // Sin las variables del servidor: si un PDF lograra ejecutar algo, no encuentra claves.
+  const { PATH = "", SystemRoot = "" } = process.env;
+  const hijo = fork(fileURLToPath(new URL("./pdf.ts", import.meta.url)), {
+    execArgv: [`--max-old-space-size=${PDF.heapMb}`],
+    env: { PATH, SystemRoot },
+    serialization: "advanced",
+    stdio: ["ignore", "ignore", "ignore", "ipc"],
   });
-  let doc: PDFDocumentProxy;
-  try {
-    doc = await carga.promise;
-  } catch (e) {
-    await carga.destroy();
-    throw new ArchivoRechazado((e as Error).name === "PasswordException" ? "clave" : "danado");
-  }
-  const cerrar = () => carga.destroy();
-  try {
-    if (doc.numPages > LIMITES.paginas) throw new ArchivoRechazado("paginas");
-    const paginas: Pagina[] = [];
-    for (let n = 1; n <= doc.numPages; n++) {
-      if (solo && !solo.includes(n)) continue;
-      const p = await doc.getPage(n);
-      paginas.push(pagina(n, await textoVisible(p), () => dibujar(doc, p)));
-    }
-    return { paginas, cerrar };
-  } catch (e) {
-    await cerrar();
-    throw e instanceof ArchivoRechazado ? e : new ArchivoRechazado("danado");
-  }
-}
-
-async function dibujar(doc: PDFDocumentProxy, p: PDFPageProxy): Promise<Buffer> {
-  const { width, height } = p.getViewport({ scale: 1 });
-  const viewport = p.getViewport({ scale: LADO_ORIGINAL / Math.max(width, height) });
-  // biome-ignore lint/suspicious/noExplicitAny: pdfjs no declara la fábrica de lienzos de Node
-  const lienzo = (doc.canvasFactory as any).create(viewport.width, viewport.height);
-  await p.render({ canvas: null, canvasContext: lienzo.context, viewport, background: "#fff" }).promise;
-  p.cleanup();
-  return lienzo.canvas.toBuffer("image/jpeg", 92);
-}
-
-type Matriz = [number, number, number, number, number, number];
-
-/** El texto de la página, o null si es un escaneo: el texto de un OCR trae sus errores. */
-async function textoVisible(p: PDFPageProxy): Promise<string | null> {
-  const { items } = await p.getTextContent();
-  const texto = items.map((i) => ("str" in i ? i.str + (i.hasEOL ? "\n" : " ") : "")).join("");
-  if (texto.replace(/\s/g, "").length < 20) return null;
-
-  const { fnArray, argsArray } = await p.getOperatorList();
-  const por = (a: Matriz, b: number[]): Matriz => {
-    const [c0 = 1, c1 = 0, c2 = 0, c3 = 1] = b;
-    return [a[0] * c0 + a[2] * c1, a[1] * c0 + a[3] * c1, a[0] * c2 + a[2] * c3, a[1] * c2 + a[3] * c3, 0, 0];
+  const esperas = new Map<number, (r: RespuestaPdf) => void>();
+  let vivo = true;
+  const cortar = () => {
+    vivo = false;
+    hijo.kill("SIGKILL");
+    for (const [n, responder] of esperas) responder({ n, motivo: "pesado" });
   };
-  let actual: Matriz = [1, 0, 0, 1, 0, 0];
-  const pila: Matriz[] = [];
-  let cubierto = 0;
-  for (const [i, op] of fnArray.entries()) {
-    const args = argsArray[i];
-    if (op === OPS.save) pila.push(actual);
-    else if (op === OPS.restore) actual = pila.pop() ?? actual;
-    else if (op === OPS.transform) actual = por(actual, args);
-    else if (op === OPS.paintFormXObjectBegin) {
-      pila.push(actual);
-      if (args?.[0]) actual = por(actual, args[0]);
-    } else if (op === OPS.paintFormXObjectEnd) actual = pila.pop() ?? actual;
-    // Texto invisible: la capa de un OCR.
-    else if (op === OPS.setTextRenderingMode && args?.[0] === 3) return null;
-    else if (op === OPS.paintImageXObject || op === OPS.paintInlineImageXObject)
-      cubierto += Math.abs(actual[0] * actual[3] - actual[1] * actual[2]);
+  hijo.on("message", (r: RespuestaPdf) => esperas.get(r.n)?.(r));
+  hijo.on("error", cortar);
+  hijo.on("exit", cortar);
+
+  const pedir = (p: PedidoPdf, ms: number) =>
+    turnosPdf.usar(async () => {
+      if (!vivo) throw new ArchivoRechazado("pesado");
+      const reloj = setTimeout(cortar, ms);
+      try {
+        const r = await new Promise<RespuestaPdf>((ok) => {
+          esperas.set(p.n, ok);
+          hijo.send(p, (e) => e && cortar());
+        });
+        if ("motivo" in r) throw new ArchivoRechazado(r.motivo);
+        return r;
+      } finally {
+        clearTimeout(reloj);
+        esperas.delete(p.n);
+      }
+    });
+  try {
+    const { paginas = [] } = await pedir(
+      { n: 0, contenido, maximo: LIMITES.paginas, ...(solo ? { solo } : {}) },
+      PDF.abrirMs,
+    );
+    return {
+      paginas: paginas.map(({ n, texto }) =>
+        pagina(n, texto, async () => Buffer.from((await pedir({ n }, PDF.dibujarMs)).jpeg ?? [])),
+      ),
+      cerrar: async () => cortar(),
+    };
+  } catch (e) {
+    cortar();
+    throw e;
   }
-  const [x1 = 0, y1 = 0, x2 = 0, y2 = 0] = p.view;
-  return cubierto >= 0.5 * (x2 - x1) * (y2 - y1) ? null : texto;
 }

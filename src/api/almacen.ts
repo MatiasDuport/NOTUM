@@ -12,8 +12,8 @@ import type { Config } from "./config.ts";
 
 export type Almacen = ReturnType<typeof abrirAlmacen>;
 
-/** Los archivos subidos: un bucket S3 privado. Cada notaría y solicitud, bajo su propio prefijo. */
-export function abrirAlmacen(c: Config) {
+/** Un bucket S3 privado. En el de archivos, cada notaría y solicitud va bajo su propio prefijo. */
+export function abrirAlmacen(c: Config, Bucket: string) {
   const s3 = new S3Client({
     endpoint: c.S3_URL,
     region: c.S3_REGION,
@@ -23,7 +23,10 @@ export function abrirAlmacen(c: Config) {
     requestChecksumCalculation: "WHEN_REQUIRED",
     responseChecksumValidation: "WHEN_REQUIRED",
   });
-  const Bucket = c.S3_BUCKET;
+  const pagina = async (Prefix: string, ContinuationToken?: string) => {
+    const r = await s3.send(new ListObjectsV2Command({ Bucket, Prefix, ContinuationToken }));
+    return { claves: (r.Contents ?? []).flatMap(({ Key }) => Key ?? []), sigue: r.NextContinuationToken };
+  };
   return {
     async guardar(Key: string, Body: Buffer): Promise<void> {
       await s3.send(new PutObjectCommand({ Bucket, Key, Body }));
@@ -37,14 +40,20 @@ export function abrirAlmacen(c: Config) {
       await Promise.all(claves.map((Key) => s3.send(new DeleteObjectCommand({ Bucket, Key }))));
     },
     async listar(Prefix: string): Promise<string[]> {
-      const { Contents = [] } = await s3.send(new ListObjectsV2Command({ Bucket, Prefix }));
-      return Contents.flatMap(({ Key }) => Key ?? []);
+      const todas: string[] = [];
+      let sigue: string | undefined;
+      do {
+        const p = await pagina(Prefix, sigue);
+        todas.push(...p.claves);
+        sigue = p.sigue;
+      } while (sigue);
+      return todas;
     },
     /** Todo lo que empieza por ese prefijo, que termina en `/`. */
     async borrar(prefijo: string): Promise<void> {
       if (!/^[\w-]+\/$|^[\w-]+\/[\w/-]+\/$/.test(prefijo)) throw new Error("Prefijo inválido");
       for (;;) {
-        const Objects = (await this.listar(prefijo)).map((Key) => ({ Key }));
+        const Objects = (await pagina(prefijo)).claves.map((Key) => ({ Key }));
         if (!Objects.length) return;
         const r = await s3.send(new DeleteObjectsCommand({ Bucket, Delete: { Objects, Quiet: true } }));
         if (r.Errors?.length) throw new Error("No se pudieron borrar los archivos");
@@ -54,7 +63,11 @@ export function abrirAlmacen(c: Config) {
     async crearSiFalta(): Promise<void> {
       await s3
         .send(new HeadBucketCommand({ Bucket }))
-        .catch(() => s3.send(new CreateBucketCommand({ Bucket })));
+        .catch(() => s3.send(new CreateBucketCommand({ Bucket })))
+        // Otro proceso lo creó a la vez.
+        .catch((e) => {
+          if (!/^Bucket(AlreadyOwnedByYou|AlreadyExists)$/.test(e?.name)) throw e;
+        });
     },
     async responde(): Promise<void> {
       await s3.send(new HeadBucketCommand({ Bucket }));

@@ -24,7 +24,8 @@ const WEB = join(import.meta.dirname, "../../dist");
 export type Servicios = ReturnType<typeof crearServicios>;
 function crearServicios(config: Config, op: Opciones, avisar: (e: unknown, donde: string) => void) {
   const { bd, cerrar } = conectar(config.DATABASE_URL);
-  const almacen = abrirAlmacen(config);
+  const almacen = abrirAlmacen(config, config.S3_BUCKET);
+  const copias = abrirAlmacen(config, config.S3_BUCKET_COPIAS);
   const catalogo = op.catalogo ?? cargarCatalogo();
   const llave = config.CLAVE_MAESTRA;
   const trabajos = crearTrabajos({
@@ -40,6 +41,7 @@ function crearServicios(config: Config, op: Opciones, avisar: (e: unknown, donde
     config,
     bd,
     almacen,
+    copias,
     catalogo,
     llave,
     trabajos,
@@ -110,8 +112,15 @@ export async function crearApp(
   });
   const rutas = protegerRutas(app, bd);
 
+  // Es pública: por mucho que la llamen, comprueba la base y los archivos una vez cada 10 segundos.
+  let salud = { hasta: 0, prueba: Promise.resolve<unknown>(null) };
   app.get("/api/salud", { config: { roles: "nadie" } }, async () => {
-    await Promise.all([bd.execute(sql`select 1`), almacen.responde()]);
+    if (salud.hasta < Date.now())
+      salud = {
+        hasta: Date.now() + 10_000,
+        prueba: Promise.all([bd.execute(sql`select 1`), almacen.responde()]),
+      };
+    await salud.prueba;
     return { bien: true };
   });
   rutasSesion(app, servicios);
@@ -139,6 +148,7 @@ export async function crearApp(
     await trabajos.detener();
     await servicios.cerrar();
     almacen.cerrar();
+    servicios.copias.cerrar();
   });
   return { app, servicios: { ...servicios, rutas } };
 }

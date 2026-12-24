@@ -1,0 +1,91 @@
+# Producción, en un solo servidor. Los secretos van en /srv/notum/.env (despliegue/env.ejemplo).
+name: notum
+x-comun: &comun
+  restart: unless-stopped
+  logging: { driver: json-file, options: { max-size: 10m, max-file: "5" } }
+  security_opt: [no-new-privileges:true]
+
+services:
+  caddy: # el único que abre puertos: Docker se salta el cortafuegos
+    <<: *comun
+    image: caddy:2.11.9-alpine
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment: { DOMINIO: "${DOMINIO:?}" }
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", certificados:/data]
+    networks: [entrada]
+    depends_on: [app]
+  app:
+    <<: *comun
+    image: notum-app:${VERSION:?}
+    environment:
+      DATABASE_URL: postgres://notum_app:${CLAVE_APP:?}@postgres:5432/notum
+      CLAVE_MAESTRA: ${CLAVE_MAESTRA:?}
+      S3_URL: ${S3_URL:?}
+      S3_BUCKET: ${S3_BUCKET:?}
+      S3_BUCKET_COPIAS: ${S3_BUCKET_COPIAS:?}
+      S3_CLAVE: ${S3_CLAVE:?}
+      S3_SECRETO: ${S3_SECRETO:?}
+      GOTENBERG_URL: http://gotenberg:3000
+      PROXY: 172.30.0.0/24
+      AVISO_PURGA: ${AVISO_PURGA:-}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    mem_limit: 6g
+    networks: [entrada, interna, salida]
+    depends_on: { postgres: { condition: service_healthy }, gotenberg: { condition: service_healthy } }
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/salud').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      start_period: 30s
+      start_interval: 2s
+      retries: 3
+  migrar: # crea y actualiza las tablas con el rol dueño, que `app` nunca recibe
+    image: notum-app:${VERSION:?}
+    profiles: [tareas]
+    command: [node, src/db/migrar.ts]
+    environment:
+      DATABASE_URL_DUENO: postgres://notum_dueno:${CLAVE_DUENO:?}@postgres:5432/notum
+      DATABASE_URL: postgres://notum_app:${CLAVE_APP:?}@postgres:5432/notum
+    networks: [interna]
+    depends_on: { postgres: { condition: service_healthy } }
+  copias:
+    <<: *comun
+    image: notum-copias:${VERSION:?}
+    environment:
+      DATABASE_URL_DUENO: postgres://notum_dueno:${CLAVE_DUENO:?}@postgres:5432/notum
+      COPIAS_LLAVE_PUBLICA: ${COPIAS_LLAVE_PUBLICA:?}
+      S3_URL: ${S3_URL:?}
+      S3_BUCKET_COPIAS: ${S3_BUCKET_COPIAS:?}
+      S3_CLAVE: ${S3_CLAVE:?}
+      S3_SECRETO: ${S3_SECRETO:?}
+      AVISO_COPIA: ${AVISO_COPIA:-}
+    networks: [interna, salida]
+    depends_on: { postgres: { condition: service_healthy } }
+  postgres:
+    <<: *comun
+    image: postgres:18.7-alpine
+    environment: { POSTGRES_DB: notum, POSTGRES_USER: notum_dueno, POSTGRES_PASSWORD: "${CLAVE_DUENO:?}" }
+    volumes: [datos:/var/lib/postgresql]
+    networks: [interna]
+    healthcheck:
+      test: [CMD, pg_isready, -U, notum_dueno, -d, notum]
+      interval: 10s
+      start_period: 30s
+      start_interval: 1s
+  gotenberg: # sin salida a internet: abre documentos ajenos
+    <<: *comun
+    image: gotenberg/gotenberg:8.40.0
+    command: [gotenberg, --api-timeout=60s, --chromium-disable-routes=true, --webhook-disable=true]
+    mem_limit: 2g
+    networks: [interna]
+    healthcheck:
+      test: [CMD, curl, -fsS, "http://localhost:3000/health"]
+      interval: 30s
+      start_period: 30s
+      start_interval: 1s
+networks:
+  entrada: { ipam: { config: [{ subnet: 172.30.0.0/24 }] } }
+  interna: { internal: true }
+  salida: {}
+volumes: { datos: {}, certificados: {} }

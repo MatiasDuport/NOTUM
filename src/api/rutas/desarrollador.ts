@@ -1,6 +1,6 @@
 import { and, count, countDistinct, desc, eq, gte, max, sql, sum } from "drizzle-orm";
 import type { FastifyInstance, FastifyRequest } from "fastify";
-import { type BD, type Tx, withDesarrollador } from "#db/contexto.ts";
+import { type BD, type Tx, withDesarrollador, withNotaria } from "#db/contexto.ts";
 import { actos, consumo, eventos, notarias, usuarios } from "#db/schema.ts";
 import { searchActs } from "#sdk/searchActs.ts";
 import {
@@ -14,8 +14,9 @@ import {
   PonerClaveIA,
   type VersionVista,
 } from "#shared/api.ts";
-import { crearEnlace, crearUsuario, restablecer } from "../acceso.ts";
+import { crearEnlace, crearUsuario, restablecer, type Usuario } from "../acceso.ts";
 import { cifrar } from "../cifrado.ts";
+import { eliminarNotaria } from "../eliminar.ts";
 import { ErrorApi, noExiste } from "../errores.ts";
 import type { Servicios } from "../server.ts";
 import { catalogoVigente } from "../solicitudes.ts";
@@ -50,7 +51,7 @@ export const ponerClaveIA = async (bd: BD | Tx, llave: Buffer, id: string, clave
 
 /** Configuración y consumo de todas las notarías; nunca sus expedientes. */
 export function rutasDesarrollador(app: FastifyInstance, servicios: Servicios): void {
-  const { bd, llave, almacen, catalogo: base } = servicios;
+  const { bd, llave, catalogo: base } = servicios;
   const desarrollador = { config: { roles: ["desarrollador" as const] } };
   const suId = (req: FastifyRequest) => esUuid((req.params as { id: string }).id);
 
@@ -138,7 +139,13 @@ export function rutasDesarrollador(app: FastifyInstance, servicios: Servicios): 
       .from(usuarios)
       .where(and(eq(usuarios.notariaId, id), eq(usuarios.rol, "notario")));
     if (!u) throw noExiste();
-    return restablecer(bd, id, u.id, "notario");
+    const enlace = await restablecer(bd, id, u.id, "notario");
+    await withNotaria(bd, id, (tx) =>
+      tx
+        .insert(eventos)
+        .values({ notariaId: id, usuarioId: (req.usuario as Usuario).id, tipo: "dio enlace al notario" }),
+    );
+    return enlace;
   });
   /** Hay que escribir su nombre. Primero se corta el acceso; después se borran archivos y filas. */
   app.delete("/api/notarias/:id", desarrollador, async (req, res) => {
@@ -149,8 +156,7 @@ export function rutasDesarrollador(app: FastifyInstance, servicios: Servicios): 
     if (nombre.trim() !== n.datos.nombre)
       throw new ErrorApi(422, "nombre", "Escribe el nombre de la notaría tal como aparece.");
     await actualizar(id, { estado: "suspendida" });
-    await almacen.borrar(`${id}/`);
-    await bd.delete(notarias).where(eq(notarias.id, id));
+    await eliminarNotaria(servicios, id);
     return res.status(204).send();
   });
 

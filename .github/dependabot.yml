@@ -6,8 +6,11 @@ updates:
     groups:
       menores: { update-types: [minor, patch] }
   - package-ecosystem: docker-compose
-    directory: /
+    directories: [/, /despliegue]
     schedule: { interval: weekly }
   - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: docker
     directory: /
     schedule: { interval: weekly }

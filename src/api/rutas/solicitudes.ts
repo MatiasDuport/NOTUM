@@ -5,7 +5,14 @@ import { type Tx, withNotaria } from "#db/contexto.ts";
 import { documentos, eventos, notarias, solicitudes } from "#db/schema.ts";
 import type { Acto, Catalogo } from "#sdk/catalogo.ts";
 import { exportMinute } from "#sdk/exportMinute.ts";
-import { abrirArchivo, type Archivo as Entrada, nitidez, type Recuadro } from "#sdk/paginas.ts";
+import {
+  ArchivoRechazado,
+  abrirArchivo,
+  type Archivo as Entrada,
+  LIMITES,
+  nitidez,
+  type Recuadro,
+} from "#sdk/paginas.ts";
 import { resumen, searchActs } from "#sdk/searchActs.ts";
 import {
   Buscar,
@@ -16,7 +23,7 @@ import {
   type SolicitudVista,
 } from "#shared/api.ts";
 import type { Usuario } from "../acceso.ts";
-import type { Almacen } from "../almacen.ts";
+import { eliminarSolicitud, prefijo } from "../eliminar.ts";
 import { ErrorApi, noExiste } from "../errores.ts";
 import type { Servicios } from "../server.ts";
 import {
@@ -37,18 +44,7 @@ const NITIDEZ_MINIMA = 1.5;
 const RECIENTES = 50;
 const AVISAR_DIAS = 7;
 
-const prefijo = (notaria: string, solicitud: string) => `${notaria}/${solicitud}/`;
 const fecha = sql`${solicitudes.actualizada}`;
-
-/** Los archivos primero: si algo falla a la mitad, la solicitud sigue ahí para volver a borrarla. */
-export async function eliminarSolicitud(
-  { bd, almacen }: Pick<Servicios, "bd"> & { almacen: Pick<Almacen, "borrar"> },
-  notaria: string,
-  solicitud: string,
-): Promise<void> {
-  await almacen.borrar(prefijo(notaria, solicitud));
-  await withNotaria(bd, notaria, (tx) => tx.delete(solicitudes).where(eq(solicitudes.id, solicitud)));
-}
 
 export function rutasSolicitudes(app: FastifyInstance, servicios: Servicios): void {
   const { bd, almacen, trabajos, config, catalogo: base } = servicios;
@@ -210,8 +206,13 @@ export function rutasSolicitudes(app: FastifyInstance, servicios: Servicios): vo
 
   const recibir = async (req: FastifyRequest): Promise<{ nombre: string; contenido: Buffer }[]> => {
     const partes = [];
-    for await (const p of req.files())
-      partes.push({ nombre: p.filename.trim().slice(0, 200) || "archivo", contenido: await p.toBuffer() });
+    let total = 0;
+    for await (const p of req.files()) {
+      const contenido = await p.toBuffer();
+      total += contenido.length;
+      if (total > LIMITES.mb * 1024 * 1024) throw new ArchivoRechazado("tamano");
+      partes.push({ nombre: p.filename.trim().slice(0, 200) || "archivo", contenido });
+    }
     if (!partes.length) throw new ErrorApi(400, "archivo", "No llegó ningún archivo.");
     return partes;
   };
@@ -243,10 +244,9 @@ export function rutasSolicitudes(app: FastifyInstance, servicios: Servicios): vo
     const sha256 = huellaArchivo(contenidos);
     const grupo = randomUUID();
     const claves = contenidos.map((_, i) => `${prefijo(notaria, solicitud)}${grupo}-${i + 1}`);
-    await Promise.all(claves.map((k, i) => almacen.guardar(k, contenidos[i] as Buffer)));
     const nombre =
       clase === "pdf" || partes.length === 1 ? (partes[0]?.nombre ?? "") : `${partes.length} fotos`;
-    const subido = await mia(req, async (tx) => {
+    const registrar = async (tx: Tx) => {
       const a = await abrir(tx, solicitud, base, "cambiar");
       // Se cortó la señal antes de la respuesta y se volvió a subir: ya está.
       const igual = a.archivos.find((x) => x.sha256 === sha256);
@@ -267,7 +267,16 @@ export function rutasSolicitudes(app: FastifyInstance, servicios: Servicios): vo
       await guardar(tx, { ...a, archivos: [...a.archivos, d] }, { actualizada: new Date(), aviso: null });
       await trabajos.encolar(tx, "leer", { notaria, solicitud, documento: d.id });
       return { id: d.id, repetido: false };
-    });
+    };
+    let subido: Awaited<ReturnType<typeof registrar>>;
+    try {
+      await Promise.all(claves.map((k, i) => almacen.guardar(k, contenidos[i] as Buffer)));
+      subido = await mia(req, registrar);
+    } catch (e) {
+      // Sin su fila en la base nadie volvería a encontrarlos, ni la purga.
+      await almacen.borrarUnos(claves);
+      throw e;
+    }
     if (subido.repetido) await almacen.borrarUnos(claves);
     return res.status(201).send({ id: subido.id });
   });
