@@ -1,0 +1,14 @@
+---
+titulo: MODIFICACIÓN
+fuente: "Código Civil, arts. 1602, 1708, 2434 y 2455 (2026-12-24)"
+---
+{% assign titulo = papeles.hipoteca[0] %}
+{% case negocio.hipoteca_cambio %}{% when 'Se reduce la cuantía' %}LA PARTE HIPOTECANTE y LA PARTE ACREEDORA reducen la cuantía de esa hipoteca{% if titulo.cuantia %}, que era de {{ titulo.cuantia | pesos }},{% endif %} a {{ negocio.hipoteca_reducida | pesos }}. En lo demás, la escritura de constitución queda como está.{% when 'Cambian el plazo u otras condiciones de la obligación' %}LA PARTE HIPOTECANTE{% if papeles.deudor.size > 0 %}, LA PARTE DEUDORA{% endif %} y LA PARTE ACREEDORA modifican las condiciones de la obligación garantizada, que quedan así:
+
+{{ negocio.hipoteca_condiciones_nuevas | parrafos }}
+
+En lo demás, la escritura de constitución queda como está.{% when 'Las dos cosas' %}LA PARTE HIPOTECANTE y LA PARTE ACREEDORA reducen la cuantía de esa hipoteca{% if titulo.cuantia %}, que era de {{ titulo.cuantia | pesos }},{% endif %} a {{ negocio.hipoteca_reducida | pesos }}. LA PARTE HIPOTECANTE{% if papeles.deudor.size > 0 %}, LA PARTE DEUDORA{% endif %} y LA PARTE ACREEDORA modifican también las condiciones de la obligación garantizada, que quedan así:
+
+{{ negocio.hipoteca_condiciones_nuevas | parrafos }}
+
+En lo demás, la escritura de constitución queda como está.{% else %}{{ negocio.hipoteca_cambio }}{% endcase %}
