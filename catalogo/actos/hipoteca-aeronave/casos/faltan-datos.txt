@@ -1,0 +1,54 @@
+PENDIENTES
+- bloquea: Falta decir quién o qué es: parte hipotecante (hipoteca de aeronave).
+- bloquea: Falta decir quién o qué es: parte acreedora (hipoteca de aeronave).
+- bloquea: Falta: valor de la hipoteca: lo que se debe, el límite o, si no lo tiene, el cupo o crédito aprobado.
+- bloquea: Falta: clase de hipoteca.
+- bloquea: Falta: matrícula colombiana de la aeronave.
+- bloquea: Falta: características de la aeronave y signos distintivos de sus partes: marca, modelo y serie de la célula, los motores, las hélices y los equipos.
+- bloquea: Falta: título con que se adquirió la aeronave y su inscripción en el registro aeronáutico nacional.
+- bloquea: Falta: la aeronave está libre de gravámenes, embargos y limitaciones.
+- bloquea: Falta: todas las personas que hipotecan son deudoras.
+- advierte: Verifica en un certificado reciente del registro aeronáutico la matrícula, quién es propietario y los gravámenes. Esta minuta no cubre una aeronave en construcción.
+- advierte: La Ley 967 de 2005 regula aparte las garantías sobre algunas aeronaves, motores y helicópteros. Verifica si esta es una de ellas.
+- advierte: ALBA RINCÓN MUESTRA tiene documento de identidad y no interviene en la minuta.
+- advierte: BRUNO SALAS EJEMPLO tiene documento de identidad y no interviene en la minuta.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** HIPOTECA DE AERONAVE. **VALOR:** [PENDIENTE: Valor de la hipoteca: lo que se debe, el límite o, si no lo tiene, el cupo o crédito aprobado]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+**HIPOTECA DE AERONAVE**
+
+PRIMERA. **CONSTITUCIÓN DE LA HIPOTECA:** LA PARTE HIPOTECANTE constituye a favor de LA PARTE ACREEDORA hipoteca [PENDIENTE: Clase de hipoteca] sobre la aeronave de su propiedad con matrícula colombiana [PENDIENTE: Matrícula colombiana de la aeronave].
+
+SEGUNDA. **IDENTIFICACIÓN DE LA AERONAVE:** [PENDIENTE: Características de la aeronave y signos distintivos de sus partes: marca, modelo y serie de la célula, los motores, las hélices y los equipos].
+
+TERCERA. **TÍTULO Y GRAVÁMENES:** LA PARTE HIPOTECANTE declara que es dueña de la aeronave por este título: [PENDIENTE: Título con que se adquirió la aeronave y su inscripción en el registro aeronáutico nacional]. [PENDIENTE: La aeronave está libre de gravámenes, embargos y limitaciones].
+
+CUARTA. **OBLIGACIONES GARANTIZADAS:** [PENDIENTE: Clase de hipoteca].
+
+QUINTA. **EXTENSIÓN Y CUIDADO:** La hipoteca comprende la célula, las unidades motopropulsoras, los equipos electrónicos y las demás piezas destinadas al servicio de la aeronave e incorporadas a ella en forma permanente, aunque se separen por un momento, y los seguros e indemnizaciones que la reemplacen en todo o en parte. Sin permiso de LA PARTE ACREEDORA no se separan esas partes, salvo por un momento para repararlas o mejorarlas, y sin su permiso escrito no se modifican las características de construcción o funcionamiento de la aeronave.
+
+SEXTA. **REGISTRO:** Esta escritura debe inscribirse en el registro aeronáutico nacional. No se inscribe en el registro de instrumentos públicos.
+
+SÉPTIMA. **ACEPTACIÓN:** LA PARTE ACREEDORA acepta la hipoteca que se constituye a su favor.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad y los demás datos.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

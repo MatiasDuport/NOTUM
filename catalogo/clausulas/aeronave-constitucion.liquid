@@ -1,0 +1,5 @@
+---
+titulo: CONSTITUCIÓN DE LA HIPOTECA
+fuente: "Código Civil, arts. 2432 y 2455; Código de Comercio, arts. 1427 y 1904 (2026-12-24)"
+---
+LA PARTE HIPOTECANTE constituye a favor de LA PARTE ACREEDORA hipoteca {% case negocio.hipoteca_clase %}{% when 'De cuantía determinada' %}de cuantía determinada, por {{ negocio.hipoteca_valor | pesos }},{% when 'Abierta con límite de cuantía' %}abierta y con límite de cuantía, hasta por {{ negocio.hipoteca_valor | pesos }},{% when 'Abierta sin límite de cuantía' %}abierta y sin límite de cuantía{% else %}{{ negocio.hipoteca_clase }}{% endcase %} sobre la aeronave de su propiedad con matrícula colombiana {{ negocio.aeronave_matricula }}.
