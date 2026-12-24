@@ -1,0 +1,7 @@
+---
+titulo: OBJETO
+fuente: "Código Civil, arts. 1849 y 1857; Ley 1579 de 2012, art. 16, par. 1 (2026-12-23)"
+---
+LA PARTE VENDEDORA transfiere a título de compraventa a favor de LA PARTE COMPRADORA, que adquiere al mismo título, el derecho de dominio y la posesión que tiene y ejerce sobre una parte del inmueble de mayor extensión con matrícula inmobiliaria {{ papeles.inmueble | map: "matricula" | lista }}. La venta se hace como cuerpo cierto, sin perjuicio de la cabida y los linderos expresados.
+
+La parte que se vende se segrega de él y se identifica así: {{ negocio.parte_nombre }}, {% for inmueble in papeles.inmueble %}municipio de {{ inmueble.municipio }}{% endfor %}, con un área de {{ negocio.parte_area | area }}. Sus linderos son: {{ negocio.parte_linderos }}

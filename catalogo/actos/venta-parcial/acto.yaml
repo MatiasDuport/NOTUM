@@ -1,0 +1,38 @@
+nombre: Venta parcial de un inmueble
+familia: Compraventas
+sinonimos: [segregación, vender una parte del lote, mayor extensión]
+codigo: "0126"
+valor: negocio.precio
+orden: 21
+admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
+incluye: [disposicion, enajenacion-sin-avaluo, dominio]
+requisitos:
+  - { documento: promesa-compraventa, inicial: true, efecto: apoya, fuente: "Decreto 960 de 1970, arts. 25, 27 y 34 (2026-12-23)" }
+  - { id: parcial-un-inmueble, mensaje: Esta minuta vende parte de un solo inmueble. Deja solo ese, si: papeles.inmueble.size > 1, efecto: bloquea, fuente: "Ley 1579 de 2012, art. 16, par. 1 (2026-12-23)" }
+  - { id: parcial-propiedad-horizontal, mensaje: "El inmueble está en propiedad horizontal: dividirlo exige reformar el reglamento, y esta minuta no lo cubre", cada: inmueble, si: inmueble.propiedad_horizontal, efecto: bloquea, fuente: "Ley 675 de 2001, arts. 4 y 5 (2026-12-23)" }
+  - { id: sin-licencia, mensaje: Sin licencia ni otro acto que la supla no se puede dividir el inmueble, si: "negocio.subdivision == 'Ninguna de las anteriores'", efecto: bloquea, fuente: "Decreto 1077 de 2015, art. 2.2.6.1.1.6 (Decreto 1783 de 2021, art. 9); Ley 388 de 1997, art. 99 (2026-12-23)" }
+  - { id: revisar-licencia, mensaje: "Agrega a la escritura el acto que permite la división y verifica que las áreas y los linderos sean los que aprobó", si: "negocio.subdivision != 'Ninguna de las anteriores'", efecto: advierte, fuente: "Decreto 1077 de 2015, art. 2.2.6.1.1.6 (Decreto 1783 de 2021, art. 9); Ley 388 de 1997, art. 99 (2026-12-23)" }
+  - { id: menos-de-una-unidad-agricola, mensaje: "La división deja una parte por debajo de la unidad agrícola familiar, y sería nula, o usa una excepción que esta minuta no cubre", si: ["negocio.suelo != 'Urbano'", "negocio.unidad_agricola == 'Otro caso'"], efecto: bloquea, fuente: "Ley 160 de 1994, arts. 44 y 45 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble de mayor extensión, tipo: inmueble, origen: [negocio.inmuebles, certificado-tradicion] }
+  transferente: { etiqueta: Parte vendedora, tipo: persona, origen: [inmueble.propietarios], coincide: [negocio.vendedores] }
+  adquirente: { etiqueta: Parte compradora, tipo: persona, origen: [negocio.compradores] }
+  conyuge: { etiqueta: Parte que consiente, tipo: persona, origen: [adquirente.conyuge], si: ["persona.tipo == 'natural'", "persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho'", "negocio.vivienda_familiar == 'Los cónyuges o compañeros acuerdan no afectarlo'"] } # Ley 258 de 1996, art. 6
+sugiere:
+  - { acto: cancelacion-hipoteca, cada: inmueble, si: "inmueble.hipotecas.size > 0", mensaje: El inmueble tiene una hipoteca vigente, fuente: "Decreto 960 de 1970, art. 33 (2026-12-23)" }
+  - { acto: cancelacion-afectacion, cada: inmueble, si: inmueble.afectacion_vivienda, efecto: bloquea, mensaje: El inmueble está afectado a vivienda familiar, fuente: "Ley 258 de 1996, arts. 3 y 6 (2026-12-23)" }
+  - { acto: cancelacion-patrimonio, cada: inmueble, si: inmueble.patrimonio_familia, efecto: bloquea, mensaje: El inmueble tiene patrimonio de familia y esta minuta solo cubre cancelarlo en la misma escritura, fuente: "Ley 70 de 1931, art. 23 (2026-12-23)" }
+clausulas:
+  - parcial-objeto
+  - parcial-mayor-extension
+  - parcial-restante
+  - parcial-division
+  - { usar: tradicion, cada: inmueble, una_vez: true }
+  - { usar: compraventa-libertad, cada: inmueble }
+  - precio
+  - precio-real
+  - entrega
+  - saneamiento
+  - { usar: sociedad-conyugal, cada: transferente, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - compraventa-vivienda-familiar
+  - compraventa-aceptacion

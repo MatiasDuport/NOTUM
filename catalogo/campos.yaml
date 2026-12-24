@@ -310,3 +310,15 @@ negocio.prueba_subsistencia: { nombre: Prueba de que quien dona conserva lo nece
 negocio.deuda: { nombre: "Obligación que se paga: qué documento la contiene, su fecha y su concepto", tipo: texto }
 negocio.deuda_valor: { nombre: "Valor de la obligación hoy, con sus intereses", tipo: dinero }
 negocio.dacion_alcance: { nombre: Qué parte de la obligación queda pagada, tipo: texto, opciones: [Toda la obligación, Solo hasta el valor de lo que se transfiere] }
+
+# Venta parcial: la parte que se segrega y lo que queda (Ley 1579 de 2012, art. 16, par. 1)
+negocio.parte_nombre: { nombre: "Cómo se identifica la parte que se vende: lote, nombre o nomenclatura", tipo: texto }
+negocio.parte_area: { nombre: Área de la parte que se vende, tipo: texto }
+negocio.parte_linderos: { nombre: Linderos de la parte que se vende, tipo: texto }
+negocio.resto_area: { nombre: Área restante del inmueble de mayor extensión, tipo: texto }
+negocio.resto_linderos: { nombre: Linderos de la parte restante, tipo: texto }
+negocio.subdivision: { nombre: Qué permite dividir el inmueble, tipo: texto, opciones: [Licencia de subdivisión, Licencia de urbanización o parcelación, Sentencia judicial en firme, Ejecución de una obra de utilidad pública, Ninguna de las anteriores] } # Decreto 1077 de 2015, art. 2.2.6.1.1.6
+negocio.subdivision_acto: { nombre: "Ese acto: número, fecha y autoridad", tipo: texto }
+negocio.suelo: { nombre: Clase de suelo, tipo: texto, opciones: [Urbano, De expansión urbana, Rural] }
+negocio.unidad_agricola: { nombre: La división frente a la unidad agrícola familiar, tipo: texto, opciones: [Ninguna de las partes queda por debajo de ella, La parte que se vende se destina a un fin principal distinto a la explotación agrícola, Otro caso] } # Ley 160 de 1994, arts. 44 y 45
+negocio.parte_destino: { nombre: Destino que tendrá la parte que se vende, tipo: texto } # Ley 160 de 1994, art. 45, lit. b
