@@ -460,3 +460,43 @@ negocio.capitulaciones_acuerdos: { nombre: "Acuerdos de los futuros contrayentes
 negocio.sucesion_anterior: { nombre: Escritura con que ya se liquidó la herencia, tipo: titulo }
 negocio.adicional_mismo_notario: { nombre: Esa escritura se otorgó en esta misma notaría, tipo: booleano } # Decreto 902 de 1988, art. 3, num. 8
 negocio.adicional_motivo: { nombre: Por qué hace falta otra partición, tipo: texto, opciones: [Aparecieron nuevos bienes del causante o de la sociedad conyugal, Se dejaron de incluir bienes que ya estaban inventariados] } # Decreto 902 de 1988, art. 3, num. 8
+
+# Actos con entidades públicas, vivienda subsidiada y titulación. Los escribe una persona
+persona.entidad_publica: { nombre: "Es una entidad pública, un Estado extranjero u otra persona que no tiene certificado de existencia y representación", tipo: booleano } # Decreto 960 de 1970, art. 28
+persona.cargo_publico: { nombre: "Cargo de quien firma por la entidad pública y documentos que lo prueban, con su artículo: alcaldesa, según el acta de posesión número…, del…", tipo: texto } # Decreto 960 de 1970, art. 28; si obra por delegación, también ese acto (Ley 489 de 1998, art. 10)
+negocio.oferta_compra: { nombre: "Oferta de compra: el oficio o la resolución, con su número y su fecha", tipo: texto } # Ley 9 de 1989, art. 13
+negocio.oferta_inscrita: { nombre: La oferta de compra está inscrita en el folio de matrícula, tipo: booleano } # Ley 9 de 1989, arts. 13 y 14
+negocio.utilidad_fin: { nombre: "Fin de utilidad pública o interés social para el que se compra, con el nombre del proyecto", tipo: texto } # Ley 9 de 1989, art. 33
+negocio.voluntaria_saldo: { nombre: Cómo queda el precio al firmar la escritura, tipo: texto, opciones: [Queda pagado en su totalidad, Queda un saldo y la entidad entrega una garantía bancaria incondicional, Queda un saldo y no hay garantía bancaria] } # Ley 9 de 1989, art. 15
+negocio.saneamiento_automatico: { nombre: "La entidad invoca el saneamiento automático (proyectos de infraestructura de transporte)", tipo: booleano } # Ley 1682 de 2013, arts. 1 y 21
+negocio.tierras_despojadas: { nombre: "Consulta del registro de tierras despojadas, de los procesos de restitución y de las medidas de protección", tipo: texto, opciones: [No hay ninguna anotación ni solicitud ni proceso, "Hay alguna de esas anotaciones, solicitudes o procesos"] } # Ley 1682 de 2013, art. 21, par. 2
+negocio.bien_publico: { nombre: Qué clase de bien vende la entidad, tipo: texto, opciones: [Es un bien fiscal, Es un ejido o un baldío urbano del municipio, Es un bien de uso público] } # Decreto 1333 de 1986, art. 167; Constitución Política, art. 63
+negocio.venta_autorizacion: { nombre: "Norma o acto que autoriza la venta, con su artículo: el Acuerdo número…, del…, del Concejo Municipal de…", tipo: texto } # Decreto 1333 de 1986, art. 167; Ley 9 de 1989, art. 33
+negocio.venta_seleccion: { nombre: "Cómo se escogió a quien compra, con su artículo: la subasta pública adjudicada por la Resolución número…, del…", tipo: texto } # Ley 9 de 1989, arts. 33 y 36; Decreto 1082 de 2015, art. 2.2.1.2.2.1.1
+negocio.preferencia_anteriores: { nombre: Derecho de los propietarios anteriores a comprar primero, tipo: texto, opciones: ["Se les ofreció el inmueble y lo rechazaron, o no respondieron en dos meses", Quienes compran son los propietarios anteriores, "La ley no lo exige para este inmueble", Falta ofrecérselo o no ha vencido el plazo] } # Ley 9 de 1989, art. 34
+negocio.preferencia_razon: { nombre: Por qué la ley no exige ofrecerlo a los propietarios anteriores, tipo: texto }
+negocio.anticipada_predio: { nombre: "El predio es urbanizable no urbanizado, está dentro del perímetro urbano y no se incorporó a él por la Ley 1537 de 2012", tipo: booleano } # Decreto 1077 de 2015, art. 2.2.6.1.4.8
+negocio.anticipada_proyecto: { nombre: Proyecto de utilidad pública o interés social al que se destina la zona cedida, tipo: texto }
+negocio.anticipada_acta_lista: { nombre: "Está el acta en que el municipio o distrito recibe la zona, con su destino y su identificación", tipo: booleano }
+negocio.anticipada_acta: { nombre: "Acta de entrega de la zona: número, fecha y entidad que recibe", tipo: texto }
+negocio.subsidio_asignacion: { nombre: "Acto que asignó la vivienda, con su artículo: la Resolución número…, del…, de Fonvivienda", tipo: texto } # Decreto 1077 de 2015, art. 2.1.1.2.6.2.3
+negocio.subsidio_condicion: { nombre: "Se pacta también que, si se revoca el subsidio, la transferencia se resuelve", tipo: booleano } # opcional: Decreto 1077 de 2015, art. 2.1.1.2.5.1
+negocio.ocupacion_lista: { nombre: "Está la certificación técnica de ocupación, expedida bajo juramento por el supervisor técnico independiente", tipo: booleano } # Ley 1796 de 2016, art. 6
+negocio.ocupacion_supervisor: { nombre: "Supervisor técnico independiente que la expidió: nombre, documento y matrícula profesional", tipo: texto }
+negocio.ocupacion_fecha: { nombre: Fecha de la certificación técnica de ocupación, tipo: fecha }
+negocio.ocupacion_alcance: { nombre: Qué cubre la certificación, tipo: texto, opciones: [Toda la edificación, Una etapa, Una unidad estructuralmente independiente] } # Ley 1796 de 2016, art. 6 y par. 1
+negocio.ocupacion_obra: { nombre: "Nombre de la edificación, etapa o unidad que cubre la certificación", tipo: texto }
+negocio.poseedores: { nombre: Quienes poseen el inmueble y piden la declaración, tipo: persona, multiple: true } # Ley 1183 de 2008, art. 1
+negocio.estrato: { nombre: Estrato del inmueble, tipo: texto, opciones: [Uno, Dos, Otro] } # Ley 1183 de 2008, art. 1
+negocio.inmueble_en_circulo: { nombre: El inmueble está en el círculo de esta notaría, tipo: booleano } # Ley 1183 de 2008, art. 1
+negocio.titulo_aparente: { nombre: "Título de quien posee, con su artículo: la promesa de compraventa del…, celebrada con…, por la que recibió el inmueble", tipo: texto } # Ley 1183 de 2008, art. 3
+negocio.posesion_pruebas: { nombre: "Están la certificación catastral, los recibos de impuestos pagados por quien posee con al menos un año de antigüedad y las pruebas de la posesión", tipo: booleano } # Ley 1183 de 2008, art. 6
+negocio.posesion_anexos: { nombre: "Esos documentos, uno por uno: qué es cada uno, su número y su fecha", tipo: literal }
+negocio.posesion_planeacion: { nombre: "Respuesta de planeación: el inmueble no está en zona de protección ni de alto riesgo, ni en un desarrollo no autorizado, ni es de uso público o fiscal", tipo: texto, opciones: [Certificó que cumple todo eso, Respondió que el inmueble no cumple, Todavía no ha respondido] } # Decreto 1069 de 2015, art. 2.2.6.6.2
+negocio.posesion_certificado: { nombre: "Certificado de planeación: número, fecha y entidad", tipo: texto }
+negocio.posesion_oposicion: { nombre: Alguien se opuso al trámite, tipo: booleano } # Ley 1183 de 2008, art. 1
+negocio.restitucion_sentencia: { nombre: "Sentencia de restitución que ordena transferir el inmueble: juzgado o tribunal, radicado y fecha", tipo: texto } # Ley 1448 de 2011, art. 91, lit. k
+negocio.mixta_autorizacion: { nombre: "Ley, ordenanza o acuerdo que autoriza crear la sociedad de economía mixta, con su artículo", tipo: texto } # Ley 489 de 1998, art. 49
+negocio.mixta_condiciones: { nombre: Condiciones de esa norma para la participación del Estado, tipo: literal } # Código de Comercio, art. 462
+negocio.mixta_caracter: { nombre: Carácter de la sociedad de economía mixta, tipo: texto, opciones: [nacional, departamental, distrital, municipal] } # Ley 489 de 1998, art. 98
+negocio.mixta_vinculacion: { nombre: "Organismo al que queda vinculada la sociedad, con su preposición: al Ministerio de…, a la Secretaría de…", tipo: texto } # Código de Comercio, art. 462

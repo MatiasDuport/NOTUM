@@ -1,0 +1,31 @@
+nombre: Transferencia al Fondo de Restitución de Tierras
+familia: Donación, permuta y dación
+sinonimos: [Unidad de Restitución de Tierras, URT, tierras despojadas, compensación, víctimas, Ley 1448]
+# sin codigo: la tabla solo tiene el de la transferencia a la víctima (0183), y esta va en sentido contrario
+valor: negocio.valor_acto
+orden: 21
+incluye: [disposicion, traspaso]
+requisitos:
+  - { id: tierras-fondo, mensaje: "Quien recibe debe ser la Unidad de Restitución de Tierras, por su Fondo. Cuando es ella la que transfiere a la víctima lo hace con una resolución, no con escritura", cada: adquirente, si: "persona.tipo == 'natural'", efecto: bloquea, fuente: "Ley 1448 de 2011, art. 91, lit. k; Decreto 1071 de 2015, art. 2.15.2.1.13 (2026-12-24)" }
+  - { id: tierras-fondo, mensaje: "Quien recibe debe ser la Unidad de Restitución de Tierras, por su Fondo. Cuando es ella la que transfiere a la víctima lo hace con una resolución, no con escritura", cada: adquirente, si: ["persona.tipo == 'juridica'", persona.entidad_publica == false], efecto: bloquea, fuente: "Ley 1448 de 2011, art. 91, lit. k; Decreto 1071 de 2015, art. 2.15.2.1.13 (2026-12-24)" }
+  - { id: tierras-sentencia, mensaje: "Verifica que la sentencia esté en firme, ordene esta transferencia e identifique este inmueble, y protocolízala", si: negocio.conocido.restitucion_sentencia, efecto: advierte, fuente: &orden "Ley 1448 de 2011, art. 91, lit. k (2026-12-24)" }
+  - { id: tierras-usufructo, mensaje: El inmueble tiene usufructo inscrito. Cancélalo antes, cada: inmueble, si: inmueble.usufructo, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 33 (2026-12-23)" }
+papeles:
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [certificado-tradicion] }
+  transferente: { etiqueta: Parte compensada, tipo: persona, origen: [inmueble.propietarios] }
+  adquirente: { etiqueta: Parte que recibe, tipo: persona, origen: [negocio.otra_parte] }
+sugiere:
+  - { acto: cancelacion-afectacion, cada: inmueble, si: inmueble.afectacion_vivienda, efecto: bloquea, mensaje: El inmueble está afectado a vivienda familiar, fuente: "Ley 258 de 1996, art. 3 (2026-12-23)" }
+  - { acto: cancelacion-patrimonio, cada: inmueble, si: inmueble.patrimonio_familia, efecto: bloquea, mensaje: El inmueble tiene patrimonio de familia, fuente: "Ley 70 de 1931, art. 23 (2026-12-23)" }
+admite: [cancelacion-afectacion, cancelacion-patrimonio]
+clausulas:
+  - tierras-objeto
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - { usar: propiedad-horizontal, cada: inmueble, variante: propiedad-horizontal, una_vez: true }
+  - { usar: transferencia-tradicion, cada: inmueble }
+  - { usar: transferencia-libertad, cada: inmueble }
+  - tierras-valor
+  - transferencia-entrega
+  - { usar: sociedad-conyugal, cada: transferente, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
+  - transferencia-vivienda-familiar
+  - tierras-aceptacion

@@ -1,0 +1,8 @@
+---
+titulo: SOLICITUD Y DECLARACIÓN
+fuente: "Ley 1183 de 2008, arts. 1, 5 y 7 (2026-12-24)"
+---
+LA PARTE POSEEDORA solicitó por escrito que se declare que es poseedora regular del inmueble con matrícula inmobiliaria {{ papeles.inmueble | map: "matricula" | lista }}, de estrato {{ negocio.estrato | downcase }}. Con base en esa solicitud, en lo que declara bajo juramento y en los documentos que se protocolizan, y sin que nadie se opusiera, se declara su posesión regular.
+{% for persona in papeles.poseedor %}{% if persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho' %}
+
+El cónyuge o compañero(a) permanente de {{ persona.nombre | mayusculas }} es {{ persona.conyuge.nombre | mayusculas }}, quien se identifica con {{ persona.conyuge.numero | documento }}.{% endif %}{% endfor %}

@@ -1,0 +1,20 @@
+nombre: Certificación técnica de ocupación
+familia: Propiedad horizontal
+sinonimos: [vivienda segura, supervisor técnico, edificación nueva, protocolización]
+codigo: "0960"
+orden: 19 # antes de la transferencia: sin ella no se puede otorgar (Ley 1796 de 2016, art. 10)
+requisitos:
+  - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Decreto 960 de 1970, arts. 31 a 33 (2026-12-23)" }
+  - { documento: licencia-urbanistica, inicial: true, efecto: bloquea, fuente: &ocupacion "Ley 1796 de 2016, art. 6 (2026-12-24)" }
+  - { id: ocupacion-licencia, mensaje: "La certificación es sobre una obra con licencia de construcción, y esta es de otra clase", si: "negocio.licencia_clase | no_dice: 'construcci'", efecto: bloquea, fuente: *ocupacion }
+  - { id: ocupacion-sin-certificacion, mensaje: "Falta la certificación, expedida bajo juramento por el supervisor técnico independiente cuando terminan las obras", si: negocio.ocupacion_lista == false, efecto: bloquea, fuente: *ocupacion }
+  - { id: ocupacion-folios, mensaje: "Verifica que estén el folio del predio y los de todas las unidades privadas que cubre la certificación: en cada uno se inscribe", si: negocio.conocido.ocupacion_alcance, efecto: advierte, fuente: *ocupacion }
+  - { id: ocupacion-transicion, mensaje: "Verifica que la licencia se haya radicado después de entrar en vigencia la Ley 1796 de 2016: si es anterior, esta certificación no se exige", si: "negocio.conocido.licencia_fecha", efecto: advierte, fuente: "Ley 1796 de 2016, art. 34 (2026-12-24)" }
+papeles:
+  inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [compraventa.inmueble, certificado-tradicion] }
+  otorgante: { etiqueta: Parte enajenadora, tipo: persona, origen: [compraventa.transferente, inmueble.propietarios] }
+clausulas:
+  - ocupacion-protocolizacion
+  - { usar: identificacion-inmueble, cada: inmueble, una_vez: true }
+  - ocupacion-licencia
+  - ocupacion-registro

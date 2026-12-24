@@ -1,10 +1,10 @@
 nombre: Compraventa de inmueble urbano
 familia: Compraventas
-sinonimos: [vivienda de interés social, vivienda de interés prioritario, VIS, VIP, venta de casa, venta de apartamento, venta de lote, traspaso]
+sinonimos: [vivienda de interés social, vivienda de interés prioritario, VIS, VIP, venta de casa, venta de apartamento, venta de lote, traspaso, subsidio de vivienda, entidad pública, sede diplomática, predio de persona desplazada]
 codigo: "0125"
 valor: negocio.precio
 orden: 20
-admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio, hipoteca-cerrada, hipoteca-abierta, patrimonio-familia]
+admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio, hipoteca-cerrada, hipoteca-abierta, patrimonio-familia, certificacion-ocupacion]
 incluye: [disposicion, enajenacion]
 requisitos:
   - { documento: promesa-compraventa, inicial: true, efecto: apoya, fuente: "Decreto 960 de 1970, arts. 25, 27 y 34 (2026-12-23)" }
@@ -15,7 +15,7 @@ requisitos:
   - { id: usufructo-vigente, mensaje: "El inmueble tiene usufructo inscrito: corresponde a la compraventa de la nuda propiedad, o a cancelarlo antes", cada: inmueble, si: inmueble.usufructo, efecto: bloquea, fuente: "Decreto 960 de 1970, art. 33 (2026-12-23)" }
   - { id: afectacion-varios, mensaje: Solo queda afectado a vivienda familiar lo que compran uno o ambos cónyuges o compañeros. Cambia esa respuesta, si: ["papeles.adquirente.size > 2", "negocio.conocido.vivienda_familiar == 'Queda afectado'"], efecto: bloquea, fuente: "Ley 854 de 2003, art. 1; Instrucción SNR 01-46 de 2001 (2026-12-23)" }
   - { id: afectacion-en-comun, mensaje: Quienes compran no son cónyuges ni compañeros entre sí y el inmueble no queda afectado a vivienda familiar. Cambia esa respuesta, si: ["papeles.adquirente.size == 2", "negocio.conocido.vivienda_familiar == 'Queda afectado'", "papeles.adquirente[0].conyuge.numero != papeles.adquirente[1].numero"], efecto: bloquea, fuente: "Ley 854 de 2003, art. 1; Instrucción SNR 01-46 de 2001 (2026-12-23)" }
-  - { id: certificacion-ocupacion, mensaje: "Si es una edificación nueva con licencia radicada desde la Ley 1796 de 2016, verifica que la certificación técnica de ocupación esté protocolizada e inscrita", si: "papeles.transferente[0].tipo == 'juridica'", efecto: advierte, fuente: "Ley 1796 de 2016, arts. 6, 10 y 34 (2026-12-23)" }
+  - { id: certificacion-ocupacion, mensaje: "Si es una edificación nueva con licencia radicada desde la Ley 1796 de 2016, verifica que la certificación técnica de ocupación esté protocolizada e inscrita", si: ["not actos contains 'certificacion-ocupacion'", "papeles.transferente[0].tipo == 'juridica'"], efecto: advierte, fuente: "Ley 1796 de 2016, arts. 6, 10 y 34 (2026-12-23)" }
   # Patrimonio de familia al comprar: solo por vivienda de interés social de una entidad o por crédito de al menos la mitad.
   - { id: patrimonio-sin-via, mensaje: &sinvia "En esta compra el patrimonio de familia necesita otro trámite: no es vivienda de interés social vendida por una entidad ni hay un crédito de vivienda de al menos la mitad del precio. Quítalo", si: ["actos contains 'patrimonio-familia'", "not actos contains 'hipoteca-abierta'", "papeles.transferente[0].tipo == 'natural'"], efecto: bloquea, fuente: &viafuente "Ley 9 de 1989, art. 60; Ley 546 de 1999, art. 22; Ley 70 de 1931, art. 11 (2026-12-23)" }
   - { id: patrimonio-sin-vis, mensaje: *sinvia, si: ["actos contains 'patrimonio-familia'", "not actos contains 'hipoteca-abierta'", "papeles.transferente[0].tipo == 'juridica'", "negocio.interes_social == false"], efecto: bloquea, fuente: *viafuente }

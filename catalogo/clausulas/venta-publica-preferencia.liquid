@@ -1,0 +1,10 @@
+---
+titulo: PROPIETARIOS ANTERIORES
+fuente: "Ley 9 de 1989, art. 34 (2026-12-24)"
+---
+{% case negocio.preferencia_anteriores %}
+{% when 'Se les ofreció el inmueble y lo rechazaron, o no respondieron en dos meses' %}LA PARTE VENDEDORA declara que notificó su intención de vender a los propietarios que le transfirieron el inmueble o a sus causahabientes, y que estos rechazaron la oferta o no respondieron en el plazo de dos (2) meses.
+{% when 'Quienes compran son los propietarios anteriores' %}LA PARTE COMPRADORA adquiere en ejercicio del derecho preferencial que la ley da a los propietarios que transfirieron el inmueble a la entidad pública o a sus causahabientes.
+{% when 'La ley no lo exige para este inmueble' %}LA PARTE VENDEDORA declara que no hay propietarios anteriores a quienes la ley obligue a ofrecer el inmueble, por esta razón: {{ negocio.preferencia_razon }}.
+{% else %}{{ negocio.preferencia_anteriores }}
+{% endcase %}

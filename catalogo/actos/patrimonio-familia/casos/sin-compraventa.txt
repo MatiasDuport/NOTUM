@@ -1,5 +1,5 @@
 PENDIENTES
-- bloquea: Patrimonio de familia inembargable necesita Compraventa de inmueble urbano.
+- bloquea: Patrimonio de familia inembargable necesita Compraventa de inmueble urbano o Transferencia de vivienda gratuita.
 - bloquea: Falta decir quién o qué es: inmueble (patrimonio de familia inembargable).
 - bloquea: Falta decir quién o qué es: parte constituyente (patrimonio de familia inembargable).
 - bloquea: Falta: situación del inmueble frente a la sociedad conyugal o patrimonial (ÓSCAR NICOLÁS DUQUE VILLAMIZAR).

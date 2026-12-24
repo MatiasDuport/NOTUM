@@ -142,3 +142,15 @@ menor-que-vende-con-autorizacion-vencida:
     persona:cc-51234571: *compradora
     negocio: *venta
     persona:ti-1029384756: { estado_civil: soltero, domicilio: CALI, padres: "persona:cc-51234567 | persona:cc-79234568", autorizacion_venta: La dio el juez, autorizacion_venta_datos: "la sentencia del 1 de junio de 2026 del Juzgado 3 de Familia de Cali", autorizacion_venta_vence: "2026-12-01" }
+# Quien compra es una entidad pública: no tiene certificado de existencia y su nombre basta para preguntarlo.
+compra-un-municipio:
+  actos: [compraventa]
+  expediente: 51
+  sin: [promesa-compraventa]
+  documentos: [{ tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }]
+  datos:
+    persona:nit-900765432: { nombre: MUNICIPIO DE MUESTRA, entidad_publica: "true", domicilio: MUESTRA, representante: "persona:cc-51234567", cargo_publico: "alcaldesa, según el acta de posesión número 1 del 1 de enero de 2024, de la Notaría Única de Muestra" }
+    persona:cc-51234567: { nombre: ALBA RINCÓN MUESTRA }
+    persona:cc-1068880487: { estado_civil: divorciado, domicilio: BUCARAMANGA, sociedad_conyugal: Es un bien propio y no hace parte de ella }
+    inmueble:300-5126799: { linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2; POR EL SUR, EN 6 METROS, CON LA CALLE 97" }
+    negocio: { compradores: "persona:nit-900765432", precio: "289000000", forma_pago: "la suma de $289.000.000, de contado, a la firma de la escritura" }

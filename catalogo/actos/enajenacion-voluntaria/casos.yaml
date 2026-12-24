@@ -1,0 +1,68 @@
+# Compra una entidad pública: no hay promesa y sus datos los escribe una persona.
+simple:
+  actos: [enajenacion-voluntaria]
+  expediente: 51
+  sin: [identidad, promesa-compraventa]
+  documentos: &cedulas
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-1068880487, nombre: OSCAR BARRERA CÁRDENAS } } }
+    - { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+  datos:
+    persona:nit-900765432: &municipio { nombre: MUNICIPIO DE MUESTRA, entidad_publica: "true", domicilio: MUESTRA, representante: "persona:cc-51234567", cargo_publico: "alcaldesa, según el acta de posesión número 1 del 1 de enero de 2024, de la Notaría Única de Muestra" }
+    persona:cc-51234567: { nombre: ALBA RINCÓN MUESTRA }
+    persona:cc-1068880487: &vendedor { estado_civil: divorciado, domicilio: BUCARAMANGA, sociedad_conyugal: Es un bien propio y no hace parte de ella }
+    inmueble:300-5126799: &predio { linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2; POR EL SUR, EN 6 METROS, CON LA CALLE 97" }
+    negocio: &venta
+      compradores: "persona:nit-900765432"
+      precio: "289000000"
+      forma_pago: "la suma de $289.000.000, ya recibida por transferencia bancaria"
+      utilidad_fin: "la construcción del parque Muestra, proyecto de espacio público del municipio"
+      oferta_compra: "el oficio número 145 del 4 de agosto de 2026"
+      oferta_inscrita: "false"
+      voluntaria_saldo: Queda pagado en su totalidad
+      saneamiento_automatico: "false"
+vial-con-saldo-y-saneamiento:
+  actos: [enajenacion-voluntaria]
+  expediente: 51
+  sin: [identidad, promesa-compraventa]
+  documentos: *cedulas
+  datos:
+    persona:nit-900765432: *municipio
+    persona:cc-51234567: { nombre: ALBA RINCÓN MUESTRA }
+    persona:cc-1068880487: *vendedor
+    inmueble:300-5126799: *predio
+    negocio:
+      compradores: "persona:nit-900765432"
+      precio: "289000000"
+      oferta_compra: "el oficio número 145 del 4 de agosto de 2026"
+      forma_pago: "la suma de $200.000.000, ya recibida por transferencia bancaria; la suma de $89.000.000, a los treinta días del registro de esta escritura"
+      utilidad_fin: "la ampliación de la vía Muestra, proyecto de infraestructura de transporte"
+      oferta_inscrita: "true"
+      voluntaria_saldo: Queda un saldo y la entidad entrega una garantía bancaria incondicional
+      saneamiento_automatico: "true"
+      tierras_despojadas: No hay ninguna anotación ni solicitud ni proceso
+en-registro-de-tierras-y-sin-garantia:
+  actos: [enajenacion-voluntaria]
+  expediente: 51
+  sin: [identidad, promesa-compraventa]
+  documentos: *cedulas
+  datos:
+    persona:nit-900765432: *municipio
+    negocio:
+      compradores: "persona:nit-900765432"
+      precio: "289000000"
+      forma_pago: "la suma de $289.000.000, ya recibida por transferencia bancaria"
+      utilidad_fin: "la construcción del parque Muestra, proyecto de espacio público del municipio"
+      oferta_compra: "el oficio número 145 del 4 de agosto de 2026"
+      oferta_inscrita: "false"
+      voluntaria_saldo: Queda un saldo y no hay garantía bancaria
+      saneamiento_automatico: "true"
+      tierras_despojadas: "Hay alguna de esas anotaciones, solicitudes o procesos"
+sin-datos-de-la-entidad:
+  # el nombre sugiere que es pública y se pregunta
+  actos: [enajenacion-voluntaria]
+  expediente: 51
+  sin: [promesa-compraventa]
+  datos:
+    persona:nit-900765432: { nombre: MUNICIPIO DE MUESTRA }
+    negocio: { compradores: "persona:nit-900765432" }
+compra-una-persona-natural: { actos: [enajenacion-voluntaria], expediente: 36 }

@@ -1,6 +1,6 @@
 nombre: Donación
 familia: Donación, permuta y dación
-sinonimos: [insinuación, regalar]
+sinonimos: [insinuación, regalar, museo, bien de interés cultural]
 codigo: "0138"
 valor: negocio.valor_transferencia
 orden: 22
