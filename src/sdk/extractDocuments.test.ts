@@ -552,6 +552,31 @@ describe("qué se relee", () => {
     ]);
     expect(pide(doc)).toContain("persona.estado_civil");
   });
+  test("un código catastral que solo coincide en imágenes: primero en el certificado, y si no basta, en todas", () => {
+    const con = (lecturas: string[]) => {
+      const doc = (tipo: string, suyas: string[]): Documento => ({
+        ...documento(tipo, [
+          {
+            ref: "i1",
+            clase: "inmueble",
+            datos: [
+              visto("inmueble.matricula", "50C-1", 5),
+              { campo: "inmueble.codigo_catastral", valor: "9".repeat(30), lecturas: suyas },
+            ],
+          },
+        ]),
+        lecturas: { tipo: suyas.map(() => tipo), fecha: suyas.map(() => null) },
+      });
+      const c = caso({
+        "a/1": doc("predial", ["9".repeat(30)]),
+        "b/1": doc("certificado-tradicion", lecturas),
+      });
+      const pedidos = porReleer(c, catalogo);
+      return ["a/1", "b/1"].filter((id) => pedidos[id]?.includes("inmueble.codigo_catastral"));
+    };
+    expect(con(["9".repeat(30)])).toEqual(["b/1"]);
+    expect(con(["9".repeat(30), "9".repeat(30), "?", "?"])).toEqual(["a/1", "b/1"]);
+  });
   test("no lo que no aplica a una empresa o a una persona natural", () => {
     expect(pide(una("nit-899999090", "persona.estado_civil", null))).not.toContain("persona.estado_civil");
     expect(pide(una("cc-1234567", "persona.estado_civil", null))).toContain("persona.estado_civil");
