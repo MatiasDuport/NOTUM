@@ -1,0 +1,5 @@
+---
+titulo: REGISTRO
+fuente: "Ley 1579 de 2012, arts. 4 y 8 (2026-12-23)"
+---
+Se solicita al Registrador de Instrumentos Públicos inscribir en {% if papeles.inmueble.size > 1 %}los folios{% else %}el folio{% endif %} de matrícula {{ papeles.inmueble | map: "matricula" | lista }} el derecho de {% case negocio.derecho_personal %}{% when "Uso" %}uso, código 0320{% when "Habitación" %}habitación, código 0319{% else %}{{ negocio.derecho_personal }}{% endcase %}.

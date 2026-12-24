@@ -1,0 +1,33 @@
+simple:
+  actos: [uso-habitacion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    negocio: { otra_parte: "persona:cc-42177389", derecho_personal: Habitación, contraprestacion: No se paga nada, supera_insinuacion: "false", duracion_derecho: Por toda la vida de quien lo recibe }
+    persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-42177389: { estado_civil: divorciado, domicilio: BOGOTÁ D.C. }
+uso-hasta-una-fecha:
+  actos: [uso-habitacion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    negocio: { otra_parte: "persona:cc-42177389", derecho_personal: Uso, contraprestacion: No se paga nada, supera_insinuacion: "false", duracion_derecho: Hasta una fecha, fecha_terminacion: "2035-12-31" }
+    persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-42177389: { estado_civil: divorciado, domicilio: BOGOTÁ D.C. }
+con-precio:
+  actos: [uso-habitacion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    negocio: { otra_parte: "persona:cc-42177389", derecho_personal: Habitación, contraprestacion: Se paga un precio, duracion_derecho: Por toda la vida de quien lo recibe }
+    persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-42177389: { estado_civil: divorciado, domicilio: BOGOTÁ D.C. }
+con-insinuacion:
+  actos: [uso-habitacion]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    negocio: { otra_parte: "persona:cc-42177389", derecho_personal: Habitación, contraprestacion: No se paga nada, supera_insinuacion: "true", duracion_derecho: Por toda la vida de quien lo recibe }
+    persona:cc-28553605: { estado_civil: soltero, domicilio: CALI }
+    persona:cc-42177389: { estado_civil: divorciado, domicilio: BOGOTÁ D.C. }
+faltan-datos: { actos: [uso-habitacion], expediente: 36, sin: [promesa-compraventa] }

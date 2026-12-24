@@ -1,0 +1,8 @@
+---
+titulo: CONSTITUCIÓN DEL DERECHO
+fuente: "Código Civil, arts. 870, 871 y 874 (2026-12-23)"
+---
+LA PARTE CONSTITUYENTE constituye, a título gratuito, derecho de {% case negocio.derecho_personal %}{% when "Uso" %}uso{% when "Habitación" %}habitación{% else %}{{ negocio.derecho_personal }}{% endcase %} a favor de LA PARTE TITULAR DEL DERECHO sobre {% if papeles.inmueble.size > 1 %}los inmuebles que se identifican en este instrumento con las matrículas inmobiliarias{% else %}el inmueble que se identifica en este instrumento con la matrícula inmobiliaria{% endif %} {{ papeles.inmueble | map: "matricula" | lista }}. {% case negocio.derecho_personal %}
+{% when 'Uso' %}LA PARTE TITULAR DEL DERECHO goza de una parte limitada de las utilidades y productos del inmueble.
+{% when 'Habitación' %}LA PARTE TITULAR DEL DERECHO puede morar en el inmueble.
+{% endcase %} El derecho se limita a sus necesidades personales y a las de su familia.
