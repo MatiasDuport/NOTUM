@@ -1,0 +1,10 @@
+---
+titulo: CERTIFICACIÓN DE LA SOCIEDAD
+fuente: "Código de Comercio, arts. 363 a 365 y 367 (2026-12-23)"
+---
+LA SOCIEDAD CUYAS CUOTAS SE CEDEN, por medio de su representante legal, certifica para el registro mercantil que {% case negocio.cesion_preferencia %}
+{% when 'Se les ofrecieron las cuotas y ninguno las quiso' %}las cuotas se ofrecieron a los demás socios en la forma que señalan la ley y los estatutos, que ninguno las quiso adquirir y que la junta de socios aprobó la cesión
+{% when 'Quienes reciben las cuotas son los socios que aceptaron la oferta' %}las cuotas se ofrecieron a los demás socios en la forma que señalan la ley y los estatutos, y que LA PARTE CESIONARIA está formada por los socios que aceptaron la oferta
+{% when 'Los estatutos no dan ese derecho' %}los estatutos no obligan a ofrecer las cuotas a los demás socios antes de cederlas y que la junta de socios aprobó la cesión
+{% when 'Falta ofrecerles las cuotas' %}________
+{% else %}{{ negocio.cesion_preferencia }}{% endcase %}.

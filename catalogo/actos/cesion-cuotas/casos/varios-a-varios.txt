@@ -1,0 +1,131 @@
+PENDIENTES
+- bloquea: Falta: precio.
+- bloquea: Falta: nombre (CC-1060454781).
+- bloquea: Falta: documento de identidad (CC-1060454781).
+- bloquea: Falta: estado civil (DARÍO PINZÓN EJEMPLO).
+- bloquea: Falta: domicilio (DARÍO PINZÓN EJEMPLO).
+- bloquea: Falta: estado civil (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: domicilio (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: estado civil (IRENE DUQUE MUESTRA).
+- bloquea: Falta: domicilio (IRENE DUQUE MUESTRA).
+- bloquea: Falta: estado civil (CC-1060454781).
+- bloquea: Falta: domicilio (CC-1060454781).
+- bloquea: Falta: número de cuotas que cede o recibe en esta cesión (DARÍO PINZÓN EJEMPLO).
+- bloquea: Falta: número de cuotas que cede o recibe en esta cesión (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: forma de pago.
+- bloquea: Falta: órgano que tomó la decisión (TALLERES RINCÓN PINZÓN FICTICIA LTDA.).
+- bloquea: Falta: fecha de la reunión (TALLERES RINCÓN PINZÓN FICTICIA LTDA.).
+- bloquea: Falta: número del acta de la decisión (TALLERES RINCÓN PINZÓN FICTICIA LTDA.).
+- bloquea: Falta: derecho de los demás socios a comprar primero.
+- bloquea: Falta: capital después de este acto y cómo queda repartido.
+- bloquea: Falta: está la copia del acta, autorizada por el secretario o por un representante de la sociedad (TALLERES RINCÓN PINZÓN FICTICIA LTDA.).
+- bloquea: Falta: las cuotas que se ceden están libres de embargos, prendas y demás gravámenes.
+- bloquea: Varios ceden a varios y no se sabe quién cede a quién. Haz una escritura por cada cedente o por cada cesionario.
+
+MINUTA
+
+**ESCRITURA PÚBLICA NÚMERO: ________**
+
+**FECHA DE OTORGAMIENTO: ________**
+
+**NOTARÍA PRIMERA DEL CÍRCULO DE MUESTRA**
+
+**NATURALEZA JURÍDICA DEL ACTO:** CESIÓN DE CUOTAS SOCIALES. **VALOR:** [PENDIENTE: Precio]
+
+**PERSONAS QUE INTERVIENEN EN EL ACTO:**
+
+SOCIEDAD CUYAS CUOTAS SE CEDEN: **TALLERES RINCÓN PINZÓN FICTICIA LTDA.**, NIT 900.123.456-8
+
+PARTE CEDENTE: **DARÍO PINZÓN EJEMPLO**, cédula de ciudadanía número 79.123.456
+
+PARTE CEDENTE: **ALBA RINCÓN MUESTRA**, cédula de ciudadanía número 51.234.567
+
+PARTE CESIONARIA: **IRENE DUQUE MUESTRA**, cédula de ciudadanía número 31.987.654
+
+PARTE CESIONARIA: **[PENDIENTE: Nombre]**, [PENDIENTE: Documento de identidad]
+
+En Cali, departamento de Valle del Cauca, República de Colombia, en la Notaría Primera del Círculo de Muestra, a cargo de **ANA EJEMPLO FICTICIA**, Notaria Primera, en la fecha indicada en el encabezado, se otorga esta escritura pública con las siguientes declaraciones.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil ________, con domicilio en ________, quien se identifica con cédula de ciudadanía número 51.234.567, y obra como representante legal de **TALLERES RINCÓN PINZÓN FICTICIA LTDA.**, sociedad de responsabilidad limitada, NIT 900.123.456-8, con domicilio en CALI, según certificado de existencia y representación legal que se protocoliza con este instrumento. En este instrumento se denomina **LA SOCIEDAD CUYAS CUOTAS SE CEDEN**.
+
+Comparece **DARÍO PINZÓN EJEMPLO**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 79.123.456 y obra en nombre propio. En este instrumento se denomina **LA PARTE CEDENTE**.
+
+Comparece **ALBA RINCÓN MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 51.234.567 y obra en nombre propio. En este instrumento se denomina **LA PARTE CEDENTE**.
+
+Comparece **IRENE DUQUE MUESTRA**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con cédula de ciudadanía número 31.987.654 y obra en nombre propio. En este instrumento se denomina **LA PARTE CESIONARIA**.
+
+Comparece **[PENDIENTE: Nombre]**, mayor de edad, de estado civil [PENDIENTE: Estado civil], con domicilio en [PENDIENTE: Domicilio], quien se identifica con [PENDIENTE: Documento de identidad] y obra en nombre propio. En este instrumento se denomina **LA PARTE CESIONARIA**.
+
+**CESIÓN DE CUOTAS SOCIALES**
+
+PRIMERA. **EXISTENCIA Y REPRESENTACIÓN:** La constitución de **TALLERES RINCÓN PINZÓN FICTICIA LTDA.** y las reformas anteriores de sus estatutos constan en el certificado de existencia y representación legal que se protocoliza con este instrumento.
+
+SEGUNDA. **CESIÓN:** LA PARTE CEDENTE cede a LA PARTE CESIONARIA, que las adquiere, cuotas sociales de **TALLERES RINCÓN PINZÓN FICTICIA LTDA.**, NIT 900.123.456-8, con todos los derechos y obligaciones que les corresponden. **DARÍO PINZÓN EJEMPLO** cede cuotas en número de [PENDIENTE: Número de cuotas que cede o recibe en esta cesión]; **ALBA RINCÓN MUESTRA** cede cuotas en número de [PENDIENTE: Número de cuotas que cede o recibe en esta cesión].
+
+TERCERA. **PRECIO Y FORMA DE PAGO:** El precio de la cesión es [PENDIENTE: Precio], que LA PARTE CESIONARIA paga a LA PARTE CEDENTE así: [PENDIENTE: Forma de pago].
+
+CUARTA. **LIBERTAD DE LAS CUOTAS:** LA PARTE CEDENTE declara que las cuotas que cede son suyas y que están libres de embargos, prendas y demás gravámenes.
+
+QUINTA. **DECISIÓN DE LA SOCIEDAD:** La [PENDIENTE: Órgano que tomó la decisión] de **TALLERES RINCÓN PINZÓN FICTICIA LTDA.** aprobó la cesión de cuotas que contiene este instrumento y la reforma de los estatutos que implica, en la reunión del [PENDIENTE: Fecha de la reunión], según el acta número [PENDIENTE: Número del acta de la decisión]. La copia del acta, autorizada por el secretario o por un representante de la sociedad, se protocoliza con este instrumento.
+
+SEXTA. **CERTIFICACIÓN DE LA SOCIEDAD:** LA SOCIEDAD CUYAS CUOTAS SE CEDEN, por medio de su representante legal, certifica para el registro mercantil que [PENDIENTE: Derecho de los demás socios a comprar primero].
+
+SÉPTIMA. **REFORMA DEL CAPITAL:** La cesión reforma los estatutos en lo que se refiere a los socios y a sus cuotas. Hecha la cesión, el capital social queda distribuido así:
+
+[PENDIENTE: Capital después de este acto y cómo queda repartido]
+
+LA SOCIEDAD CUYAS CUOTAS SE CEDEN anotará la cesión en su libro de registro de socios.
+
+OCTAVA. **ACEPTACIÓN:** LA PARTE CESIONARIA acepta la cesión y declara que conoce los estatutos de la sociedad.
+
+NOVENA. **REGISTRO MERCANTIL:** Una copia de esta escritura debe inscribirse en el registro mercantil de la cámara de comercio con jurisdicción en CALI, domicilio de **TALLERES RINCÓN PINZÓN FICTICIA LTDA.**, y en las cámaras de los lugares donde tenga sucursales. Antes de esa inscripción la cesión no produce efectos frente a terceros ni frente a la sociedad.
+
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, los datos de la sociedad y los demás datos, y que deben inscribirla en el registro mercantil, en la cámara de comercio del domicilio social.
+
+Esta escritura se otorgó en las hojas de papel notarial números ________.
+
+**DERECHOS NOTARIALES:** ________ **IVA:** ________ **RECAUDOS:** ________ **RETENCIÓN EN LA FUENTE:** ________
+
+**ALBA RINCÓN MUESTRA**
+
+cédula de ciudadanía número 51.234.567
+
+En nombre propio y en representación de TALLERES RINCÓN PINZÓN FICTICIA LTDA.
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**DARÍO PINZÓN EJEMPLO**
+
+cédula de ciudadanía número 79.123.456
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**IRENE DUQUE MUESTRA**
+
+cédula de ciudadanía número 31.987.654
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**[PENDIENTE: Nombre]**
+
+[PENDIENTE: Documento de identidad]
+
+En nombre propio
+
+Dirección: ________ Teléfono: ________
+
+Correo: ________ Ocupación: ________
+
+**ANA EJEMPLO FICTICIA**
+
+Notaria Primera, Notaría Primera del Círculo de Muestra

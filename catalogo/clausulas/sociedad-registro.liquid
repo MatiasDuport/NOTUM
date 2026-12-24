@@ -1,5 +1,5 @@
 ---
 titulo: REGISTRO MERCANTIL
-fuente: "Código de Comercio, arts. 158 y 160 (2026-12-23)"
+fuente: "Código de Comercio, arts. 158, 160 y 366 (2026-12-23)"
 ---
-Una copia de esta escritura debe inscribirse en el registro mercantil de la cámara de comercio con jurisdicción en {{ persona.domicilio }}, domicilio de **{{ persona.nombre | mayusculas }}**, y en las cámaras de los lugares donde tenga sucursales. Antes de esa inscripción la reforma no produce efectos frente a terceros.
+Una copia de esta escritura debe inscribirse en el registro mercantil de la cámara de comercio con jurisdicción en {{ persona.domicilio }}, domicilio de **{{ persona.nombre | mayusculas }}**, y en las cámaras de los lugares donde tenga sucursales. Antes de esa inscripción {% if actos contains 'cesion-cuotas' %}la cesión no produce efectos frente a terceros ni frente a la sociedad{% else %}la reforma no produce efectos frente a terceros{% endif %}.

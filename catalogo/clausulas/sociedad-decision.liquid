@@ -1,5 +1,5 @@
 ---
 titulo: DECISIÓN DE LA SOCIEDAD
-fuente: "Código de Comercio, arts. 158, 162, 188 y 189 (2026-12-23)"
+fuente: "Código de Comercio, arts. 158, 162, 188, 189 y 362 (2026-12-23)"
 ---
-La {{ persona.acta_organo }} de **{{ persona.nombre | mayusculas }}** aprobó la reforma de los estatutos que contiene este instrumento, en la reunión del {{ persona.acta_fecha | fecha }}, según el acta número {{ persona.acta_numero | numero }}. La copia del acta, autorizada por el secretario o por un representante de la sociedad, se protocoliza con este instrumento.
+La {{ persona.acta_organo }} de **{{ persona.nombre | mayusculas }}** aprobó {% if actos contains 'cesion-cuotas' %}la cesión de cuotas que contiene este instrumento y la reforma de los estatutos que implica{% else %}la reforma de los estatutos que contiene este instrumento{% endif %}, en la reunión del {{ persona.acta_fecha | fecha }}, según el acta número {{ persona.acta_numero | numero }}. La copia del acta, autorizada por el secretario o por un representante de la sociedad, se protocoliza con este instrumento.

@@ -150,7 +150,7 @@ negocio.estatutos: { nombre: Estatutos completos, tipo: literal } # se insertan 
 negocio.transfiere_inmuebles: { nombre: Con este acto se transfieren inmuebles o derechos sobre ellos, tipo: booleano } # Código de Comercio, arts. 111 y 178; Ley 222 de 1995, art. 9
 persona.nacionalidad: { nombre: "Nacionalidad, en femenino: colombiana, española", tipo: texto } # de un socio persona natural (Código de Comercio, art. 110, num. 1)
 persona.origen_legal: { nombre: "Ley, decreto, escritura o documento que le dio existencia", tipo: texto } # de un socio persona jurídica (Código de Comercio, art. 110, num. 1)
-negocio.sociedad: { nombre: "Sociedad que reforma, se transforma, absorbe o se escinde", tipo: persona }
+negocio.sociedad: { nombre: "Sociedad que se reforma, se transforma, absorbe o se escinde, o cuyas cuotas se ceden", tipo: persona }
 persona.acta_organo: { nombre: Órgano que tomó la decisión, tipo: texto, opciones: [junta de socios, asamblea de accionistas] }
 persona.acta_numero: { nombre: Número del acta de la decisión, tipo: numero }
 persona.acta_fecha: { nombre: Fecha de la reunión, tipo: fecha }
@@ -159,3 +159,9 @@ persona.autorizacion_vigilancia: { nombre: Autorización de la entidad que vigil
 negocio.reforma_texto: { nombre: "Artículos de los estatutos, como quedan después de la reforma", tipo: literal } # se insertan tal cual
 negocio.capital_reforma: { nombre: Qué pasa con el capital de la sociedad, tipo: texto, opciones: [No cambia, Aumenta, Disminuye] }
 negocio.aumento_capital: { nombre: En cuánto aumenta el capital, tipo: dinero, si_falta: null } # solo si aumenta
+negocio.cedentes: { nombre: Quienes ceden las cuotas, tipo: persona, multiple: true }
+negocio.cesionarios: { nombre: Quienes reciben las cuotas, tipo: persona, multiple: true }
+persona.cuotas_cesion: { nombre: Número de cuotas que cede o recibe en esta cesión, tipo: numero }
+negocio.cuotas_libres: { nombre: "Las cuotas que se ceden están libres de embargos, prendas y demás gravámenes", tipo: booleano } # Código de Comercio, art. 361
+negocio.cesion_preferencia: { nombre: Derecho de los demás socios a comprar primero, tipo: texto, opciones: [Se les ofrecieron las cuotas y ninguno las quiso, Quienes reciben las cuotas son los socios que aceptaron la oferta, Los estatutos no dan ese derecho, Falta ofrecerles las cuotas] } # Código de Comercio, arts. 363 y 367
+negocio.capital_distribucion: { nombre: Capital después de este acto y cómo queda repartido, tipo: literal } # se inserta tal cual

@@ -1,0 +1,74 @@
+simple:
+  actos: [cesion-cuotas]
+  documentos:
+    - &limitada
+      tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900123456, nombre: TALLERES RINCÓN PINZÓN FICTICIA LTDA., naturaleza: sociedad de responsabilidad limitada, domicilio: CALI, representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+    - &dario { tipo: identidad, entidades: { persona p1: { numero: cc-79123456, nombre: DARÍO PINZÓN EJEMPLO } } }
+    - &irene { tipo: identidad, entidades: { persona p1: { numero: cc-31987654, nombre: IRENE DUQUE MUESTRA } } }
+  papeles: &papeles { cesion-cuotas: { sociedad: ["persona:nit-900123456"], cedente: ["persona:cc-79123456"], cesionario: ["persona:cc-31987654"] } }
+  datos:
+    persona:nit-900123456: &acta { acta_organo: junta de socios, acta_numero: "16", acta_fecha: "2026-12-14", acta_copia: "true" }
+    persona:cc-79123456: &de-dario { estado_civil: casado, domicilio: PALMIRA }
+    persona:cc-31987654: &de-irene { estado_civil: soltero, domicilio: CALI, cuotas_cesion: "1600" }
+    negocio: &negocio
+      precio: "16000000"
+      forma_pago: "de contado, a la firma de esta escritura"
+      cuotas_libres: "true"
+      cesion_preferencia: Se les ofrecieron las cuotas y ninguno las quiso
+      capital_distribucion: |
+        Capital social: cuarenta millones de pesos ($40.000.000), dividido en cuatro mil (4.000) cuotas de diez mil pesos ($10.000) cada una.
+        Alba Rincón Muestra: dos mil cuatrocientas (2.400) cuotas, por veinticuatro millones de pesos ($24.000.000).
+        Irene Duque Muestra: mil seiscientas (1.600) cuotas, por dieciséis millones de pesos ($16.000.000).
+quien-representa-a-la-sociedad-tambien-compra:
+  actos: [cesion-cuotas]
+  documentos:
+    - *limitada
+    - *dario
+    - *irene
+    - &alba { tipo: identidad, entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } } }
+  papeles: { cesion-cuotas: { sociedad: ["persona:nit-900123456"], cedente: ["persona:cc-79123456", "persona:cc-31987654"], cesionario: ["persona:cc-51234567"] } }
+  datos:
+    persona:nit-900123456: *acta
+    persona:cc-79123456: { estado_civil: casado, domicilio: PALMIRA, cuotas_cesion: "600" }
+    persona:cc-31987654: { estado_civil: soltero, domicilio: CALI, cuotas_cesion: "200" }
+    persona:cc-51234567: { estado_civil: viudo, domicilio: CALI }
+    negocio:
+      precio: "8000000"
+      forma_pago: "$6.000.000 a Darío Pinzón Ejemplo y $2.000.000 a Irene Duque Muestra, de contado"
+      cuotas_libres: "true"
+      cesion_preferencia: Quienes reciben las cuotas son los socios que aceptaron la oferta
+      capital_distribucion: |
+        Alba Rincón Muestra: tres mil doscientas (3.200) cuotas, por treinta y dos millones de pesos ($32.000.000).
+        Darío Pinzón Ejemplo: ochocientas (800) cuotas, por ocho millones de pesos ($8.000.000).
+sin-ofrecer-a-los-socios:
+  actos: [cesion-cuotas]
+  documentos: [*limitada, *dario, *irene]
+  papeles: *papeles
+  datos:
+    persona:nit-900123456: *acta
+    persona:cc-79123456: *de-dario
+    persona:cc-31987654: *de-irene
+    negocio: { precio: "16000000", forma_pago: de contado, cuotas_libres: "false", cesion_preferencia: Falta ofrecerles las cuotas, capital_distribucion: "Alba Rincón Muestra: dos mil cuatrocientas (2.400) cuotas." }
+de-una-sas:
+  actos: [cesion-cuotas]
+  documentos:
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-900123456, nombre: TALLERES FICTICIOS S.A.S., naturaleza: sociedad por acciones simplificada, domicilio: CALI, representante: p2 }
+        persona p2: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+    - *dario
+    - *irene
+  papeles: *papeles
+  datos:
+    persona:nit-900123456: *acta
+    persona:cc-79123456: *de-dario
+    persona:cc-31987654: *de-irene
+    negocio: *negocio
+varios-a-varios:
+  actos: [cesion-cuotas]
+  documentos: [*limitada, *dario, *irene, *alba]
+  papeles: { cesion-cuotas: { sociedad: ["persona:nit-900123456"], cedente: ["persona:cc-79123456", "persona:cc-51234567"], cesionario: ["persona:cc-31987654", "persona:cc-1060454781"] } }
+faltan-datos: { actos: [cesion-cuotas], documentos: [*limitada, *dario] }
