@@ -1,11 +1,11 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble (venta de posesión).
+- bloquea: Falta decir quién o qué es: parte vendedora (venta de posesión).
+- bloquea: Falta decir quién o qué es: parte compradora (venta de posesión).
 - bloquea: Falta: precio.
 - bloquea: Falta: de dónde viene la posesión: cómo la obtuvo quien vende, de quién y con qué documento.
 - bloquea: Falta: fecha desde la que posee.
 - bloquea: Falta: forma de pago.
-- bloquea: Falta decir quién o qué es: inmueble (venta de posesión).
-- bloquea: Falta decir quién o qué es: parte vendedora (venta de posesión).
-- bloquea: Falta decir quién o qué es: parte compradora (venta de posesión).
 - bloquea: Falta: certificado de tradición y libertad.
 - advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.

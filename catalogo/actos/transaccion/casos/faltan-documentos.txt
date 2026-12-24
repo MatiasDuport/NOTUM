@@ -1,10 +1,10 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble (transacción que transfiere un inmueble).
+- bloquea: Falta decir quién o qué es: parte que recibe (transacción que transfiere un inmueble).
 - bloquea: Falta: valor que las partes le dan a lo que se transfiere.
 - bloquea: Falta: qué discuten las partes: hechos y lo que pide cada una.
 - bloquea: Falta: estado de la controversia.
 - bloquea: Falta: qué cede o se obliga a hacer cada parte, además de transferir el inmueble.
-- bloquea: Falta decir quién o qué es: inmueble (transacción que transfiere un inmueble).
-- bloquea: Falta decir quién o qué es: parte que recibe (transacción que transfiere un inmueble).
 - bloquea: Falta: certificado de tradición y libertad.
 - bloquea: Falta: impuesto predial o Paz y salvo municipal.
 - advierte: Verifica que el acuerdo no trate del estado civil de las personas, sobre el que no se puede transigir, ni de alimentos futuros debidos por ley, que necesitan aprobación judicial.

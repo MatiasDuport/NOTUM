@@ -1,10 +1,10 @@
 PENDIENTES
-- bloquea: Falta: precio.
-- bloquea: Falta: con esta compra, quien compra queda dueño de todo el inmueble.
-- bloquea: Falta: forma de pago.
 - bloquea: Falta decir quién o qué es: inmueble (compraventa de cuota o derecho).
 - bloquea: Falta decir quién o qué es: parte vendedora (compraventa de cuota o derecho).
 - bloquea: Falta decir quién o qué es: parte compradora (compraventa de cuota o derecho).
+- bloquea: Falta: precio.
+- bloquea: Falta: con esta compra, quien compra queda dueño de todo el inmueble.
+- bloquea: Falta: forma de pago.
 - bloquea: Falta: certificado de tradición y libertad.
 - bloquea: Falta: impuesto predial o Paz y salvo municipal.
 - advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.

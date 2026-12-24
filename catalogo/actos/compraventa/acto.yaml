@@ -1,6 +1,6 @@
 nombre: Compraventa de inmueble urbano
 familia: Compraventas
-sinonimos: [venta de casa, venta de apartamento, venta de lote, traspaso]
+sinonimos: [vivienda de interés social, vivienda de interés prioritario, VIS, VIP, venta de casa, venta de apartamento, venta de lote, traspaso]
 codigo: "0125"
 valor: negocio.precio
 orden: 20

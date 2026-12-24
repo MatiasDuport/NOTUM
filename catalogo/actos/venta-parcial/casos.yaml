@@ -30,11 +30,11 @@ rural-con-otro-destino:
   actos: [venta-parcial]
   documentos: [*certificado, *predial, *promesa, *vende, *compra]
   datos:
-    negocio: { parte_nombre: LOTE A, parte_area: 5000 M2, parte_linderos: "POR EL NORTE, EN 50 METROS, CON LA VÍA; POR EL SUR, EN 50 METROS, CON EL RÍO", resto_area: 15000 M2, resto_linderos: "POR EL NORTE, EN 150 METROS, CON LA VÍA; POR EL SUR, EN 150 METROS, CON EL RÍO", subdivision: Licencia de subdivisión, subdivision_acto: "Resolución 100 del 3 de noviembre de 2026 de la Secretaría de Planeación de Cali", suelo: Rural, unidad_agricola: La parte que se vende se destina a un fin principal distinto a la explotación agrícola, parte_destino: vivienda campestre, vivienda_familiar: No se destina a la vivienda de la familia, otro_inmueble_afectado: "false" }
+    negocio: { parte_nombre: LOTE A, parte_area: 5000 M2, parte_linderos: "POR EL NORTE, EN 50 METROS, CON LA VÍA; POR EL SUR, EN 50 METROS, CON EL RÍO", resto_area: 15000 M2, resto_linderos: "POR EL NORTE, EN 150 METROS, CON LA VÍA; POR EL SUR, EN 150 METROS, CON EL RÍO", subdivision: Licencia de subdivisión, subdivision_acto: "Resolución 100 del 3 de noviembre de 2026 de la Secretaría de Planeación de Cali", suelo: Rural, parcial_unidad_agricola: La parte que se vende se destina a un fin principal distinto a la explotación agrícola, parte_destino: vivienda campestre, vivienda_familiar: No se destina a la vivienda de la familia, otro_inmueble_afectado: "false" }
 faltan-documentos: { actos: [venta-parcial], expediente: 36, sin: [certificado-tradicion, predial, paz-y-salvo-municipal] }
 # Un apartamento, sin licencia, y rural por debajo de la unidad agrícola familiar.
 sin-licencia:
   actos: [venta-parcial]
   expediente: 36
   datos:
-    negocio: { parte_nombre: PARTE NORTE, parte_area: 30 M2, subdivision: Ninguna de las anteriores, suelo: Rural, unidad_agricola: Otro caso }
+    negocio: { parte_nombre: PARTE NORTE, parte_area: 30 M2, subdivision: Ninguna de las anteriores, suelo: Rural, parcial_unidad_agricola: Otro caso }

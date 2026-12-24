@@ -1,12 +1,12 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble (renta vitalicia).
+- bloquea: Falta decir quién o qué es: parte deudora de la renta (renta vitalicia).
 - bloquea: Falta: valor que las partes le dan a lo que se transfiere.
 - bloquea: Falta: valor de cada pensión.
 - bloquea: Falta: cada cuánto se paga la pensión.
 - bloquea: Falta: cuándo se paga la pensión.
 - bloquea: Falta: reajuste anual de la pensión.
 - bloquea: Falta: si no se paga la pensión.
-- bloquea: Falta decir quién o qué es: inmueble (renta vitalicia).
-- bloquea: Falta decir quién o qué es: parte deudora de la renta (renta vitalicia).
 - bloquea: Falta: certificado de tradición y libertad.
 - bloquea: Falta: impuesto predial o Paz y salvo municipal.
 - advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.

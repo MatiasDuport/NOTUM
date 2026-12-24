@@ -4,7 +4,7 @@ fuente: "Decreto 1077 de 2015, art. 2.2.6.1.1.6 (Decreto 1783 de 2021, art. 9); 
 ---
 La división tiene como fundamento: {{ negocio.subdivision }}, {{ negocio.subdivision_acto }}.
 {% if negocio.suelo != 'Urbano' %}Clase de suelo: {{ negocio.suelo }}.
-{% case negocio.unidad_agricola %}
+{% case negocio.parcial_unidad_agricola %}
 {% when 'Ninguna de las partes queda por debajo de ella' %}Las partes declaran que ni la parte vendida ni la restante quedan con una extensión inferior a la unidad agrícola familiar señalada para el municipio o la zona.
 {% when 'La parte que se vende se destina a un fin principal distinto a la explotación agrícola' %}Se deja constancia de que la parte vendida se destina a un fin principal distinto a la explotación agrícola: {{ negocio.parte_destino }}. Por eso la división está exceptuada de la extensión mínima de la unidad agrícola familiar, según el literal b) del artículo 45 de la Ley 160 de 1994.
-{% else %}{{ negocio.unidad_agricola }}{% endcase %}{% endif %}
+{% else %}{{ negocio.parcial_unidad_agricola }}{% endcase %}{% endif %}

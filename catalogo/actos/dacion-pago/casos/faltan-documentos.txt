@@ -1,10 +1,10 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: inmueble (dación en pago).
+- bloquea: Falta decir quién o qué es: parte acreedora (dación en pago).
 - bloquea: Falta: valor que las partes le dan a lo que se transfiere.
 - bloquea: Falta: valor de la obligación hoy, con sus intereses.
 - bloquea: Falta: obligación que se paga: qué documento la contiene, su fecha y su concepto.
 - bloquea: Falta: qué parte de la obligación queda pagada.
-- bloquea: Falta decir quién o qué es: inmueble (dación en pago).
-- bloquea: Falta decir quién o qué es: parte acreedora (dación en pago).
 - bloquea: Falta: certificado de tradición y libertad.
 - bloquea: Falta: impuesto predial o Paz y salvo municipal.
 - advierte: BERNARDO IVÁN CIFUENTES QUINTERO tiene documento de identidad y no interviene en la minuta.

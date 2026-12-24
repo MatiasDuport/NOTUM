@@ -1,4 +1,5 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: parte deudora de la renta (renta vitalicia).
 - bloquea: Falta: valor que las partes le dan a lo que se transfiere.
 - bloquea: Falta: estado civil (CÉSAR FORERO ARDILA).
 - bloquea: Falta: domicilio (CÉSAR FORERO ARDILA).
@@ -9,7 +10,6 @@ PENDIENTES
 - bloquea: Falta: cuándo se paga la pensión.
 - bloquea: Falta: reajuste anual de la pensión.
 - bloquea: Falta: si no se paga la pensión.
-- bloquea: Falta decir quién o qué es: parte deudora de la renta (renta vitalicia).
 - bloquea: El inmueble tiene usufructo inscrito y esta minuta no cubre transferir solo la nuda propiedad: cancélalo antes (50N-2492743).
 - bloquea: Esta minuta cubre la renta de una sola persona. Si son varias, hay que pactar si gozan de ella a la vez o en orden, y si la parte de quien muera pasa a las demás.
 - bloquea: El inmueble tiene patrimonio de familia y esta minuta solo cubre cancelarlo en la misma escritura (50N-2492743). Marca cancelación de patrimonio de familia.

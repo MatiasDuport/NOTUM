@@ -1,4 +1,5 @@
 PENDIENTES
+- bloquea: Falta decir quién o qué es: parte que recibe (transacción que transfiere un inmueble).
 - bloquea: Falta: valor que las partes le dan a lo que se transfiere.
 - bloquea: Falta: estado civil (CÉSAR FORERO ARDILA).
 - bloquea: Falta: domicilio (CÉSAR FORERO ARDILA).
@@ -7,7 +8,6 @@ PENDIENTES
 - bloquea: Falta: qué discuten las partes: hechos y lo que pide cada una.
 - bloquea: Falta: estado de la controversia.
 - bloquea: Falta: qué cede o se obliga a hacer cada parte, además de transferir el inmueble.
-- bloquea: Falta decir quién o qué es: parte que recibe (transacción que transfiere un inmueble).
 - bloquea: El inmueble tiene usufructo inscrito y esta minuta no cubre transferir solo la nuda propiedad: cancélalo antes (50N-2492743).
 - advierte: Verifica que el acuerdo no trate del estado civil de las personas, sobre el que no se puede transigir, ni de alimentos futuros debidos por ley, que necesitan aprobación judicial.
 - bloquea: El inmueble tiene patrimonio de familia y esta minuta solo cubre cancelarlo en la misma escritura (50N-2492743). Marca cancelación de patrimonio de familia.
