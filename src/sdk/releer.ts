@@ -6,6 +6,7 @@ import { recuento } from "./comprobar.ts";
 import {
   claseDe,
   comoTexto,
+  conPartes,
   describir,
   entidadLeida,
   identificadores,
@@ -46,9 +47,10 @@ export async function releer(
   catalogo: Catalogo,
   ia: ClienteIA,
 ): Promise<Documento> {
-  const pedidos = conIdentidad(campos, catalogo);
+  const suyos = catalogo.documentos[documento.tipo]?.campos ?? [];
+  const pedidos = conIdentidad([...campos, ...conPartes(campos).filter((c) => suyos.includes(c))], catalogo);
   // Un documento puede no traer con qué identificar a alguien: callarlo no es que esté ilegible.
-  const exigidos = pedidos.filter((c) => catalogo.documentos[documento.tipo]?.campos.includes(c));
+  const exigidos = pedidos.filter((c) => suyos.includes(c));
   const esquema = z.object({
     tipo: z.enum([...Object.keys(catalogo.documentos), "otro"]),
     fecha: z.string().nullable(),

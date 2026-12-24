@@ -10,7 +10,7 @@ persona.nombre: { nombre: Nombre, tipo: nombre, identifica: true, manda: [identi
 persona.tipo: { nombre: Persona natural o jurídica, tipo: texto } # natural o jurídica: lo deduce el código por la clase de número
 persona.mayor_edad: { nombre: Mayor de edad, tipo: booleano } # lo deduce el código de una cédula de ciudadanía; con otro documento, se pregunta
 persona.estado_civil: { nombre: Estado civil, tipo: texto, opciones: [soltero, casado, divorciado, viudo, unión marital de hecho], pide: "soltero, casado, divorciado, viudo o unión marital de hecho; siempre en masculino" } # soltero, casado, divorciado, viudo o unión marital de hecho, siempre en masculino para poder cruzarlo; Decreto 960 de 1970, art. 25; nadie manda: un registro civil puede ser anterior
-persona.sociedad_conyugal: { nombre: Situación del inmueble frente a la sociedad conyugal o patrimonial, tipo: texto, opciones: [Hace parte de la sociedad vigente, Es un bien propio y no hace parte de ella, Hace parte de una sociedad disuelta y sin liquidar, La sociedad está disuelta y liquidada], pide: "lo que el documento declara sobre si el inmueble pertenece a la sociedad conyugal o patrimonial de esta persona" } # cómo queda el inmueble frente a ella; solo si quien vende o hipoteca es o fue casado (Decreto 960, art. 27)
+persona.sociedad_conyugal: { nombre: Situación del inmueble frente a la sociedad conyugal o patrimonial, tipo: texto, opciones: [Hace parte de la sociedad vigente, Es un bien propio y no hace parte de ella, Hace parte de una sociedad disuelta y sin liquidar, La sociedad está disuelta y liquidada], pide: "lo que el documento declara sobre si el inmueble pertenece a la sociedad conyugal o patrimonial de esta persona, sin «declara que»" } # cómo queda el inmueble frente a ella; solo si quien vende o hipoteca es o fue casado (Decreto 960, art. 27)
 persona.conyuge: { nombre: Cónyuge o compañero(a) permanente, tipo: persona } # solo si debe consentir o si compran dos personas (Ley 258 de 1996, arts. 3 y 6)
 persona.hijos_menores: { nombre: Tiene hijos menores de edad, tipo: booleano } # Ley 70 de 1931, art. 23
 persona.curador: { nombre: Curador(a) de los hijos menores, tipo: persona } # lo nombra el juez de familia
@@ -75,8 +75,8 @@ titulo.deudor: { nombre: Deudor, tipo: persona, multiple: true } # quien constit
 titulo.credito_vivienda: { nombre: La hipoteca garantizaba un crédito de vivienda, tipo: booleano } # si lo era, cancelarla es un acto sin cuantía (Ley 546 de 1999, art. 23)
 titulo.cuantia: { nombre: Cuantía, tipo: dinero, si_falta: null } # sin límite de cuantía, el certificado no la trae: consta que no hay
 
-negocio.vendedores: { nombre: Vendedores, tipo: persona, multiple: true, pide: "quienes venden en este negocio, no en uno anterior" }
-negocio.compradores: { nombre: Compradores, tipo: persona, multiple: true, pide: "quienes compran en este negocio, no en uno anterior" }
+negocio.vendedores: { nombre: Vendedores, tipo: persona, multiple: true, pide: "todas las personas que venden en este negocio, no en uno anterior: el ref de cada una, aunque una sola frase las llame «el vendedor»" }
+negocio.compradores: { nombre: Compradores, tipo: persona, multiple: true, pide: "todas las personas que compran en este negocio, no en uno anterior: el ref de cada una, aunque una sola frase las llame «el comprador»" }
 negocio.inmuebles: { nombre: Inmuebles que se venden, tipo: inmueble, multiple: true, pide: "los inmuebles que se venden" }
 negocio.precio: { nombre: Precio, tipo: dinero, pide: "precio total de esta venta; no las arras, los abonos, el crédito ni el precio de una venta anterior" }
 negocio.forma_pago: { nombre: Forma de pago, tipo: texto, pide: "todos los pagos, copiados al pie de la letra y seguidos, con las palabras que presentan cada suma, como en: la suma de $9.000.000 como arras, hoy; la suma de $1.000.000 de contado, a la entrega. No copies quién paga ni la cláusula que explica las arras" }
@@ -253,7 +253,7 @@ negocio.sustitutos: { nombre: Fideicomisarios sustitutos, tipo: persona, multipl
 # Comprobantes fiscales: Decreto 960 de 1970, art. 44
 inmueble.predial_numero: { nombre: Número del recibo predial, tipo: texto, pide: "número del recibo, factura o declaración del impuesto predial" }
 inmueble.predial_fecha: { nombre: Fecha de pago del predial, tipo: fecha, pide: "fecha en que se pagó el impuesto" }
-inmueble.predial_oficina: { nombre: Entidad que recauda el predial, tipo: texto, pide: "entidad que recauda el impuesto" }
+inmueble.predial_oficina: { nombre: Entidad que recauda el predial, tipo: texto, pide: "entidad que cobra el impuesto, como la Secretaría de Hacienda; no el banco donde se pagó" }
 inmueble.predial_titular: { nombre: Contribuyente del predial, tipo: nombre, pide: "nombre del propietario o contribuyente" }
 inmueble.predial_identificacion: { nombre: Identificación del contribuyente del predial, tipo: documento, pide: "clase y número de identificación del propietario o contribuyente" }
 inmueble.predial_valor: { nombre: Valor pagado del predial, tipo: dinero, pide: "total pagado del impuesto; no el avalúo" }
@@ -267,8 +267,8 @@ inmueble.municipal_identificacion: { nombre: Identificación del contribuyente d
 inmueble.municipal_vence: { nombre: Vencimiento del paz y salvo municipal, tipo: fecha, pide: "hasta cuándo es válido" }
 inmueble.administracion_paz_y_salvo: { nombre: Fecha hasta la que cubre el paz y salvo de administración, tipo: fecha, pide: "fecha hasta la que está a paz y salvo por expensas comunes" } # hasta cuándo cubre
 
-inmueble.autorizacion_embargo: { nombre: Autorización para vender con embargo, tipo: texto, pide: "despacho que autoriza la venta y fecha de la autorización" } # autorización para vender con embargo: despacho y fecha
-persona.redam_consulta: { nombre: Fecha de la consulta REDAM, tipo: fecha, pide: "fecha en que se hizo la consulta; nunca su resultado" } # solo la fecha; su resultado no se extrae
+inmueble.autorizacion_embargo: { nombre: Autorización para vender con embargo, tipo: texto, pide: "despacho que autoriza la venta y fecha con el mes en letras, como en: Juzgado 2 Civil de Cali, 5 de mayo de 2026" } # autorización para vender con embargo: despacho y fecha
+persona.redam_consulta: { nombre: Fecha de la consulta REDAM, tipo: fecha, pide: "fecha en que se hizo la consulta o se expidió, aunque ya la hayas dado como fecha del documento; nunca su resultado" } # solo la fecha; su resultado no se extrae
 
 # Sociedades: Código de Comercio, Ley 222 de 1995. Los escribe una persona
 negocio.socios: { nombre: Socios que constituyen la sociedad, tipo: persona, multiple: true }

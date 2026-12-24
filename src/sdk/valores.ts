@@ -35,7 +35,12 @@ const DOCUMENTO =
   /^(c\.?c|c\.?e|t\.?i|r\.?c|pasaporte|p\.?a|n\.?i\.?t)(?![a-z])[\s.:-]*(?:(?:n[°º]|(?:no|nro|n[uú]m(?:ero)?)(?=[\s.:]))[\s.:]*)?(.+)$/i;
 
 function documento(v: string): string {
-  const m = DOCUMENTO.exec(v.replace(/[–—]/g, "-"));
+  if (v.includes(SEPARADOR)) {
+    const [uno = ILEGIBLE, ...otros] = new Set(partir(v).map(documento));
+    return otros.length ? ILEGIBLE : uno;
+  }
+  // La X suelta del certificado de tradición marca al titular actual; no es del número.
+  const m = DOCUMENTO.exec(v.replace(/[–—]/g, "-").replace(/\s+X$/, ""));
   if (!m?.[1] || !m[2]) return ILEGIBLE;
   const clase = m[1].toLowerCase().replaceAll(".", "").replace("pasaporte", "pa");
   if (clase === "pa") {

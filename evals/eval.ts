@@ -7,9 +7,18 @@ import { parseArgs } from "node:util";
 import { cargarCatalogo } from "#sdk/catalogo.ts";
 import { crearClienteIA, MODELO, type Uso } from "#sdk/claude.ts";
 import { abrirArchivo, nitidez } from "#sdk/paginas.ts";
+import { automatico, NOTARIA } from "./casos.ts";
 import { expediente } from "./expediente.ts";
 import { abrirImprenta } from "./imprimir.ts";
-import { comparar, conReintentos, type Entregado, type Medida, procesar } from "./medir.ts";
+import {
+  comparar,
+  conReintentos,
+  type EnMinuta,
+  type Entregado,
+  enMinuta,
+  type Medida,
+  procesar,
+} from "./medir.ts";
 import { conMemoria, turnos } from "./memoria.ts";
 import { iaSimulada } from "./simulado.ts";
 
@@ -32,7 +41,14 @@ const apiKey = process.env.ANTHROPIC_API_KEY ?? "";
 if (!values.simulado && !apiKey)
   throw new Error("Falta ANTHROPIC_API_KEY en el archivo .env (o usa --simulado para probar sin Claude).");
 
-type Resultado = Medida & { semilla: number; casos: string[]; costo: number; ms: number; usos: Uso[] };
+type Resultado = Medida & {
+  minuta: EnMinuta;
+  semilla: number;
+  casos: string[];
+  costo: number;
+  ms: number;
+  usos: Uso[];
+};
 const catalogo = cargarCatalogo();
 let gastado = 0;
 const enTurno = turnos(Number(values["a-la-vez"]));
@@ -87,6 +103,7 @@ async function medir(semilla: number): Promise<Resultado> {
     );
     return {
       ...comparar(caso, entregados, catalogo),
+      minuta: enMinuta(caso, entregados, automatico(), NOTARIA),
       imposibles,
       semilla,
       casos: e.casos,
@@ -230,6 +247,15 @@ const resumen = {
   ),
   // Ningún dato es real: los expedientes son ficticios.
   errores: hechos.flatMap((h) => h.errores.map((e) => ({ semilla: h.semilla, ...e }))),
+  // Lo que importa a la notaría, sobre una compraventa con los actos que cada expediente exige.
+  enMinuta: {
+    sinPreguntas: legibles.filter((h) => !h.minuta.preguntas.length).length,
+    distintasSinAviso: hechos.filter((h) => h.minuta.distinta.length).length,
+    detalle: hechos
+      .filter((h) => h.minuta.preguntas.length || h.minuta.distinta.length || h.minuta.avisosPerdidos.length)
+      .map((h) => ({ semilla: h.semilla, casos: h.casos, ...h.minuta })),
+  },
+  preguntas: hechos.flatMap((h) => h.dudas.map((d) => ({ semilla: h.semilla, ...d }))),
   equivocadas: lecturas
     .filter((l) => l.malas)
     .map(({ tipo, entrada, campo, lecturas: n, malas, era }) => ({
@@ -251,8 +277,10 @@ await mkdir(carpeta, { recursive: true });
 const nombre = `${resumen.fecha}-${values.simulado ? "simulado" : esfuerzo}-${desde}-${cuantos}.json`;
 await writeFile(join(carpeta, nombre), `${JSON.stringify(resumen, null, 1)}\n`);
 const { conErrorSinAviso, sinPreguntas, costo, segundos } = resumen;
+const { sinPreguntas: directas, distintasSinAviso } = resumen.enMinuta;
 console.log(
   `${hechos.length} expedientes: ${conErrorSinAviso} con algún error sin aviso, ${sinPreguntas.son} de ${sinPreguntas.de} sin preguntas.
+En una compraventa: ${directas} de ${sinPreguntas.de} llegan solas a la minuta, ${distintasSinAviso} con una minuta equivocada sin aviso.
 Costo US$${costo.total.toFixed(2)}, pagado ahora US$${costo.pagado.toFixed(2)} (mediana ${costo.mediana.toFixed(3)}), ${segundos.mediana.toFixed(0)} s por expediente. Detalle: evals/resultados/${nombre}`,
 );
 if (fallas.length) {

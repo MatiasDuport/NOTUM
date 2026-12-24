@@ -96,6 +96,60 @@ test("la cita puede terminar donde termina el renglón, y el valor seguir en el 
   expect((await leer("CC 7.654.321"))["persona.numero"]).toBe("?");
 });
 
+test("lo que no aplica a una empresa o a una persona natural puede callarse", async () => {
+  const persona = (ref: string, numero: string) => ({
+    ref,
+    clase: "persona",
+    datos: [dato("persona.numero", numero)],
+  });
+  const promesa = {
+    tipo: "promesa-compraventa",
+    titulo: "PROMESA DE COMPRAVENTA",
+    fecha: null,
+    paginas: [{ n: 1, recuadro: [] }],
+    entidades: [persona("p1", "NIT 899.999.090-2"), persona("p2", "CC 1.234.567")],
+  };
+  const [doc] = await extractDocuments(
+    abierto(pagina(1, null)),
+    catalogo,
+    responde({ documentos: [promesa] }).ia,
+  );
+  const [empresa, natural] = (doc?.entidades ?? []).map((e) =>
+    valores({ ...doc, entidades: [e] } as Documento),
+  );
+  expect(empresa).toMatchObject({ "persona.estado_civil": null, "persona.representante": "?" });
+  expect(natural).toMatchObject({ "persona.estado_civil": "?", "persona.representante": null });
+});
+
+test("en una promesa, alguien que ni compra ni vende ni representa a otro deja en duda quiénes son las partes", async () => {
+  const persona = (ref: string, datos: ReturnType<typeof dato>[]) => ({ ref, clase: "persona", datos });
+  const leer = async (compradores: string, representante: string | null) => {
+    const promesa = {
+      tipo: "promesa-compraventa",
+      titulo: "PROMESA DE COMPRAVENTA",
+      fecha: null,
+      paginas: [{ n: 1, recuadro: [] }],
+      entidades: [
+        persona("p1", [dato("persona.nombre", "ANA"), dato("persona.representante", representante)]),
+        persona("p2", [dato("persona.nombre", "LUIS")]),
+        persona("p3", [dato("persona.nombre", "EVA")]),
+        {
+          ref: "n1",
+          clase: "negocio",
+          datos: [dato("negocio.vendedores", "p1"), dato("negocio.compradores", compradores)],
+        },
+      ],
+    };
+    const v = valores(
+      (await extractDocuments(abierto(pagina(1, null)), catalogo, responde({ documentos: [promesa] }).ia))[0],
+    );
+    return [v["negocio.vendedores"], v["negocio.compradores"]];
+  };
+  expect(await leer("p2 | p3", null)).toEqual(["p1", "p2 | p3"]);
+  expect(await leer("p3", "p2")).toEqual(["p1", "p3"]);
+  expect(await leer("p3", null)).toEqual(["?", "?"]);
+});
+
 test("escribir «No consta», o cero en dinero, es decir que no consta", async () => {
   const anotacion = {
     tipo: "certificado-tradicion",
