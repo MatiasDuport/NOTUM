@@ -1,0 +1,5 @@
+---
+titulo: REGISTRO
+fuente: "Código Civil, art. 2435; Ley 1579 de 2012, arts. 4 y 28 (2026-12-23)"
+---
+La ampliación solo vale si se inscribe en el registro de instrumentos públicos, dentro de los noventa (90) días hábiles siguientes al otorgamiento de esta escritura. Se solicita al Registrador inscribirla en {% if papeles.inmueble.size > 1 %}los folios{% else %}el folio{% endif %} de matrícula {{ papeles.inmueble | map: "matricula" | lista }}.

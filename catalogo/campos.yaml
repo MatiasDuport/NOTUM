@@ -81,6 +81,7 @@ negocio.interes_social: { nombre: Es vivienda de interés social, tipo: booleano
 negocio.razon_cancelacion: { nombre: Razón para cancelar el patrimonio de familia, tipo: texto } # Decreto 19 de 2012, art. 88, lit. c
 negocio.autorizacion_judicial: { nombre: "Decisión del juez de familia que nombra curador y autoriza cancelar (juzgado, número y fecha)", tipo: texto } # solo con hijos menores: Consejo de Estado, concepto 2151 de 2013
 negocio.defensor_familia: { nombre: Respuesta del Defensor de Familia, tipo: texto, opciones: [Aceptó la cancelación, No se pronunció dentro del plazo, La negó o la condicionó] } # solo con hijos menores: Decreto 19 de 2012, art. 87
+negocio.hipoteca_ampliacion: { nombre: Suma en que se amplía la hipoteca, tipo: dinero } # lo que se agrega, no el total
 negocio.hipoteca_liberada: { nombre: Valor de la garantía que corresponde a lo que se libera, tipo: dinero } # cancelación parcial; en propiedad horizontal, según el coeficiente: Decreto 1069 de 2015, art. 2.2.6.13.2.6.5
 negocio.clausulas_banco: { nombre: Cláusulas que exige el banco, tipo: literal, si_falta: null } # se insertan tal cual
 

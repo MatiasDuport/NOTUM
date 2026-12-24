@@ -5,7 +5,6 @@ venta-vis: { nombre: Compraventa de vivienda de interés social o prioritario, f
 venta-retroventa: { nombre: Compraventa con pacto de retroventa, familia: Compraventas }
 venta-posesion: { nombre: Venta de posesión o de mejoras, familia: Compraventas }
 venta-parcial: { nombre: Venta parcial de un inmueble, familia: Compraventas, sinonimos: [segregación] }
-ampliacion-hipoteca: { nombre: Ampliación o modificación de hipoteca, familia: Hipotecas y cancelaciones }
 patrimonio-voluntario: { nombre: Patrimonio de familia voluntario, familia: Vivienda familiar y patrimonio de familia }
 sustitucion-patrimonio: { nombre: Sustitución de patrimonio de familia, familia: Vivienda familiar y patrimonio de familia }
 actualizacion-inmueble: { nombre: "Actualización de área, linderos o nomenclatura", familia: "Aclaración, resciliación y ratificación" }
