@@ -50,7 +50,7 @@ export async function entrar(page: Page, s: Sitio, correo: string): Promise<void
 export async function nueva(page: Page, tipo: string): Promise<void> {
   await page.getByRole("button", { name: "Nueva solicitud" }).click();
   await page.getByRole("button", { name: /Tipo de minuta/ }).click();
-  await page.getByRole("combobox").fill(tipo);
+  await page.getByPlaceholder(/^Busca:/).fill(tipo);
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/solicitudes\//);
 }

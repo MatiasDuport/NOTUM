@@ -222,8 +222,10 @@ test("cambiar el tipo conserva los archivos y desmarca lo que no admite, con avi
   const patrimonio = page.getByRole("checkbox", { name: /^Patrimonio de familia/ });
   await patrimonio.click();
   await expect(patrimonio).toBeChecked();
+  // Ya leído, el archivo muestra otro menú: el de qué documento es.
+  await expect(page.getByLabel(/^Qué documento es/)).toBeVisible();
   await page.getByRole("button", { name: /Tipo de minuta/ }).click();
-  await page.getByRole("combobox").fill("cancelacion hipoteca");
+  await page.getByPlaceholder(/^Busca:/).fill("cancelacion hipoteca");
   await page.keyboard.press("Enter");
   await expect(page.getByRole("alert")).toContainText("la nueva minuta no lo admite");
   await expect(archivo(page, una?.name ?? "")).toBeVisible();
