@@ -2,6 +2,7 @@ nombre: Desenglobe
 familia: Englobe, desenglobe y loteo
 sinonimos: [segregación, segregar, parte restante]
 codigo: "0915"
+tarifa: { regla: sin-cuantia, norma: "art. 36, lit. a" }
 orden: 52
 admite: [division-comunidad]
 incluye: [predio, fraccionamiento]

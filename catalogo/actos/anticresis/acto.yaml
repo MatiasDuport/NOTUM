@@ -2,6 +2,7 @@ nombre: Constitución de administración anticrética
 familia: Hipotecas y cancelaciones
 sinonimos: [anticresis, pagar la deuda con los arriendos, frutos del inmueble]
 codigo: "0501" # sin cuantía: Resolución SNR RES-2026-001726-6, art. 10, lit. e
+tarifa: { regla: sin-cuantia, nota: "Si la escritura le da un valor económico, se cobra como acto con cuantía" }
 orden: 40
 admite: []
 incluye: [disposicion]

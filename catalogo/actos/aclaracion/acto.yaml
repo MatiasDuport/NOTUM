@@ -2,6 +2,7 @@ nombre: Aclaración de escritura
 familia: "Aclaración, resciliación y ratificación"
 sinonimos: [corrección, escritura aclaratoria, error en la escritura]
 codigo: "0901"
+tarifa: { regla: sin-cuantia, norma: "art. 36, lit. a" }
 orden: 50
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Decreto 960 de 1970, arts. 103 y 104; Decreto 1069 de 2015, art. 2.2.6.1.3.2.2 (2026-12-23)" }

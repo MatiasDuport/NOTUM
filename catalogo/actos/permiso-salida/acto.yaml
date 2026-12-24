@@ -1,6 +1,7 @@
 nombre: Permiso de salida del país de un menor
 familia: Familia y estado civil
 sinonimos: [viaje, autorización, hijos menores]
+tarifa: sin-cuantia
 orden: 68
 admite: []
 requisitos:

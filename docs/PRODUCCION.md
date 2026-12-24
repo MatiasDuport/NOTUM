@@ -58,6 +58,10 @@ La base actual solo se reemplaza si la copia se restauró completa. Antes de abr
 
 **Ensayarlo** antes del piloto y cada tres meses.
 
+## Cada año: las tarifas
+
+La Superintendencia publica la resolución de tarifas notariales hacia el 20 de enero y rige desde febrero. Hasta entonces la pestaña Tarifa avisa que los valores son del año anterior. Al salir: cambiar los valores, `resolucion`, `enlace` y `anio` en [`tarifas.yaml`](../catalogo/tarifas.yaml), revisar si cambió algún artículo, ajustar las pruebas de `liquidar` y desplegar.
+
 ## 4. Alertas
 
 | Qué | Dónde | Configuración |

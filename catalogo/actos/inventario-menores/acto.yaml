@@ -2,6 +2,7 @@ nombre: Inventario solemne de bienes de hijos menores
 familia: Familia y estado civil
 sinonimos: [curador especial, segundas nupcias, matrimonio, unión marital]
 valor: negocio.inventario_valor
+tarifa: { regla: cuantia, norma: "art. 9" }
 orden: 59
 admite: []
 requisitos:

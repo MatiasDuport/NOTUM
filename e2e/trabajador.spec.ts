@@ -43,6 +43,29 @@ test("un expediente sin dudas llega solo a la minuta y se descarga @telefono", a
   await expect(page.getByRole("dialog").getByRole("img")).toBeVisible();
 });
 
+test("la tarifa pide lo que le falta y da el total sin frenar la minuta @telefono", async ({
+  page,
+  sitio,
+}) => {
+  const { correo } = await sitio.notaria();
+  await entrar(page, sitio, correo);
+  await nueva(page, "venta urbano");
+  await cargar(page, await piezas(55));
+  await expect(estado(page)).toHaveText("Lista para descargar");
+  await page.getByRole("tab", { name: "Tarifa" }).click();
+  const total = page.getByRole("row", { name: /^Total estimado/ });
+  await expect(total).toContainText("Falta un dato");
+  await cabe(page);
+  await sinFallasDeAccesibilidad(page);
+  await page.getByRole("button", { name: "No", exact: true }).click();
+  await expect(total).toContainText(/\$ \d/);
+  // Responder para la tarifa no abre preguntas nuevas ni cambia la pestaña.
+  await expect(estado(page)).toHaveText("Lista para descargar");
+  await expect(page.getByRole("tab", { name: "Tarifa" })).toHaveAttribute("data-state", "active");
+  await cabe(page);
+  await sinFallasDeAccesibilidad(page);
+});
+
 test("en modo asistido basta un clic por documento @telefono", async ({ page, asistido }) => {
   const { correo } = await asistido.notaria();
   await entrar(page, asistido, correo);

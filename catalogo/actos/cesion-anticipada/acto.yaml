@@ -2,6 +2,7 @@ nombre: Entrega anticipada de cesiones
 familia: Englobe, desenglobe y loteo
 sinonimos: [cesión anticipada, cesión urbanística, equipamiento público, cesión al municipio]
 codigo: "0171"
+tarifa: sin-cuantia
 orden: 54
 incluye: [predio, cesion-publica]
 requisitos:

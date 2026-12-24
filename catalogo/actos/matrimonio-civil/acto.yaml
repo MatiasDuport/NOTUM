@@ -1,6 +1,7 @@
 nombre: Matrimonio civil
 familia: Familia y estado civil
 sinonimos: [casarse, boda, contrayentes]
+tarifa: { regla: matrimonio, nota: "Si se celebra fuera de la notaría, $ 174.800" }
 orden: 63
 admite: []
 requisitos:

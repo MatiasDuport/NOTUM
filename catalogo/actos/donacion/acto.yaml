@@ -3,6 +3,7 @@ familia: Donación, permuta y dación
 sinonimos: [insinuación, regalar, museo, bien de interés cultural]
 codigo: "0138"
 valor: negocio.valor_transferencia
+tarifa: transferencia
 orden: 22
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, enajenacion-sin-precio, dominio, donacion, rural]

@@ -3,6 +3,7 @@ familia: Usufructo, fideicomiso civil y servidumbres
 sinonimos: [cesión de posición contractual en servidumbre, ceder servidumbre]
 codigo: "0966"
 valor: negocio.valor_acto # Resolución SNR RES-2026-001726-6, art. 1, par. 7
+tarifa: cuantia
 orden: 52
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 4, 8 y 16 (2026-12-24)" }

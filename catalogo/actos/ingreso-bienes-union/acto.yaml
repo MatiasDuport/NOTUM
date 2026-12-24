@@ -1,6 +1,7 @@
 nombre: Bienes de la unión para la sociedad conyugal
 familia: Familia y estado civil
 sinonimos: [declaración de bienes, sociedad patrimonial no declarada ni liquidada, ingresan a la sociedad conyugal, matrimonio de compañeros permanentes]
+tarifa: { regla: sin-cuantia, norma: "Decreto 1069 de 2015, art. 2.2.6.15.2.6.3" }
 orden: 67
 admite: []
 requisitos:

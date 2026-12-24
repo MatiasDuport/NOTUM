@@ -2,6 +2,7 @@ nombre: Cesión obligatoria de zonas de uso público
 familia: Englobe, desenglobe y loteo
 sinonimos: [cesión urbanística, espacio público, vías, zonas verdes, cesión al municipio, cesión de bienes obligatoria]
 codigo: "0124" # en la tabla de ocho cifras, 01330000
+tarifa: sin-cuantia
 orden: 54
 incluye: [predio, cesion-publica]
 requisitos:

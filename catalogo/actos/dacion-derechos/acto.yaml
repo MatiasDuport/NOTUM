@@ -3,6 +3,7 @@ familia: Donación, permuta y dación
 sinonimos: [derechos y acciones, gananciales, pagar una deuda con una herencia]
 codigo: "0617" # Resolución SNR 0826 de 2018: 06170000
 valor: negocio.valor_transferencia
+tarifa: cuantia
 orden: 25
 incluye: [cesion-herencia]
 requisitos:

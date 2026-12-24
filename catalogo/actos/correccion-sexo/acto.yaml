@@ -1,6 +1,7 @@
 nombre: Corrección del componente sexo
 familia: Familia y estado civil
 sinonimos: [identidad de género, registro civil, no binario, trans]
+tarifa: { regla: exento, norma: "art. 37, lit. z (Resolución SNR RES-2026-019930-6)", nota: "Solo la primera vez, con el cambio de nombre si va en la misma escritura; otra corrección se cobra según el art. 41" }
 orden: 65
 admite: []
 requisitos:

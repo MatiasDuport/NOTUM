@@ -3,6 +3,7 @@ familia: Hipotecas y cancelaciones
 sinonimos: [avión, helicóptero, avioneta, registro aeronáutico]
 # Sin código: se inscribe en el registro aeronáutico nacional y no en la Oficina de Registro (Código de Comercio, art. 1427).
 valor: negocio.hipoteca_valor
+tarifa: { regla: cuantia, norma: "arts. 24 y 25" }
 orden: 38
 admite: []
 incluye: [deuda-ajena]

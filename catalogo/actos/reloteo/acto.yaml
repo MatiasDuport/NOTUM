@@ -2,6 +2,7 @@ nombre: Reloteo
 familia: Englobe, desenglobe y loteo
 sinonimos: [redistribuir lotes, modificar el loteo, redividir]
 codigo: "0924"
+tarifa: { regla: sin-cuantia, norma: "art. 36, lit. a" }
 orden: 54
 incluye: [predio, fraccionamiento] # admite varios inmuebles
 requisitos:

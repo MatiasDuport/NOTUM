@@ -4,6 +4,7 @@ sinonimos: [levantar la ampliación, volver a la hipoteca inicial]
 codigo: "0843"
 valor: ampliacion.cuantia
 sin_cuantia: titulo.credito_vivienda # Ley 546 de 1999, art. 23
+tarifa: cancelacion-hipoteca
 orden: 12
 admite: []
 requisitos:

@@ -3,6 +3,7 @@ familia: Usufructo, fideicomiso civil y servidumbres
 sinonimos: [se cumplió la condición, traslado al fideicomisario, propiedad fiduciaria]
 # Sin código: la tabla registral no trae uno para este acto. El 0155 es de la fiducia mercantil.
 valor: inmueble.predial_avaluo # Resolución SNR RES-2026-001726-6, art. 5
+tarifa: { regla: cuantia, nota: "Base: el avalúo catastral, porque las partes no pactan un valor" }
 orden: 23
 incluye: [disposicion, enajenacion-sin-avaluo, dominio]
 requisitos:

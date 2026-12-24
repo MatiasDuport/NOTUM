@@ -41,6 +41,7 @@ Catálogo versionado de actos con código oficial cuando corresponda, categoría
 5. `validateCase`: detectar faltantes y contradicciones; exigir su resolución antes de generar el resultado final. Lo que bloquea se resuelve aportándolo, corrigiendo el dato o decidiendo qué valor vale; lo demás admite constancia o "Revisado", según su efecto. Las reglas de código se reevalúan con cada cambio. La IA valida una sola vez por solicitud: las correcciones y ediciones posteriores no repiten esa validación, y un intento fallido no cuenta.
 6. `generateMinute`: ensamblar cláusulas y redactar a partir de datos verificados y cláusulas del catálogo. Un dato está verificado cuando tiene un respaldo independiente o lo decidió una persona.
 7. `exportMinute`: producir DOCX y PDF sin IA adicional, con el formato oficial de la escritura pública (Resolución SNR 15912 de 2018) y los renglones rellenos.
+8. `liquidar`: calcular los derechos notariales, el IVA y el recaudo de la escritura con la tarifa oficial del año, y citar la norma de cada valor. Si falta un dato lo pide y no da un total; nunca impide hacer la minuta. La minuta no se cobra (Ley 1 de 1962, art. 8).
 
 Claude interpreta, extrae y redacta; el código controla las reglas, permisos y formatos. No inventar datos ni requisitos. Cada requisito y cláusula cita una fuente oficial.
 

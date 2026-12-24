@@ -2,6 +2,7 @@ nombre: Cancelación de un pacto o de una condición
 familia: Compraventas
 sinonimos: [renuncia a la condición resolutoria, cancelar pacto comisorio, cancelar pacto de retroventa, cancelar reserva de dominio, cancelar pacto de indivisión]
 codigo: "0843" # sin cuantía: Decreto 1069 de 2015, art. 2.2.6.13.2.8.1, lit. a; Resolución SNR RES-2026-001726-6, art. 11
+tarifa: { regla: sin-cuantia, norma: "art. 36, lit. a" }
 orden: 14
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62 (2026-12-24)" }

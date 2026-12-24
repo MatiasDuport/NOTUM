@@ -3,6 +3,7 @@ familia: Donación, permuta y dación
 sinonimos: [pagar una deuda con un inmueble, entrega al banco]
 codigo: "0129"
 valor: negocio.valor_transferencia
+tarifa: { regla: transferencia, nota: "Si el inmueble garantizaba la deuda con hipoteca, es sin cuantía (art. 36, lit. b)" }
 orden: 23
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, enajenacion-sin-precio, dominio, rural]

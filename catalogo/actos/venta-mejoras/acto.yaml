@@ -3,6 +3,7 @@ familia: Compraventas
 sinonimos: [folio de mejoras, mejoratario, construcción en terreno ajeno]
 codigo: "0616"
 valor: negocio.precio
+tarifa: cuantia
 orden: 21
 admite: []
 incluye: [disposicion-posesion]

@@ -3,6 +3,7 @@ familia: Usufructo, fideicomiso civil y servidumbres
 sinonimos: [venta con reserva de usufructo, nudo propietario]
 codigo: "0308"
 valor: negocio.precio
+tarifa: { regla: cuantia, nota: "Si la parte proporcional del avalúo catastral es mayor que el valor pactado, la base es esa parte" }
 orden: 20
 admite: [reserva-usufructo, cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, enajenacion, rural]

@@ -3,6 +3,7 @@ familia: Usufructo, fideicomiso civil y servidumbres
 sinonimos: [servidumbre de energía eléctrica, línea de transmisión, gasoducto, oleoducto, servicios públicos]
 # Sin código en el encabezado: depende de la clase. Lo dice la cláusula de registro.
 valor: negocio.valor_acto # Resolución SNR RES-2026-001726-6, art. 1, par. 7
+tarifa: cuantia
 orden: 44
 admite: [cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion]

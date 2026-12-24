@@ -3,6 +3,7 @@ familia: Sociedades
 sinonimos: [socios de hecho, negocio en compañía, adjudicación a un socio, sociedad sin escritura]
 codigo: "0167" # Resolución SNR 0826 de 2018: 01670000
 valor: negocio.valor_acto
+tarifa: { regla: cuantia, norma: "art. 16, lit. f", nota: "La base es el activo líquido del balance: confirma que sea este valor" }
 orden: 29
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, traspaso]

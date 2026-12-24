@@ -3,6 +3,7 @@ familia: Hipotecas y cancelaciones
 sinonimos: [crédito hipotecario, gravamen, garantía real, sustitución de garantía]
 codigo: "0219"
 valor: negocio.credito_valor
+tarifa: hipoteca
 orden: 30
 admite: [compraventa, compraventa-rural, cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio, patrimonio-familia]
 incluye: [disposicion, deuda-ajena]

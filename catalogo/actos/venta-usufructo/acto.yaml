@@ -3,6 +3,7 @@ familia: Usufructo, fideicomiso civil y servidumbres
 sinonimos: [vender el usufructo, cesión de usufructo, usufructuario]
 codigo: "0310"
 valor: negocio.precio
+tarifa: { regla: cuantia, nota: "Si la parte proporcional del avalúo catastral es mayor que el valor pactado, la base es esa parte" }
 orden: 21
 admite: [cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, enajenacion-sin-avaluo, rural]

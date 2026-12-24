@@ -3,6 +3,7 @@ familia: Donación, permuta y dación
 sinonimos: [Unidad de Restitución de Tierras, URT, tierras despojadas, compensación, víctimas, Ley 1448]
 # sin codigo: la tabla solo tiene el de la transferencia a la víctima (0183), y esta va en sentido contrario
 valor: negocio.valor_acto
+tarifa: { regla: exento, norma: "art. 37, lit. u" }
 orden: 21
 incluye: [disposicion, traspaso]
 requisitos:

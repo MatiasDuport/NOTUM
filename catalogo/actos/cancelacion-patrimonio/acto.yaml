@@ -2,6 +2,7 @@ nombre: Cancelación de patrimonio de familia
 familia: Vivienda familiar y patrimonio de familia
 sinonimos: [levantar patrimonio, levantamiento, inembargable]
 codigo: "0843"
+tarifa: { regla: sin-cuantia, norma: "art. 36, lit. g" }
 orden: 12
 admite: [compraventa, permuta, hipoteca-abierta, cancelacion-hipoteca, cancelacion-afectacion]
 requisitos:

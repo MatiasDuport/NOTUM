@@ -3,6 +3,7 @@ familia: "Aclaración, resciliación y ratificación"
 sinonimos: [deshacer la venta, mutuo acuerdo, mutuo disenso, dejar sin efecto]
 codigo: "0152"
 valor: negocio.resciliacion_precio
+tarifa: { regla: sin-cuantia, norma: "art. 36, lit. a" }
 orden: 51
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, deshacer-compraventa]

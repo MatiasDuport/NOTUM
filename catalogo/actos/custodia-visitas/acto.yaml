@@ -1,6 +1,7 @@
 nombre: Custodia y regulación de visitas
 familia: Familia y estado civil
 sinonimos: [hijos menores, cuidado personal, tenencia]
+tarifa: { regla: sin-cuantia, norma: "Decreto 1069 de 2015, art. 2.2.6.15.2.4.5" }
 orden: 68
 admite: []
 requisitos:

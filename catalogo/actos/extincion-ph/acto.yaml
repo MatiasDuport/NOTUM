@@ -1,6 +1,7 @@
 nombre: Extinción de la propiedad horizontal
 familia: Propiedad horizontal
 sinonimos: [terminar la propiedad horizontal, disolver la copropiedad]
+tarifa: sin-cuantia
 orden: 57 # sin código: ninguno de la tabla nombra este acto
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 8 y 52 (2026-12-23)" }

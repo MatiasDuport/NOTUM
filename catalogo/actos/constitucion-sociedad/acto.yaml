@@ -2,6 +2,7 @@ nombre: Constitución de sociedad
 familia: Sociedades
 sinonimos: [crear empresa, limitada, anónima, comandita, colectiva, economía mixta]
 valor: negocio.capital
+tarifa: { regla: cuantia, norma: "art. 16" }
 orden: 50
 admite: [aporte-constitucion]
 incluye: [estatutos]

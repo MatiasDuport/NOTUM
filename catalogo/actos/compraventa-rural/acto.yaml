@@ -3,6 +3,7 @@ familia: Compraventas
 sinonimos: [finca, parcela, vereda, hectáreas, unidad agrícola familiar, UAF, baldío adjudicado]
 codigo: "0125"
 valor: negocio.precio
+tarifa: venta
 orden: 20
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio, hipoteca-cerrada, hipoteca-abierta, condicion-resolutoria, pacto-comisorio, renuncia-resolutoria]
 incluye: [disposicion, enajenacion, dominio]

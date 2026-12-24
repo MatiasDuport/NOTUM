@@ -3,6 +3,7 @@ familia: Familia y estado civil
 sinonimos: [disolución, gananciales, separación de bienes, unión marital]
 codigo: "0112"
 valor: negocio.sociedad_valor
+tarifa: { regla: herencia, norma: "art. 12" }
 orden: 62
 admite: []
 incluye: [adjudicacion]

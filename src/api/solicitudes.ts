@@ -8,6 +8,7 @@ import { actos, documentos, eventos, notarias, solicitudes } from "#db/schema.ts
 import { type Catalogo, cargarCatalogo, sinRetirados } from "#sdk/catalogo.ts";
 import { Contexto, claseDeEntidad } from "#sdk/contexto.ts";
 import { generateMinute } from "#sdk/generateMinute.ts";
+import { liquidar } from "#sdk/liquidar.ts";
 import { porReleer } from "#sdk/releer.ts";
 import { requisitosDe } from "#sdk/resolveRequirements.ts";
 import { confirmar, puedeFaltar, responder } from "#sdk/responder.ts";
@@ -271,6 +272,7 @@ export function ver(a: Abierta): SolicitudVista {
     })),
     entidades: [...entidades.values()],
     minuta,
+    tarifa: liquidar(caso, catalogo, notaria),
   };
 }
 

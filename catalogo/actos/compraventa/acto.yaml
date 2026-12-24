@@ -3,6 +3,7 @@ familia: Compraventas
 sinonimos: [vivienda de interés social, vivienda de interés prioritario, VIS, VIP, venta de casa, venta de apartamento, venta de lote, traspaso, subsidio de vivienda, entidad pública, sede diplomática, predio de persona desplazada]
 codigo: "0125"
 valor: negocio.precio
+tarifa: venta
 orden: 20
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio, hipoteca-cerrada, hipoteca-abierta, patrimonio-familia, condicion-resolutoria, pacto-comisorio, renuncia-resolutoria, certificacion-ocupacion]
 incluye: [disposicion, enajenacion, rural]

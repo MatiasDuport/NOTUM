@@ -1,6 +1,7 @@
 nombre: Reconocimiento de hijo
 familia: Familia y estado civil
 sinonimos: [paternidad, filiación, hijo extramatrimonial]
+tarifa: { regla: exento, norma: "art. 37, lit. b" }
 orden: 67
 admite: []
 requisitos:

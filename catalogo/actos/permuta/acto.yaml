@@ -3,6 +3,7 @@ familia: Donación, permuta y dación
 sinonimos: [permutación, cambio de inmuebles, trueque, cambiar una casa por otra]
 codigo: "0144"
 valor: negocio.valor_primera # en el encabezado sale el mayor de los dos: Resolución SNR RES-2026-001726-6, art. 2
+tarifa: permuta
 orden: 24
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, enajenacion-inmuebles, rural]

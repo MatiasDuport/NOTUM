@@ -3,6 +3,7 @@ familia: Hipotecas y cancelaciones
 sinonimos: [hipoteca con cuantía indeterminada, garantía de obligaciones futuras]
 codigo: "0205"
 valor: negocio.hipoteca_presunto
+tarifa: { regla: cuantia, norma: "arts. 24 y 25" }
 orden: 31
 admite: []
 incluye: [disposicion, deuda-ajena, hipoteca-especial]

@@ -116,6 +116,13 @@ const Papel = z.strictObject({
   /** Lo que además debe decir lo mismo; si no, se pregunta. */
   coincide: z.array(z.string()).default([]),
 });
+const Tarifa = z.strictObject({
+  /** Una de `reglas` en tarifas.yaml. */
+  regla: z.string(),
+  /** Reemplazan a las de la regla. */
+  norma: z.string().optional(),
+  nota: z.string().optional(),
+});
 const Acto = z.strictObject({
   // También es su título en la minuta, que debe caber en un renglón.
   nombre: z.string().max(50),
@@ -125,6 +132,8 @@ const Acto = z.strictObject({
   valor: z.string().optional(),
   /** Campo que, si es cierto, deja ese valor sin cuantía. */
   sin_cuantia: z.string().optional(),
+  /** Cómo se cobran sus derechos notariales. */
+  tarifa: z.union([z.string().transform((regla): z.infer<typeof Tarifa> => ({ regla })), Tarifa]),
   orden: z.number(),
   admite: z.array(z.string()).default([]),
   solo_con: z.array(z.string()).optional(),
@@ -168,6 +177,46 @@ export type NoDisponible = z.infer<typeof NoDisponible>;
 const Clausula = z.strictObject({ titulo: z.string().optional(), fuente: z.string().min(1) });
 export type Clausula = z.infer<typeof Clausula> & { texto: string };
 
+const pesos = z.int().nonnegative();
+const Tramo = z.strictObject({ hasta: pesos, base: pesos, por_mil: z.number().positive() });
+export type Tramo = z.infer<typeof Tramo>;
+const Fijo = z.enum(["sin-cuantia", "matrimonio", "cambio-nombre", "correccion-registro"]);
+const Concepto = z.strictObject({ concepto: z.string(), valor: pesos, norma: z.string() });
+/** Los derechos notariales del año. Lo que significa cada parte está en el propio tarifas.yaml. */
+const Tarifas = z.strictObject({
+  resolucion: z.string(),
+  enlace: z.url(),
+  anio: z.int(),
+  fijos: z.record(Fijo, pesos),
+  tramos: z.strictObject({ cuantia: Tramo, herencia: Tramo }),
+  recaudo: z.strictObject({
+    norma: z.string(),
+    sin_cuantia: pesos,
+    tabla: z.array(z.strictObject({ hasta: pesos.optional(), valor: pesos })).min(1),
+  }),
+  iva: z.strictObject({ porcentaje: z.number(), norma: z.string() }),
+  adicionales: z.array(Concepto.extend({ si })),
+  aparte: z.array(Concepto),
+  reglas: z.record(
+    z.string(),
+    z
+      .array(
+        z.strictObject({
+          si: si.optional(),
+          cobro: z.enum([...Fijo.options, "cuantia", "herencia", "exento", "incluido"]),
+          base: z.array(z.string()).optional(),
+          avaluo: z.boolean().default(false),
+          al: z.number().positive().max(100).default(100),
+          pide: z.string().optional(),
+          norma: z.string(),
+          norma_sin_cuantia: z.string().optional(),
+          nota: z.string().optional(),
+        }),
+      )
+      .refine((r) => r.at(-1)?.si === undefined, "la última opción de una regla no lleva `si`"),
+  ),
+});
+
 const Respaldo = z.strictObject({ automatica: z.array(z.string()), medicion: z.string().nullable() });
 
 export type Catalogo = {
@@ -180,6 +229,7 @@ export type Catalogo = {
   noDisponibles: Record<string, NoDisponible>;
   comunes: z.infer<typeof Comunes>;
   clausulas: Record<string, Clausula>;
+  tarifas: z.infer<typeof Tarifas>;
 };
 
 /** Para quién se repite un requisito o una cláusula, además de los papeles del acto. */
@@ -220,6 +270,7 @@ export function cargarCatalogo(carpeta = CARPETA): Catalogo {
 
   const comunes = leer("comunes.yaml", Comunes);
   const noDisponibles = leer("no-disponibles.yaml", z.record(z.string(), NoDisponible));
+  const tarifas = leer("tarifas.yaml", Tarifas);
   const carpetas = existsSync(join(carpeta, "actos")) ? readdirSync(join(carpeta, "actos")) : [];
   const actos: Record<string, Acto> = {};
   for (const id of carpetas) {
@@ -228,7 +279,7 @@ export function cargarCatalogo(carpeta = CARPETA): Catalogo {
   }
   const clausulas = leerClausulas(carpeta, problemas);
 
-  if (campos && documentos && codigos && fiabilidad && comunes && noDisponibles) {
+  if (campos && documentos && codigos && fiabilidad && comunes && noDisponibles && tarifas) {
     const exige = (existe: unknown, texto: string) => existe || problemas.push(texto);
     for (const [id, c] of Object.entries(campos)) {
       if (c.cruza) exige(c.cruza in campos, `campos.yaml: ${id} nombra un campo que no existe: ${c.cruza}`);
@@ -259,7 +310,17 @@ export function cargarCatalogo(carpeta = CARPETA): Catalogo {
           `fiabilidad.yaml: falta la medición ${f.medicion} de ${id}`,
         );
     }
-    const catalogo = { campos, documentos, codigos, fiabilidad, actos, noDisponibles, comunes, clausulas };
+    const catalogo = {
+      campos,
+      documentos,
+      codigos,
+      fiabilidad,
+      actos,
+      noDisponibles,
+      comunes,
+      clausulas,
+      tarifas,
+    };
     problemas.push(...revisarActos(catalogo));
     if (!problemas.length) return catalogo;
   }
@@ -287,7 +348,7 @@ function leerClausulas(carpeta: string, problemas: string[]): Record<string, Cla
 
 /** Todo lo que un acto nombra debe existir; lo demás lo comprueban sus casos. */
 function revisarActos(catalogo: Catalogo): string[] {
-  const { campos, documentos, codigos, actos, noDisponibles, comunes, clausulas } = catalogo;
+  const { campos, documentos, codigos, actos, noDisponibles, comunes, clausulas, tarifas } = catalogo;
   const problemas: string[] = [];
   const exige = (existe: unknown, texto: string) => existe || problemas.push(texto);
   const conocido = (acto: string) => acto in actos || acto in noDisponibles;
@@ -318,6 +379,15 @@ function revisarActos(catalogo: Catalogo): string[] {
     }
   };
 
+  for (const a of tarifas.adicionales) for (const s of a.si) nombrados("tarifas.yaml", s);
+  for (const [id, regla] of Object.entries(tarifas.reglas))
+    for (const o of regla)
+      for (const s of [...(o.si ?? []), ...(o.base ?? []), o.pide ?? ""]) {
+        nombrados(`tarifas.yaml: ${id}`, s);
+        // Una opción mal escrita haría que ese precio nunca se aplique.
+        for (const [, campo = "", valor = ""] of s.matchAll(/([a-z]+\.[a-z_]+) == '([^']+)'/g))
+          exige(campos[campo]?.opciones?.includes(valor), `tarifas.yaml: ${campo} no ofrece «${valor}»`);
+      }
   for (const [id, c] of Object.entries(clausulas)) nombrados(`clausulas/${id}`, c.texto);
   for (const [id, v] of Object.entries(comunes.variantes))
     for (const s of v.si) nombrados(`variante ${id}`, s);
@@ -346,6 +416,7 @@ function revisarActos(catalogo: Catalogo): string[] {
       for (const c of s.si) nombrados(donde, c);
     }
     for (const p of a.menores) exige(p in a.papeles, `${donde}: no existe el papel ${p}`);
+    exige(a.tarifa.regla in tarifas.reglas, `${donde}: no existe la tarifa ${a.tarifa.regla}`);
     exige(!a.sin_cuantia || a.sin_cuantia in campos, `${donde}: no existe el campo ${a.sin_cuantia}`);
     for (const p of Object.values(a.papeles)) for (const s of p.si ?? []) nombrados(donde, s);
     for (const [papel, p] of Object.entries(a.papeles))

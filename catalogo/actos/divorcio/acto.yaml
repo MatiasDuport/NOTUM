@@ -1,6 +1,7 @@
 nombre: Divorcio o cesación de efectos civiles
 familia: Familia y estado civil
 sinonimos: [separación, matrimonio católico, mutuo acuerdo]
+tarifa: { regla: sin-cuantia, norma: "art. 36, lit. e" }
 orden: 61
 admite: [liquidacion-conyugal]
 requisitos:

@@ -1,6 +1,7 @@
 nombre: Sustitución de poder
 familia: Poderes
 sinonimos: [delegar poder, delegación, sustituto]
+tarifa: sin-cuantia
 orden: 53
 admite: []
 requisitos:

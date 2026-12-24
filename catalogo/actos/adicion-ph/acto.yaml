@@ -2,6 +2,7 @@ nombre: Adición al régimen de propiedad horizontal
 familia: Propiedad horizontal
 sinonimos: [etapas, integrar una etapa, adición de condominio, segunda etapa del conjunto]
 codigo: "0347" # también para un condominio (0346): Ley 675 de 2001, arts. 63 a 66 y 87
+tarifa: sin-cuantia
 orden: 56
 incluye: [predio]
 requisitos:

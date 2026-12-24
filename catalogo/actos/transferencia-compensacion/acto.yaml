@@ -3,6 +3,7 @@ familia: Donación, permuta y dación
 sinonimos: [compensar una deuda con un inmueble, deudas recíprocas]
 codigo: "0195" # Resolución SNR 0826 de 2018: 01950000
 valor: negocio.valor_transferencia
+tarifa: transferencia
 orden: 24
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, enajenacion-sin-precio, dominio, rural]

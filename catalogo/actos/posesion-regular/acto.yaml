@@ -2,6 +2,7 @@ nombre: Declaración de posesión regular
 familia: Compraventas
 sinonimos: [poseedor, titulación, prescripción, saneamiento de la propiedad, estrato uno y dos, Ley 1183]
 codigo: "0619"
+tarifa: { regla: sin-cuantia, norma: "Decreto 1069 de 2015, art. 2.2.6.6.4, par." }
 orden: 50
 incluye: [predio]
 requisitos:

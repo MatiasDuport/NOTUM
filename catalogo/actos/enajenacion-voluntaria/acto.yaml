@@ -3,6 +3,7 @@ familia: Compraventas
 sinonimos: [enajenación voluntaria, expropiación, oferta de compra, obra pública, interés social, infraestructura]
 codigo: "0125" # en la tabla de ocho cifras, 01250002
 valor: negocio.precio
+tarifa: transferencia
 orden: 20
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, enajenacion, dominio]

@@ -1,6 +1,7 @@
 nombre: Cambio de nombre
 familia: Familia y estado civil
 sinonimos: [apellidos, identidad, registro civil, indígena]
+tarifa: { regla: cambio-nombre, nota: "Exento para miembros de comunidades indígenas (art. 37, lit. v)" }
 orden: 64
 admite: []
 requisitos:

@@ -2,6 +2,7 @@ nombre: Cancelación de comodato
 familia: Leasing, comodato y fiducia
 sinonimos: [terminar comodato, cancelar préstamo de uso]
 codigo: "0843" # sin cuantía: Resolución SNR RES-2026-001726-6, art. 10, lit. a
+tarifa: { regla: sin-cuantia, norma: "art. 36, lit. a" }
 orden: 13
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62 (2026-12-24)" }

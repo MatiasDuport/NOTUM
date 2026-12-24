@@ -2,6 +2,7 @@ nombre: División material
 familia: Englobe, desenglobe y loteo
 sinonimos: [subdivisión, partir un lote, partición material]
 codigo: "0918"
+tarifa: { regla: sin-cuantia, norma: "art. 36, lit. a" }
 orden: 51
 admite: [division-comunidad]
 incluye: [predio, fraccionamiento]

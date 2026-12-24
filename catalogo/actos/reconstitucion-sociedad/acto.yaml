@@ -2,6 +2,7 @@ nombre: Reconstitución de sociedad
 familia: Sociedades
 sinonimos: [nueva sociedad que continúa la empresa, prescindir de la liquidación, sociedad disuelta]
 valor: negocio.capital # Decreto 1069 de 2015, art. 2.2.6.13.2.3.1, lit. c
+tarifa: { regla: cuantia, norma: "art. 16" }
 orden: 54 # Resolución SNR 0826 de 2018: 01880000. El 0188 registral va en la escritura que transfiera los inmuebles (Código de Comercio, arts. 178 y 251)
 incluye: [decision-social, estatutos, clase-nueva, reorganizacion]
 requisitos:

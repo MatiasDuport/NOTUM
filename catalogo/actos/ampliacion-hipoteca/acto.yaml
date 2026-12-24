@@ -3,6 +3,7 @@ familia: Hipotecas y cancelaciones
 sinonimos: [aumentar la hipoteca, ampliar el crédito]
 codigo: "0201"
 valor: negocio.hipoteca_ampliacion
+tarifa: hipoteca
 orden: 32
 admite: [cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, deuda-ajena]

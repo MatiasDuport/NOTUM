@@ -3,6 +3,7 @@ familia: Leasing, comodato y fiducia
 sinonimos: [contrato de leasing, arrendamiento financiero, locatario, opción de adquisición]
 codigo: "0505"
 valor: negocio.valor_acto
+tarifa: { regla: cuantia, norma: "art. 22" }
 orden: 51
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 4, 8 y 16 (2026-12-24)" }

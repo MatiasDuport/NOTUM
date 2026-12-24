@@ -4,6 +4,7 @@ sinonimos: [levantar hipoteca, liberar gravamen, paz y salvo del banco]
 codigo: "0843"
 valor: hipoteca.cuantia
 sin_cuantia: titulo.credito_vivienda # Ley 546 de 1999, art. 23
+tarifa: cancelacion-hipoteca
 orden: 10
 admite: [compraventa, permuta, hipoteca-abierta, hipoteca-cerrada, patrimonio-familia, cancelacion-afectacion, cancelacion-patrimonio]
 requisitos:

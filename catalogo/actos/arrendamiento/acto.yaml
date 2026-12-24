@@ -3,6 +3,7 @@ familia: Leasing, comodato y fiducia
 sinonimos: [arriendo, contrato de arrendamiento, canon, inquilino]
 codigo: "0502" # con plazo o sin él
 valor: negocio.valor_acto
+tarifa: { regla: cuantia, norma: "art. 51, lit. b" }
 orden: 51
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 4, 8 y 16 (2026-12-23)" }

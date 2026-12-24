@@ -3,6 +3,7 @@ familia: Compraventas
 sinonimos: [pacto de reserva de dominio, venta a plazos, venta a cuotas]
 codigo: "0125" # la reserva se inscribe además como 0328
 valor: negocio.precio
+tarifa: venta
 orden: 20
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, enajenacion, dominio, rural]

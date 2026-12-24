@@ -2,6 +2,7 @@ nombre: Compraventa de bienes muebles
 familia: Compraventas
 sinonimos: [maquinaria, vehículo, mobiliario, equipos, ganado]
 valor: negocio.precio
+tarifa: cuantia
 orden: 22
 admite: []
 requisitos:

@@ -2,6 +2,7 @@ nombre: Pacto de indivisión
 familia: Englobe, desenglobe y loteo
 sinonimos: [copropietarios, comuneros, proindiviso, no dividir, mantener la indivisión]
 codigo: "0327"
+tarifa: sin-cuantia
 orden: 42
 incluye: [predio]
 requisitos:

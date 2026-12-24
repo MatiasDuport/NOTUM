@@ -1,6 +1,7 @@
 nombre: Acuerdo de apoyo
 familia: Poderes
 sinonimos: [discapacidad]
+tarifa: { regla: sin-cuantia, norma: "Decreto 1069 de 2015, art. 2.2.4.5.2.8" }
 orden: 53
 requisitos:
   - { id: titular-persona-juridica, mensaje: "La parte titular debe ser una persona natural", cada: titular, si: "persona.tipo == 'juridica'", efecto: bloquea, fuente: "Ley 1996 de 2019, art. 15 (2026-12-23)" }

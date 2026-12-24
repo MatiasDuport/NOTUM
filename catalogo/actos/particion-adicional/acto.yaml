@@ -3,6 +3,7 @@ familia: Sucesión y testamento
 sinonimos: [sucesión, bienes nuevos, adjudicación adicional]
 codigo: "0115"
 valor: negocio.sucesion_valor
+tarifa: herencia
 orden: 28
 admite: []
 incluye: [herencia, adjudicacion]

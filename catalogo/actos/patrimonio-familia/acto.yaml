@@ -2,6 +2,7 @@ nombre: Patrimonio de familia inembargable
 familia: Vivienda familiar y patrimonio de familia
 sinonimos: [vivienda de interés social, inembargable]
 codigo: "0315"
+tarifa: patrimonio-familia
 orden: 40
 admite: []
 solo_con: [compraventa, subsidio-especie]

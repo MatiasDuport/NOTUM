@@ -2,6 +2,7 @@ nombre: Compraventa de aeronave
 familia: Compraventas
 sinonimos: [avión, avioneta, helicóptero, registro aeronáutico]
 valor: negocio.precio
+tarifa: cuantia
 orden: 22
 admite: []
 requisitos:

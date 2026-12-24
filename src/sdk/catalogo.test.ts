@@ -1,25 +1,28 @@
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, describe, expect, test } from "vitest";
+import { afterAll, describe, expect, test } from "vitest";
 import { cargarCatalogo, efectoDe } from "./catalogo.ts";
 
 const catalogo = cargarCatalogo();
-const temporales: string[] = [];
-afterEach(() => {
-  for (const d of temporales.splice(0)) rmSync(d, { recursive: true });
-});
+const raiz = mkdtempSync(join(tmpdir(), "notum-"));
+const dir = join(raiz, "catalogo");
+cpSync("catalogo", dir, { recursive: true });
+afterAll(() => rmSync(raiz, { recursive: true }));
 
+/** Una sola copia: se cambia un archivo, se carga y se deja como estaba. */
 function con(archivo: string, antes: string, despues: string) {
-  const raiz = mkdtempSync(join(tmpdir(), "notum-"));
-  temporales.push(raiz);
-  const dir = join(raiz, "catalogo");
-  cpSync("catalogo", dir, { recursive: true });
   const ruta = join(dir, archivo);
   const texto = readFileSync(ruta, "utf8");
   if (!texto.includes(antes)) throw new Error(`No está: ${antes}`);
-  writeFileSync(ruta, texto.replace(antes, despues));
-  return () => cargarCatalogo(dir);
+  return () => {
+    writeFileSync(ruta, texto.replace(antes, despues));
+    try {
+      return cargarCatalogo(dir);
+    } finally {
+      writeFileSync(ruta, texto);
+    }
+  };
 }
 
 test("el catálogo del repositorio es válido", () => {
@@ -61,6 +64,20 @@ describe("rechaza", () => {
       ', pide: "a quién le dio poder esta persona natural"',
       "",
       /persona\.apoderado/,
+    ],
+    [
+      "una tarifa que no existe",
+      "actos/compraventa/acto.yaml",
+      "tarifa: venta",
+      "tarifa: ventas",
+      /no existe la tarifa ventas/,
+    ],
+    [
+      "una opción mal escrita en una tarifa",
+      "tarifas.yaml",
+      "== 'Matrimonio religioso'",
+      "== 'Boda'",
+      /«Boda»/,
     ],
     ["una cláusula que no existe", "actos/compraventa/acto.yaml", "- entrega", "- entregas", /entregas/],
     [

@@ -2,6 +2,7 @@ nombre: Fusión por absorción
 familia: Sociedades
 sinonimos: [fusión de sociedades, absorción, unir empresas]
 valor: negocio.capital_resultante
+tarifa: { regla: cuantia, norma: "art. 16" }
 orden: 54
 incluye: [reorganizacion, retiro]
 requisitos:

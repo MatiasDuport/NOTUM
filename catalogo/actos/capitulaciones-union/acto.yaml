@@ -4,6 +4,7 @@ nombre: Capitulaciones de compañeros permanentes
 familia: Familia y estado civil
 sinonimos: [capitulaciones patrimoniales, capitulaciones maritales, separación de bienes, unión marital de hecho, unión libre]
 valor: negocio.capitulaciones_valor
+tarifa: { regla: cuantia, norma: "art. 10" }
 orden: 66.5
 admite: []
 requisitos:

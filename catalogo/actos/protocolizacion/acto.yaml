@@ -2,6 +2,7 @@ nombre: Protocolización de documentos
 familia: "Aclaración, resciliación y ratificación"
 sinonimos: [protocolizar, matrimonio religioso, matrimonio ante juez, matrimonio en el exterior, divorcio ante juez, sucesión judicial, silencio administrativo, testamento cerrado, apertura]
 valor: negocio.protocoliza_valor
+tarifa: protocolizacion
 orden: 70
 admite: []
 requisitos:

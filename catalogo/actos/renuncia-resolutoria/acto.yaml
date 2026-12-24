@@ -1,6 +1,7 @@
 # Si la condición ya está inscrita, se cancela con el acto cancelacion-pacto.
 nombre: Renuncia a la condición resolutoria
 familia: Compraventas
+tarifa: { regla: incluido, nota: "Garantía accesoria de la venta entre las mismas partes" }
 orden: 40
 solo_con: [compraventa, compraventa-rural]
 requisitos:

@@ -3,6 +3,7 @@ familia: Leasing, comodato y fiducia
 sinonimos: [beneficio en fiducia mercantil, transferencia al beneficiario, beneficiario de área, fideicomiso inmobiliario]
 codigo: "0164"
 valor: negocio.valor_acto
+tarifa: transferencia
 orden: 23
 incluye: [disposicion, traspaso, dominio]
 requisitos:

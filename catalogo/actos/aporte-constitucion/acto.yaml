@@ -3,6 +3,7 @@ familia: Sociedades
 sinonimos: [aportar un inmueble, capital en especie, pagar cuotas o acciones con un inmueble]
 codigo: "0118" # Resolución SNR 0826 de 2018: 01180000
 valor: negocio.valor_transferencia
+tarifa: { regla: incluido, norma: "art. 16", nota: "Se cobra sobre el capital de la sociedad" }
 orden: 55 # después de la constitución
 solo_con: [constitucion-sociedad]
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]

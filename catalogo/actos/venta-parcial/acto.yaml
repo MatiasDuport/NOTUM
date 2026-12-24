@@ -3,6 +3,7 @@ familia: Compraventas
 sinonimos: [segregación, vender una parte del lote, mayor extensión]
 codigo: "0126"
 valor: negocio.precio
+tarifa: { regla: cuantia, nota: "Si la parte proporcional del avalúo catastral es mayor que el valor pactado, la base es esa parte" }
 orden: 21
 admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, enajenacion-sin-avaluo, dominio, rural]

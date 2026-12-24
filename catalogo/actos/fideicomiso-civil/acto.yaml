@@ -2,6 +2,7 @@ nombre: Constitución de fideicomiso civil
 familia: Usufructo, fideicomiso civil y servidumbres
 sinonimos: [propiedad fiduciaria, fideicomisario]
 codigo: "0313" # sin cuantía si la propiedad sigue en quien constituye: Resolución SNR RES-2026-001726-6, art. 5
+tarifa: { regla: sin-cuantia, nota: "Si la escritura le da un valor económico, se cobra como acto con cuantía" }
 orden: 43
 admite: [cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion]

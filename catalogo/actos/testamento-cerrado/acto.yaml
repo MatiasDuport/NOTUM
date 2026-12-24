@@ -1,6 +1,7 @@
 nombre: Testamento cerrado
 familia: Sucesión y testamento
 sinonimos: [depósito, última voluntad, sobre, testador]
+tarifa: { regla: sin-cuantia, norma: "art. 36, lit. a" }
 orden: 27
 admite: []
 requisitos:

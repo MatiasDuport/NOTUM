@@ -3,6 +3,7 @@ familia: Donación, permuta y dación
 sinonimos: [donación con reserva de usufructo, nudo propietario, insinuación]
 codigo: "0322" # Resolución SNR 0826 de 2018: 03220000
 valor: negocio.valor_transferencia
+tarifa: { regla: cuantia, nota: "Si la parte proporcional del avalúo catastral es mayor que el valor pactado, la base es esa parte" }
 orden: 23
 admite: [reserva-usufructo, cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion, enajenacion-sin-precio, donacion, rural]

@@ -2,6 +2,7 @@ nombre: Transformación de sociedad
 familia: Sociedades
 sinonimos: [cambio de tipo de sociedad, pasar a limitada, pasar a anónima]
 valor: negocio.capital_resultante
+tarifa: { regla: cuantia, norma: "art. 16" }
 orden: 53
 incluye: [decision-social, mayoria, retiro, cambio-capital, estatutos, clase-nueva]
 requisitos:

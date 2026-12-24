@@ -1,6 +1,7 @@
 nombre: Reserva del usufructo
 familia: Usufructo, fideicomiso civil y servidumbres
 codigo: "0333" # sin cuantía: Resolución SNR RES-2026-001726-6, arts. 1, par. 6, y 10, lit. i
+tarifa: sin-cuantia
 orden: 41
 solo_con: [nuda-propiedad, donacion-nuda-propiedad]
 requisitos:

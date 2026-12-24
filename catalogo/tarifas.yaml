@@ -1,0 +1,79 @@
+# Derechos notariales. Al salir la resolución de cada año se cambian aquí los valores y `anio`; las reglas y los números
+# de artículo suelen seguir iguales. Cotejado con el PDF oficial el 2026-12-24. "art." sin norma es de `resolucion`.
+resolucion: Resolución SNR RES-2026-000964-6
+enlace: https://servicios.supernotariado.gov.co/files/portal/portal-resolucion_000964_6_2026.pdf
+anio: 2026 # rige desde el 1 de febrero y hasta que salga la siguiente
+
+fijos:
+  sin-cuantia: 90600 # art. 2, lit. a
+  matrimonio: 64700 # art. 11 y art. 45
+  cambio-nombre: 64700 # art. 41
+  correccion-registro: 12100 # art. 41
+# Hasta `hasta` se cobra `base`; a lo que pase de ahí se le suma tanto por mil.
+tramos:
+  cuantia: { hasta: 259300, base: 30900, por_mil: 3 } # art. 2, lit. b
+  herencia: { hasta: 19277909, base: 90600, por_mil: 3.5 } # art. 2, lit. c: 1.591,90 UVB
+# Uno por escritura, según la suma de las cuantías de sus actos.
+recaudo:
+  norma: "art. 50; Instrucción Administrativa Conjunta SNR 17"
+  sin_cuantia: 19300
+  tabla: # el último no tiene tope
+    - { hasta: 100000000, valor: 28900 }
+    - { hasta: 300000000, valor: 43700 }
+    - { hasta: 500000000, valor: 52700 }
+    - { hasta: 1000000000, valor: 71900 }
+    - { hasta: 1500000000, valor: 84800 }
+    - { valor: 96400 }
+iva: { porcentaje: 19, norma: "Estatuto Tributario, art. 468; Decreto 2076 de 1992, arts. 17 y 18" } # no grava el recaudo
+
+# Lo que se suma a los actos cuando se cumple su `si`.
+adicionales:
+  - { concepto: Constancia de afectación a vivienda familiar, valor: 10300, norma: art. 8, si: "negocio.conocido.vivienda_familiar == 'Queda afectado' or negocio.conocido.vivienda_primera == 'Queda afectado' or negocio.conocido.vivienda_segunda == 'Queda afectado'" }
+  - { concepto: Acta de admisión del trámite de sucesión, valor: 19900, norma: art. 15, si: "actos contains 'sucesion' or actos contains 'particion-adicional'" }
+# Lo que depende de cómo se otorga: se muestra, no se suma.
+aparte:
+  - { concepto: Cada hoja de la escritura, valor: 5600, norma: "art. 2, par." }
+  - { concepto: Cada hoja de copia auténtica, valor: 5600, norma: art. 5 }
+  - { concepto: Cada certificado que la notaría imprime de la web de una entidad, valor: 5100, norma: "art. 5, par." }
+  - { concepto: Cada identificación biométrica, valor: 4800, norma: art. 6 }
+  - { concepto: Cada nota de referencia en una escritura anterior, valor: 2500, norma: "art. 4, lit. b" }
+  - { concepto: "Otorgamiento fuera de la notaría, en la cabecera del círculo", valor: 9900, norma: "art. 30, lit. b" }
+  - { concepto: Otorgamiento fuera de la cabecera del círculo, valor: 19900, norma: "art. 30, lit. a" }
+
+# Vale la primera opción cuyo `si` se cumpla. `cobro`: un fijo, un tramo, `exento` o `incluido` (no causa cobro aparte).
+# La base es el `valor` del acto; sin valor, el acto es sin cuantía. `avaluo`: si el avalúo catastral es mayor, vale ese
+# (art. 51, lit. a). `al`: porcentaje de la tarifa que se cobra. `pide`: el dato que falta si el acto no trae su valor.
+reglas:
+  sin-cuantia: [{ cobro: sin-cuantia, norma: "art. 2, lit. a" }]
+  cuantia: [{ cobro: cuantia, norma: "art. 2, lit. b" }]
+  herencia: [{ cobro: herencia, norma: "art. 2, lit. c" }]
+  exento: [{ cobro: exento, norma: art. 37 }]
+  incluido: [{ cobro: incluido, norma: art. 38 }]
+  matrimonio: [{ cobro: matrimonio, norma: art. 11 }]
+  cambio-nombre: [{ cobro: cambio-nombre, norma: art. 41 }]
+  correccion-registro: [{ cobro: correccion-registro, norma: art. 41 }]
+  transferencia: [{ cobro: cuantia, avaluo: true, norma: "art. 2, lit. b, y art. 51, lit. a" }]
+  permuta: [{ cobro: cuantia, avaluo: true, base: [negocio.valor_primera, negocio.valor_segunda], norma: "art. 2, lit. b, y art. 51, lit. a" }]
+  venta:
+    - { si: negocio.interes_social, cobro: cuantia, avaluo: true, al: 50, norma: "art. 31", nota: "Vivienda de interés social: la mitad. La de interés prioritario puede estar exenta (art. 37, lit. t)" }
+    - { cobro: cuantia, avaluo: true, norma: "art. 2, lit. b, y art. 51, lit. a" }
+  hipoteca:
+    - { si: "negocio.hipoteca_destino == 'El saldo del precio, que financia quien vende en esta escritura'", cobro: incluido, norma: art. 38, nota: Garantía accesoria entre las mismas partes }
+    - { si: "negocio.hipoteca_destino == 'Comprar vivienda de interés social subsidiable, con una entidad financiera'", cobro: cuantia, al: 10, norma: "art. 33" }
+    - { si: "negocio.hipoteca_destino == 'Comprar vivienda de interés social no subsidiable, con una entidad financiera'", cobro: cuantia, al: 40, norma: "art. 33" }
+    - { si: "negocio.hipoteca_destino == 'Comprar vivienda de interés social, con otro acreedor'", cobro: cuantia, al: 50, norma: "art. 31" }
+    - { si: "negocio.hipoteca_destino == 'Comprar otra vivienda, con una entidad financiera'", cobro: cuantia, al: 70, norma: "art. 32" }
+    - { cobro: cuantia, norma: "arts. 24 y 25" }
+  patrimonio-familia:
+    - { si: "actos contains 'subsidio-especie'", cobro: exento, norma: "art. 37, lit. t", nota: Vivienda de interés prioritario }
+    - { cobro: sin-cuantia, norma: "art. 36, lit. d", nota: "Exento si es vivienda de interés prioritario (art. 37, lit. t)" }
+  cancelacion-hipoteca: [{ cobro: cuantia, pide: negocio.hipoteca_liquidada, norma: "arts. 27 y 29", norma_sin_cuantia: "art. 36, lit. d" }]
+  aporte-sociedad:
+    - { si: "actos contains 'reforma-sociedad' and negocio.conocido.aumento_capital", cobro: incluido, norma: "art. 16, lit. a", nota: Se cobra sobre el aumento de capital }
+    - { cobro: cuantia, avaluo: true, norma: "art. 2, lit. b, y art. 51, lit. a" }
+  protocolizacion:
+    - { si: "negocio.protocoliza_clase == 'Matrimonio religioso' or negocio.protocoliza_clase == 'Matrimonio civil ante juez'", cobro: exento, norma: "art. 37, lit. f" }
+    - { si: "negocio.protocoliza_clase == 'Matrimonio celebrado en el exterior'", cobro: matrimonio, norma: art. 45 }
+    - { si: "negocio.protocoliza_clase == 'Silencio administrativo positivo'", cobro: exento, norma: "art. 37, lit. r", nota: "Exento si es de servicios públicos (Ley 142 de 1994, art. 158, y Decreto 2150 de 1995, art. 123); los demás se cobran sin cuantía" }
+    - { si: "negocio.protocoliza_clase == 'Proceso judicial de sucesión'", cobro: herencia, norma: art. 14 }
+    - { cobro: cuantia, norma: art. 3 }

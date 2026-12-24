@@ -1,6 +1,7 @@
 nombre: Poder especial
 familia: Poderes
 sinonimos: [mandato, apoderado, representación, poder para vender]
+tarifa: sin-cuantia
 orden: 51
 requisitos:
   - { documento: certificado-tradicion, si: ["negocio.conocido.poder_inmueble | dice: 'sí'"], efecto: apoya, fuente: "Decreto 19 de 2012, art. 89 (2026-12-23)" }

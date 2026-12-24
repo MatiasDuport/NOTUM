@@ -1,6 +1,7 @@
 nombre: Adición o supresión del apellido del cónyuge
 familia: Familia y estado civil
 sinonimos: [partícula de, apellido del marido, apellido de casada]
+tarifa: { regla: cambio-nombre, nota: "Exento para miembros de comunidades indígenas (art. 37, lit. v)" }
 orden: 64
 admite: []
 requisitos:

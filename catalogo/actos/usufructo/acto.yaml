@@ -2,6 +2,7 @@ nombre: Constitución de usufructo
 familia: Usufructo, fideicomiso civil y servidumbres
 sinonimos: [usufructo vitalicio, usufructuario]
 codigo: "0314" # sin cuantía: Resolución SNR RES-2026-001726-6, art. 10, lit. i
+tarifa: { regla: sin-cuantia, nota: "Si la escritura le da un valor económico, se cobra como acto con cuantía" }
 orden: 40
 admite: [cancelacion-afectacion, cancelacion-patrimonio]
 incluye: [disposicion]

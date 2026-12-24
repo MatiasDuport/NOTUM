@@ -6,6 +6,7 @@ import { Actos, TipoDeMinuta } from "../componentes/Actos.tsx";
 import { Documentos } from "../componentes/Documentos.tsx";
 import { Minuta } from "../componentes/Minuta.tsx";
 import { Preguntas } from "../componentes/Preguntas.tsx";
+import { Tarifa } from "../componentes/Tarifa.tsx";
 import { TodosLosDatos } from "../componentes/TodosLosDatos.tsx";
 import { Aviso, Boton, Pregunta, useAccion, useCarga } from "../componentes/ui.tsx";
 import { enlace, ir } from "../ruta.ts";
@@ -173,7 +174,7 @@ function Encabezado({ vista, solicitud }: { vista: SolicitudVista; solicitud: Ho
   );
 }
 
-type Pestana = "preguntas" | "minuta" | "datos";
+type Pestana = "preguntas" | "minuta" | "datos" | "tarifa";
 function Trabajo({ ctx }: { ctx: Parameters<typeof Actos>[0] }) {
   const { vista } = ctx;
   const n = vista.pendientes.length;
@@ -186,8 +187,8 @@ function Trabajo({ ctx }: { ctx: Parameters<typeof Actos>[0] }) {
   useEffect(() => {
     if (!quieta || previa.current === toca) return;
     previa.current = toca;
-    // A quien está mirando los datos no se le cambia la pantalla.
-    setElegida((e) => (e === "datos" ? e : toca));
+    // A quien está mirando los datos o la tarifa no se le cambia la pantalla.
+    setElegida((e) => (e === "datos" || e === "tarifa" ? e : toca));
   }, [toca, quieta]);
   const activa = elegida === "preguntas" && !n ? "minuta" : elegida;
 
@@ -200,7 +201,7 @@ function Trabajo({ ctx }: { ctx: Parameters<typeof Actos>[0] }) {
       onValueChange={(v) => setElegida(v as Pestana)}
       className="min-w-0 scroll-mt-4 space-y-5"
     >
-      <Tabs.List aria-label="Qué ver" className="flex gap-6 border-b border-linea">
+      <Tabs.List aria-label="Qué ver" className="flex gap-3 border-b sm:gap-6 border-linea">
         <Tabs.Trigger value="preguntas" disabled={!n} className={pestana}>
           {n ? `Preguntas (${n})` : "Sin preguntas"}
         </Tabs.Trigger>
@@ -209,6 +210,9 @@ function Trabajo({ ctx }: { ctx: Parameters<typeof Actos>[0] }) {
         </Tabs.Trigger>
         <Tabs.Trigger value="datos" className={pestana}>
           Todos los datos
+        </Tabs.Trigger>
+        <Tabs.Trigger value="tarifa" className={pestana}>
+          Tarifa
         </Tabs.Trigger>
       </Tabs.List>
       <Tabs.Content value="preguntas" tabIndex={-1}>
@@ -224,6 +228,9 @@ function Trabajo({ ctx }: { ctx: Parameters<typeof Actos>[0] }) {
       </Tabs.Content>
       <Tabs.Content value="datos" tabIndex={-1}>
         <TodosLosDatos {...ctx} />
+      </Tabs.Content>
+      <Tabs.Content value="tarifa" tabIndex={-1}>
+        <Tarifa {...ctx} />
       </Tabs.Content>
     </Tabs.Root>
   );

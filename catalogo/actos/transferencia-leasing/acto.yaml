@@ -3,6 +3,7 @@ familia: Leasing, comodato y fiducia
 sinonimos: [opción de compra, locatario, leasing familiar, leasing no familiar]
 codigo: "0168" # vivienda familiar; la no familiar es 0169 y la pone actos-iniciales
 valor: negocio.precio
+tarifa: { regla: transferencia, norma: "arts. 22 y 23", nota: "Si el leasing consta en escritura pública, la base es solo el saldo por pagar (art. 22)" }
 orden: 21
 incluye: [disposicion, enajenacion]
 requisitos:
