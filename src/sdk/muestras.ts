@@ -1,6 +1,27 @@
 // Constructores de documentos ficticios para las pruebas.
 import type { Caso, Dato, Documento, Entidad } from "#shared/caso.ts";
 
+/** Generador con semilla (mulberry32): el mismo número repite el mismo expediente. */
+export function azar(semilla: number) {
+  let s = semilla;
+  const siguiente = () => {
+    s = (s + 0x6d2b79f5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32;
+  };
+  const entero = (n: number) => Math.floor(siguiente() * n);
+  const si = (p: number) => siguiente() < p;
+  const uno = <T>(lista: T[]): T => lista[entero(lista.length)] as T;
+  const mezclar = <T>(lista: T[]): T[] =>
+    lista
+      .map((v) => [siguiente(), v] as const)
+      .sort((a, b) => a[0] - b[0])
+      .map((p) => p[1]);
+  return { entero, si, uno, mezclar };
+}
+export type Azar = ReturnType<typeof azar>;
+
 type Valores = Record<string, string | null>;
 
 /** Dato leído `veces` veces con el mismo resultado. */
