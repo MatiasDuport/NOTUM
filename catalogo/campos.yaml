@@ -69,6 +69,7 @@ negocio.precio: { nombre: Precio, tipo: dinero, pide: "precio total de esta vent
 negocio.forma_pago: { nombre: Forma de pago, tipo: texto, pide: "el texto que dice cómo y cuándo se paga el precio, sin la cláusula de arras" }
 negocio.credito_banco: { nombre: Entidad que presta, tipo: persona, pide: "la entidad que presta" }
 negocio.credito_valor: { nombre: Valor del crédito, tipo: dinero, pide: "valor del crédito aprobado" }
+negocio.credito_condiciones: { nombre: "Origen, plazo, intereses y forma de pago de la deuda", tipo: literal } # solo en la hipoteca de cuantía determinada: se insertan tal cual
 
 # Los escribe una persona: ningún documento los trae
 negocio.vivienda_familiar: { nombre: Afectación a vivienda familiar del inmueble que se compra, tipo: texto, opciones: [Queda afectado, Los cónyuges o compañeros acuerdan no afectarlo, No se destina a la vivienda de la familia, Ya tienen otro inmueble afectado, "No procede: se compra en común con otra persona", "No procede: es un lote"] } # Ley 258 de 1996, arts. 1 y 6; Instrucción SNR 01-46 de 2001

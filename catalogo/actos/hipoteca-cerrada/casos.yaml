@@ -1,0 +1,41 @@
+simple: # préstamo entre particulares
+  actos: [hipoteca-cerrada]
+  expediente: 43
+  sin: [promesa-compraventa, carta-banco]
+  documentos:
+    - tipo: identidad
+      entidades: { persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA } }
+  datos:
+    hipoteca-cerrada.hipotecante: { sociedad_conyugal: Hace parte de la sociedad vigente, estado_civil: unión marital de hecho, domicilio: CALI, apoderado: null }
+    "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    negocio:
+      credito_banco: "persona:cc-51234567"
+      credito_valor: "60000000"
+      credito_condiciones: "La obligación proviene de un préstamo que LA PARTE ACREEDORA entrega hoy a LA PARTE HIPOTECANTE.\nEl plazo es de veinticuatro (24) meses contados desde hoy. El capital se paga al vencimiento, y los intereses, del uno por ciento (1 %) mensual, por mes vencido."
+saldo-del-precio: # el vendedor financia parte del precio
+  actos: [compraventa, hipoteca-cerrada]
+  expediente: 36
+  sin: [promesa-compraventa]
+  datos:
+    negocio:
+      compradores: "persona:cc-42177389"
+      precio: "389000000"
+      forma_pago: "la suma de $300.000.000 a la firma de la escritura pública y el saldo de $89.000.000 en doce (12) meses, garantizado con la hipoteca que se constituye en este instrumento"
+      credito_banco: "persona:cc-28553605"
+      credito_valor: "89000000"
+      credito_condiciones: "La obligación es el saldo del precio de la compraventa contenida en esta escritura. Se paga en una sola cuota, a los doce (12) meses de esta fecha, sin intereses de plazo."
+    "persona:cc-28553605": { estado_civil: soltero, domicilio: CALI, apoderado: null }
+    "persona:cc-42177389": { estado_civil: divorciado, domicilio: BOGOTÁ D.C., apoderado: null, sociedad_conyugal: Es un bien propio y no hace parte de ella }
+segundo-grado:
+  actos: [hipoteca-cerrada]
+  expediente: 53
+  documentos:
+    - tipo: existencia-representacion
+      entidades:
+        persona p1: { numero: nit-882630610, nombre: BANCO EJEMPLO DEL CENTRO S.A., naturaleza: sociedad anónima, domicilio: BOGOTÁ D.C., representante: p2 }
+        persona p2: { numero: cc-75219953, nombre: LEONARDO CAMILO MUÑOZ BARRERA }
+  datos:
+    hipoteca-cerrada.hipotecante: { sociedad_conyugal: Hace parte de la sociedad vigente }
+    negocio: { credito_condiciones: "La obligación proviene del crédito aprobado por LA PARTE ACREEDORA, que se paga en ciento veinte (120) cuotas mensuales con la tasa de interés del pagaré." }
+falta-la-deuda: { actos: [hipoteca-cerrada], expediente: 36, sin: [promesa-compraventa] }
+con-patrimonio-de-familia: { actos: [hipoteca-cerrada], expediente: 49 }

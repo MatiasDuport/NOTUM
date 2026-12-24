@@ -4,7 +4,7 @@ sinonimos: [venta de casa, venta de apartamento, venta de lote, traspaso]
 codigo: "0125"
 valor: negocio.precio
 orden: 20
-admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio, hipoteca-abierta, patrimonio-familia]
+admite: [cancelacion-hipoteca, cancelacion-afectacion, cancelacion-patrimonio, hipoteca-cerrada, hipoteca-abierta, patrimonio-familia]
 incluye: [disposicion, enajenacion]
 requisitos:
   - { documento: promesa-compraventa, inicial: true, efecto: apoya, fuente: "Decreto 960 de 1970, arts. 25, 27 y 34 (2026-12-23)" }
@@ -25,7 +25,7 @@ papeles:
   inmueble: { etiqueta: Inmueble, tipo: inmueble, origen: [negocio.inmuebles, certificado-tradicion] }
   transferente: { etiqueta: Parte vendedora, tipo: persona, origen: [inmueble.propietarios], coincide: [negocio.vendedores] }
   adquirente: { etiqueta: Parte compradora, tipo: persona, origen: [negocio.compradores] }
-  conyuge: { etiqueta: Parte que consiente, tipo: persona, origen: [adquirente.conyuge], si: ["persona.tipo == 'natural'", "persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho'", "negocio.vivienda_familiar == 'Los cónyuges o compañeros acuerdan no afectarlo' or negocio.vivienda_familiar == 'Queda afectado'", "negocio.vivienda_familiar != 'Queda afectado' or actos contains 'hipoteca-abierta'"] } # Ley 258 de 1996, arts. 3 y 6
+  conyuge: { etiqueta: Parte que consiente, tipo: persona, origen: [adquirente.conyuge], si: ["persona.tipo == 'natural'", "persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho'", "negocio.vivienda_familiar == 'Los cónyuges o compañeros acuerdan no afectarlo' or negocio.vivienda_familiar == 'Queda afectado'", "negocio.vivienda_familiar != 'Queda afectado' or actos contains 'hipoteca-abierta' or actos contains 'hipoteca-cerrada'"] } # Ley 258 de 1996, arts. 3 y 6
 sugiere:
   - { acto: cancelacion-hipoteca, cada: inmueble, si: "inmueble.hipotecas.size > 0", mensaje: El inmueble tiene una hipoteca vigente, fuente: "Decreto 960 de 1970, art. 33 (2026-12-23)" }
   - { acto: cancelacion-afectacion, cada: inmueble, si: inmueble.afectacion_vivienda, efecto: bloquea, mensaje: El inmueble está afectado a vivienda familiar, fuente: "Instrucción SNR 01-46 de 2001 (2026-12-23)" }
