@@ -5,11 +5,11 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { cargarCatalogo } from "#sdk/catalogo.ts";
-import { type ClienteIA, crearClienteIA, MODELO, type Uso } from "#sdk/claude.ts";
+import { crearClienteIA, MODELO, type Uso } from "#sdk/claude.ts";
 import { abrirArchivo, nitidez } from "#sdk/paginas.ts";
 import { expediente } from "./expediente.ts";
 import { abrirImprenta } from "./imprimir.ts";
-import { comparar, type Entregado, type Medida, procesar } from "./medir.ts";
+import { comparar, conReintentos, type Entregado, type Medida, procesar } from "./medir.ts";
 import { iaSimulada } from "./simulado.ts";
 
 const { values } = parseArgs({
@@ -33,24 +33,6 @@ if (!values.simulado && !apiKey)
 type Resultado = Medida & { semilla: number; casos: string[]; costo: number; ms: number; llamadas: number };
 const catalogo = cargarCatalogo();
 let gastado = 0;
-
-/** Reintenta lo pasajero; en la aplicación lo hace la cola. */
-function conReintentos(ia: ClienteIA): ClienteIA {
-  return {
-    async pedir(p) {
-      for (let intento = 0; ; intento++) {
-        try {
-          return await ia.pedir(p);
-        } catch (e) {
-          const { status, name } = e as { status?: number; name?: string };
-          const pasajero = status === 429 || (status ?? 0) >= 500 || /Connection/.test(name ?? "");
-          if (!pasajero || intento === 5) throw e;
-          await new Promise((r) => setTimeout(r, 2000 * 2 ** intento));
-        }
-      }
-    },
-  };
-}
 
 async function medir(semilla: number): Promise<Resultado> {
   const e = expediente(semilla);

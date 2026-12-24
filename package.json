@@ -25,6 +25,7 @@
     "build": "vite build",
     "e2e": "vite build && playwright test",
     "eval": "node --env-file-if-exists=.env evals/eval.ts",
+    "eval:firmados": "node --env-file-if-exists=.env evals/firmados.ts",
     "eval:revision": "node --env-file-if-exists=.env evals/revisar.ts",
     "muestras": "node evals/generar.ts",
     "admin": "node --env-file=.env.example --env-file-if-exists=.env src/api/admin.ts",

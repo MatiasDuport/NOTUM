@@ -43,6 +43,24 @@ export type Medida = {
   imposibles: number;
 };
 
+/** Reintenta lo pasajero; en la aplicación lo hace la cola. */
+export function conReintentos(ia: ClienteIA): ClienteIA {
+  return {
+    async pedir(p) {
+      for (let intento = 0; ; intento++) {
+        try {
+          return await ia.pedir(p);
+        } catch (e) {
+          const { status, name } = e as { status?: number; name?: string };
+          const pasajero = status === 429 || (status ?? 0) >= 500 || /Connection/.test(name ?? "");
+          if (!pasajero || intento === 5) throw e;
+          await new Promise((r) => setTimeout(r, 2000 * 2 ** intento));
+        }
+      }
+    },
+  };
+}
+
 /** Lee y relee como lo hará la aplicación. */
 export async function procesar(
   entregados: Entregado[],
@@ -80,6 +98,32 @@ export async function procesar(
 
 const IDENTIDAD = ["persona.numero", "inmueble.matricula", "titulo.numero", "titulo.fecha"];
 
+export const llave = (h: Pick<Hecho, "entidad" | "campo">) => `${h.entidad} ${h.campo}`;
+
+/** Lo que dice un hecho, escrito de una sola forma. */
+export function comparable(h: Hecho | undefined, catalogo: Catalogo): string {
+  const def = h && catalogo.campos[h.campo];
+  if (!h || !def) return "";
+  return h.valores
+    .map((v) => claveDe({ ...def, multiple: false }, v))
+    .sort()
+    .join(" | ");
+}
+
+/** Qué hechos se aceptarían sin preguntar. */
+export function seUsan(hechos: Hecho[]): (h: Hecho) => boolean {
+  const sinIdentidad = new Set(
+    hechos
+      .filter((h) => IDENTIDAD.includes(h.campo) && (!h.respaldo || !h.valores.length))
+      .map((h) => h.entidad),
+  );
+  return (h) =>
+    h.respaldo !== null &&
+    !h.enConflicto &&
+    !sinIdentidad.has(h.entidad) &&
+    !h.valores.some((v) => sinIdentidad.has(v));
+}
+
 export function comparar(leido: Caso, entregados: Entregado[], catalogo: Catalogo): Medida {
   const verdaderos = caso(
     Object.fromEntries(
@@ -100,27 +144,9 @@ export function comparar(leido: Caso, entregados: Entregado[], catalogo: Catalog
   );
   const hechos = unirHechos(leido, catalogo).filter((h) => !h.campo.startsWith("documento."));
   const verdad = unirHechos(verdaderos, catalogo).filter((h) => !h.campo.startsWith("documento."));
-  const llave = (h: Hecho) => `${h.entidad} ${h.campo}`;
   const segun = new Map(verdad.map((h) => [llave(h), h]));
-  const valor = (h: Hecho | undefined) => {
-    const def = h && catalogo.campos[h.campo];
-    return h && def
-      ? h.valores
-          .map((v) => claveDe({ ...def, multiple: false }, v))
-          .sort()
-          .join(" | ")
-      : "";
-  };
-  const sinIdentidad = new Set(
-    hechos
-      .filter((h) => IDENTIDAD.includes(h.campo) && (!h.respaldo || !h.valores.length))
-      .map((h) => h.entidad),
-  );
-  const seUsa = (h: Hecho) =>
-    h.respaldo !== null &&
-    !h.enConflicto &&
-    !sinIdentidad.has(h.entidad) &&
-    !h.valores.some((v) => sinIdentidad.has(v));
+  const valor = (h: Hecho | undefined) => comparable(h, catalogo);
+  const seUsa = seUsan(hechos);
 
   const entradaDe = (id: string) => entregados[Number(id.slice(1, id.indexOf("/"))) - 1]?.entrada ?? "";
   const medida: Medida = { errores: [], dudas: [], aceptados: [], lecturas: [], imposibles: 0 };
