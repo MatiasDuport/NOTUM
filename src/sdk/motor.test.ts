@@ -11,6 +11,7 @@ import { documento, entidad } from "./muestras.ts";
 import { identifyVariants, resolveRequirements } from "./resolveRequirements.ts";
 import { confirmar, escribir, responder } from "./responder.ts";
 import { searchActs } from "./searchActs.ts";
+import { unirHechos } from "./unirHechos.ts";
 import { asignarPapeles, validateCase } from "./validateCase.ts";
 
 const catalogo = automatico();
@@ -132,6 +133,18 @@ describe("responder", () => {
     ]);
     expect(pendientes(listo)).toEqual([]);
     expect(texto(listo)).toBe(texto(armar()));
+  });
+  test("al corregir un número, lo que ya se había decidido sigue con la misma persona", () => {
+    const NUEVO = "persona:cc-28553606";
+    const inicial = armar();
+    inicial.actos = [{ id: "compraventa", papeles: { transferente: [VENDEDOR] } }];
+    const c = [
+      ["persona.nombre", "NOMBRE CORREGIDO"],
+      ["persona.numero", "cc-28553606"],
+    ].reduce((x, [campo = "", v = ""]) => responder(x, catalogo, { entidad: VENDEDOR, campo }, [v]), inicial);
+    const nombre = unirHechos(c, catalogo).find((h) => h.entidad === NUEVO && h.campo === "persona.nombre");
+    expect(nombre).toMatchObject({ valores: ["NOMBRE CORREGIDO"], respaldo: "persona" });
+    expect(c.actos[0]?.papeles).toEqual({ transferente: [NUEVO] });
   });
   test("primero se aclara quién es, y después lo demás", () => {
     // Cédula con el número tapado, de alguien a quien además hay que preguntarle por la sociedad conyugal.

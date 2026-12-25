@@ -1,4 +1,4 @@
-import { fork } from "node:child_process";
+import { type ChildProcess, fork } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import sharp, { type Sharp } from "sharp";
 import type { PedidoPdf, RespuestaPdf } from "./pdf.ts";
@@ -156,31 +156,38 @@ const turnosPdf = new Turnos(PDF.aLaVez);
 async function abrirPdf(contenido: Buffer, solo?: number[]): Promise<Abierto> {
   // Sin las variables del servidor: si un PDF lograra ejecutar algo, no encuentra claves.
   const { PATH = "", SystemRoot = "" } = process.env;
-  const hijo = fork(fileURLToPath(new URL("./pdf.ts", import.meta.url)), {
-    execArgv: [`--max-old-space-size=${PDF.heapMb}`],
-    env: { PATH, SystemRoot },
-    serialization: "advanced",
-    stdio: ["ignore", "ignore", "ignore", "ipc"],
-  });
+  let hijo: ChildProcess | undefined;
   const esperas = new Map<number, (r: RespuestaPdf) => void>();
   let vivo = true;
   const cortar = () => {
     vivo = false;
-    hijo.kill("SIGKILL");
+    hijo?.kill("SIGKILL");
     for (const [n, responder] of esperas) responder({ n, motivo: "pesado" });
   };
-  hijo.on("message", (r: RespuestaPdf) => esperas.get(r.n)?.(r));
-  hijo.on("error", cortar);
-  hijo.on("exit", cortar);
+  const crear = (): ChildProcess => {
+    const nuevo = fork(fileURLToPath(new URL("./pdf.ts", import.meta.url)), {
+      execArgv: [`--max-old-space-size=${PDF.heapMb}`],
+      env: { PATH, SystemRoot },
+      serialization: "advanced",
+      stdio: ["ignore", "ignore", "ignore", "ipc"],
+    });
+    nuevo.on("message", (r: RespuestaPdf) => esperas.get(r.n)?.(r));
+    nuevo.on("error", cortar);
+    nuevo.on("exit", cortar);
+    return nuevo;
+  };
 
   const pedir = (p: PedidoPdf, ms: number) =>
     turnosPdf.usar(async () => {
       if (!vivo) throw new ArchivoRechazado("pesado");
+      // Se crea ya con turno: si no, muchos PDF a la vez serían otros tantos procesos.
+      hijo ??= crear();
+      const suyo = hijo;
       const reloj = setTimeout(cortar, ms);
       try {
         const r = await new Promise<RespuestaPdf>((ok) => {
           esperas.set(p.n, ok);
-          hijo.send(p, (e) => e && cortar());
+          suyo.send(p, (e) => e && cortar());
         });
         if ("motivo" in r) throw new ArchivoRechazado(r.motivo);
         return r;

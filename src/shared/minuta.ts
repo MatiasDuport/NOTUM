@@ -24,13 +24,21 @@ export const Bloque = z.strictObject({
   base: z.string(),
   parrafos: z.array(Parrafo),
   editado: z.boolean(),
-  /** Cambió `base` con el bloque editado, o cambió el catálogo. */
+  /** Cambió `base` con el bloque editado, le queda un hueco ya resuelto o cambió el catálogo. */
   revisar: z.boolean(),
 });
 export type Bloque = z.infer<typeof Bloque>;
 
-/** Lo que se llena en la notaría: no es un pendiente. */
-export const POR_LLENAR = "________";
+/** El texto editado aún tiene un `[PENDIENTE: …]` que el texto oficial ya no trae. */
+export const dejaHueco = ({ base, parrafos }: Pick<Bloque, "base" | "parrafos">): boolean =>
+  parrafos.some((p) =>
+    (
+      p
+        .map((t) => t.texto)
+        .join("")
+        .match(/\[PENDIENTE:[^\]]*\]?/g) ?? []
+    ).some((h) => !base.includes(h)),
+  );
 
 export const enParrafos = (texto: string): Parrafo[] =>
   texto

@@ -1,5 +1,5 @@
 import type { Caso } from "#shared/caso.ts";
-import { type Bloque, type Entorno, enParrafos } from "#shared/minuta.ts";
+import { type Bloque, dejaHueco, type Entorno, enParrafos } from "#shared/minuta.ts";
 import type { Catalogo, UsoClausula } from "./catalogo.ts";
 import { type Alcance, Contexto } from "./contexto.ts";
 import { requisitosDe } from "./resolveRequirements.ts";
@@ -46,7 +46,8 @@ export function armar(ctx: Contexto): Texto[] {
 
 /**
  * Arma la minuta. Conserva las cláusulas editadas de `previa` y las marca para revisar si cambió el texto del
- * que partieron. `catalogoNuevo`: el catálogo cambió desde `previa`, así que todo cambio de texto se revisa.
+ * que partieron o si les queda un hueco ya resuelto. `catalogoNuevo`: el catálogo cambió desde `previa`, así que
+ * todo cambio de texto se revisa.
  */
 export function generateMinute(
   caso: Caso,
@@ -59,7 +60,10 @@ export function generateMinute(
   return armar(new Contexto(caso, catalogo, notaria)).map(({ id, base }) => {
     const previo = antes.get(id);
     const cambio = previo !== undefined && previo.base !== base;
-    if (previo?.editado) return { ...previo, base, revisar: previo.revisar || cambio };
+    if (previo?.editado) {
+      const nuevo = { ...previo, base };
+      return { ...nuevo, revisar: previo.revisar || cambio || dejaHueco(nuevo) };
+    }
     return {
       id,
       base,

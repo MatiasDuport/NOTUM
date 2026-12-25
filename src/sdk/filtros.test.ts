@@ -32,6 +32,9 @@ test.each([
 
 test("no escribe lo que no sabe escribir", () => {
   for (const n of [0, -1, 1.5, 1e12]) expect(() => enLetras(n)).toThrow();
+  // En un texto libre no se rechaza: queda como lo escribieron.
+  for (const t of ["paga $1.000.000.000.000 así", "$0"]) expect(enLetrasYCifras(t)).toBe(t);
+  expect(area("1000000000000 M2")).toBe("1000000000000 M2");
 });
 
 test("escribe cantidades e identificaciones en letras y cifras", () => {

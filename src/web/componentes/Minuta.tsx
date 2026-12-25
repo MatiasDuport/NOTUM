@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { type Bloque, esFirma, ordinales, type Parrafo } from "#shared/minuta.ts";
+import { type Bloque, dejaHueco, esFirma, ordinales, type Parrafo } from "#shared/minuta.ts";
 import type { Contexto } from "../solicitud.ts";
 import { Aviso, Boton, cn, useAccion } from "./ui.tsx";
 
@@ -122,7 +122,9 @@ function Clausula({
       {b.revisar && (
         <div className="mt-2 bg-panel p-5 font-sans text-sm text-texto">
           <p className="sin-guiones mb-2 font-bold text-pregunta">
-            Editaste esta cláusula y después cambió un dato o el texto oficial. El nuevo dice:
+            {dejaHueco(b)
+              ? "Tu texto todavía tiene un dato pendiente. Edítalo para completarlo o usa el nuevo, que dice:"
+              : "Editaste esta cláusula y después cambió un dato o el texto oficial. El nuevo dice:"}
           </p>
           <p className="sin-guiones mb-3 max-h-48 overflow-y-auto whitespace-pre-line text-left! text-suave">
             {b.base.replaceAll("**", "")}
@@ -134,12 +136,14 @@ function Clausula({
             >
               Usar el nuevo
             </Boton>
-            <Boton
-              ocupado={ocupado}
-              onClick={() => correr(() => solicitud.cambiar({ tipo: "conservar", bloque: b.id }))}
-            >
-              Conservar mi texto
-            </Boton>
+            {!dejaHueco(b) && (
+              <Boton
+                ocupado={ocupado}
+                onClick={() => correr(() => solicitud.cambiar({ tipo: "conservar", bloque: b.id }))}
+              >
+                Conservar mi texto
+              </Boton>
+            )}
           </div>
           {error && <Aviso>{error}</Aviso>}
         </div>

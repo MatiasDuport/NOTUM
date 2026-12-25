@@ -81,12 +81,12 @@ function fecha(v: string): string {
   return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(v) ? v : ILEGIBLE;
 }
 
-/** Miles con punto o con coma, sin mezclarlos. Con centavos distintos de cero queda ilegible. */
+/** Miles con punto o con coma, sin mezclarlos. Con centavos distintos de cero, o desde un billón, queda ilegible. */
 function dinero(v: string): string {
   const n = v.replace(/^\$\s*/, "").replace(/\s*(M\/?CTE\.?|COP|PESOS)$/i, "");
   const m = /^(?:(\d{1,3}(?:\.\d{3})+|\d{1,3}(?:,\d{3})+)(?:[.,](?:00|oo))?|(\d+)(?:,(?:00|oo))?)$/i.exec(n);
   const entero = BigInt((m?.[1] ?? m?.[2] ?? "0").replace(/[.,]/g, ""));
-  return entero > 0n ? String(entero) : ILEGIBLE;
+  return entero > 0n && entero < 10n ** 12n ? String(entero) : ILEGIBLE;
 }
 
 function matricula(v: string): string {

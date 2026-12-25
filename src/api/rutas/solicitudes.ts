@@ -253,23 +253,31 @@ export function rutasSolicitudes(app: FastifyInstance, servicios: Servicios): vo
       const a = await abrir(tx, solicitud, base, "cambiar");
       // Se cortó la señal antes de la respuesta y se volvió a subir: ya está.
       const igual = a.archivos.find((x) => x.sha256 === sha256);
-      if (igual) return { id: igual.id, repetido: true };
-      const [d] = await tx
-        .insert(documentos)
-        .values({
-          notariaId: notaria,
-          solicitudId: solicitud,
-          nombre,
-          clase,
-          claves,
-          sha256,
-          paginas,
-        })
-        .returning();
+      if (igual && igual.estado !== "fallo") return { id: igual.id, repetido: true };
+      // Si había fallado, se vuelve a leer el que ya está guardado.
+      const [d] = igual
+        ? await tx
+            .update(documentos)
+            .set({ estado: "en cola", motivo: null })
+            .where(eq(documentos.id, igual.id))
+            .returning()
+        : await tx
+            .insert(documentos)
+            .values({
+              notariaId: notaria,
+              solicitudId: solicitud,
+              nombre,
+              clase,
+              claves,
+              sha256,
+              paginas,
+            })
+            .returning();
       if (!d) throw new Error("No se guardó");
-      await guardar(tx, { ...a, archivos: [...a.archivos, d] }, { actualizada: new Date(), aviso: null });
+      const archivos = [...a.archivos.filter((x) => x !== igual), d];
+      await guardar(tx, { ...a, archivos }, { actualizada: new Date(), aviso: null });
       await trabajos.encolar(tx, "leer", { notaria, solicitud, documento: d.id });
-      return { id: d.id, repetido: false };
+      return { id: d.id, repetido: Boolean(igual) };
     };
     let subido: Awaited<ReturnType<typeof registrar>>;
     try {

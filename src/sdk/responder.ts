@@ -67,6 +67,38 @@ export const puedeFaltar = (catalogo: Catalogo, campo: string): boolean => {
   return def?.si_falta === null || Boolean(def?.multiple && !campo.startsWith("negocio."));
 };
 
+/** El id que tiene en `nuevo` una entidad de `caso` a la que se le corrigió la identidad; si no cambió, el mismo. */
+export function idNuevo(caso: Caso, nuevo: Caso, catalogo: Catalogo, entidad: string): string {
+  const era = dichos(caso, catalogo).find((d) => d.entidad === entidad);
+  const ahora = dichos(nuevo, catalogo);
+  if (!era || ahora.some((d) => d.entidad === entidad)) return entidad;
+  const es = ahora.find((d) => d.documento === era.documento && d.clase === era.clase && d.ref === era.ref);
+  return es?.entidad ?? entidad;
+}
+
+/** Lo que decidió una persona sobre una entidad la sigue cuando cambia de id. */
+function mudar(caso: Caso, de: string, a: string): Caso {
+  if (de === a) return caso;
+  const id = (x: string) => (x === de ? a : x);
+  const decisiones = caso.decisiones.map((d) => ({
+    ...d,
+    entidad: id(d.entidad),
+    valores: d.valores.map(id),
+    vistos: Object.fromEntries(Object.entries(d.vistos).map(([doc, vs]) => [doc, vs.map(id)])),
+  }));
+  const actos = caso.actos.map((x) =>
+    x.papeles
+      ? {
+          ...x,
+          papeles: Object.fromEntries(
+            Object.entries(x.papeles).map(([papel, es]) => [papel, [...new Set(es.map(id))]]),
+          ),
+        }
+      : x,
+  );
+  return { ...caso, decisiones, actos };
+}
+
 /** Responde un dato que falta, está en duda o se contradice. Sin valores = no consta. */
 export function responder(
   caso: Caso,
@@ -79,11 +111,13 @@ export function responder(
   const suyos = dichos(caso, catalogo).filter((d) => d.entidad === entidad && d.campo === campo);
   if (!suyos.length) return escribir(caso, catalogo, entidad, { [campo]: valores });
   // Un número se corrige donde se leyó: así cada documento queda unido a quien corresponde.
-  if (IDENTIDAD.has(campo))
-    return suyos.reduce(
+  if (IDENTIDAD.has(campo)) {
+    const nuevo = suyos.reduce(
       (c, d) => corregir(c, d.documento, d.clase, d.ref, [{ campo, valor: valores[0] ?? null }]),
       caso,
     );
+    return mudar(nuevo, entidad, idNuevo(caso, nuevo, catalogo, entidad));
+  }
   const vistos: Record<string, string[]> = {};
   for (const d of suyos) vistos[d.documento] = [...(vistos[d.documento] ?? []), ...d.valores];
   const otras = caso.decisiones.filter((d) => d.entidad !== entidad || d.campo !== campo);
