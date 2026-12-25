@@ -17,6 +17,6 @@ deuda-ajena-con-limite:
     hipoteca-usufructo.inmueble: *usufructo
     "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
     persona:ce-966948: *viudo
-    negocio: { credito_banco: "persona:cc-51234567", hipoteca_clase: Abierta con límite de cuantía, hipoteca_valor: "20000000", deuda_de_hipotecante: "false", deudor: "persona:cc-79234568" }
+    negocio: { credito_banco: "persona:cc-51234567", hipoteca_clase: Abierta con límite de cuantía, hipoteca_valor: "20000000", credito_valor: "20000000", deuda_de_hipotecante: "false", deudor: "persona:cc-79234568" }
 sin-usufructo: { actos: [hipoteca-usufructo], expediente: 36, sin: [promesa-compraventa] }
 faltan-datos: { actos: [hipoteca-usufructo], expediente: 16, sin: [identidad, promesa-compraventa, registro-civil, consulta-redam] }

@@ -1,5 +1,5 @@
 PENDIENTES
-- advierte: Parte que transfiere: BANCO MUESTRA NACIONAL S.A.. Pero los documentos dicen CONSTRUCTORA FORERO FICTICIA S.A.S..
+- advierte: Parte que transfiere: BANCO MUESTRA NACIONAL S.A. Pero los documentos dicen CONSTRUCTORA FORERO FICTICIA S.A.S.
 - advierte: Verifica que quien transfiere sea un banco o una compañía de financiamiento, o la titularizadora o fiduciaria a la que se le pasó el inmueble (BANCO MUESTRA NACIONAL S.A.).
 - advierte: OLGA YEPES CORREDOR tiene documento de identidad y no interviene en la minuta.
 

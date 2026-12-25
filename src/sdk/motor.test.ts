@@ -627,14 +627,20 @@ test("todo número de la minuta va en letras y cifras, salvo en nombres y textos
 });
 
 test.each([
-  ["87545250", false],
-  ["87545251", true],
-])("una donación de %s, con el salario en 1.750.905, ¿necesita insinuación? %s", (valor, insinua) => {
-  const casos = parse(readFileSync("catalogo/actos/donacion/casos.yaml", "utf8"));
-  const d: Definicion = structuredClone(casos.simple);
-  Object.assign(d.datos?.negocio ?? {}, { valor_transferencia: valor });
-  const c = armarCaso(d, catalogo);
-  expect(ids(c).some((id) => id === "requisito/insinuacion-pruebas")).toBe(insinua);
-  expect(texto(c).includes("el notario autoriza la donación")).toBe(insinua);
-  expect(texto(c).includes("no requiere insinuación")).toBe(!insinua);
-});
+  ["87545250", "sin predial", false, true],
+  ["87545251", "sin predial", true, false],
+  // El avalúo del predial es de 272.300.000: la minuta no afirma que no la requiere.
+  ["87545250", "con predial", false, false],
+])(
+  "una donación de %s, %s y con el salario en 1.750.905, ¿necesita insinuación? %s",
+  (valor, predial, insinua, loDice) => {
+    const casos = parse(readFileSync("catalogo/actos/donacion/casos.yaml", "utf8"));
+    const d: Definicion = structuredClone(casos.simple);
+    Object.assign(d.datos?.negocio ?? {}, { valor_transferencia: valor });
+    if (predial === "sin predial") d.sin = [...(d.sin ?? []), "predial"];
+    const c = armarCaso(d, catalogo);
+    expect(ids(c).some((id) => id === "requisito/insinuacion-pruebas")).toBe(insinua);
+    expect(texto(c).includes("el notario autoriza la donación")).toBe(insinua);
+    expect(texto(c).includes("no requiere insinuación")).toBe(loDice);
+  },
+);

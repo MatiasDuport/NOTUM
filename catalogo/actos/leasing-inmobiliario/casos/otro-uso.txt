@@ -1,5 +1,5 @@
 PENDIENTES
-- advierte: Parte arrendadora: BANCO MUESTRA NACIONAL S.A.. Pero los documentos dicen CONSTRUCTORA FORERO FICTICIA S.A.S..
+- advierte: Parte arrendadora: BANCO MUESTRA NACIONAL S.A. Pero los documentos dicen CONSTRUCTORA FORERO FICTICIA S.A.S.
 - advierte: Verifica que quien entrega en leasing sea un banco o una compañía de financiamiento (BANCO MUESTRA NACIONAL S.A.).
 - advierte: Verifica que el valor del acto sea la suma de los cánones de todo el plazo.
 - advierte: OLGA YEPES CORREDOR tiene documento de identidad y no interviene en la minuta.

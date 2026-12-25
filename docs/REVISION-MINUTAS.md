@@ -1,6 +1,6 @@
 # Revisión jurídica de las minutas — 24 de diciembre de 2026
 
-**Conclusión.** La base es sólida: estructura del Decreto 960 de 1970, lenguaje claro, una fuente por cláusula y bloqueos ante casi todo lo que anula una escritura. Todavía no tiene el nivel de un notarialista experto. Los puntos 1 a 8 ya se corrigieron; los demás siguen pendientes.
+**Conclusión.** La base es sólida: estructura del Decreto 960 de 1970, lenguaje claro, una fuente por cláusula y bloqueos ante casi todo lo que anula una escritura. Todavía no tiene el nivel de un notarialista experto. El 25 de diciembre de 2026 se corrigieron los puntos 1 a 19 y la redacción. Siguen pendientes el 20, el 21 y los matices marcados por confirmar, que debe decidir el notario.
 
 **Qué se revisó.** Las cláusulas y los requisitos de todos los actos del catálogo, por familias, y una parte de las 800 minutas de ejemplo: casi todas las simples y varias variantes. Cada hallazgo marcado **Confirmado** se comprobó en el catálogo y, si depende de una norma, en su texto publicado. **Por confirmar** significa que lo debe decidir el notario.
 
@@ -50,6 +50,12 @@ Los seis puntos, el 7 y el 8 se corrigieron el 24 de diciembre de 2026. «Hoy» 
 - **Propuesta, solo en ese acto:** «…que no lo ha enajenado antes y que su situación material es la que describe la sentencia» y «El inmueble se entrega en el estado material que describe la sentencia.»
 
 ## B. Precisión jurídica
+
+Los puntos 7 a 19 están corregidos; los textos de las normas se consultaron el 25 de diciembre de 2026. Límites de lo corregido:
+- **Baldío (9) y predio priorizado (12):** son avisos. El certificado no siempre dice si el predio es rural, y la minuta no sabe qué municipios están priorizados.
+- **Desembolso (10):** la hipoteca de cuantía indeterminada no lo menciona, porque su importe no se conoce al firmar.
+- **Donación (18):** la minuta ya no afirma que no requiere insinuación, y se avisa que el valor es menor que el avalúo. No se bloquea.
+- **Hijos (19):** se usan las palabras de la norma, «mayores incapaces».
 
 | # | Defecto | Propuesta | Estado |
 |---|---|---|---|

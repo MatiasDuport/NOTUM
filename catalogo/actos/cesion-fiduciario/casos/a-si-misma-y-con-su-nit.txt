@@ -1,7 +1,7 @@
 PENDIENTES
 - bloquea: Falta: estado civil (INÉS LAURA ARDILA SALDARRIAGA).
 - bloquea: Falta: domicilio (INÉS LAURA ARDILA SALDARRIAGA).
-- advierte: Parte fiduciaria que cede: FIDUCIARIA DE MUESTRA S.A.. Pero los documentos dicen CONSTRUCTORA FORERO FICTICIA S.A.S..
+- advierte: Parte fiduciaria que cede: FIDUCIARIA DE MUESTRA S.A. Pero los documentos dicen CONSTRUCTORA FORERO FICTICIA S.A.S.
 - advierte: Verifica que la fiduciaria que recibe esté autorizada por la Superintendencia Financiera (FIDUCIARIA DE MUESTRA S.A.).
 - bloquea: La fiduciaria que cede y la que recibe son la misma (FIDUCIARIA DE MUESTRA S.A.).
 - bloquea: Ese es el NIT propio de la fiduciaria. Escribe el que usa para identificar sus fideicomisos (FIDUCIARIA DE MUESTRA S.A.).

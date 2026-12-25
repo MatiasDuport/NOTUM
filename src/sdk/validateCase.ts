@@ -253,7 +253,11 @@ function dePapeles(ctx: Contexto, requisitos: Requisito[]): Pendiente[] {
         salida.push({
           id: `coincide/${acto}/${papel}/${juntar(quienes)}/${juntar(otros)}`,
           efecto: fijado ? "advierte" : "bloquea",
-          mensaje: `${p.etiqueta}: ${nombres(quienes)}. Pero los documentos dicen ${nombres(otros) || "que no hay"}.`,
+          mensaje:
+            `${p.etiqueta}: ${nombres(quienes)}. Pero los documentos dicen ${nombres(otros) || "que no hay"}.`.replaceAll(
+              "..",
+              ".",
+            ),
           ...de,
           opciones: [...new Set([...quienes, ...otros])],
         });

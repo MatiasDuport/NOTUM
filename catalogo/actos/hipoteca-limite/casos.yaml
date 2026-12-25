@@ -6,7 +6,7 @@ simple:
   datos:
     hipoteca-limite.hipotecante: { sociedad_conyugal: Hace parte de la sociedad vigente, estado_civil: unión marital de hecho, domicilio: CALI, apoderado: null }
     "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
-    negocio: { credito_banco: "persona:cc-51234567", hipoteca_valor: "120000000", deuda_de_hipotecante: "true" }
+    negocio: { credito_banco: "persona:cc-51234567", hipoteca_valor: "120000000", credito_valor: "120000000", deuda_de_hipotecante: "true" }
 deuda-ajena:
   actos: [hipoteca-limite]
   expediente: 43
@@ -15,7 +15,7 @@ deuda-ajena:
   datos:
     hipoteca-limite.hipotecante: { sociedad_conyugal: Hace parte de la sociedad vigente, estado_civil: unión marital de hecho, domicilio: CALI, apoderado: null }
     "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
-    negocio: { credito_banco: "persona:cc-51234567", hipoteca_valor: "120000000", deuda_de_hipotecante: "false", deudor: "persona:cc-79234568" }
+    negocio: { credito_banco: "persona:cc-51234567", hipoteca_valor: "120000000", credito_valor: "120000000", deuda_de_hipotecante: "false", deudor: "persona:cc-79234568" }
 deudor-que-hipoteca: # dice que la deuda es ajena y nombra a quien hipoteca
   actos: [hipoteca-limite]
   expediente: 43
@@ -24,6 +24,6 @@ deudor-que-hipoteca: # dice que la deuda es ajena y nombra a quien hipoteca
   datos:
     hipoteca-limite.hipotecante: { sociedad_conyugal: Hace parte de la sociedad vigente, estado_civil: unión marital de hecho, domicilio: CALI, apoderado: null }
     "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
-    negocio: { credito_banco: "persona:cc-51234567", hipoteca_valor: "120000000", deuda_de_hipotecante: "false", deudor: "persona:cc-67624471" }
+    negocio: { credito_banco: "persona:cc-51234567", hipoteca_valor: "120000000", credito_valor: "120000000", deuda_de_hipotecante: "false", deudor: "persona:cc-67624471" }
 con-afectacion: { actos: [hipoteca-limite], expediente: 21, sin: [promesa-compraventa] }
 faltan-datos: { actos: [hipoteca-limite], expediente: 36, sin: [promesa-compraventa] }

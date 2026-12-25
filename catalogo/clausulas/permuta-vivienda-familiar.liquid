@@ -2,14 +2,14 @@
 titulo: AFECTACIÓN A VIVIENDA FAMILIAR
 fuente: "Ley 258 de 1996, arts. 1, 2, 3 y 6 (Ley 854 de 2003, art. 1) (2026-12-24)"
 ---
-El notario indagó a cada parte sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes y sobre la afectación a vivienda familiar de los inmuebles que da y recibe.
+{% assign tipos = papeles.primera | concat: papeles.segunda | map: 'tipo' %}El notario indagó {% if tipos contains 'juridica' %}{% if tipos contains 'natural' %}a las personas naturales sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y {% endif %}a cada parte{% else %}a cada parte sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes y{% endif %} sobre la afectación a vivienda familiar de los inmuebles que da y recibe.
 
 {% for lado in (1..2) %}
 {% if lado == 1 %}{% assign nombre = 'LA PRIMERA PARTE PERMUTANTE' %}{% assign parte = papeles.primera %}{% assign da = papeles.inmueble_primera %}{% assign recibe = papeles.inmueble_segunda %}{% assign consiente = papeles.conyuge_primera %}
 {% else %}{% assign nombre = 'LA SEGUNDA PARTE PERMUTANTE' %}{% assign parte = papeles.segunda %}{% assign da = papeles.inmueble_segunda %}{% assign recibe = papeles.inmueble_primera %}{% assign consiente = papeles.conyuge_segunda %}{% endif %}
 {% assign natural = false %}{% assign pareja = false %}{% assign con_poder = false %}
 {% for persona in parte %}{% if persona.tipo == 'natural' %}{% assign natural = true %}{% if persona.estado_civil == 'casado' or persona.estado_civil == 'unión marital de hecho' %}{% assign pareja = true %}{% endif %}{% if persona.conocido.apoderado %}{% assign con_poder = true %}{% endif %}{% endif %}{% endfor %}
-{{ nombre }} declaró bajo la gravedad de juramento{% if con_poder %}, quien comparece por apoderado(a) por medio de este(a) y según lo declarado en el poder,{% endif %} {% for persona in parte %}{% if persona.tipo == 'natural' %}que el estado civil de {{ persona.nombre | mayusculas }} es {{ persona.estado_civil | estado_civil }}, {% endif %}{% endfor %}{% if natural %}y {% endif %}que {% for inmueble in da %}{% unless forloop.first %} y {% endunless %}el inmueble con matrícula {{ inmueble.matricula }}, que da en permuta, {% if inmueble.afectacion_vivienda %}estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento{% else %}no está afectado a vivienda familiar{% endif %}{% endfor %}.
+{{ nombre }}{% if con_poder %}, por medio de su apoderado(a) y según lo declarado en el poder,{% endif %} declaró bajo la gravedad de juramento {% for persona in parte %}{% if persona.tipo == 'natural' %}que el estado civil de {{ persona.nombre | mayusculas }} es {{ persona.estado_civil | estado_civil }}, {% endif %}{% endfor %}{% if natural %}y {% endif %}que {% for inmueble in da %}{% unless forloop.first %} y {% endunless %}el inmueble con matrícula {{ inmueble.matricula }}, que da en permuta, {% if inmueble.afectacion_vivienda %}estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento{% else %}no está afectado a vivienda familiar{% endif %}{% endfor %}.
 {% if natural %}Sobre lo que recibe, declaró
 {% if pareja %}
 {% if lado == 1 %}{% assign vivienda = negocio.vivienda_primera %}{% else %}{% assign vivienda = negocio.vivienda_segunda %}{% endif %}

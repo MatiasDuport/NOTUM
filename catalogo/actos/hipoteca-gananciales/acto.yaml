@@ -6,7 +6,7 @@ valor: negocio.hipoteca_valor
 tarifa: { regla: cuantia, norma: "arts. 24 y 25" }
 orden: 36
 admite: []
-incluye: [disposicion, deuda-ajena, hipoteca-especial]
+incluye: [disposicion, hipoteca-rural, deuda-ajena, hipoteca-especial]
 requisitos:
   - { id: gananciales-sin-disolver, mensaje: "Solo hay gananciales por hipotecar si la sociedad está disuelta y sin liquidar. Corrige la situación del inmueble o usa otra hipoteca", cada: hipotecante, si: "persona.sociedad_conyugal | no_dice: 'sin liquidar'", efecto: bloquea, fuente: "Código Civil, arts. 1820 y 2441 (2026-12-24)" }
   - { id: gananciales-prueba, mensaje: "Verifica la prueba de la disolución y que el inmueble es de la sociedad", si: hoy, efecto: advierte, fuente: "Código Civil, arts. 1781 y 1820 (2026-12-24)" }
@@ -25,6 +25,7 @@ clausulas:
   - hipoteca-especial-alcance
   - { usar: hipoteca-deuda-ajena, si: negocio.deuda_de_hipotecante == false }
   - hipoteca-especial-garantia
+  - { usar: hipoteca-credito, si: "negocio.hipoteca_clase contains 'Abierta'" }
   - { usar: hipoteca-cerrada-condiciones, si: "negocio.hipoteca_clase == 'De cuantía determinada'" }
   - hipoteca-extension
   - { usar: sociedad-conyugal, cada: hipotecante, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }

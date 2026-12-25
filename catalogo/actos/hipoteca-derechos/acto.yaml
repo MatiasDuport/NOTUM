@@ -6,7 +6,7 @@ valor: negocio.hipoteca_valor
 tarifa: { regla: cuantia, norma: "arts. 24 y 25" }
 orden: 36
 admite: []
-incluye: [disposicion, deuda-ajena, hipoteca-especial]
+incluye: [disposicion, hipoteca-rural, deuda-ajena, hipoteca-especial]
 requisitos:
   - { id: derechos-defuncion, mensaje: "Falta el registro civil de defunción del causante", si: "not negocio.causante.documentos contains 'registro-civil'", efecto: bloquea, fuente: "Código Civil, art. 1008; Decreto 960 de 1970, art. 27 (2026-12-24)" }
   - { id: derechos-causante-otorga, mensaje: "El causante no puede ser parte en esta escritura", cada: compareciente, si: persona.id == negocio.causante.id, efecto: bloquea, fuente: "Código Civil, art. 1008 (2026-12-24)" }
@@ -28,6 +28,7 @@ clausulas:
   - hipoteca-especial-alcance
   - { usar: hipoteca-deuda-ajena, si: negocio.deuda_de_hipotecante == false }
   - hipoteca-especial-garantia
+  - { usar: hipoteca-credito, si: "negocio.hipoteca_clase contains 'Abierta'" }
   - { usar: hipoteca-cerrada-condiciones, si: "negocio.hipoteca_clase == 'De cuantía determinada'" }
   - hipoteca-extension
   - hipoteca-vivienda-familiar

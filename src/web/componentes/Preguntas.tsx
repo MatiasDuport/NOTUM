@@ -94,8 +94,11 @@ function Una({
   const titulo = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     // El campo o la única opción ya tomaron el foco; si no, queda en la pregunta para quien usa lector de pantalla.
-    if (enfocar && !titulo.current?.closest("article")?.contains(document.activeElement))
-      titulo.current?.focus();
+    const pregunta = titulo.current?.closest("article");
+    if (!enfocar || !pregunta || pregunta.contains(document.activeElement)) return;
+    titulo.current?.focus({ preventScroll: true });
+    // Se abre desde arriba, con la imagen a la vista: una lista larga no se aprueba desde el final.
+    pregunta.scrollIntoView();
   }, [enfocar]);
   const lugar = p.lugar;
   return (
@@ -183,7 +186,7 @@ function Respuesta({
         </div>
       );
     case "confirmar":
-      return <ConfirmarDocumento ctx={ctx} p={p} enfocar={enfocar} alResponder={alResponder} />;
+      return <ConfirmarDocumento ctx={ctx} p={p} alResponder={alResponder} />;
     case "papeles": {
       const suyo = vista.actos.find((a) => a.id === p.acto);
       return conError(
@@ -297,12 +300,10 @@ type Dato = NonNullable<PendienteVista["datos"]>[number];
 function ConfirmarDocumento({
   ctx,
   p,
-  enfocar,
   alResponder,
 }: {
   ctx: Contexto;
   p: PendienteVista;
-  enfocar: boolean;
   alResponder: () => void;
 }) {
   const { vista, catalogo, solicitud } = ctx;
@@ -413,7 +414,6 @@ function ConfirmarDocumento({
       <Boton
         variante="principal"
         ocupado={ocupado}
-        autoFocus={enfocar}
         onClick={() => {
           alResponder();
           void correr(() => solicitud.cambiar({ tipo: "confirmar", documento: p.documento ?? "" }));

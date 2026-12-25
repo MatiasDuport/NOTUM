@@ -243,6 +243,7 @@ negocio.nomenclatura_soporte: { nombre: "Certificado que trae la dirección nuev
 # Resciliación de una compraventa: Código Civil, arts. 1602 y 1625
 negocio.resciliacion_vendedores: { nombre: Quienes vendieron en la escritura que se deja sin efecto, tipo: persona, multiple: true }
 negocio.resciliacion_precio: { nombre: Precio de la compraventa que se deja sin efecto, tipo: dinero }
+negocio.resciliacion_por_error: { nombre: Se deja sin efecto porque la compraventa identificó un inmueble equivocado, tipo: booleano } # Decreto 1069 de 2015, art. 2.2.6.1.3.2.1
 negocio.resciliacion_restituciones: { nombre: Cómo se devuelven el precio y el inmueble, tipo: literal }
 negocio.condicion_estado: { nombre: "Condición resolutoria escrita en la compraventa: si se cumplió", tipo: texto, opciones: [Las dos partes reconocen que se cumplió, Una de las partes lo discute, La escritura no trae esa condición] } # Código Civil, arts. 1544 y 1546
 negocio.condicion_texto: { nombre: "Cláusula de la compraventa con la condición resolutoria, copiada tal cual", tipo: literal } # Código Civil, art. 1548
@@ -296,6 +297,7 @@ negocio.adicion_titulo: { nombre: A qué título se transfiere lo que se agrega,
 negocio.beneficio_motivo: { nombre: Por qué se transfiere ya al beneficiario, tipo: texto } # Código de Comercio, art. 1234, num. 7
 negocio.fideicomitentes: { nombre: Fideicomitentes del contrato de fiducia, tipo: persona, multiple: true }
 negocio.destino: { nombre: Destino del inmueble arrendado, tipo: texto, opciones: [Vivienda urbana, Comercio, Otro uso] } # Ley 820 de 2003, arts. 2 y 3; Código de Comercio, art. 518
+negocio.destino_otro: { nombre: "Para qué se usará el inmueble arrendado, como «bodega» u «oficina»", tipo: texto }
 negocio.canon: { nombre: Canon mensual, tipo: dinero }
 negocio.forma_pago_canon: { nombre: Cuándo y cómo se paga el canon, tipo: texto }
 negocio.fecha_inicio: { nombre: Fecha en que empieza, tipo: fecha }
@@ -517,7 +519,7 @@ negocio.transaccion_acuerdos: { nombre: "Qué cede o se obliga a hacer cada part
 persona.nacimiento_fecha: { nombre: Fecha de nacimiento, tipo: fecha, manda: [registro-civil], pide: "fecha de nacimiento de esta persona" }
 persona.nacimiento_lugar: { nombre: Lugar de nacimiento, tipo: texto, manda: [registro-civil], pide: "municipio y departamento donde nació, o municipio y país si fue en el exterior" }
 persona.tarjeta_profesional: { nombre: Tarjeta profesional de abogado, tipo: texto } # Decreto 902 de 1988, art. 1; Ley 962 de 2005, art. 34
-persona.hijos_otra_pareja: { nombre: "Tiene, de otra pareja, hijos menores de edad o mayores con discapacidad a su cargo", tipo: booleano } # Decreto 1069 de 2015, art. 2.2.6.15.2.3.1
+persona.hijos_otra_pareja: { nombre: "Tiene, de otra pareja, hijos menores de edad o mayores incapaces a su cargo", tipo: booleano } # Decreto 1069 de 2015, art. 2.2.6.15.2.3.1
 persona.impedimento: { nombre: Impedimento para casarse y sociedad conyugal anterior, tipo: texto, opciones: [No tiene impedimento para casarse, Tiene un impedimento y su sociedad conyugal anterior está disuelta, Su sociedad conyugal anterior sigue vigente] } # Ley 54 de 1990, art. 2
 negocio.pareja: { nombre: "Cónyuges, contrayentes o compañeros", tipo: persona, multiple: true, pide: "las dos personas que se casan, se divorcian, declaran su unión o liquidan su sociedad" }
 negocio.pareja_residencia: { nombre: Dirección donde vive la pareja, tipo: direccion } # Decreto 1069 de 2015, art. 2.2.6.15.2.5.1

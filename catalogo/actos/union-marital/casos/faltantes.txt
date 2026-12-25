@@ -1,8 +1,8 @@
 PENDIENTES
 - bloquea: Falta: fecha en que comenzó la unión marital.
 - bloquea: Falta: dirección donde vive la pareja.
-- bloquea: Falta: tiene, de otra pareja, hijos menores de edad o mayores con discapacidad a su cargo (ALBA RINCÓN MUESTRA).
-- bloquea: Falta: tiene, de otra pareja, hijos menores de edad o mayores con discapacidad a su cargo (BRUNO SALAS EJEMPLO).
+- bloquea: Falta: tiene, de otra pareja, hijos menores de edad o mayores incapaces a su cargo (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: tiene, de otra pareja, hijos menores de edad o mayores incapaces a su cargo (BRUNO SALAS EJEMPLO).
 - bloquea: Falta: declaran también la sociedad patrimonial (la unión lleva dos años o más).
 - bloquea: Falta: documento de identidad (BRUNO SALAS EJEMPLO).
 - bloquea: Falta: registro civil (ALBA RINCÓN MUESTRA).
@@ -36,7 +36,7 @@ PRIMERA. **DECLARACIÓN DE LA UNIÓN MARITAL:** **ALBA RINCÓN MUESTRA Y BRUNO S
 
 SEGUNDA. **REGISTRO DE NACIMIENTO:** **ALBA RINCÓN MUESTRA** nació el [PENDIENTE: Fecha de nacimiento] en [PENDIENTE: Lugar de nacimiento]; **BRUNO SALAS EJEMPLO** nació el [PENDIENTE: Fecha de nacimiento] en [PENDIENTE: Lugar de nacimiento]. Así consta en las copias de los registros civiles de nacimiento que se protocolizan.
 
-TERCERA. **HIJOS DE OTRA PAREJA:** **ALBA RINCÓN MUESTRA** declara que [PENDIENTE: Tiene, de otra pareja, hijos menores de edad o mayores con discapacidad a su cargo]. **BRUNO SALAS EJEMPLO** declara que [PENDIENTE: Tiene, de otra pareja, hijos menores de edad o mayores con discapacidad a su cargo].
+TERCERA. **HIJOS DE OTRA PAREJA:** **ALBA RINCÓN MUESTRA** declara que [PENDIENTE: Tiene, de otra pareja, hijos menores de edad o mayores incapaces a su cargo]. **BRUNO SALAS EJEMPLO** declara que [PENDIENTE: Tiene, de otra pareja, hijos menores de edad o mayores incapaces a su cargo].
 
 CUARTA. **ANEXOS:** Se protocolizan con esta escritura la solicitud, los documentos anexos y todo lo actuado.
 

@@ -1,8 +1,8 @@
 PENDIENTES
 - bloquea: Falta: nacionalidad, en femenino: colombiana, española (ALBA RINCÓN MUESTRA).
 - bloquea: Falta: nacionalidad, en femenino: colombiana, española (BRUNO SALAS EJEMPLO).
-- bloquea: Falta: tiene, de otra pareja, hijos menores de edad o mayores con discapacidad a su cargo (ALBA RINCÓN MUESTRA).
-- bloquea: Falta: tiene, de otra pareja, hijos menores de edad o mayores con discapacidad a su cargo (BRUNO SALAS EJEMPLO).
+- bloquea: Falta: tiene, de otra pareja, hijos menores de edad o mayores incapaces a su cargo (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: tiene, de otra pareja, hijos menores de edad o mayores incapaces a su cargo (BRUNO SALAS EJEMPLO).
 - bloquea: Falta: fechas en que se fijó y se desfijó el edicto del matrimonio.
 - bloquea: Falta: el edicto estuvo fijado cinco días hábiles, nadie se opuso y la solicitud tiene menos de seis meses.
 - bloquea: Falta: documento de identidad (BRUNO SALAS EJEMPLO).
@@ -40,7 +40,7 @@ PRIMERA. **CONTRAYENTES:** **ALBA RINCÓN MUESTRA** es de nacionalidad [PENDIENT
 
 SEGUNDA. **REGISTRO DE NACIMIENTO:** **ALBA RINCÓN MUESTRA** nació el [PENDIENTE: Fecha de nacimiento] en [PENDIENTE: Lugar de nacimiento]; **BRUNO SALAS EJEMPLO** nació el [PENDIENTE: Fecha de nacimiento] en [PENDIENTE: Lugar de nacimiento]. Así consta en las copias de los registros civiles de nacimiento que se protocolizan.
 
-TERCERA. **HIJOS DE OTRA PAREJA:** **ALBA RINCÓN MUESTRA** declara que [PENDIENTE: Tiene, de otra pareja, hijos menores de edad o mayores con discapacidad a su cargo]. **BRUNO SALAS EJEMPLO** declara que [PENDIENTE: Tiene, de otra pareja, hijos menores de edad o mayores con discapacidad a su cargo].
+TERCERA. **HIJOS DE OTRA PAREJA:** **ALBA RINCÓN MUESTRA** declara que [PENDIENTE: Tiene, de otra pareja, hijos menores de edad o mayores incapaces a su cargo]. **BRUNO SALAS EJEMPLO** declara que [PENDIENTE: Tiene, de otra pareja, hijos menores de edad o mayores incapaces a su cargo].
 
 CUARTA. **SOLICITUD Y EDICTO:** La solicitud de matrimonio se presentó por escrito ante el notario. El edicto permaneció fijado en la notaría en estas fechas: [PENDIENTE: Fechas en que se fijó y se desfijó el edicto del matrimonio]. Se protocolizan la solicitud, el edicto y los documentos anexos.
 

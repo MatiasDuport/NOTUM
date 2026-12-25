@@ -15,7 +15,7 @@ con-limite:
   datos:
     "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
     persona:cc-79234568: *hijo
-    negocio: { causante: persona:cc-67624471, causante_fecha: "2026-01-15", causante_lugar: Cali, sucesion_iliquida: "true", hipotecantes: "persona:cc-79234568", credito_banco: "persona:cc-51234567", hipoteca_clase: Abierta con límite de cuantía, hipoteca_valor: "25000000", deuda_de_hipotecante: "true" }
+    negocio: { causante: persona:cc-67624471, causante_fecha: "2026-01-15", causante_lugar: Cali, sucesion_iliquida: "true", hipotecantes: "persona:cc-79234568", credito_banco: "persona:cc-51234567", hipoteca_clase: Abierta con límite de cuantía, hipoteca_valor: "25000000", credito_valor: "25000000", deuda_de_hipotecante: "true" }
 sucesion-liquidada: # además, el inmueble tiene patrimonio de familia
   actos: [hipoteca-derechos]
   expediente: 61

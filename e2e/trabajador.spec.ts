@@ -99,7 +99,13 @@ test("en modo asistido basta un clic por documento @telefono", async ({ page, as
   let clics = 0;
   for (let n = await faltan(); n > 0; n = await faltan()) {
     await expect(pregunta(page)).toHaveText(/^Confirma/);
-    await page.getByRole("button", { name: /^(Todo está bien|Está bien)$/ }).click();
+    // Se abre desde arriba: los datos se ven antes que el botón, y un Enter de más no los aprueba.
+    await expect(pregunta(page)).toBeInViewport();
+    const bien = page.getByRole("button", { name: /^(Todo está bien|Está bien)$/ });
+    await expect(bien).not.toBeFocused();
+    const imagen = page.getByRole("article").getByRole("img");
+    if (await imagen.count()) await expect(imagen).toBeInViewport();
+    await bien.click();
     clics++;
     await expect.poll(faltan).toBeLessThan(n);
   }

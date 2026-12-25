@@ -1,7 +1,7 @@
 PENDIENTES
 - bloquea: Falta: fecha en que comenzó la unión marital.
-- bloquea: Falta: tiene, de otra pareja, hijos menores de edad o mayores con discapacidad a su cargo (ALBA RINCÓN MUESTRA).
-- bloquea: Falta: tiene, de otra pareja, hijos menores de edad o mayores con discapacidad a su cargo (BRUNO SALAS EJEMPLO).
+- bloquea: Falta: tiene, de otra pareja, hijos menores de edad o mayores incapaces a su cargo (ALBA RINCÓN MUESTRA).
+- bloquea: Falta: tiene, de otra pareja, hijos menores de edad o mayores incapaces a su cargo (BRUNO SALAS EJEMPLO).
 - bloquea: Falta: relación de todos los bienes habidos en la sociedad patrimonial, identificados uno por uno.
 - bloquea: Falta: impedimento para casarse y sociedad conyugal anterior (ALBA RINCÓN MUESTRA).
 - bloquea: Falta: impedimento para casarse y sociedad conyugal anterior (BRUNO SALAS EJEMPLO).
@@ -35,7 +35,7 @@ Comparece **BRUNO SALAS EJEMPLO**, mayor de edad, de estado civil soltero(a), co
 
 PRIMERA. **UNIÓN MARITAL Y SOCIEDAD PATRIMONIAL:** **ALBA RINCÓN MUESTRA Y BRUNO SALAS EJEMPLO**, que se proponen contraer matrimonio entre sí y no tienen impedimento legal para hacerlo, declaran que han tenido entre ellos unión marital de hecho desde el [PENDIENTE: Fecha en que comenzó la unión marital], y una sociedad patrimonial no declarada ni liquidada.
 
-SEGUNDA. **HIJOS DE OTRA PAREJA:** **ALBA RINCÓN MUESTRA** declara que [PENDIENTE: Tiene, de otra pareja, hijos menores de edad o mayores con discapacidad a su cargo]. **BRUNO SALAS EJEMPLO** declara que [PENDIENTE: Tiene, de otra pareja, hijos menores de edad o mayores con discapacidad a su cargo].
+SEGUNDA. **HIJOS DE OTRA PAREJA:** **ALBA RINCÓN MUESTRA** declara que [PENDIENTE: Tiene, de otra pareja, hijos menores de edad o mayores incapaces a su cargo]. **BRUNO SALAS EJEMPLO** declara que [PENDIENTE: Tiene, de otra pareja, hijos menores de edad o mayores incapaces a su cargo].
 
 TERCERA. **BIENES DE LA SOCIEDAD PATRIMONIAL:** LA PARTE DECLARANTE relaciona todos los bienes habidos en la sociedad patrimonial:
 

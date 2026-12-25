@@ -1,5 +1,5 @@
 PENDIENTES
-- advierte: Parte arrendadora: BANCO MUESTRA NACIONAL S.A.. Pero los documentos dicen CONSTRUCTORA FORERO FICTICIA S.A.S..
+- advierte: Parte arrendadora: BANCO MUESTRA NACIONAL S.A. Pero los documentos dicen CONSTRUCTORA FORERO FICTICIA S.A.S.
 - advierte: Verifica que quien entrega en leasing sea un banco o una compañía de financiamiento (BANCO MUESTRA NACIONAL S.A.).
 - advierte: Verifica que el valor de la opción no pase del treinta por ciento del valor comercial del inmueble, salvo un acuerdo de cartera.
 - advierte: Verifica que el valor del acto sea la suma de los cánones de todo el plazo.
@@ -47,7 +47,7 @@ Ciento ochenta (180) cánones mensuales vencidos de $1.900.000, el día 5 de cad
 
 QUINTA. **PLAZO:** El contrato dura CIENTO OCHENTA (180) meses, contados desde el cinco (5) de enero de dos mil veintisiete (2027).
 
-SEXTA. **OPCIÓN DE ADQUISICIÓN Y RESTITUCIÓN:** Al vencer el plazo, LA PARTE LOCATARIA puede adquirir lo que recibe en leasing si ejerce la opción y paga su valor: el UNO POR CIENTO (1 %) del valor comercial que tiene el inmueble a la fecha de esta escritura. Si no la ejerce, lo restituye a LA PARTE ARRENDADORA.
+SEXTA. **OPCIÓN DE ADQUISICIÓN Y RESTITUCIÓN:** Al vencer el plazo, LA PARTE LOCATARIA puede adquirir lo que recibe en leasing si ejerce la opción y paga su valor: el UNO POR CIENTO (1 %) del valor comercial que tiene el inmueble a la fecha de esta escritura. Si no la ejerce, lo restituye a LA PARTE ARRENDADORA, que le devuelve el canon inicial y los saldos amortizados al precio de la opción, con las deducciones y el procedimiento que fija el Decreto DOS MIL QUINIENTOS CINCUENTA Y CINCO (2555) de DOS MIL DIEZ (2010), artículo DOS PUNTO VEINTIOCHO PUNTO UNO PUNTO DOS PUNTO CUATRO (2.28.1.2.4).
 
 La opción puede ejercerse antes de que venza el plazo, en estas condiciones:
 

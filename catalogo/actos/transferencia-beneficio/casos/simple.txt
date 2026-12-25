@@ -1,5 +1,5 @@
 PENDIENTES
-- advierte: Parte fiduciaria: FIDUCIARIA DE MUESTRA S.A.. Pero los documentos dicen CONSTRUCTORA FORERO FICTICIA S.A.S..
+- advierte: Parte fiduciaria: FIDUCIARIA DE MUESTRA S.A. Pero los documentos dicen CONSTRUCTORA FORERO FICTICIA S.A.S.
 - advierte: Verifica en el contrato que quien recibe es beneficiario, o que se le cedieron esos derechos, y que se cumplió lo que el contrato exige para transferirle. Si es el fideicomitente o sus herederos y la fiducia terminó, usa la restitución.
 - advierte: OLGA YEPES CORREDOR tiene documento de identidad y no interviene en la minuta.
 
@@ -45,9 +45,9 @@ QUINTA. **LIBERTAD Y GRAVÁMENES:** **FIDUCIARIA DE MUESTRA S.A.** declara que e
 
 SEXTA. **VALOR DEL ACTO:** Las partes fijan el valor de este acto en DOSCIENTOS CINCUENTA MILLONES DE PESOS ($250.000.000) MONEDA CORRIENTE.
 
-SÉPTIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a quien transfiere sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y este declaró bajo la gravedad de juramento que el inmueble con matrícula TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453) no está afectado a vivienda familiar.
+SÉPTIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** Quien transfiere declaró bajo la gravedad de juramento que el inmueble con matrícula TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453) no está afectado a vivienda familiar.
 
-El notario hizo la misma indagación a quien adquiere, que declaró bajo la gravedad de juramento su estado civil: INÉS LAURA ARDILA SALDARRIAGA, soltero(a); y que no tiene sociedad conyugal, matrimonio ni unión marital de hecho vigentes, ni otro inmueble afectado a vivienda familiar, por lo que lo adquirido no queda afectado.
+El notario indagó a quien adquiere sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y este declaró bajo la gravedad de juramento su estado civil: INÉS LAURA ARDILA SALDARRIAGA, soltero(a); y que no tiene sociedad conyugal, matrimonio ni unión marital de hecho vigentes, ni otro inmueble afectado a vivienda familiar, por lo que lo adquirido no queda afectado.
 
 OCTAVA. **ACEPTACIÓN:** Las partes aceptan esta escritura y los derechos y obligaciones que contiene para cada una.
 
