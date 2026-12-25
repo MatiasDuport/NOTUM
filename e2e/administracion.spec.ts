@@ -96,6 +96,16 @@ test("quien desarrolla crea, configura, suspende y elimina una notaría", async 
   await page.getByRole("tab", { name: "Catálogo" }).click();
   await page.getByLabel("Buscar un acto").fill("poder especial");
   await expect(page.getByRole("button", { name: "Retirar Poder especial" })).toBeVisible();
+  // Lo retirado queda a la vista sin recordar su nombre. Un acto que no usa ninguna otra prueba.
+  await page.getByLabel("Buscar un acto").fill("aeronave");
+  await page.getByRole("button", { name: "Retirar Compraventa de aeronave" }).click();
+  await page.getByLabel("Buscar un acto").fill("");
+  const retirados = page.getByRole("region", { name: "Retirados" });
+  const devolver = retirados.getByRole("button", { name: "Devolver Compraventa de aeronave" });
+  await expect(devolver).toBeVisible();
   await sinFallasDeAccesibilidad(page);
+  await page.screenshot({ path: "test-results/catalogo.png" });
+  await devolver.click();
+  await expect(devolver).toHaveCount(0);
   await sitio.servicios.bd.delete(usuarios).where(eq(usuarios.correo, correo));
 });
