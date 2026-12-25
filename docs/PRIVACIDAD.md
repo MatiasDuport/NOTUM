@@ -4,12 +4,12 @@ Estudio de impacto previo al desarrollo (Circular SIC 002 de 2024, instrucción 
 
 ## 1. Tratamiento
 
-- **Responsable:** el notario. **Encargado:** quien opera NOTUM. **Subencargados,** en Estados Unidos: server4you (base de datos), Cloudflare (documentos y copias) y Anthropic (lectura).
+- **Responsable:** el notario. **Encargado:** quien opera NOTUM. **Subencargados,** en Estados Unidos: server4you (base de datos, documentos y, por ahora, copias) y Anthropic (lectura). Antes del primer documento real se suma el proveedor de las copias fuera del servidor, que también las borra a los 31 días: hoy nada las borra.
 - **Titulares:** compradores, vendedores, deudores, cónyuges, apoderados y otras personas citadas en los documentos, incluidos menores.
 - **Datos:** identificación, estado civil, domicilio, dirección, teléfono, correo, ocupación, bienes, precios y deudas. **Sensibles o de menores:** la foto, la firma y la huella de la cédula, el registro civil y lo que cite un poder o una sentencia. No se extraen rasgos biométricos ni el resultado de la consulta REDAM.
 - **Finalidad:** preparar la minuta que pidió el titular. No se usan para otra cosa ni para entrenar modelos.
 - **Recorrido:** el trabajador sube el documento → Claude lo lee → el código lo comprueba y lo cruza → la persona resuelve excepciones → se descarga la minuta.
-- **Conservación:** 90 días desde la última actividad, configurable por notaría; 31 días más en copias cifradas. Es una política de NOTUM: la ley no fija un plazo, sino que limita la conservación al tiempo razonable y necesario para la finalidad y ordena suprimir después, salvo que otra norma obligue a conservar ([Decreto 1377 de 2013, art. 11](https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=53646), hoy [Decreto 1074 de 2015, art. 2.2.2.25.2.8](https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=76608)). Lo que la notaría deba conservar por ley queda en su archivo, no en NOTUM. Anthropic guarda lo enviado 30 días, o nada con retención cero, salvo lo que marquen sus filtros: hasta 2 años.
+- **Conservación:** 90 días desde la última actividad, configurable por notaría; 31 días más en copias cifradas. Es una política de NOTUM: la ley no fija un plazo, sino que limita la conservación al tiempo razonable y necesario para la finalidad y ordena suprimir después, salvo que otra norma obligue a conservar ([Decreto 1377 de 2013, art. 11](https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=53646), hoy [Decreto 1074 de 2015, art. 2.2.2.25.2.8](https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=76608)). Lo que la notaría deba conservar por ley queda en su archivo, no en NOTUM. Anthropic guarda lo enviado 30 días, o nada con retención cero, salvo lo que marquen sus filtros: hasta 2 años, y su puntuación, hasta 7 ([política](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data), 25-dic-2026).
 
 ## 2. Riesgos y medidas
 
@@ -25,7 +25,7 @@ Estudio de impacto previo al desarrollo (Circular SIC 002 de 2024, instrucción 
 
 **Proporcionalidad:** la notaría ya recibe estos documentos para la escritura. NOTUM guarda solo lo que usa la minuta y lo borra; una lectura manual evitaría el envío a Anthropic, pero no reduce los datos que se tratan.
 
-**Antes del primer documento real:** contrato de transmisión firmado con el notario, aviso a los titulares por parte de la notaría y respuesta de Anthropic sobre la retención cero.
+**Antes del primer documento real:** contrato de transmisión firmado con el notario, copias fuera del servidor, aviso a los titulares por parte de la notaría y respuesta de Anthropic sobre la retención cero.
 
 ## 3. Derechos de los titulares
 
