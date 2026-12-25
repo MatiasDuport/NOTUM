@@ -6,14 +6,16 @@ import { mensajeDe } from "../api.ts";
 export const cn = (...c: ClassValue[]): string => twMerge(clsx(c));
 
 const VARIANTES = {
-  principal: "bg-accion text-sobre-accion font-semibold hover:brightness-110",
-  normal: "border border-linea bg-alto hover:border-suave",
-  suave: "text-accion hover:underline px-1.5",
-  peligro: "border border-mal/60 text-mal hover:bg-mal/10",
+  principal: "blanco min-h-13 px-7",
+  normal: "chip min-h-12 px-5",
+  suave: "px-1.5 text-accion underline decoration-1 underline-offset-4 hover:text-texto",
+  peligro: "min-h-13 bg-mal px-7 font-bold text-[#2b0f0a] hover:brightness-110",
 };
-const boton = (variante: keyof typeof VARIANTES = "normal") =>
+export type Variante = keyof typeof VARIANTES;
+/** También para lo que se ve como un botón sin serlo: un enlace o el rótulo de un archivo. */
+export const boton = (variante: Variante = "normal") =>
   cn(
-    "inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-3.5 text-sm motion-safe:transition-colors",
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl text-base",
     "disabled:cursor-not-allowed disabled:opacity-50",
     VARIANTES[variante],
   );
@@ -24,7 +26,7 @@ export function Boton({
   className,
   children,
   ...p
-}: ComponentProps<"button"> & { variante?: keyof typeof VARIANTES; ocupado?: boolean }) {
+}: ComponentProps<"button"> & { variante?: Variante; ocupado?: boolean }) {
   return (
     <button
       type="button"
@@ -38,8 +40,7 @@ export function Boton({
   );
 }
 
-export const CAJA =
-  "min-h-10 w-full rounded-md border border-linea bg-fondo px-3 py-2 text-base placeholder:text-suave/80 sm:text-sm";
+export const CAJA = "campo min-h-13 w-full rounded-[14px] px-4 py-2 text-base";
 
 export function Campo({
   etiqueta,
@@ -50,10 +51,16 @@ export function Campo({
   const id = useId();
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-1 block text-sm text-suave">
+      <label htmlFor={id} className="mb-1.5 block text-sm text-suave">
         {etiqueta}
       </label>
-      <input id={id} aria-describedby={ayuda ? `${id}-a` : undefined} {...p} className={CAJA} />
+      <input
+        id={id}
+        aria-describedby={ayuda ? `${id}-a` : undefined}
+        placeholder=" "
+        {...p}
+        className={CAJA}
+      />
       {ayuda && (
         <p id={`${id}-a`} className="mt-1 text-sm text-suave">
           {ayuda}
@@ -64,20 +71,76 @@ export function Campo({
 }
 
 const TONOS = {
-  mal: "border-mal/50 text-mal",
-  pregunta: "border-pregunta/50 text-pregunta",
-  listo: "border-listo/50 text-listo",
+  mal: "text-mal",
+  pregunta: "text-pregunta",
+  listo: "text-listo",
 };
 export function Aviso({ tono = "mal", children }: { tono?: keyof typeof TONOS; children: ReactNode }) {
   return (
     <div
       role={tono === "listo" ? "status" : "alert"}
-      className={cn("rounded-md border bg-panel px-3 py-2 text-sm", TONOS[tono])}
+      className={cn(
+        "rounded-2xl border-2 border-current bg-panel px-4 py-3 text-sm font-semibold",
+        TONOS[tono],
+      )}
     >
       {children}
     </div>
   );
 }
+
+const PASTILLAS = {
+  gris: "bg-gris text-sobre-gris",
+  azul: "bg-azul text-sobre-azul",
+  ambar: "bg-ambar text-sobre-ambar",
+  verde: "bg-verde text-sobre-verde",
+};
+export type Tono = keyof typeof PASTILLAS;
+/** En qué va algo, en una palabra. */
+export const Pastilla = ({ tono, children }: { tono: Tono; children: ReactNode }) => (
+  <span className={cn("shrink-0 rounded-full px-3.5 py-1 text-sm font-bold", PASTILLAS[tono])}>
+    {children}
+  </span>
+);
+
+const RENGLONES: Record<Tono, [string, string, string]> = {
+  gris: ["", "", ""],
+  azul: ["bg-[#7fb8d6]", "bg-[#d3dde3]", "bg-[#d3dde3]"],
+  ambar: ["bg-[#2b4557]", "bg-[#2b4557]", "bg-[#e9a13b]"],
+  verde: ["bg-[#2b4557]", "bg-[#2b4557]", "bg-[#2b4557]"],
+};
+/** Un documento en miniatura: vacío, leyéndose, con algo pendiente o completo. */
+export const Hojita = ({ tono }: { tono: Tono }) => (
+  <span
+    aria-hidden="true"
+    className={cn(
+      "flex h-14 w-11 shrink-0 flex-col gap-[5px] rounded-[7px] px-2 py-2.5",
+      tono === "gris"
+        ? "border-2 border-raya border-dashed"
+        : "bg-papel shadow-[3px_3px_0_#b4c2cb,0_10px_18px_rgb(4_10_14/0.35)]",
+    )}
+  >
+    {tono !== "gris" && <span className="h-1 w-3/5 rounded-full bg-[#2b4557]" />}
+    {RENGLONES[tono].map((color, i) => (
+      // biome-ignore lint/suspicious/noArrayIndexKey: son tres renglones fijos.
+      <span key={i} className={cn("h-1 rounded-full", i === 2 && "w-3/4", color)} />
+    ))}
+  </span>
+);
+
+/** El renglón que se va llenando. `avance`, de 0 a 1. */
+export const Renglon = ({ avance, className }: { avance: number; className?: string }) => (
+  <span aria-hidden="true" className={cn("flex min-w-0 items-center", className)}>
+    <span
+      className="h-[5px] rounded-full bg-current motion-safe:transition-[width] duration-500"
+      style={{ width: `${Math.min(1, Math.max(0, avance)) * 100}%` }}
+    />
+    <span className="guiones flex-1 opacity-40" />
+  </span>
+);
+
+export const H1 = "text-[clamp(2.1rem,4vw,3.4rem)] leading-[1.06] font-black tracking-tight";
+export const H2 = "text-2xl leading-tight font-extrabold tracking-tight";
 
 /** Una ventana sobre la página. La del navegador ya encierra el foco y se cierra con Escape. */
 export function Dialogo({
@@ -106,13 +169,10 @@ export function Dialogo({
         e.preventDefault();
         alCerrar();
       }}
-      className={cn(
-        "m-auto w-[calc(100%-2rem)] rounded-lg border border-linea bg-panel p-5 text-texto",
-        ancho,
-      )}
+      className={cn("panel m-auto w-[calc(100%-2rem)] p-6 text-texto sm:p-8", ancho)}
     >
       <div className="mb-4 flex items-start justify-between gap-4">
-        <h2 id={id} className="text-lg font-semibold">
+        <h2 id={id} className={H2}>
           {titulo}
         </h2>
         <Boton variante="suave" onClick={alCerrar} className="-my-1.5">
@@ -215,11 +275,13 @@ export function Fila({
   children: ReactNode;
 }) {
   return (
-    <li className="py-2">
+    <li className={cn("-mx-3 rounded-2xl px-3 py-2.5", abierta && "bg-alto/50")}>
       <div className="flex items-start gap-3">
-        <span className="w-1/3 shrink-0 text-suave">{nombre}</span>
-        <div className="min-w-0 flex-1 whitespace-pre-line wrap-anywhere">{valor}</div>
-        <Boton variante="suave" className="-my-2" aria-expanded={abierta} onClick={alPulsar}>
+        <div className="min-w-0 flex-1">
+          <span className="block text-suave">{nombre}</span>
+          <div className="font-semibold whitespace-pre-line wrap-anywhere">{valor}</div>
+        </div>
+        <Boton variante="suave" className="-my-1" aria-expanded={abierta} onClick={alPulsar}>
           {texto}
           <span className="sr-only"> {nombre}</span>
         </Boton>

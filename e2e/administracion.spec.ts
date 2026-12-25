@@ -36,10 +36,10 @@ test("el notario da acceso, la persona pone su contraseña, entra y se lo revoca
   await suya.getByRole("button", { name: "Guardar contraseña" }).click();
   await entrar(suya, sitio, correo);
 
-  await page.getByRole("button", { name: "Revocar a Persona Nueva" }).click();
-  await page.getByRole("button", { name: "Revocar acceso" }).click();
+  await page.getByRole("button", { name: "Quitar acceso a Persona Nueva" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Quitar acceso" }).click();
   await expect(page.getByText("Acceso revocado")).toBeVisible();
-  await suya.getByRole("button", { name: "Nueva solicitud" }).click();
+  await suya.reload();
   await expect(suya.getByRole("button", { name: "Entrar" })).toBeVisible();
   await otro.close();
 });
@@ -65,7 +65,13 @@ test("quien desarrolla crea, configura, suspende y elimina una notaría", async 
   const fila = page.getByRole("row", { name: new RegExp(nombre) });
   await expect(fila).toContainText("Sin API key");
   await sinFallasDeAccesibilidad(page);
-  await fila.getByRole("button", { name: /^API key/ }).click();
+  await fila.getByRole("button", { name: /^Administrar/ }).click();
+  const panel = page.getByRole("region", { name: nombre });
+  await panel.getByLabel("Trabajadores que puede tener").fill("7");
+  await panel.getByRole("button", { name: "Guardar cambios" }).click();
+  await expect(fila).toContainText("0 de 7");
+  await sinFallasDeAccesibilidad(page);
+  await panel.getByRole("button", { name: "Poner API key" }).click();
   await d.getByLabel(/API key de Claude/).fill("sk-clave-mala");
   await d.getByRole("button", { name: "Guardar API key" }).click();
   await expect(d.getByRole("alert")).toContainText("Anthropic no aceptó esa clave");
@@ -73,13 +79,13 @@ test("quien desarrolla crea, configura, suspende y elimina una notaría", async 
   await d.getByRole("button", { name: "Guardar API key" }).click();
   await expect(fila).not.toContainText("Sin API key");
 
-  await fila.getByRole("button", { name: /^Suspender/ }).click();
+  await panel.getByRole("button", { name: /^Suspender/ }).click();
   await d.getByRole("button", { name: "Suspender" }).click();
   await expect(fila).toContainText("Suspendida");
-  await fila.getByRole("button", { name: /^Reactivar/ }).click();
+  await panel.getByRole("button", { name: /^Reactivar/ }).click();
   await expect(fila).not.toContainText("Suspendida");
 
-  await fila.getByRole("button", { name: /^Eliminar/ }).click();
+  await panel.getByRole("button", { name: /^Eliminar/ }).click();
   await d.getByLabel(/para confirmar/).fill("otra");
   await d.getByRole("button", { name: "Eliminar notaría" }).click();
   await expect(d.getByRole("alert")).toBeVisible();
@@ -88,6 +94,8 @@ test("quien desarrolla crea, configura, suspende y elimina una notaría", async 
   await expect(fila).toHaveCount(0);
 
   await page.getByRole("tab", { name: "Catálogo" }).click();
+  await page.getByLabel("Buscar un acto").fill("poder especial");
+  await expect(page.getByRole("button", { name: "Retirar Poder especial" })).toBeVisible();
   await sinFallasDeAccesibilidad(page);
   await sitio.servicios.bd.delete(usuarios).where(eq(usuarios.correo, correo));
 });

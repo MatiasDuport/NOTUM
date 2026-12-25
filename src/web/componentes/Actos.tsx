@@ -2,24 +2,12 @@ import { Command } from "cmdk";
 import { Popover } from "radix-ui";
 import { useState } from "react";
 import type { CatalogoVista } from "#shared/api.ts";
-import { pierdeTrabajo, sePuede, tipoDe, validos } from "../actos.ts";
+import { pierdeTrabajo, puntaje, sePuede, tipoDe, validos } from "../actos.ts";
 import type { Contexto } from "../solicitud.ts";
-import { Aviso, CAJA, cn, Pregunta, useAccion } from "./ui.tsx";
+import { Aviso, Boton, boton, cn, H1, Pregunta, useAccion } from "./ui.tsx";
 
-const plano = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-/** Cada palabra escrita debe empezar alguna del acto. */
-const coincide = (texto: string, busca: string) => {
-  const suyas = plano(texto).split(/[^a-z0-9]+/);
-  return plano(busca)
-    .split(/\s+/)
-    .every((b) => suyas.some((s) => s.startsWith(b)));
-};
-/** Va primero lo que coincide por su nombre y no solo por su categoría. */
-const puntaje = (_: string, busca: string, [familia = "", ...claves]: string[] = []) =>
-  coincide(claves.join(" "), busca) ? 1 : coincide([familia, ...claves].join(" "), busca) ? 0.5 : 0;
-
-/** El menú para elegir el tipo de minuta, con buscador, categorías y lo que más usa la notaría. */
-export function TipoDeMinuta({
+/** Cambia el tipo de minuta, con buscador y categorías. */
+function TipoDeMinuta({
   catalogo,
   actual,
   alElegir,
@@ -40,30 +28,25 @@ export function TipoDeMinuta({
   const grupo =
     "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:text-sm [&_[cmdk-group-heading]]:text-suave";
   const opcion =
-    "flex min-h-10 cursor-pointer items-center justify-between gap-3 rounded px-3 py-1.5 text-sm data-[selected=true]:bg-linea data-[disabled=true]:cursor-default data-[disabled=true]:text-suave";
+    "flex min-h-10 cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-1.5 data-[selected=true]:bg-alto data-[disabled=true]:cursor-default data-[disabled=true]:text-suave";
   return (
     <Popover.Root open={abierto} onOpenChange={setAbierto}>
-      <Popover.Trigger className={cn(CAJA, "flex items-center justify-between gap-2 text-left")}>
-        <span className="sr-only">Tipo de minuta:</span>
-        <span className={actual ? "" : "text-suave"}>
-          {actual ? nombre(actual, actual) : "Elige el tipo de minuta"}
-        </span>
-        <svg viewBox="0 0 12 12" className="size-3 shrink-0" aria-hidden="true">
-          <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        </svg>
+      <Popover.Trigger className={boton("suave")}>
+        <span className="sr-only">Tipo de minuta: {actual && nombre(actual, actual)}. </span>
+        Cambiar la minuta
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
           align="start"
           sideOffset={4}
-          className="z-10 w-(--radix-popover-trigger-width) min-w-72 overflow-hidden rounded-lg border border-linea bg-alto"
+          className="panel z-10 w-[min(36rem,calc(100vw-2.5rem))] overflow-hidden"
         >
           <Command label="Tipo de minuta" filter={puntaje}>
             <Command.Input
               placeholder="Busca: venta, hipoteca, poder…"
-              className="w-full border-b border-linea bg-transparent px-3 py-3 text-base outline-none placeholder:text-suave sm:text-sm"
+              className="w-full border-b border-linea bg-transparent px-5 py-4 text-base outline-none placeholder:text-suave"
             />
-            <Command.List className="max-h-[min(24rem,60dvh)] overflow-y-auto p-1">
+            <Command.List className="max-h-[min(24rem,60dvh)] overflow-y-auto p-2">
               <Command.Empty className="px-3 py-6 text-sm text-suave">
                 Ningún tipo de minuta coincide. Prueba con otra palabra.
               </Command.Empty>
@@ -99,7 +82,7 @@ export function TipoDeMinuta({
                         className={opcion}
                       >
                         {t.nombre}
-                        {!t.disponible && <span className="shrink-0 text-sm">Aún no disponible</span>}
+                        {!t.disponible && <span className="shrink-0 text-sm">No disponible</span>}
                       </Command.Item>
                     ))}
                 </Command.Group>
@@ -117,6 +100,7 @@ export function Actos({ vista, catalogo, solicitud }: Contexto) {
   const { error, ocupado, correr } = useAccion();
   const [quitados, setQuitados] = useState<string>();
   const [porConfirmar, setPorConfirmar] = useState<string[]>();
+  const [agregando, setAgregando] = useState(false);
   const marcados = vista.actos.map((a) => a.id);
   const tipo = tipoDe(catalogo, marcados[0]);
   const sugeridos = new Set(
@@ -125,6 +109,14 @@ export function Actos({ vista, catalogo, solicitud }: Contexto) {
   const nombre = (id: string) =>
     tipo?.admite.find((a) => a.id === id)?.nombre ?? tipoDe(catalogo, id)?.nombre ?? id;
 
+  const admite = (tipo?.admite ?? []).filter((a) => a.disponible || marcados.includes(a.id));
+  const visibles = admite.filter((a) => agregando || marcados.includes(a.id) || sugeridos.has(a.id));
+  const agregables = admite.some((a) => !marcados.includes(a.id));
+
+  const alternar = (id: string) =>
+    tipo
+      ? validos(tipo, marcados.includes(id) ? marcados.filter((x) => x !== id) : [...marcados, id])
+      : marcados;
   const guardar = (actos: string[]) => correr(() => solicitud.cambiar({ tipo: "actos", actos }));
   const proponer = (actos: string[]) => {
     const fuera = marcados.filter((id) => !actos.includes(id));
@@ -133,62 +125,86 @@ export function Actos({ vista, catalogo, solicitud }: Contexto) {
   };
 
   return (
-    <section aria-labelledby="tipo" className="space-y-3">
-      <h2 id="tipo" className="font-semibold">
-        Tipo de minuta
-      </h2>
-      <TipoDeMinuta
-        catalogo={catalogo}
-        actual={marcados[0]}
-        alElegir={([nuevo = "", ...combinados]) => {
-          const t = tipoDe(catalogo, nuevo);
-          if (!t) return;
-          const [, ...previos] = marcados;
-          const actos = validos(t, [...previos, ...combinados]);
-          const fuera = previos.filter((id) => id !== nuevo && !actos.includes(id));
-          setQuitados(
-            fuera.length ? `${fuera.map(nombre).join(", ")}: la nueva minuta no lo admite.` : undefined,
+    <section aria-labelledby="tipo" className="space-y-4">
+      <h1 id="tipo" className={H1}>
+        {tipo?.nombre ?? "Elige el tipo de minuta"}
+      </h1>
+      <fieldset disabled={ocupado} className="flex flex-wrap items-center gap-2.5">
+        <legend className="sr-only">Actos de esta minuta</legend>
+        {visibles.map((a) => {
+          const marcado = marcados.includes(a.id);
+          const puede = sePuede(a, marcados);
+          const nota =
+            !puede && a.solo_con
+              ? `Se marca junto a ${a.solo_con.map(nombre).join(" o ")}`
+              : !marcado && sugeridos.has(a.id)
+                ? "Los documentos indican que hace falta"
+                : undefined;
+          return (
+            <label
+              key={a.id}
+              className={cn(
+                "chip relative flex min-h-12 max-w-full items-center gap-2.5 rounded-2xl border-2 border-transparent px-4 py-2",
+                "has-focus-visible:outline-3 has-focus-visible:outline-foco has-focus-visible:outline-offset-3",
+                marcado && "border-listo bg-verde",
+                !marcado && !puede && "opacity-70",
+              )}
+            >
+              <input
+                type="checkbox"
+                className="absolute inset-0 size-full cursor-pointer opacity-0"
+                checked={marcado}
+                // Uno marcado siempre se puede quitar.
+                disabled={!marcado && !puede}
+                onChange={() => proponer(alternar(a.id))}
+              />
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="size-4 shrink-0"
+                aria-hidden="true"
+              >
+                <path d={marcado ? "M2 8.5l4 4 8-9" : "M8 2v12M2 8h12"} />
+              </svg>
+              <span>
+                {a.nombre}
+                {nota && (
+                  <span className={cn("block text-sm", puede ? "text-pregunta" : "text-suave")}>{nota}</span>
+                )}
+              </span>
+            </label>
           );
-          proponer(actos);
-        }}
-      />
-      {tipo && tipo.admite.length > 0 && (
-        <fieldset disabled={ocupado}>
-          <legend className="mb-1 text-sm text-suave">Actos de esta minuta</legend>
-          {tipo.admite.map((a) => {
-            const marcado = marcados.includes(a.id);
-            const puede = sePuede(a, marcados);
-            const falta = a.disponible
-              ? !puede && a.solo_con
-                ? `Se marca junto a ${a.solo_con.map(nombre).join(" o ")}`
-                : undefined
-              : "Aún no disponible";
-            return (
-              <label key={a.id} className="flex min-h-9 items-start gap-2.5 py-1.5 text-sm">
-                <input
-                  type="checkbox"
-                  className="mt-0.5 size-4 accent-accion"
-                  checked={marcado}
-                  // Uno marcado siempre se puede quitar.
-                  disabled={!marcado && !puede}
-                  onChange={() =>
-                    proponer(
-                      validos(tipo, marcado ? marcados.filter((id) => id !== a.id) : [...marcados, a.id]),
-                    )
-                  }
-                />
-                <span className={marcado || puede ? "" : "text-suave"}>
-                  {a.nombre}
-                  {falta && <span className="block text-suave">{falta}</span>}
-                  {!marcado && puede && sugeridos.has(a.id) && (
-                    <span className="block text-pregunta">Los documentos indican que hace falta</span>
-                  )}
-                </span>
-              </label>
+        })}
+        {agregables && (
+          <Boton
+            variante={agregando ? "principal" : "normal"}
+            className="min-h-12 px-5 font-bold"
+            aria-expanded={agregando}
+            onClick={() => setAgregando(!agregando)}
+          >
+            {agregando ? "Listo" : "Agregar otro acto"}
+          </Boton>
+        )}
+        <TipoDeMinuta
+          catalogo={catalogo}
+          actual={marcados[0]}
+          alElegir={([nuevo = "", ...combinados]) => {
+            const t = tipoDe(catalogo, nuevo);
+            if (!t) return;
+            const [, ...previos] = marcados;
+            const actos = validos(t, [...previos, ...combinados]);
+            const fuera = previos.filter((id) => id !== nuevo && !actos.includes(id));
+            setQuitados(
+              fuera.length ? `${fuera.map(nombre).join(", ")}: la nueva minuta no lo admite.` : undefined,
             );
-          })}
-        </fieldset>
-      )}
+            proponer(actos);
+          }}
+        />
+      </fieldset>
       {quitados && !porConfirmar && <Aviso tono="pregunta">Se desmarcó {quitados}</Aviso>}
       {error && <Aviso>{error}</Aviso>}
       {porConfirmar && (

@@ -4,18 +4,21 @@
 
 Interfaz profesional, moderna, responsive y en modo oscuro. Clara, rápida e intuitiva para trabajadores no técnicos. Tema neutro con variables en un solo archivo, donde se incorporará la marca, contraste legible, componentes consistentes y una acción principal por pantalla. Evitar adornos y pasos innecesarios.
 
+Letra Nunito, servida por la propia aplicación. Paneles en relieve sobre fondo oscuro; lo que es documento va en papel claro. El **renglón** es la señal de avance en toda la interfaz: continuo, hecho; a guiones, falta. Colores y relieves: `src/web/tema.css`.
+
 ## Pantallas por rol
 
 - **Desarrollador:** tabla de notarías, configuración de acceso, límites, API Key y consumo; gestión del catálogo.
 - **Notario:** panel de supervisión con cifras, actividad, estados de trámites y gestión de trabajadores. Sin bandejas de aprobación.
-- **Trabajador:** solicitudes recientes, búsqueda y nueva solicitud.
+- **Trabajador:** un solo buscador para empezar una minuta o encontrar una solicitud; debajo, las minutas frecuentes, las categorías y las solicitudes recientes.
 
 ## Nueva solicitud
 
-1. **Seleccionar:** menú desplegable con buscador, categorías y combinaciones frecuentes para elegir el tipo de minuta; debajo, casillas con los actos que admite.
-2. **Cargar:** requisitos visibles, cámara y carga múltiple de fotos o PDF sin clasificación manual.
-3. **Verificar:** solo preguntas, cada una con su imagen y sus opciones. Sin preguntas, el paso se salta; los datos con su origen siguen a la vista.
-4. **Descargar:** edición por cláusula, sobre papel claro y con la letra del documento final; descarga en Word o PDF, también como borrador con pendientes.
+Se empieza al elegir el tipo de minuta en el inicio. Después, tres pasos siempre a la vista, a los que se puede volver:
+
+1. **Documentos:** actos que admite la minuta, requisitos visibles, cámara y carga múltiple de fotos o PDF sin clasificación manual.
+2. **Preguntas:** de a una, con su imagen y sus opciones. Sin preguntas, el paso se salta.
+3. **Minuta:** edición por cláusula, sobre papel claro y con la letra del documento final; al lado, los datos con su origen, y el que se mira queda marcado en la minuta. Descarga en Word o PDF, también como borrador con pendientes.
 
 La **tarifa** va en una pestaña junto a la minuta: cada valor con su norma y el total; lo que dependa del otorgamiento, aparte y sin sumar.
 

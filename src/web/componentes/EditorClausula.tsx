@@ -75,7 +75,7 @@ export default function EditorClausula({
     // biome-ignore lint/a11y/noStaticElementInteractions: agrupa el editor y sus botones para saber cuándo se sale.
     <div
       ref={caja}
-      className="-mx-2 rounded px-2 outline-2 outline-papel-accion"
+      className="-mx-2 rounded-lg px-2 outline-3 outline-foco"
       onBlur={(e) => {
         // Cambiar de ventana no es salir de la cláusula.
         if (document.hasFocus() && !caja.current?.contains(e.relatedTarget)) void guardar();
@@ -85,10 +85,10 @@ export default function EditorClausula({
       }}
     >
       <EditorContent editor={editor} />
-      <div className="flex flex-wrap gap-2 py-2 font-sans text-texto">
+      <div className="flex flex-wrap items-center gap-3 py-3 font-sans text-texto">
         <Boton
           aria-pressed={negrita}
-          className={negrita ? "border-accion font-bold" : "font-bold"}
+          className="font-bold"
           onClick={() => editor.chain().focus().toggleBold().run()}
         >
           Negrita

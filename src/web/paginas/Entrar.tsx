@@ -1,17 +1,21 @@
 import { type FormEvent, type ReactNode, useState } from "react";
 import type { Yo } from "#shared/api.ts";
 import { Fallo, pedir } from "../api.ts";
-import { Aviso, Boton, Campo, useAccion } from "../componentes/ui.tsx";
+import { Aviso, Boton, Campo, H1, useAccion } from "../componentes/ui.tsx";
 import { ir } from "../ruta.ts";
 
 const Marco = ({ titulo, children }: { titulo: string; children: ReactNode }) => (
-  <main className="mx-auto grid min-h-dvh max-w-sm content-center gap-5 p-6">
-    <div>
-      <p className="mb-6 text-xl font-semibold tracking-wide">NOTUM</p>
-      <h1 className="text-2xl font-semibold">{titulo}</h1>
-    </div>
-    {children}
-  </main>
+  <div className="flex justify-center sm:px-6 sm:pt-[clamp(1rem,8vh,4.5rem)]">
+    <main className="hoja w-full max-w-2xl px-[clamp(1.5rem,7vw,5.5rem)] py-[clamp(2.5rem,7vw,4.5rem)] max-sm:mr-0 max-sm:min-h-dvh max-sm:rounded-none">
+      <p className="flex items-center gap-4 text-xl font-bold tracking-wide">
+        <span aria-hidden="true" className="guiones flex-1 text-[#9aa7b0]" />
+        NOTUM
+        <span aria-hidden="true" className="guiones flex-1 text-[#9aa7b0]" />
+      </p>
+      <h1 className={`mt-11 mb-8 ${H1}`}>{titulo}</h1>
+      {children}
+    </main>
+  </div>
 );
 const valor = (e: FormEvent<HTMLFormElement>, nombre: string) =>
   String(new FormData(e.currentTarget).get(nombre) ?? "");
@@ -20,9 +24,9 @@ export function Entrar({ aviso, alEntrar }: { aviso: string | undefined; alEntra
   const { ocupado, error, correr } = useAccion();
   const [conCodigo, setConCodigo] = useState(false);
   return (
-    <Marco titulo="Entrar">
+    <Marco titulo="Entra a tu notaría">
       <form
-        className="grid gap-4"
+        className="grid gap-6"
         onSubmit={(e) => {
           e.preventDefault();
           const codigo = valor(e, "codigo");
@@ -58,7 +62,7 @@ export function Entrar({ aviso, alEntrar }: { aviso: string | undefined; alEntra
           Entrar
         </Boton>
         <p className="text-sm text-suave">
-          Si olvidaste la contraseña, pide un enlace nuevo a quien te dio el acceso.
+          ¿Olvidaste la contraseña? Pide un enlace nuevo a quien te dio el acceso.
         </p>
       </form>
     </Marco>
@@ -70,7 +74,7 @@ export function Activar() {
   return (
     <Marco titulo="Elige tu contraseña">
       <form
-        className="grid gap-4"
+        className="grid gap-6"
         onSubmit={(e) => {
           e.preventDefault();
           const clave = valor(e, "clave");

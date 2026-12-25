@@ -48,11 +48,22 @@ export async function entrar(page: Page, s: Sitio, correo: string): Promise<void
 }
 
 export async function nueva(page: Page, tipo: string): Promise<void> {
-  await page.getByRole("button", { name: "Nueva solicitud" }).click();
-  await page.getByRole("button", { name: /Tipo de minuta/ }).click();
-  await page.getByPlaceholder(/^Busca:/).fill(tipo);
+  await page.getByRole("searchbox", { name: /^Tipo de minuta/ }).fill(tipo);
+  // Con el catálogo cargado aparecen las que coinciden.
+  await expect(page.getByRole("heading", { name: "Empezar una minuta" })).toBeVisible();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/solicitudes\//);
+}
+
+/** Uno de los tres pasos de una solicitud. */
+export const paso = (page: Page, nombre: "Documentos" | "Preguntas" | "Minuta") =>
+  page.getByRole("tablist", { name: "Pasos" }).getByRole("tab", { name: nombre });
+
+/** Abre los datos, junto a la minuta. En el teléfono empiezan cerrados. */
+export async function abrirDatos(page: Page): Promise<void> {
+  await paso(page, "Minuta").click();
+  const datos = page.locator("details", { hasText: "De dónde salió cada uno" });
+  if ((await datos.getAttribute("open")) === null) await datos.locator("summary").click();
 }
 
 /** Las piezas de un expediente ficticio, cada una en su foto. */

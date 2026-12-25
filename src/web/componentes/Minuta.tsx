@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { type Bloque, esFirma, ordinales, type Parrafo } from "#shared/minuta.ts";
 import type { Contexto } from "../solicitud.ts";
 import { Aviso, Boton, cn, useAccion } from "./ui.tsx";
@@ -6,29 +6,44 @@ import { Aviso, Boton, cn, useAccion } from "./ui.tsx";
 // El editor pesa más que el resto de la web: se baja al editar.
 const EditorClausula = lazy(() => import("./EditorClausula.tsx"));
 
-const HUECO = /(\[PENDIENTE:[^\]]*\])/;
-const Texto = ({ parrafo }: { parrafo: Parrafo }) =>
-  parrafo.map((t, i) => {
+const HUECO = "\\[PENDIENTE:[^\\]]*\\]";
+/** Marca lo que falta y el dato que se está mirando. */
+const Texto = ({ parrafo, resaltar }: { parrafo: Parrafo; resaltar: string[] }) => {
+  const corte = new RegExp(
+    `(${[HUECO, ...resaltar.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))].join("|")})`,
+    "i",
+  );
+  return parrafo.map((t, i) => {
     const trozos = t.texto
-      .split(HUECO)
+      .split(corte)
+      // Al partir así, lo que coincide queda en los impares.
       // biome-ignore lint/suspicious/noArrayIndexKey: son trozos de un texto fijo.
-      .map((x, j) => (HUECO.test(x) ? <mark key={j}>{x}</mark> : x));
+      .map((x, j) => (j % 2 ? <mark key={j}>{x}</mark> : x));
     // biome-ignore lint/suspicious/noArrayIndexKey: igual.
     return t.negrita ? <strong key={i}>{trozos}</strong> : <span key={i}>{trozos}</span>;
   });
+};
 
 /** La minuta con la letra, el interlineado y el ancho de renglón con que se imprime. */
-export function Minuta({ vista, solicitud }: Contexto) {
+export function Minuta({ vista, solicitud, resaltar }: Contexto & { resaltar: string[] }) {
   const [editando, setEditando] = useState<string>();
+  const hoja = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // En el teléfono los datos van arriba: moverse a la minuta los perdería de vista.
+    if (!resaltar.length || !matchMedia("(min-width: 64rem)").matches) return;
+    const marcas = [...(hoja.current?.querySelectorAll("mark") ?? [])];
+    marcas.find((m) => !m.textContent.startsWith("[PENDIENTE"))?.scrollIntoView({ block: "center" });
+  }, [resaltar]);
   const orden = ordinales(vista.minuta);
   if (!vista.minuta.length) return <p className="text-suave">Elige el tipo de minuta para ver el texto.</p>;
   return (
-    <div className="papel mx-auto w-full max-w-[21.6cm]">
+    <div ref={hoja} className="hoja papel max-w-[21.6cm]">
       {vista.minuta.map((b, i) => (
         <Clausula
           key={b.id}
           bloque={b}
           ordinal={orden[i] ?? null}
+          resaltar={resaltar}
           editando={editando === b.id}
           alEditar={() => setEditando(b.id)}
           alCerrar={() => setEditando((x) => (x === b.id ? undefined : x))}
@@ -42,6 +57,7 @@ export function Minuta({ vista, solicitud }: Contexto) {
 function Clausula({
   bloque: b,
   ordinal,
+  resaltar,
   editando,
   alEditar,
   alCerrar,
@@ -49,6 +65,7 @@ function Clausula({
 }: {
   bloque: Bloque;
   ordinal: string | null;
+  resaltar: string[];
   editando: boolean;
   alEditar: () => void;
   alCerrar: () => void;
@@ -88,23 +105,23 @@ function Clausula({
           className={cn(titulo && "titulo sin-guiones", firma && "sin-guiones", firma && i === 0 && "mt-12")}
         >
           {i === 0 && ordinal && <strong>{ordinal}. </strong>}
-          <Texto parrafo={p} />
+          <Texto parrafo={p} resaltar={resaltar} />
         </p>
       ))}
       <button
         type="button"
         onClick={alEditar}
         className={cn(
-          "absolute top-0 right-0 rounded bg-papel-alto px-2.5 py-1 font-sans text-sm text-papel-accion",
-          "opacity-0 focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:static pointer-coarse:mt-1 pointer-coarse:mb-3 pointer-coarse:ml-auto pointer-coarse:block pointer-coarse:min-h-10 pointer-coarse:opacity-100",
+          "absolute top-0 right-0 rounded-lg bg-panel px-3 py-1 font-sans text-sm font-bold text-accion",
+          "opacity-0 focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:static pointer-coarse:mt-1 pointer-coarse:mb-3 pointer-coarse:ml-auto pointer-coarse:block pointer-coarse:min-h-11 pointer-coarse:opacity-100",
         )}
       >
         Editar
         <span className="sr-only"> {nombre}</span>
       </button>
       {b.revisar && (
-        <div className="mt-2 rounded bg-panel p-3 font-sans text-sm text-texto">
-          <p className="mb-2 text-pregunta">
+        <div className="mt-2 rounded-2xl bg-panel p-4 font-sans text-sm text-texto">
+          <p className="sin-guiones mb-2 font-bold text-pregunta">
             Editaste esta cláusula y después cambió un dato o el texto oficial. El nuevo dice:
           </p>
           <p className="sin-guiones mb-3 max-h-48 overflow-y-auto whitespace-pre-line text-left! text-suave">

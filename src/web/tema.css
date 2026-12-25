@@ -1,29 +1,45 @@
 /* Todo lo que cambia con la marca está en este bloque. */
+@import "@fontsource-variable/nunito/wght.css";
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-sans: "Nunito Variable", "Segoe UI", system-ui, sans-serif;
   /* La letra de la escritura: la misma en pantalla, Word y PDF. */
   --font-escritura: Arial, "Liberation Sans", Helvetica, sans-serif;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.45;
 
-  --color-fondo: #171a21;
-  --color-panel: #1f232c;
-  --color-alto: #2a2f3b;
-  --color-linea: #3b4251;
-  --color-texto: #e9ebf0;
-  --color-suave: #a9b0be;
-  --color-accion: #a9c4ff;
-  --color-sobre-accion: #10182b;
-  --color-pregunta: #f3c06b;
-  --color-listo: #86d6a8;
-  --color-mal: #ff9c92;
+  --color-fondo: #101c25;
+  --color-luz: #2b5068;
+  --color-hondo: #0d171e;
+  --color-panel: #1a2b37;
+  --color-alto: #29404f;
+  --color-linea: #2c4150;
+  --color-raya: #5f7b8b;
+  --color-texto: #edf2f4;
+  --color-suave: #b3c2cc;
+  --color-accion: #d3dee5;
+  --color-foco: #8fd0ff;
+  --color-pregunta: #f2bc6e;
+  --color-listo: #8fd6b4;
+  --color-mal: #ffab9f;
   --color-papel: #ffffff;
-  --color-tinta: #1a1c20;
-  /* Lo que se pone sobre el papel claro. */
-  --color-papel-alto: #e8ecf6;
-  --color-papel-accion: #1d3a8a;
+  --color-tinta: #17212a;
+  --color-canto: #a3b6c2;
   --color-papel-aviso: #b26a00;
   --color-papel-linea: #9197a3;
+
+  /* Los estados, en pastillas. */
+  --color-gris: #29404f;
+  --color-sobre-gris: #c4d2db;
+  --color-azul: #28506a;
+  --color-sobre-azul: #d9efff;
+  --color-ambar: #4d3a1a;
+  --color-sobre-ambar: #ffd592;
+  --color-verde: #1a4a36;
+  --color-sobre-verde: #a9efcd;
 }
 
 @layer base {
@@ -31,10 +47,16 @@
     color-scheme: dark;
   }
   body {
-    @apply bg-fondo font-sans text-texto antialiased;
+    @apply min-h-dvh bg-fondo font-sans text-base text-texto antialiased;
+    background-image: radial-gradient(1300px 720px at 50% -160px, var(--color-luz), transparent);
+    background-repeat: no-repeat;
+  }
+  h1,
+  h2 {
+    text-wrap: balance;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-accion;
+    @apply outline-3 outline-offset-3 outline-foco;
   }
   button:not(:disabled),
   summary,
@@ -42,15 +64,108 @@
     cursor: pointer;
   }
   dialog::backdrop {
-    background: rgb(8 10 14 / 0.7);
+    background: rgb(4 10 14 / 0.7);
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-3xl bg-panel;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.08),
+      0 1px 0 #0a1319,
+      0 24px 48px rgb(4 10 14 / 0.38);
+  }
+  .blanco {
+    @apply bg-papel font-bold text-tinta;
+    box-shadow:
+      0 4px 0 var(--color-canto),
+      0 16px 30px rgb(4 10 14 / 0.4);
+  }
+  .chip {
+    @apply bg-alto text-texto;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.09),
+      0 3px 0 #0b151c,
+      0 10px 20px rgb(4 10 14 / 0.25);
+  }
+  .campo {
+    @apply bg-papel text-tinta;
+    color-scheme: light;
+    box-shadow: inset 0 2px 4px rgb(23 33 42 / 0.16);
+    &::placeholder {
+      color: #5a6873;
+      opacity: 1;
+    }
+  }
+  /* El renglón: lleno es lo que ya está; a guiones, lo que falta. */
+  .guiones {
+    height: 5px;
+    background: repeating-linear-gradient(90deg, currentColor 0 9px, transparent 9px 16px);
+  }
+
+  /* Una pila de papel. Lo que va encima usa los mismos nombres de color, en tinta. */
+  .hoja {
+    --color-panel: #e8eef2;
+    --color-alto: #e8eef2;
+    --color-linea: #d3dde3;
+    --color-raya: #6d808d;
+    --color-texto: #17212a;
+    --color-suave: #4f5d68;
+    --color-accion: #2b4557;
+    --color-foco: #1f6fa8;
+    --color-pregunta: #7a4a00;
+    --color-mal: #a3321f;
+    @apply rounded-md bg-papel text-tinta;
+    color-scheme: light;
+    margin-right: 14px;
+    margin-bottom: 14px;
+    box-shadow:
+      0 1px 1px rgb(4 10 14 / 0.25),
+      8px 8px 0 -1px #d3dde3,
+      9px 9px 0 -1px #8fa1ad,
+      16px 16px 0 -2px #b4c2cb,
+      0 44px 80px rgb(4 10 14 / 0.5);
+    & .campo {
+      background: #f3f7f9;
+      border: 2px dashed var(--color-raya);
+      box-shadow: none;
+    }
+    & .campo:not(:placeholder-shown) {
+      border-style: solid;
+    }
+    & .chip {
+      background: #ffffff;
+      box-shadow: inset 0 0 0 2px #7c8d99;
+    }
+    & .blanco,
+    & .chip[aria-pressed="true"] {
+      background: #17212a;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #05090c;
+    }
+  }
+  /* Los botones tienen canto y se hunden al pulsarlos. */
+  :is(.blanco, .chip):not(:disabled) {
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        transform 0.14s,
+        box-shadow 0.14s;
+      &:hover {
+        transform: translateY(-2px);
+      }
+      &:active {
+        transform: translateY(3px);
+        box-shadow: none;
+      }
+    }
   }
 }
 
 /* La minuta, como saldrá impresa: Arial 12 a 1,5, 16,6 cm de renglón y guiones hasta el margen. */
 @layer components {
   .papel {
-    @apply bg-papel text-tinta font-escritura;
-    color-scheme: light;
+    @apply font-escritura;
     font-size: 12pt;
     line-height: 1.5;
     padding: clamp(1rem, 6%, 3cm) clamp(1rem, 6%, 2cm) clamp(1rem, 6%, 2cm) clamp(1rem, 7%, 3cm);
@@ -89,8 +204,9 @@
     border-top: 1px dashed var(--color-papel-linea);
   }
   .papel mark {
-    background: #ffe2a6;
+    background: #ffdc8c;
     color: inherit;
+    border-radius: 3px;
   }
   .papel .ProseMirror p::after {
     content: none;

@@ -56,6 +56,14 @@ export const mostrarValores = (
 ): string =>
   valores.map((v) => mostrar(catalogo.campos[campo]?.tipo ?? "texto", v, vista)).join("; ") || "No consta";
 
+/** Cómo aparece un valor en la minuta, para resaltarlo. Lo que solo va en letras no se encuentra. */
+export function rastro(valor: string): string | undefined {
+  const v = valor.replace(/^(persona|inmueble|titulo):/, "");
+  const cifra = /^(?:(?:cc|ce|ti|rc|nit)-)?(\d{4,})$/.exec(v)?.[1];
+  const texto = cifra ? miles(cifra) : v.trim();
+  return texto.length > 2 && !/^(true|false|\d{4}-\d{2}-\d{2})$/.test(texto) ? texto : undefined;
+}
+
 const RELATIVO = new Intl.RelativeTimeFormat("es-CO", { numeric: "auto" });
 const CORTA = new Intl.DateTimeFormat("es-CO", { day: "numeric", month: "short", year: "numeric" });
 const HORA = new Intl.DateTimeFormat("es-CO", { hour: "numeric", minute: "2-digit" });
