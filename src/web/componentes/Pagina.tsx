@@ -39,7 +39,7 @@ export function Recorte({ solicitud, lugar, titulo }: { solicitud: string; lugar
       <button
         type="button"
         onClick={() => setEntera(true)}
-        className="block w-full overflow-hidden rounded-md"
+        className="block w-full overflow-hidden rounded-[3px]"
       >
         <img
           src={direccion(solicitud, lugar)}
@@ -48,7 +48,7 @@ export function Recorte({ solicitud, lugar, titulo }: { solicitud: string; lugar
           className="max-h-[34rem] min-h-24 w-full object-contain"
         />
       </button>
-      <figcaption className="px-4 py-2.5 text-sm text-suave">
+      <figcaption className="px-5 py-3.5 text-sm text-suave">
         {titulo}, página {lugar.pagina}
       </figcaption>
       {entera && (

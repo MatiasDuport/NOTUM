@@ -2,7 +2,7 @@ import { type ReactNode, useState } from "react";
 import { mostrar, nombreDe } from "../formato.ts";
 import type { Contexto } from "../solicitud.ts";
 import { EditorDato } from "./Dato.tsx";
-import { Aviso, cn, H2 } from "./ui.tsx";
+import { Aviso, cn, Flecha, H2 } from "./ui.tsx";
 
 const COBRO = { exento: "Exento", incluido: "Sin cobro aparte" };
 const FALTA = "Falta un dato";
@@ -20,16 +20,13 @@ export function Tarifa(ctx: Contexto) {
   const valor = (n: number | null) => (n === null ? FALTA : pesos(n));
   if (!lineas.length) return <p className="text-suave">Elige el tipo de minuta para ver lo que se cobra.</p>;
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)]">
       <section
         aria-labelledby="cobro"
-        className="hoja space-y-8 px-[clamp(1.25rem,5vw,4rem)] py-[clamp(1.5rem,5vw,3.75rem)]"
+        className="hoja space-y-10 px-[clamp(1.25rem,5vw,4rem)] py-[clamp(1.5rem,5vw,3.75rem)]"
       >
         <div>
-          <h2
-            id="cobro"
-            className="text-[clamp(1.7rem,2.8vw,2.3rem)] leading-tight font-black tracking-tight"
-          >
+          <h2 id="cobro" className={cn(H2, "text-[clamp(1.6rem,2.5vw,2.1rem)]/[1.12]")}>
             Lo que se cobra por la escritura
           </h2>
           <p className="text-suave">{vista.titulo}</p>
@@ -40,10 +37,10 @@ export function Tarifa(ctx: Contexto) {
           </Aviso>
         )}
         {preguntas.length > 0 && (
-          <div className="space-y-6 rounded-[20px] bg-panel p-5">
+          <div className="space-y-6 rounded-xl bg-panel p-6">
             {preguntas.map(({ entidad, campo }) => (
               <div key={`${entidad} ${campo}`} className="space-y-3">
-                <h3 className="font-extrabold">
+                <h3 className="text-lg font-bold">
                   {catalogo.campos[campo]?.nombre}
                   {entidad !== "negocio" && `: ${nombreDe(entidad, vista)}`}
                 </h3>
@@ -102,7 +99,7 @@ export function Tarifa(ctx: Contexto) {
         </p>
       </section>
       <div className="space-y-6">
-        <section className="panel space-y-3 p-6">
+        <section className="panel space-y-5 p-6">
           <div>
             <h2 className={H2}>Se suma según el caso</h2>
             <p className="text-sm text-suave">No está en el total y lleva IVA.</p>
@@ -118,18 +115,12 @@ export function Tarifa(ctx: Contexto) {
         </section>
         {revisar.length > 0 && (
           <details className="panel group">
-            <summary className="flex items-center justify-between gap-4 rounded-3xl p-6">
+            <summary className="flex items-center justify-between gap-4 rounded-2xl p-6">
               <span>
-                <span className="block text-lg font-extrabold">Revisa si aplica</span>
+                <span className={cn("block", H2)}>Revisa si aplica</span>
                 <span className="block text-sm text-suave">Casos especiales que cambian el cobro</span>
               </span>
-              <svg
-                viewBox="0 0 12 12"
-                className="size-4 shrink-0 motion-safe:transition-transform group-open:rotate-180"
-                aria-hidden="true"
-              >
-                <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" />
-              </svg>
+              <Flecha />
             </summary>
             <ul className="list-disc space-y-3 px-6 pb-6 pl-11 text-sm text-suave">
               {revisar.map((r) => (
@@ -172,10 +163,7 @@ function Valores({
               <span className="flex items-center gap-3">
                 <span className={cn(conRenglon && "font-bold")}>{f.concepto}</span>
                 {conRenglon && (
-                  <span
-                    aria-hidden="true"
-                    className="min-w-0 flex-1 border-raya border-t-2 border-dashed max-sm:hidden"
-                  />
+                  <span aria-hidden="true" className="min-w-0 flex-1 guiones text-raya max-sm:hidden" />
                 )}
               </span>
               {f.detalle.filter(Boolean).map(
@@ -199,15 +187,15 @@ function Valores({
         ))}
       </tbody>
       {total && (
-        <tfoot className="border-tinta border-t-4">
+        <tfoot className="border-tinta border-t-2">
           <tr>
-            <th scope="row" colSpan={2} className="pt-3 text-left">
+            <th scope="row" colSpan={2} className="pt-6 text-left font-bold">
               <span className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <span className="text-xl font-extrabold">{total.concepto}</span>
+                <span className="text-xl">{total.concepto}</span>
                 <span
                   className={cn(
-                    "text-[clamp(1.7rem,3vw,2.6rem)] leading-tight font-black tracking-tight tabular-nums",
-                    color(total.valor),
+                    "text-[clamp(2.2rem,4.2vw,3.5rem)] leading-none font-extrabold tracking-[-0.03em] tabular-nums",
+                    color(total.valor) && "text-[clamp(1.8rem,3vw,2.5rem)] text-pregunta",
                   )}
                 >
                   {total.valor}

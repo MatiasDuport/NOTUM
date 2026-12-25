@@ -1,21 +1,18 @@
 import { type FormEvent, type ReactNode, useState } from "react";
 import type { Yo } from "#shared/api.ts";
 import { Fallo, pedir } from "../api.ts";
+import { Marca } from "../componentes/Cabecera.tsx";
 import { Aviso, Boton, Campo, H1, useAccion } from "../componentes/ui.tsx";
 import { ir } from "../ruta.ts";
 
 const Marco = ({ titulo, children }: { titulo: string; children: ReactNode }) => (
-  <div className="flex justify-center sm:px-6 sm:pt-[clamp(1rem,8vh,4.5rem)]">
-    <main className="hoja w-full max-w-2xl px-[clamp(1.5rem,7vw,5.5rem)] py-[clamp(2.5rem,7vw,4.5rem)] max-sm:mr-0 max-sm:min-h-dvh max-sm:rounded-none">
-      <p className="flex items-center gap-4 text-xl font-bold tracking-wide">
-        <span aria-hidden="true" className="guiones flex-1 text-[#9aa7b0]" />
-        NOTUM
-        <span aria-hidden="true" className="guiones flex-1 text-[#9aa7b0]" />
-      </p>
-      <h1 className={`mt-11 mb-8 ${H1}`}>{titulo}</h1>
-      {children}
-    </main>
-  </div>
+  <main className="mx-auto flex min-h-dvh max-w-md flex-col px-5 py-8">
+    <Marca />
+    <div className="space-y-8 py-10 sm:my-auto">
+      <h1 className={H1}>{titulo}</h1>
+      <div className="panel p-6 sm:p-8">{children}</div>
+    </div>
+  </main>
 );
 const valor = (e: FormEvent<HTMLFormElement>, nombre: string) =>
   String(new FormData(e.currentTarget).get(nombre) ?? "");

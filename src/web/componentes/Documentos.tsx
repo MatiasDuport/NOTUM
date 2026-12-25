@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ArchivoVista } from "#shared/api.ts";
 import { mensajeDe, subir } from "../api.ts";
 import type { Contexto } from "../solicitud.ts";
-import { Aviso, Boton, boton, cn, H2, Hojita, Pastilla, Pregunta, type Tono, useAccion } from "./ui.tsx";
+import { Aviso, Boton, boton, cn, Flecha, H2, Pregunta, useAccion } from "./ui.tsx";
 
 const TANDA = 12;
 /** Con estos tipos, el iPhone entrega JPEG en vez de HEIC. */
@@ -12,34 +12,23 @@ type Subida = { id: string; archivos: File[]; avance: number; error?: string };
 
 const nombreDeTanda = (a: File[]) => (a.length === 1 ? (a[0]?.name ?? "") : `${a.length} fotos`);
 const FOCO = "has-focus-visible:outline-3 has-focus-visible:outline-foco has-focus-visible:outline-offset-3";
-const LECTURA: Record<ArchivoVista["estado"], [string, Tono]> = {
-  "en cola": ["En espera", "azul"],
-  leyendo: ["Leyendo", "azul"],
-  leido: ["Leído", "verde"],
-  fallo: ["No se pudo leer", "ambar"],
+const LECTURA: Record<ArchivoVista["estado"], string> = {
+  "en cola": "En espera",
+  leyendo: "Leyendo",
+  leido: "Leído",
+  fallo: "No se pudo leer",
 };
-const TARJETA = "flex min-h-23 items-center gap-4 rounded-[20px] px-5 py-4";
+const FICHA = "flex min-h-64 min-w-0 flex-col gap-4 p-4 sm:p-5";
 
-/** Tres hojas sueltas. */
-const Hojas = () => (
-  <span aria-hidden="true" className="relative block h-28 w-48">
-    {[
-      "left-3 top-3 -rotate-14 bg-[#dbe5ea]",
-      "left-25 top-3 rotate-13 bg-[#e6edf1]",
-      "left-14 top-0.5 bg-papel",
-    ].map((c) => (
+/** Los renglones de un documento. Mientras se lee, se escriben. */
+const Renglones = ({ leyendo = false }: { leyendo?: boolean }) => (
+  <span aria-hidden="true" className="block flex-1 space-y-2.5 pt-1">
+    {[60, 100, 92, 74].map((ancho, i) => (
       <span
-        key={c}
-        className={cn(
-          "absolute flex h-25 w-20 flex-col gap-2 rounded-lg px-3 py-4 shadow-[0_14px_26px_rgb(4_10_14/0.42)]",
-          c,
-        )}
-      >
-        <span className="h-[5px] w-3/5 rounded-full bg-[#2b4557]" />
-        <span className="h-1 rounded-full bg-[#b4c3cc]" />
-        <span className="h-1 rounded-full bg-[#b4c3cc]" />
-        <span className="h-1 w-2/3 rounded-full bg-[#b4c3cc]" />
-      </span>
+        key={ancho}
+        className={cn("block h-0.5 bg-linea", leyendo && "escribe bg-raya")}
+        style={{ width: `${ancho}%`, animationDelay: `${i * 0.18}s` }}
+      />
     ))}
   </span>
 );
@@ -123,7 +112,7 @@ export function Documentos({
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: soltar archivos es un atajo; los botones hacen lo mismo.
     <div
-      className="space-y-11"
+      className="space-y-12"
       onDragOver={(e) => {
         if (!e.dataTransfer.types.includes("Files")) return;
         e.preventDefault();
@@ -142,14 +131,14 @@ export function Documentos({
       <section
         aria-labelledby="cargar"
         className={cn(
-          "panel flex flex-wrap items-center gap-6 border-3 border-raya border-dashed p-6",
-          completo ? "justify-between" : "flex-col text-center sm:py-12",
-          encima && "border-foco bg-alto",
+          "hundido flex flex-wrap gap-x-10 gap-y-7 rounded-2xl border-2 border-raya border-dashed p-6 sm:p-8",
+          completo ? "items-center justify-between" : "flex-col sm:min-h-64 sm:justify-between",
+          // Al traer un archivo encima, la zona se vuelve papel.
+          encima && "ficha border-foco",
         )}
       >
-        {!completo && <Hojas />}
-        <div className="space-y-1.5">
-          <h2 id="cargar" className={completo ? "font-bold" : H2}>
+        <div className="space-y-3">
+          <h2 id="cargar" className={cn(H2, !completo && "text-[clamp(1.6rem,2.4vw,2.1rem)]/[1.12]")}>
             {completo ? "¿Tienes algo más?" : "Suelta aquí las fotos y los PDF"}
           </h2>
           <p className="text-suave">
@@ -158,7 +147,7 @@ export function Documentos({
               : "Todos juntos y en cualquier orden. NOTUM reconoce cada uno."}
           </p>
         </div>
-        <div className="flex flex-wrap justify-center gap-3">
+        <div className="flex flex-wrap gap-3">
           <label className={cn(boton(completo ? "normal" : "principal"), "min-h-14", FOCO)}>
             Elegir archivos
             <input
@@ -203,7 +192,7 @@ export function Documentos({
                   src={f.url}
                   alt={`Foto ${i + 1}`}
                   className={cn(
-                    "aspect-[4/5] w-full rounded-lg bg-papel object-cover shadow-[4px_4px_0_#b4c2cb]",
+                    "ficha aspect-[4/5] w-full object-cover",
                     f.borrosa && "ring-4 ring-pregunta",
                   )}
                 />
@@ -229,133 +218,141 @@ export function Documentos({
         </section>
       )}
 
-      {faltan.length > 0 && (
-        <section aria-labelledby="faltan" className="space-y-4">
-          <h2 id="faltan" className={H2}>
-            Hacen falta estos documentos
+      <section aria-labelledby="cargados">
+        <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6">
+          <h2 id="cargados" className={H2}>
+            {faltan.length > 0 ? "Hacen falta estos documentos" : "Documentos cargados"}
           </h2>
-          <ul className="grid gap-3.5 md:grid-cols-2">
-            {faltan.map((r) => (
-              <li key={`${r.id} ${r.de}`} className={cn(TARJETA, "bg-hondo/60")}>
-                <Hojita tono="gris" />
-                <span className="min-w-0 flex-1 leading-snug font-bold">
-                  {r.nombre}
-                  {r.de && ` de ${r.de}`}
-                </span>
-                <Pastilla tono="gris">Falta</Pastilla>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      {ayudan.length > 0 && (
-        <p className="text-sm text-suave">
-          Si los tienes, cárgalos también y ahorras preguntas:{" "}
-          {ayudan.map((r) => r.nombre.toLowerCase()).join(", ")}.
-        </p>
-      )}
-
-      {(subidas.length > 0 || vista.archivos.length > 0) && (
-        <section aria-labelledby="cargados" className="space-y-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6">
-            <h2 id="cargados" className={H2}>
-              Documentos cargados
-            </h2>
-            {vista.archivos.length > 0 && (
-              <p className="text-sm text-suave">
-                {vista.archivos.length === 1 ? "1 archivo" : `${vista.archivos.length} archivos`}
-              </p>
-            )}
-          </div>
-          <ul className="grid gap-3.5 md:grid-cols-2">
-            {subidas.map((s) => (
-              <li key={s.id} className={cn("panel", TARJETA)}>
-                <Hojita tono="azul" />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-bold">{nombreDeTanda(s.archivos)}</p>
-                  {s.error ? (
-                    <>
-                      <p role="alert" className="text-sm text-mal">
-                        {s.error}
-                      </p>
-                      <Boton variante="suave" className="pl-0" onClick={() => enviar(s)}>
+          {vista.archivos.length > 0 && (
+            <p className="text-suave">
+              {vista.archivos.length === 1 ? "1 archivo" : `${vista.archivos.length} archivos`}
+            </p>
+          )}
+        </div>
+        {/* Cada espacio a guiones es un documento que falta; al cargarlo, pasa a ser papel. */}
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(12.5rem,100%),1fr))] gap-6 max-sm:grid-cols-2 max-sm:gap-4">
+          {faltan.map((r) => (
+            <li
+              key={`${r.id} ${r.de}`}
+              className={cn(
+                FICHA,
+                "hundido min-h-48 justify-between rounded-lg border-2 border-raya border-dashed",
+              )}
+            >
+              <span className="text-sm font-bold text-pregunta">Falta</span>
+              <span className="text-lg leading-tight font-bold">
+                {r.nombre}
+                {r.de && ` de ${r.de}`}
+              </span>
+            </li>
+          ))}
+          {subidas.map((s) => (
+            <li key={s.id} className={cn("ficha", FICHA)}>
+              <span className="text-sm font-bold">{s.error ? "No se subió" : "Subiendo"}</span>
+              <Renglones leyendo={!s.error} />
+              <div className="min-w-0">
+                <p className="truncate font-bold">{nombreDeTanda(s.archivos)}</p>
+                {s.error ? (
+                  <>
+                    <p role="alert" className="text-sm text-mal">
+                      {s.error}
+                    </p>
+                    <div className="flex flex-wrap gap-x-4">
+                      <Boton variante="suave" className="px-0" onClick={() => enviar(s)}>
                         Reintentar
                       </Boton>
                       <Boton
                         variante="suave"
+                        className="px-0"
                         onClick={() => setSubidas((x) => x.filter((y) => y.id !== s.id))}
                       >
                         Descartar
                       </Boton>
-                    </>
-                  ) : (
-                    <progress
-                      value={s.avance}
-                      aria-label={`Subiendo ${nombreDeTanda(s.archivos)}`}
-                      className="mt-2 h-1.5 w-full accent-foco"
-                    />
+                    </div>
+                  </>
+                ) : (
+                  <progress
+                    value={s.avance}
+                    aria-label={`Subiendo ${nombreDeTanda(s.archivos)}`}
+                    className="mt-2 h-1.5 w-full accent-foco"
+                  />
+                )}
+              </div>
+            </li>
+          ))}
+          {vista.archivos.map((a) => (
+            <li key={a.id} className={cn("ficha", FICHA)}>
+              <span
+                className={cn(
+                  "text-sm font-bold",
+                  a.estado === "leido" ? "text-listo" : a.estado === "fallo" ? "text-pregunta" : "text-suave",
+                )}
+              >
+                {LECTURA[a.estado]}
+              </span>
+              <Renglones leyendo={a.estado === "leyendo" || a.estado === "en cola"} />
+              <div className="min-w-0">
+                {a.estado === "leido" &&
+                  a.documentos.map((d) => (
+                    <label
+                      key={d.id}
+                      className="relative flex min-h-11 items-center justify-between gap-2 has-focus-visible:outline-3 has-focus-visible:outline-foco has-focus-visible:outline-offset-3"
+                    >
+                      <span className="sr-only">Qué documento es, página {d.paginas.join(", ")}</span>
+                      {/* Un <select> no parte su texto en renglones: encima va invisible. */}
+                      <span aria-hidden="true" className="min-w-0 font-bold leading-tight hyphens-auto">
+                        {tipos.find(([id]) => id === d.tipo)?.[1].nombre ?? "Sin reconocer: no se usa"}
+                      </span>
+                      <Flecha />
+                      <select
+                        value={d.tipo}
+                        onChange={(e) =>
+                          void correr(() =>
+                            solicitud.cambiar({
+                              tipo: "clasificar",
+                              documento: d.id,
+                              como: e.target.value,
+                            }),
+                          )
+                        }
+                        className="absolute inset-0 size-full cursor-pointer opacity-0"
+                      >
+                        {tipos.map(([id, t]) => (
+                          <option key={id} value={id}>
+                            {t.nombre}
+                          </option>
+                        ))}
+                        <option value="otro">Sin reconocer: no se usa</option>
+                      </select>
+                    </label>
+                  ))}
+                <p
+                  className={cn(
+                    "mt-1 text-sm wrap-anywhere",
+                    a.estado === "leido" ? "text-suave" : "font-bold",
                   )}
-                </div>
-              </li>
-            ))}
-            {vista.archivos.map((a) => {
-              const [estado, tono] = LECTURA[a.estado];
-              return (
-                <li key={a.id} className={cn("panel", TARJETA)}>
-                  <Hojita tono={tono} />
-                  <div className="min-w-0 flex-1">
-                    {a.estado === "leido" &&
-                      a.documentos.map((d) => (
-                        <label key={d.id} className="block">
-                          <span className="sr-only">Qué documento es, página {d.paginas.join(", ")}</span>
-                          <select
-                            value={d.tipo}
-                            onChange={(e) =>
-                              void correr(() =>
-                                solicitud.cambiar({
-                                  tipo: "clasificar",
-                                  documento: d.id,
-                                  como: e.target.value,
-                                }),
-                              )
-                            }
-                            className="-ml-1 min-h-11 w-full truncate rounded-lg bg-panel font-bold"
-                          >
-                            {tipos.map(([id, t]) => (
-                              <option key={id} value={id}>
-                                {t.nombre}
-                              </option>
-                            ))}
-                            <option value="otro">Sin reconocer: no se usa</option>
-                          </select>
-                        </label>
-                      ))}
-                    <p
-                      className={cn(
-                        "text-sm wrap-anywhere",
-                        a.estado === "leido" ? "text-suave" : "font-bold",
-                      )}
-                    >
-                      {a.nombre}
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 flex-col items-end">
-                    <Pastilla tono={tono}>{estado}</Pastilla>
-                    <Boton
-                      variante="suave"
-                      className="-mr-1.5 -mb-2 text-sm"
-                      onClick={() => setQuitar({ id: a.id, nombre: a.nombre })}
-                    >
-                      Quitar
-                      <span className="sr-only"> {a.nombre}</span>
-                    </Boton>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
+                >
+                  {a.nombre}
+                </p>
+                <Boton
+                  variante="suave"
+                  className="-mb-2 px-0 text-sm"
+                  onClick={() => setQuitar({ id: a.id, nombre: a.nombre })}
+                >
+                  Quitar
+                  <span className="sr-only"> {a.nombre}</span>
+                </Boton>
+              </div>
+            </li>
+          ))}
+        </ul>
+        {ayudan.length > 0 && (
+          <p className="mt-7 text-suave">
+            Si los tienes, cárgalos también y ahorras preguntas:{" "}
+            {ayudan.map((r) => r.nombre.toLowerCase()).join(", ")}.
+          </p>
+        )}
+      </section>
       {error && <Aviso>{error}</Aviso>}
       {quitar && (
         <Pregunta

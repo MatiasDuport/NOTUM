@@ -4,7 +4,7 @@ import { mostrarValores, nombreDe } from "../formato.ts";
 import type { Contexto } from "../solicitud.ts";
 import { EditorDato, ElegirPapel, esEntidad } from "./Dato.tsx";
 import { Recorte } from "./Pagina.tsx";
-import { Aviso, Boton, CAJA, Campo, cn, Fila, Pastilla, useAccion } from "./ui.tsx";
+import { Aviso, Boton, CAJA, Campo, cn, Fila, H1, H2, useAccion } from "./ui.tsx";
 
 const clase = (p: PendienteVista) => p.id.slice(0, p.id.indexOf("/")) || p.id;
 
@@ -30,7 +30,7 @@ export function Preguntas({ ctx, verDatos }: { ctx: Contexto; verDatos: () => vo
   if (!p) return null;
 
   return (
-    <div className="space-y-12">
+    <div className={cn("space-y-8", !p.lugar && "mx-auto max-w-3xl")}>
       <article aria-labelledby="pregunta">
         <Una
           key={p.id}
@@ -45,10 +45,10 @@ export function Preguntas({ ctx, verDatos }: { ctx: Contexto; verDatos: () => vo
       </article>
       {pendientes.length > 1 && (
         <details>
-          <summary className="min-h-11 content-center text-suave underline decoration-1 underline-offset-4 hover:text-texto">
+          <summary className="min-h-11 content-center font-semibold text-suave hover:text-texto">
             Ver todas las preguntas
           </summary>
-          <nav aria-label="Todas las preguntas" className="panel mt-3 max-w-3xl p-3">
+          <nav aria-label="Todas las preguntas" className="panel mt-3 max-w-3xl overflow-hidden">
             <ol>
               {pendientes.map((x) => (
                 <li key={x.id}>
@@ -59,10 +59,7 @@ export function Preguntas({ ctx, verDatos }: { ctx: Contexto; verDatos: () => vo
                       respondio.current = true;
                       setElegida(x.id);
                     }}
-                    className={cn(
-                      "min-h-12 w-full rounded-2xl px-4 py-2.5 text-left hover:bg-alto",
-                      x.id === p.id && "bg-alto/60 font-bold",
-                    )}
+                    className={cn("fila min-h-14 w-full px-6 py-3.5 text-left", x.id === p.id && "font-bold")}
                   >
                     {x.mensaje}
                     {x.efecto !== "bloquea" && (
@@ -102,26 +99,19 @@ function Una({
   }, [enfocar]);
   const lugar = p.lugar;
   return (
-    <div
-      className={cn(
-        "grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-8",
-        lugar ? "lg:grid-cols-2" : "max-w-3xl",
-      )}
-    >
-      <div className="space-y-7">
-        <div className="space-y-4">
-          <p>
-            <Pastilla tono="ambar">
-              {ctx.vista.pendientes.length === 1
-                ? "Última pregunta"
-                : `Quedan ${ctx.vista.pendientes.length} preguntas`}
-            </Pastilla>
+    <div className={cn("grid grid-cols-[minmax(0,1fr)] items-start gap-8", lugar && "lg:grid-cols-2")}>
+      <div className="panel space-y-8 p-6 sm:p-9">
+        <div className="space-y-3">
+          <p className="font-bold text-pregunta">
+            {ctx.vista.pendientes.length === 1
+              ? "Última pregunta"
+              : `Quedan ${ctx.vista.pendientes.length} preguntas`}
           </p>
           <h1
             id="pregunta"
             ref={titulo}
             tabIndex={-1}
-            className="text-[clamp(1.6rem,2.6vw,2.3rem)] leading-[1.14] font-black tracking-tight outline-none wrap-anywhere"
+            className={cn(H1, "outline-none wrap-anywhere", "text-[clamp(1.7rem,2.7vw,2.25rem)]/[1.15]")}
           >
             {p.mensaje}
           </h1>
@@ -344,9 +334,7 @@ function ConfirmarDocumento({
         .filter((g) => !enUnRenglon(g))
         .map(([entidad, datos]) => (
           <div key={entidad}>
-            {entidad !== "negocio" && (
-              <h3 className="mb-1 text-lg font-extrabold">{nombreDe(entidad, vista)}</h3>
-            )}
+            {entidad !== "negocio" && <h3 className={H2}>{nombreDe(entidad, vista)}</h3>}
             <ul>
               {datos.map((d) => {
                 const k = `${entidad} ${d.campo}`;

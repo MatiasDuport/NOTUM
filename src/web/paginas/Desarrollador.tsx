@@ -14,6 +14,7 @@ import {
   Dialogo,
   H1,
   H2,
+  MARGEN,
   Pregunta,
   Renglon,
   useAccion,
@@ -25,28 +26,20 @@ const USD = new Intl.NumberFormat("es-CO", { style: "currency", currency: "USD",
 
 export function Desarrollador({ de, alSalir }: { de: string; alSalir: () => void }) {
   const pestana =
-    "group min-h-11 space-y-1.5 text-suave hover:text-texto data-[state=active]:font-bold data-[state=active]:text-texto";
-  const raya = (
-    <span
-      aria-hidden="true"
-      className="guiones block text-raya group-data-[state=active]:bg-none group-data-[state=active]:bg-current group-data-[state=active]:text-texto"
-    />
-  );
+    "min-h-11 border-transparent border-b-2 font-bold text-suave hover:text-texto data-[state=active]:border-foco data-[state=active]:text-texto";
   return (
     <Tabs.Root defaultValue="notarias">
       <Cabecera de={de} alSalir={alSalir}>
         <Tabs.List aria-label="Qué administrar" className="flex gap-7 sm:ml-4">
           <Tabs.Trigger value="notarias" className={pestana}>
             Notarías
-            {raya}
           </Tabs.Trigger>
           <Tabs.Trigger value="catalogo" className={pestana}>
             Catálogo
-            {raya}
           </Tabs.Trigger>
         </Tabs.List>
       </Cabecera>
-      <main className="mx-auto max-w-[77rem] px-5 pt-[clamp(1rem,4vw,3.5rem)] pb-24 sm:px-8">
+      <main className={cn(MARGEN, "pt-[clamp(1.5rem,5vh,3.5rem)] pb-24")}>
         <Tabs.Content value="notarias" tabIndex={-1} className="outline-none">
           <Notarias />
         </Tabs.Content>
@@ -93,7 +86,7 @@ function Notarias() {
       {accion.error && <Aviso>{accion.error}</Aviso>}
       {lista.length === 0 && <p className="text-suave">Crea la primera para darle acceso a su notario.</p>}
       {lista.length > 0 && (
-        <section className="panel relative overflow-x-auto p-3 sm:px-7" aria-label="Lista de notarías">
+        <section className="panel relative overflow-x-auto px-6 py-2" aria-label="Lista de notarías">
           <table className="w-full min-w-3xl text-left">
             <thead className="text-sm text-suave">
               <tr>
@@ -110,9 +103,9 @@ function Notarias() {
               {lista.map((n) => {
                 const usado = n.limiteUsd ? n.gastoMes / n.limiteUsd : 0;
                 return (
-                  <tr key={n.id} className="border-linea border-t">
-                    <th scope="row" className="py-4 pr-6 font-normal">
-                      <span className="block font-bold">{n.datos.nombre}</span>
+                  <tr key={n.id} className="border-linea border-t align-top">
+                    <th scope="row" className="py-6 pr-8 font-normal">
+                      <span className="block text-lg font-bold">{n.datos.nombre}</span>
                       <span className="block text-sm text-suave">{n.datos.notario}</span>
                       {n.estado === "suspendida" && (
                         <span className="block text-sm text-mal">Suspendida</span>
@@ -128,19 +121,19 @@ function Notarias() {
                         </span>
                       )}
                     </th>
-                    <td className="min-w-56 py-4 pr-6 tabular-nums">
+                    <td className="min-w-56 py-6 pr-8 tabular-nums">
                       {USD.format(n.gastoMes)} de {USD.format(n.limiteUsd)}
                       <Renglon avance={usado} className={cn("my-1.5", usado >= 0.8 && "text-pregunta")} />
                       <span className="block text-sm text-suave">{n.llamadasMes} llamadas</span>
                     </td>
-                    <td className="py-4 pr-6 tabular-nums">
+                    <td className="py-6 pr-8 tabular-nums">
                       {n.trabajadores} de {n.cupo}
                     </td>
-                    <td className="py-4 pr-6 tabular-nums">{n.corregidosMes}</td>
-                    <td className="py-4 text-right">
+                    <td className="py-6 pr-8 tabular-nums">{n.corregidosMes}</td>
+                    <td className="py-6 text-right">
                       <Boton
                         aria-expanded={n.id === administrada}
-                        className={cn(n.id === administrada && "ring-2 ring-texto")}
+                        className={cn(n.id === administrada && "ring-2 ring-foco")}
                         onClick={() => setAdministrada(n.id === administrada ? undefined : n.id)}
                       >
                         Administrar
@@ -159,8 +152,8 @@ function Notarias() {
           <h2 id="administrar" className={H2}>
             {una.datos.nombre}
           </h2>
-          <div className="flex flex-wrap gap-x-5 gap-y-1">
-            <Boton variante="suave" className="pl-0" onClick={() => setAbierto({ que: "clave", n: una })}>
+          <div className="flex flex-wrap gap-x-7 gap-y-1">
+            <Boton variante="suave" className="px-0" onClick={() => setAbierto({ que: "clave", n: una })}>
               {una.tieneClave ? "Cambiar API key" : "Poner API key"}
             </Boton>
             <Boton variante="suave" ocupado={accion.ocupado} onClick={() => darEnlace(una)}>
@@ -425,9 +418,9 @@ function Catalogo() {
       await cargar();
     });
   const fila = (a: ActoAdmin) => (
-    <li key={a.id} className="flex min-h-15 flex-wrap items-center gap-x-6 py-2">
+    <li key={a.id} className="fila flex min-h-16 flex-wrap items-center gap-x-6 px-6 py-3">
       <span className="min-w-0 flex-1 basis-40">
-        <span className={cn("block", !a.disponible && "text-suave")}>{a.nombre}</span>
+        <span className={cn("block font-bold", !a.disponible && "text-suave")}>{a.nombre}</span>
         <span className="block text-sm text-suave">
           {a.familia}
           {a.descargas > 0 && `, ${a.descargas === 1 ? "1 minuta" : `${a.descargas} minutas`}`}
@@ -462,29 +455,27 @@ function Catalogo() {
             setCuantos(TANDA);
           }}
           placeholder="Venta, poder, hipoteca…"
-          className={cn(CAJA, "min-h-16 px-6 text-lg")}
+          className={cn(CAJA, "min-h-16 rounded-2xl px-6 text-lg")}
         />
       </label>
       {accion.error && <Aviso>{accion.error}</Aviso>}
       {suyos.length === 0 && <p className="text-suave">Ningún acto coincide. Prueba con otra palabra.</p>}
       {retirados.length > 0 && (
-        <section aria-labelledby="retirados" className="panel px-5 pt-6 pb-3 sm:px-7">
-          <h2 id="retirados" className={H2}>
+        <section aria-labelledby="retirados" className="panel overflow-hidden">
+          <h2 id="retirados" className={cn(H2, "px-6 py-5")}>
             Retirados
           </h2>
-          <ul className="mt-2 divide-y divide-linea">{retirados.map(fila)}</ul>
+          <ul>{retirados.map(fila)}</ul>
         </section>
       )}
-      {demas.length > 0 && (
-        <ul className="panel divide-y divide-linea px-5 py-3 sm:px-7">{visibles.map(fila)}</ul>
-      )}
+      {demas.length > 0 && <ul className="panel overflow-hidden">{visibles.map(fila)}</ul>}
       {demas.length > visibles.length && (
         <Boton className="font-bold" onClick={() => setCuantos(demas.length)}>
           Ver {demas.length - visibles.length} más
         </Boton>
       )}
       {Boolean(versiones?.length) && (
-        <section aria-labelledby="versiones" className="panel space-y-3 p-6 sm:p-7">
+        <section aria-labelledby="versiones" className="panel space-y-4 p-6">
           <h2 id="versiones" className={H2}>
             Minutas por versión
           </h2>

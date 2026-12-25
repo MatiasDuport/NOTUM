@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import { enlace } from "../ruta.ts";
-import { cn } from "./ui.tsx";
+import { cn, MARGEN } from "./ui.tsx";
 
-export const BARRA = "flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-6 sm:px-8 lg:px-12";
+export const BARRA = `${MARGEN} flex flex-wrap items-center gap-x-8 gap-y-3 py-5`;
 
 export const Marca = ({ className }: { className?: string }) => (
-  <span className={cn("flex items-center gap-3 text-lg font-bold tracking-wide", className)}>
+  <span className={cn("flex items-center gap-3 text-lg font-extrabold tracking-[0.04em]", className)}>
     <svg
       viewBox="0 0 26 22"
       fill="none"

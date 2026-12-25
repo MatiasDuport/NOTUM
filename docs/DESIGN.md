@@ -4,7 +4,7 @@
 
 Interfaz profesional, moderna, responsive y en modo oscuro. Clara, rápida e intuitiva para trabajadores no técnicos. Tema neutro con variables en un solo archivo, donde se incorporará la marca, contraste legible, componentes consistentes y una acción principal por pantalla. Evitar adornos y pasos innecesarios.
 
-Letra Nunito, servida por la propia aplicación. Paneles en relieve sobre fondo oscuro; lo que es documento va en papel claro. El **renglón** es la señal de avance en toda la interfaz: continuo, hecho; a guiones, falta. Colores y relieves: `src/web/tema.css`.
+Letra Nunito, servida por la propia aplicación. Aspecto sobrio: azul noche, un solo azul vivo para la acción principal y otros colores solo para los estados. La **altura** dice qué es cada cosa: lo hundido se llena, lo que sobresale se lee o se pulsa, y lo que es documento va encima, en papel claro. Un documento que falta es un hueco a guiones; al cargarlo pasa a ser papel. Colores y relieves: `src/web/tema.css`.
 
 ## Pantallas por rol
 

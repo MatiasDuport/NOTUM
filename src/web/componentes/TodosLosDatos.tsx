@@ -5,7 +5,7 @@ import type { Contexto } from "../solicitud.ts";
 import { EditorDato, NuevaEntidad } from "./Dato.tsx";
 import { Hoja } from "./Pagina.tsx";
 import { Papeles, tituloDe } from "./Preguntas.tsx";
-import { CAJA, cn, Fila } from "./ui.tsx";
+import { CAJA, cn, Fila, H2 } from "./ui.tsx";
 
 const RESPALDO: Record<NonNullable<DatoVista["respaldo"]>, string> = {
   calculo: "Lo calculó NOTUM",
@@ -31,7 +31,7 @@ export function TodosLosDatos({
     catalogo.tipos.flatMap((t) => [t, ...t.admite]).find((a) => a.id === id)?.nombre ?? id;
   const bloque = (titulo: string, entidades: EntidadVista[], clase?: string) => (
     <section className="space-y-4">
-      <h3 className="text-lg font-extrabold">{titulo}</h3>
+      <h3 className={H2}>{titulo}</h3>
       {entidades.map((e) => (
         <Entidad key={e.id} ctx={ctx} entidad={e} verHoja={setHoja} alMirar={alMirar} />
       ))}
@@ -39,10 +39,10 @@ export function TodosLosDatos({
     </section>
   );
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {actos.length > 0 && (
         <section className="space-y-4">
-          <h3 className="text-lg font-extrabold">Quién es quién</h3>
+          <h3 className={H2}>Quién es quién</h3>
           {actos.map((a) => (
             <div key={a.id}>
               <h4 className="font-bold text-suave">{nombreActo(a.id)}</h4>
@@ -92,9 +92,7 @@ function Entidad({
   };
   return (
     <div>
-      {entidad.id !== "negocio" && (
-        <h4 className="mb-1 font-bold text-foco">{nombreDe(entidad.id, vista)}</h4>
-      )}
+      {entidad.id !== "negocio" && <h4 className="text-lg font-bold">{nombreDe(entidad.id, vista)}</h4>}
       <ul>
         {entidad.datos.map((d) => (
           <Fila
@@ -112,7 +110,7 @@ function Entidad({
                       {". "}
                       <button
                         type="button"
-                        className="text-left text-accion underline decoration-1 underline-offset-4 hover:text-texto"
+                        className="text-left underline decoration-raya decoration-1 underline-offset-4 hover:text-texto"
                         onClick={() => d.lugar && verHoja(d.lugar)}
                       >
                         {tituloDe(ctx, d.lugar)}, página {d.lugar.pagina}

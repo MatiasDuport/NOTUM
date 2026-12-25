@@ -112,7 +112,7 @@ function Clausula({
         type="button"
         onClick={alEditar}
         className={cn(
-          "absolute top-0 right-0 rounded-lg bg-panel px-3 py-1 font-sans text-sm font-bold text-accion",
+          "absolute top-0 right-0 rounded-full bg-tinta px-4 py-1 font-sans text-sm font-bold text-papel",
           "opacity-0 focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:static pointer-coarse:mt-1 pointer-coarse:mb-3 pointer-coarse:ml-auto pointer-coarse:block pointer-coarse:min-h-11 pointer-coarse:opacity-100",
         )}
       >
@@ -120,7 +120,7 @@ function Clausula({
         <span className="sr-only"> {nombre}</span>
       </button>
       {b.revisar && (
-        <div className="mt-2 rounded-2xl bg-panel p-4 font-sans text-sm text-texto">
+        <div className="mt-2 bg-panel p-5 font-sans text-sm text-texto">
           <p className="sin-guiones mb-2 font-bold text-pregunta">
             Editaste esta cláusula y después cambió un dato o el texto oficial. El nuevo dice:
           </p>

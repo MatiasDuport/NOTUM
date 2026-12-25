@@ -10,6 +10,7 @@ import {
   Dialogo,
   H1,
   H2,
+  MARGEN,
   Pregunta,
   Renglon,
   useAccion,
@@ -24,13 +25,6 @@ const ESTADOS: [keyof PanelNotario["estados"], string, number, string][] = [
   ["con preguntas", "Con preguntas", 0.75, "text-pregunta"],
   ["lista", "Listos", 1, "text-listo"],
 ];
-const TONOS = ["bg-[#8fd6b4]", "bg-[#f2bc6e]", "bg-[#a5cdee]", "bg-[#e3b5c8]"];
-const iniciales = (nombre: string) =>
-  nombre
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((p) => p.charAt(0).toUpperCase())
-    .join("");
 const QUE: Record<string, string> = {
   creó: "creó una solicitud",
   descargó: "descargó una minuta",
@@ -45,7 +39,7 @@ export function Notario() {
   const [enlace, setEnlace] = useState<{ enlace: Enlace; para: string }>();
   const [revocar, setRevocar] = useState<PersonaVista>();
   const accion = useAccion();
-  const marco = "mx-auto max-w-[73rem] space-y-8 px-5 pt-[clamp(1rem,4vw,3.5rem)] pb-24 sm:px-8";
+  const marco = cn(MARGEN, "space-y-8 pt-[clamp(1.5rem,5vh,3.5rem)] pb-24");
   if (!panel)
     return (
       <main className={marco}>
@@ -75,13 +69,13 @@ export function Notario() {
             Este mes: {panel.mes.creadas} creados y {panel.mes.descargadas} descargados
           </p>
         </div>
-        <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
+        <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
           {ESTADOS.map(([estado, nombre, avance, color]) => (
             <div key={estado} className="panel flex flex-col-reverse justify-end p-5 sm:p-6">
-              <dt className={color}>{nombre}</dt>
+              <dt className={cn("font-bold", color)}>{nombre}</dt>
               <dd>
                 <Renglon avance={avance} className={cn("mb-4", color)} />
-                <span className="text-[2.8rem] leading-tight font-black tabular-nums">
+                <span className="text-[2.75rem] leading-tight font-extrabold tracking-[-0.03em] tabular-nums">
                   {panel.estados[estado]}
                 </span>
               </dd>
@@ -90,9 +84,9 @@ export function Notario() {
         </dl>
       </section>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
-        <section aria-labelledby="trabajadores" className="panel p-6 sm:p-8">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
+        <section aria-labelledby="trabajadores" className="panel overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-4 p-6">
             <div>
               <h2 id="trabajadores" className={H2}>
                 Quién puede entrar
@@ -107,22 +101,15 @@ export function Notario() {
           </div>
           {accion.error && <Aviso>{accion.error}</Aviso>}
           {panel.trabajadores.length === 0 && (
-            <p className="text-suave">Aún nadie tiene acceso. Dalo a quienes preparan las minutas.</p>
+            <p className="px-6 pb-6 text-suave">
+              Aún nadie tiene acceso. Dalo a quienes preparan las minutas.
+            </p>
           )}
-          <ul className="divide-y divide-linea border-linea border-t empty:hidden">
-            {panel.trabajadores.map((t, i) => (
-              <li key={t.id} className="flex min-h-20 flex-wrap items-center gap-x-4 gap-y-1 py-3">
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "grid size-11 shrink-0 place-items-center rounded-full font-extrabold text-tinta",
-                    t.activo ? TONOS[i % TONOS.length] : "bg-[#7c8d99]",
-                  )}
-                >
-                  {iniciales(t.nombre)}
-                </span>
+          <ul>
+            {panel.trabajadores.map((t) => (
+              <li key={t.id} className="fila flex min-h-20 flex-wrap items-center gap-x-6 gap-y-1 px-6 py-4">
                 <div className="min-w-0 flex-1 basis-48">
-                  <p className={t.activo ? "font-bold" : "text-suave"}>{t.nombre}</p>
+                  <p className={cn("text-lg font-bold", !t.activo && "text-suave")}>{t.nombre}</p>
                   <p className="text-sm break-all text-suave">{t.correo}</p>
                   {!(t.activo && t.entro) && (
                     <p className="text-sm text-pregunta">
@@ -130,7 +117,7 @@ export function Notario() {
                     </p>
                   )}
                 </div>
-                <div className="flex gap-3">
+                <div className="flex gap-6">
                   <Boton variante="suave" ocupado={accion.ocupado} onClick={() => darEnlace(t)}>
                     {t.activo ? "Enlace nuevo" : "Devolver el acceso"}
                     <span className="sr-only"> a {t.nombre}</span>
@@ -147,12 +134,12 @@ export function Notario() {
           </ul>
         </section>
 
-        <section aria-labelledby="actividad" className="panel p-6 sm:p-8">
+        <section aria-labelledby="actividad" className="panel p-6">
           <h2 id="actividad" className={cn(H2, "mb-5")}>
             Actividad
           </h2>
           {panel.actividad.length === 0 && <p className="text-suave">Todavía no hay actividad.</p>}
-          <ul className="space-y-4">
+          <ul className="space-y-6">
             {panel.actividad.map((a) => (
               <li key={`${a.cuando}${a.que}`}>
                 {a.quien ?? "Alguien que ya no tiene acceso"} {QUE[a.que] ?? a.que}
