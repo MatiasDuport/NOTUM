@@ -5,7 +5,7 @@ import type { Contexto } from "../solicitud.ts";
 import { Aviso, Boton, CAJA, Campo, cn, useAccion } from "./ui.tsx";
 
 const CASILLA =
-  "chip flex min-h-14 cursor-pointer items-center gap-4 rounded-2xl px-5 py-2.5 has-checked:ring-2 has-checked:ring-current";
+  "relieve flex min-h-15 cursor-pointer items-center gap-4 rounded-xl px-5 py-3 text-lg leading-tight font-bold";
 
 export const esEntidad = (tipo: string) => ["persona", "inmueble", "titulo"].includes(tipo);
 const EJEMPLOS: Record<string, string> = {
@@ -94,13 +94,13 @@ export function EditorDato({
     <div className="space-y-3" onKeyDown={sinRepetir}>
       {ofrecidas.length > 0 &&
         (def.multiple ? (
-          <fieldset className="space-y-3">
+          <fieldset className="space-y-3 pb-2">
             <legend className="sr-only">{def.nombre}</legend>
             {ofrecidas.map((o) => (
               <label key={o} className={CASILLA}>
                 <input
                   type="checkbox"
-                  className="size-5 shrink-0 accent-foco"
+                  className="casilla"
                   checked={marcados.includes(o)}
                   onChange={(e) =>
                     setMarcados(e.target.checked ? [...marcados, o] : marcados.filter((x) => x !== o))
@@ -111,7 +111,7 @@ export function EditorDato({
             ))}
           </fieldset>
         ) : (
-          <div className={cn("flex gap-3", cortas ? "flex-wrap" : "flex-col")}>
+          <div className={cn("flex", cortas ? "flex-wrap gap-3" : "flex-col gap-3")}>
             {ofrecidas.map((o, i) => (
               <Boton
                 key={o}
@@ -119,10 +119,8 @@ export function EditorDato({
                 // Con una sola lectura, Enter la confirma. Entre varias hay que elegir.
                 autoFocus={Boolean(enfocar) && i === 0 && ofrecidas.length === 1}
                 aria-pressed={actuales.includes(o)}
-                className={cn(
-                  "h-auto min-h-14 max-w-full justify-start px-6 py-3 text-left text-lg font-bold wrap-anywhere",
-                  actuales.includes(o) && "ring-2 ring-current",
-                )}
+                variante={cortas ? "normal" : "opcion"}
+                className={cn(cortas && "min-h-14 min-w-24 text-lg")}
                 onClick={() => responder([o])}
               >
                 {mostrar(def.tipo, o, vista)}
@@ -133,7 +131,7 @@ export function EditorDato({
       {conCampo && (
         <form onSubmit={enviar} className="flex flex-wrap items-end gap-3">
           <div className="min-w-56 flex-1">
-            <label htmlFor={id} className="mb-1.5 block text-suave">
+            <label htmlFor={id} className="mb-2 block text-sm font-medium text-suave">
               {ofrecidas.length ? "Otro" : def.nombre}
             </label>
             {def.seRedacta && (
@@ -252,7 +250,7 @@ export function NuevaEntidad({
     });
   };
   return (
-    <form onSubmit={crear} className="space-y-4 rounded-[20px] bg-hondo/60 p-5">
+    <form onSubmit={crear} className="hundido space-y-5 rounded-2xl p-5 sm:p-6">
       <p className="font-bold">{def.que}</p>
       <div className="grid gap-3 sm:grid-cols-2">
         <Campo etiqueta={def.numero[0]} name="numero" placeholder={def.numero[1]} required autoFocus />
@@ -304,13 +302,13 @@ export function ElegirPapel({
   return (
     <div className="space-y-3">
       {candidatos.length > 0 && (
-        <fieldset className="space-y-3">
+        <fieldset className="space-y-3 pb-2">
           <legend className="sr-only">{def.etiqueta}</legend>
           {candidatos.map((id) => (
             <label key={id} className={CASILLA}>
               <input
                 type="checkbox"
-                className="size-5 shrink-0 accent-foco"
+                className="casilla"
                 checked={marcados.includes(id)}
                 onChange={(e) =>
                   setMarcados(e.target.checked ? [...marcados, id] : marcados.filter((x) => x !== id))

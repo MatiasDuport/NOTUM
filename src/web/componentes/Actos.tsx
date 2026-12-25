@@ -39,14 +39,14 @@ function TipoDeMinuta({
         <Popover.Content
           align="start"
           sideOffset={4}
-          className="panel z-10 w-[min(36rem,calc(100vw-2.5rem))] overflow-hidden"
+          className="ventana z-10 w-[min(38rem,calc(100vw-2.5rem))] overflow-hidden"
         >
           <Command label="Tipo de minuta" filter={puntaje}>
             <Command.Input
               placeholder="Busca: venta, hipoteca, poder…"
-              className="w-full border-b border-linea bg-transparent px-5 py-4 text-base outline-none placeholder:text-suave"
+              className="w-full border-b border-linea bg-transparent px-7 py-5 text-lg font-semibold outline-none placeholder:text-suave"
             />
-            <Command.List className="max-h-[min(24rem,60dvh)] overflow-y-auto p-2">
+            <Command.List className="max-h-[min(24rem,60dvh)] overflow-y-auto p-3">
               <Command.Empty className="px-3 py-6 text-sm text-suave">
                 Ningún tipo de minuta coincide. Prueba con otra palabra.
               </Command.Empty>
@@ -125,11 +125,11 @@ export function Actos({ vista, catalogo, solicitud }: Contexto) {
   };
 
   return (
-    <section aria-labelledby="tipo" className="space-y-4">
+    <section aria-labelledby="tipo" className="space-y-6">
       <h1 id="tipo" className={H1}>
         {tipo?.nombre ?? "Elige el tipo de minuta"}
       </h1>
-      <fieldset disabled={ocupado} className="flex flex-wrap items-center gap-2.5">
+      <fieldset disabled={ocupado} className="flex flex-wrap items-center gap-3">
         <legend className="sr-only">Actos de esta minuta</legend>
         {visibles.map((a) => {
           const marcado = marcados.includes(a.id);
@@ -144,9 +144,8 @@ export function Actos({ vista, catalogo, solicitud }: Contexto) {
             <label
               key={a.id}
               className={cn(
-                "chip relative flex min-h-12 max-w-full items-center gap-2.5 rounded-2xl border-2 border-transparent px-4 py-2",
+                "relieve relative flex min-h-12 max-w-full items-center gap-2.5 rounded-xl px-4 py-2 font-bold",
                 "has-focus-visible:outline-3 has-focus-visible:outline-foco has-focus-visible:outline-offset-3",
-                marcado && "border-listo bg-verde",
                 !marcado && !puede && "opacity-70",
               )}
             >
@@ -173,7 +172,9 @@ export function Actos({ vista, catalogo, solicitud }: Contexto) {
               <span>
                 {a.nombre}
                 {nota && (
-                  <span className={cn("block text-sm", puede ? "text-pregunta" : "text-suave")}>{nota}</span>
+                  <span className={cn("block text-sm font-normal", puede ? "text-pregunta" : "text-suave")}>
+                    {nota}
+                  </span>
                 )}
               </span>
             </label>
@@ -182,7 +183,7 @@ export function Actos({ vista, catalogo, solicitud }: Contexto) {
         {agregables && (
           <Boton
             variante={agregando ? "principal" : "normal"}
-            className="min-h-12 px-5 font-bold"
+            className="min-h-12"
             aria-expanded={agregando}
             onClick={() => setAgregando(!agregando)}
           >

@@ -1,5 +1,5 @@
 import { DropdownMenu, Tabs } from "radix-ui";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CatalogoVista, SolicitudVista } from "#shared/api.ts";
 import { descargar, pedir } from "../api.ts";
 import { Actos } from "../componentes/Actos.tsx";
@@ -9,11 +9,21 @@ import { Minuta } from "../componentes/Minuta.tsx";
 import { Preguntas } from "../componentes/Preguntas.tsx";
 import { Tarifa } from "../componentes/Tarifa.tsx";
 import { TodosLosDatos } from "../componentes/TodosLosDatos.tsx";
-import { Aviso, Boton, cn, H2, Pregunta, Renglon, useAccion, useCarga } from "../componentes/ui.tsx";
+import {
+  Aviso,
+  Boton,
+  cn,
+  Flecha,
+  H1,
+  H2,
+  MARGEN,
+  Pregunta,
+  Renglon,
+  useAccion,
+  useCarga,
+} from "../componentes/ui.tsx";
 import { enlace, ir } from "../ruta.ts";
 import { type Contexto, useSolicitud } from "../solicitud.ts";
-
-const ANCHO = "mx-auto w-full px-5 sm:px-8 lg:px-12";
 
 /** En qué va, en palabras. */
 function progreso(v: SolicitudVista): string {
@@ -56,7 +66,7 @@ export function Solicitud({ id }: { id: string }) {
       <header className={BARRA}>
         <Volver />
       </header>
-      <main className={cn(ANCHO, "max-w-5xl pt-8")}>
+      <main className={cn(MARGEN, "pt-8")}>
         {falla ? <Aviso>{falla}</Aviso> : <p className="text-suave">Abriendo la solicitud…</p>}
       </main>
     </>
@@ -100,66 +110,86 @@ function Pasos({ ctx }: { ctx: Contexto }) {
   const avance = {
     documentos: completo ? 1 : aportados / (requisitos.length || 1),
     preguntas: !empezo || !quieta ? 0 : n ? 1 - n / mayor.current : 1,
+    minuta: vista.estado === "lista" ? 1 : 0,
   };
-  const hecho = { documentos: completo, preguntas: empezo && quieta && !n, minuta: false };
+  const hecho = { documentos: completo, preguntas: empezo && quieta && !n, minuta: vista.estado === "lista" };
   const [datosAbiertos, setDatosAbiertos] = useState(() => matchMedia("(min-width: 64rem)").matches);
 
   return (
     <Tabs.Root value={paso} onValueChange={(v) => setElegido(v as Paso)}>
       <header className={cn(BARRA, "justify-between")}>
-        <div className="lg:flex-1">
-          <Volver />
-        </div>
+        <Volver />
+        <MasOpciones vista={vista} />
         <Tabs.List
           aria-label="Pasos"
-          className="flex min-w-0 flex-[0_1_37rem] items-center gap-1.5 max-md:order-last max-md:basis-full sm:gap-2"
+          className="hundido grid basis-full grid-cols-[6fr_6fr_4fr] gap-1 sm:grid-cols-3 rounded-2xl p-1.5 sm:gap-2 sm:p-2"
         >
           {PASOS.map(([id, nombre]) => (
-            <Paso
+            <Tabs.Trigger
               key={id}
-              id={id}
-              hecho={hecho[id] && paso !== id}
+              value={id}
               disabled={id === "preguntas" && !n}
-              tras={
-                id !== "minuta" && (
-                  <Renglon
-                    avance={avance[id]}
-                    className={cn("flex-1", hecho[id] ? "text-listo" : "text-texto")}
-                  />
-                )
-              }
+              className={cn(
+                "group min-w-0 space-y-2.5 rounded-xl px-2.5 py-3 text-left text-suave sm:px-5",
+                paso === id
+                  ? "relieve text-texto"
+                  : "border border-transparent hover:not-disabled:text-texto",
+              )}
             >
-              {nombre}
-            </Paso>
+              <span className="flex items-baseline justify-between gap-1 font-bold max-sm:text-[0.9rem]">
+                {nombre}
+                {id === "preguntas" && n > 0 && <span className="tabular-nums">{n}</span>}
+                {hecho[id] && (
+                  <>
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 13 13"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="size-4 shrink-0 text-listo max-sm:hidden"
+                    >
+                      <path d="M2 7l3 3 6-7" />
+                    </svg>
+                    <span className="sr-only">: listo</span>
+                  </>
+                )}
+              </span>
+              <Renglon avance={avance[id]} className={cn(hecho[id] && "text-listo")} />
+            </Tabs.Trigger>
           ))}
         </Tabs.List>
-        <div className="flex justify-end lg:flex-1">
-          <MasOpciones vista={vista} />
-        </div>
       </header>
       <p role="status" className="sr-only">
         {progreso(vista)}
       </p>
-      <main className="pt-[clamp(0.5rem,3vw,3rem)] pb-24">
+      <main className="pt-[clamp(1.25rem,4vh,2.75rem)] pb-24">
         <Avisos ctx={ctx} />
         {/* Sigue montado: guarda las fotos sin enviar y lo que se está subiendo. */}
         <Tabs.Content
           value="documentos"
           forceMount
           tabIndex={-1}
-          className={cn(ANCHO, "max-w-[59rem] space-y-10 outline-none data-[state=inactive]:hidden")}
-        >
-          <Actos {...ctx} />
-          {empezo && (
-            <Siguiente
-              vista={vista}
-              completo={completo}
-              alSeguir={() => setElegido(n ? "preguntas" : "minuta")}
-            />
+          className={cn(
+            MARGEN,
+            "grid grid-cols-[minmax(0,1fr)] items-start gap-x-14 gap-y-10 outline-none data-[state=inactive]:hidden lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]",
           )}
+        >
+          <div className="space-y-8 lg:sticky lg:top-8">
+            <Actos {...ctx} />
+            {empezo && (
+              <Siguiente
+                vista={vista}
+                completo={completo}
+                alSeguir={() => setElegido(n ? "preguntas" : "minuta")}
+              />
+            )}
+          </div>
           <Documentos {...ctx} completo={completo} alPendiente={setCargando} />
         </Tabs.Content>
-        <Tabs.Content value="preguntas" tabIndex={-1} className={cn(ANCHO, "max-w-[82rem] outline-none")}>
+        <Tabs.Content value="preguntas" tabIndex={-1} className={cn(MARGEN, "outline-none")}>
           {!quieta && (
             <p className="mb-6 text-suave">
               NOTUM sigue leyendo: algunas de estas preguntas pueden resolverse solas.
@@ -173,7 +203,7 @@ function Pasos({ ctx }: { ctx: Contexto }) {
             }}
           />
         </Tabs.Content>
-        <Tabs.Content value="minuta" tabIndex={-1} className={cn(ANCHO, "max-w-[86rem] outline-none")}>
+        <Tabs.Content value="minuta" tabIndex={-1} className={cn(MARGEN, "outline-none")}>
           <Resultado
             ctx={ctx}
             datosAbiertos={datosAbiertos}
@@ -186,63 +216,12 @@ function Pasos({ ctx }: { ctx: Contexto }) {
   );
 }
 
-function Paso({
-  id,
-  hecho,
-  disabled,
-  tras,
-  children,
-}: {
-  id: string;
-  hecho: boolean;
-  disabled: boolean;
-  tras: ReactNode;
-  children: string;
-}) {
-  return (
-    <>
-      <Tabs.Trigger
-        value={id}
-        disabled={disabled}
-        className="group flex min-h-11 items-center gap-1.5 text-[0.875rem] font-semibold text-suave hover:text-texto disabled:hover:text-suave data-[state=active]:font-extrabold data-[state=active]:text-white sm:gap-2 sm:text-sm"
-      >
-        <span
-          aria-hidden="true"
-          className={cn(
-            "grid size-[26px] shrink-0 place-items-center rounded-full border-3 border-raya border-dashed",
-            "group-data-[state=active]:border-8 group-data-[state=active]:border-white group-data-[state=active]:border-solid group-data-[state=active]:bg-tinta",
-            hecho && "border-0 bg-listo text-[#103323]",
-          )}
-        >
-          {hecho && (
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 13 13"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="size-[13px]"
-            >
-              <path d="M2 7l3 3 6-7" />
-            </svg>
-          )}
-        </span>
-        {children}
-        {hecho && <span className="sr-only">: listo</span>}
-      </Tabs.Trigger>
-      {tras}
-    </>
-  );
-}
-
 const Avisos = ({ ctx: { vista, solicitud } }: { ctx: Contexto }) => {
   const { ocupado, error, correr } = useAccion();
   const falla = error ?? solicitud.error;
   if (!vista.aviso && !falla) return null;
   return (
-    <div className={cn(ANCHO, "mb-8 max-w-[59rem] space-y-3")}>
+    <div className={cn(MARGEN, "mb-10 space-y-3")}>
       {vista.aviso && (
         <Aviso tono="pregunta">
           {vista.aviso}{" "}
@@ -270,7 +249,7 @@ function Siguiente({
   if (vista.estado === "leyendo") {
     const leidos = vista.archivos.filter((a) => a.estado === "leido" || a.estado === "fallo").length;
     return (
-      <section className="panel space-y-4 p-7">
+      <section className="panel space-y-5 p-6">
         <h2 className={H2}>{progreso(vista)}</h2>
         <Renglon avance={leidos / (vista.archivos.length || 1)} />
       </section>
@@ -278,10 +257,10 @@ function Siguiente({
   }
   const quedan = n === 1 ? "Queda 1 pregunta." : `Quedan ${n} preguntas.`;
   return (
-    <section className="panel flex flex-wrap items-center justify-between gap-x-8 gap-y-5 p-7">
-      <div className="min-w-0 flex-1 basis-72">
+    <section className="panel space-y-6 p-6">
+      <div>
         <h2 className={H2}>{n ? `${completo ? "Todo leído. " : ""}${quedan}` : "La minuta está lista"}</h2>
-        <p className="mt-1 text-suave">
+        <p className="mt-2 text-suave">
           {!n
             ? "Ya no queda nada por responder. Léela y descárgala."
             : completo
@@ -289,11 +268,7 @@ function Siguiente({
               : "Los documentos que faltan pueden resolver algunas."}
         </p>
       </div>
-      <Boton
-        variante={completo ? "principal" : "normal"}
-        className="min-h-14 px-8 font-bold"
-        onClick={alSeguir}
-      >
+      <Boton variante={completo ? "principal" : "normal"} onClick={alSeguir}>
         {n ? "Responder" : "Ver la minuta"}
       </Boton>
     </section>
@@ -316,17 +291,21 @@ function MasOpciones({ vista }: { vista: SolicitudVista }) {
   const { bajar, ocupado, error } = useBajar(vista.id);
   const [borrar, setBorrar] = useState(false);
   const opcion =
-    "flex min-h-12 cursor-pointer items-center rounded-2xl px-4 outline-none data-[highlighted]:bg-alto";
+    "flex min-h-13 cursor-pointer items-center rounded-xl px-4 font-semibold outline-none data-[highlighted]:bg-alto";
   return (
     <div className="relative">
       <DropdownMenu.Root>
         <DropdownMenu.Trigger asChild>
-          <Boton variante="suave" className="text-suave no-underline" ocupado={ocupado}>
+          <Boton
+            variante="suave"
+            className="px-0 font-medium text-suave no-underline hover:text-texto"
+            ocupado={ocupado}
+          >
             Más opciones
           </Boton>
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>
-          <DropdownMenu.Content align="end" sideOffset={6} className="panel z-10 min-w-64 p-2">
+          <DropdownMenu.Content align="end" sideOffset={6} className="ventana z-10 min-w-72 p-2.5">
             {vista.estado !== "lista" && vista.minuta.length > 0 && (
               <>
                 <DropdownMenu.Item className={opcion} onSelect={() => bajar("docx", true)}>
@@ -380,37 +359,36 @@ function Resultado({
   const { vista } = ctx;
   const { bajar, ocupado, error } = useBajar(vista.id);
   const [resaltar, setResaltar] = useState<string[]>([]);
-  const pestana =
-    "min-h-12 flex-1 rounded-2xl px-6 font-bold text-suave hover:text-texto data-[state=active]:bg-papel data-[state=active]:text-tinta data-[state=active]:shadow-[0_3px_0_#a3b6c2] sm:min-w-36";
+  const pestana = "min-h-11 flex-1 rounded-[10px] px-6 font-bold sm:min-w-36";
+  const [ver, setVer] = useState("minuta");
+  const suya = (v: string) =>
+    cn(pestana, ver === v ? "relieve" : "border border-transparent text-suave hover:text-texto");
   return (
-    <Tabs.Root defaultValue="minuta" className="space-y-7">
-      <Tabs.List
-        aria-label="Qué ver"
-        className="flex gap-1 rounded-[22px] bg-hondo p-1.5 shadow-[inset_0_2px_6px_rgb(4_10_14/0.6)] sm:w-fit"
-      >
-        <Tabs.Trigger value="minuta" className={pestana}>
+    <Tabs.Root value={ver} onValueChange={setVer} className="space-y-7">
+      <Tabs.List aria-label="Qué ver" className="hundido flex gap-1.5 rounded-2xl p-1.5 sm:w-fit">
+        <Tabs.Trigger value="minuta" className={suya("minuta")}>
           Minuta
         </Tabs.Trigger>
-        <Tabs.Trigger value="tarifa" className={pestana}>
+        <Tabs.Trigger value="tarifa" className={suya("tarifa")}>
           Tarifa
         </Tabs.Trigger>
       </Tabs.List>
       <Tabs.Content
         value="minuta"
         tabIndex={-1}
-        className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-8 outline-none lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]"
+        className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-8 outline-none lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)]"
       >
         <aside
           aria-label="Descarga y datos"
-          className="space-y-6 lg:sticky lg:top-6 lg:order-last lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto lg:rounded-3xl"
+          className="space-y-6 lg:sticky lg:top-6 lg:order-last lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto lg:rounded-[18px]"
         >
-          <section className="panel space-y-4 p-6">
+          <section className="panel space-y-6 p-6">
             <div>
-              <h1 className="text-[1.75rem] leading-tight font-black tracking-tight">{progreso(vista)}</h1>
-              <p className="text-suave wrap-anywhere">{vista.titulo}</p>
+              <h1 className={cn(H1, "text-[1.75rem]/[1.15]")}>{progreso(vista)}</h1>
+              <p className="mt-2 text-suave wrap-anywhere">{vista.titulo}</p>
             </div>
             {vista.estado === "lista" ? (
-              <div className="grid gap-3.5">
+              <div className="grid gap-3">
                 <Boton variante="principal" ocupado={ocupado} onClick={() => bajar("docx")}>
                   Descargar en Word
                 </Boton>
@@ -420,7 +398,7 @@ function Resultado({
               </div>
             ) : (
               vista.pendientes.length > 0 && (
-                <Boton variante="principal" className="w-full" onClick={responder}>
+                <Boton variante="principal" onClick={responder}>
                   Responder
                 </Boton>
               )
@@ -432,18 +410,12 @@ function Resultado({
             open={datosAbiertos}
             onToggle={(e) => alAbrirDatos(e.currentTarget.open)}
           >
-            <summary className="flex items-center justify-between gap-4 rounded-3xl p-6">
+            <summary className="flex items-center justify-between gap-4 rounded-2xl p-6">
               <span>
-                <span className="block text-xl font-extrabold">Datos</span>
+                <span className={cn("block", H2)}>Datos</span>
                 <span className="block text-sm text-suave">De dónde salió cada uno y cómo corregirlo</span>
               </span>
-              <svg
-                viewBox="0 0 12 12"
-                className="size-4 shrink-0 motion-safe:transition-transform group-open:rotate-180"
-                aria-hidden="true"
-              >
-                <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" />
-              </svg>
+              <Flecha />
             </summary>
             <div className="px-6 pb-6">
               <TodosLosDatos {...ctx} alMirar={setResaltar} />

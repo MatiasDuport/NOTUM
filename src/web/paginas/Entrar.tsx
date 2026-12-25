@@ -1,21 +1,59 @@
 import { type FormEvent, type ReactNode, useState } from "react";
 import type { Yo } from "#shared/api.ts";
 import { Fallo, pedir } from "../api.ts";
-import { Aviso, Boton, Campo, H1, useAccion } from "../componentes/ui.tsx";
+import { Marca } from "../componentes/Cabecera.tsx";
+import { Aviso, Boton, Campo, cn, H1, MARGEN, useAccion } from "../componentes/ui.tsx";
 import { ir } from "../ruta.ts";
 
+const Blanco = () => <span className="ml-1 inline-block w-28 border-current border-b" />;
 const Marco = ({ titulo, children }: { titulo: string; children: ReactNode }) => (
-  <div className="flex justify-center sm:px-6 sm:pt-[clamp(1rem,8vh,4.5rem)]">
-    <main className="hoja w-full max-w-2xl px-[clamp(1.5rem,7vw,5.5rem)] py-[clamp(2.5rem,7vw,4.5rem)] max-sm:mr-0 max-sm:min-h-dvh max-sm:rounded-none">
-      <p className="flex items-center gap-4 text-xl font-bold tracking-wide">
-        <span aria-hidden="true" className="guiones flex-1 text-[#9aa7b0]" />
-        NOTUM
-        <span aria-hidden="true" className="guiones flex-1 text-[#9aa7b0]" />
+  <main
+    className={cn(
+      MARGEN,
+      "grid min-h-dvh grid-cols-[minmax(0,1fr)] content-start gap-x-20 gap-y-10 py-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:content-stretch",
+    )}
+  >
+    <div className="flex flex-col gap-10">
+      <Marca />
+      <div className="my-auto space-y-8">
+        <h1 className={H1}>{titulo}</h1>
+        <div className="panel p-6 sm:p-8">{children}</div>
+      </div>
+    </div>
+    {/* Lo que se hace aquí: una escritura a medio llenar. */}
+    <div
+      aria-hidden="true"
+      className="hoja papel my-auto min-h-[82vh] select-none space-y-4 px-14 py-20 max-lg:hidden"
+    >
+      <p>
+        <b>ESCRITURA PÚBLICA NÚMERO:</b>
+        <Blanco />
       </p>
-      <h1 className={`mt-11 mb-8 ${H1}`}>{titulo}</h1>
-      {children}
-    </main>
-  </div>
+      <p>
+        <b>FECHA DE OTORGAMIENTO:</b>
+        <Blanco />
+      </p>
+      <div className="titulo">Compraventa de inmueble urbano</div>
+      <p>
+        <b>PRIMERA. OBJETO:</b> LA PARTE VENDEDORA transfiere a título de compraventa a favor de LA PARTE
+        COMPRADORA, que adquiere al mismo título, el derecho de dominio y la posesión que tiene y ejerce sobre
+        el inmueble con matrícula
+        <Blanco />.
+      </p>
+      <p>
+        <b>SEGUNDA. ENTREGA:</b> LA PARTE VENDEDORA entrega real y materialmente lo vendido a LA PARTE
+        COMPRADORA, con sus usos, costumbres y servidumbres, el día
+        <Blanco />.
+      </p>
+      <p>
+        <b>TERCERA. SANEAMIENTO:</b> LA PARTE VENDEDORA se obliga al saneamiento por evicción y por vicios
+        redhibitorios en los términos de la ley.
+      </p>
+      <p>
+        <b>CUARTA. ACEPTACIÓN:</b> LA PARTE COMPRADORA acepta esta escritura y la venta que contiene.
+      </p>
+    </div>
+  </main>
 );
 const valor = (e: FormEvent<HTMLFormElement>, nombre: string) =>
   String(new FormData(e.currentTarget).get(nombre) ?? "");
