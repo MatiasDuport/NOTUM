@@ -86,9 +86,12 @@ async function crear(n: Navegador, actos: string[]): Promise<string> {
   return r.json<{ id: string }>().id;
 }
 async function cargar(n: Navegador, id: string, semilla: number, cuales = (_tipo: string) => true) {
-  const piezas = expediente(semilla).piezas.filter((p) => cuales(p.verdad.tipo));
+  // El número es el del expediente entero: la misma pieza es siempre la misma foto.
+  const piezas = expediente(semilla)
+    .piezas.map(({ verdad }, i) => ({ verdad, i }))
+    .filter((p) => cuales(p.verdad.tipo));
   const subidas = await Promise.all(
-    piezas.map(async ({ verdad }, i) =>
+    piezas.map(async ({ verdad, i }) =>
       n.subir(`/api/solicitudes/${id}/archivos`, [
         { nombre: `${verdad.tipo}-${i}.jpg`, contenido: await foto(`${semilla} ${i}`, [enUnaFoto(verdad)]) },
       ]),
@@ -297,6 +300,91 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
       expect(JSON.stringify(rows)).not.toContain("999");
     });
 
+    test("una cláusula editada con un hueco ya resuelto no sale en la versión final", async () => {
+      const { correo } = await s.notaria();
+      const n = await adentro(correo);
+      const id = await crear(n, ["compraventa"]);
+      await cargar(n, id, 43);
+      let v = await hasta(n, id, quieta);
+      v = (await cambiar(n, v, RECIBO)).json();
+      const b = v.minuta.find((x) => x.base.includes("[PENDIENTE:"));
+      const [p] = v.pendientes;
+      if (!b || !p) throw new Error("La semilla 43 debe dejar un hueco");
+      const editar = (parrafos: typeof b.parrafos): Cambio => ({ tipo: "editar", bloque: b.id, parrafos });
+      v = (await cambiar(n, v, editar([...b.parrafos, [{ texto: "Agregado mío.", negrita: false }]]))).json();
+      const { entidad = "", campo = "", opciones = [] } = p;
+      v = (await cambiar(n, v, { tipo: "responder", entidad, campo, valores: opciones.slice(0, 1) })).json();
+      const conserva = await cambiar(n, v, { tipo: "conservar", bloque: b.id });
+      expect([conserva.statusCode, conserva.json().mensaje]).toEqual([
+        422,
+        expect.stringMatching(/pendiente/),
+      ]);
+      // Guardar otra vez el texto con el hueco tampoco la deja lista.
+      expect((await cambiar(n, v, editar(b.parrafos))).statusCode).toBe(200);
+      v = await hasta(n, id, quieta);
+      expect(v.pendientes).toEqual([]);
+      expect(v.estado).toBe("con preguntas");
+      expect((await n.pedir("GET", `/api/solicitudes/${id}/minuta.docx`)).statusCode).toBe(409);
+      v = (await cambiar(n, v, editar([[{ texto: "Completa.", negrita: false }]]))).json();
+      expect(v.estado).toBe("lista");
+    });
+
+    test("al reemplazar un documento vuelven las cláusulas editadas que habían desaparecido", async () => {
+      const { correo } = await s.notaria();
+      const n = await adentro(correo);
+      const id = await crear(n, ["compraventa"]);
+      await cargar(n, id, 55);
+      let v = await hasta(n, id, quieta);
+      const suya = (x: SolicitudVista) =>
+        x.minuta.find((b) => b.id.startsWith("compraventa/propiedad-horizontal/"));
+      const bloque = suya(v)?.id ?? "";
+      const parrafos = [[{ texto: "Mi redacción.", negrita: false }]];
+      v = (await cambiar(n, v, { tipo: "editar", bloque, parrafos })).json();
+      const esCertificado = (tipo: string) => tipo === "certificado-tradicion";
+      const viejo = v.archivos.find((a) => a.documentos.some((d) => esCertificado(d.tipo)));
+      await n.pedir("DELETE", `/api/solicitudes/${id}/archivos/${viejo?.id}`);
+      v = await hasta(n, id, quieta);
+      expect(suya(v)).toBeUndefined();
+      // Editar otra mientras tanto no la pierde.
+      const otra = v.minuta.find((b) => b.id === "compraventa/precio")?.id ?? "";
+      expect((await cambiar(n, v, { tipo: "editar", bloque: otra, parrafos })).statusCode).toBe(200);
+      await cargar(n, id, 55, esCertificado);
+      v = await hasta(n, id, quieta);
+      expect(suya(v)).toMatchObject({ id: bloque, editado: true, parrafos });
+    });
+
+    test("al corregir una cédula, la cláusula editada de esa persona se conserva y se revisa", async () => {
+      const { correo } = await s.notaria();
+      const n = await adentro(correo);
+      const id = await crear(n, ["compraventa"]);
+      await cargar(n, id, 55);
+      let v = await hasta(n, id, quieta);
+      const bloque = v.minuta.find((b) => b.id.startsWith("apertura/comparecencia/persona:"))?.id ?? "";
+      const entidad = bloque.split("/")[2] ?? "";
+      const parrafos = [[{ texto: "Mi redacción.", negrita: false }]];
+      v = (await cambiar(n, v, { tipo: "editar", bloque, parrafos })).json();
+      const corregir = async (de: string, numero: string) => {
+        const cambio: Cambio = { tipo: "responder", entidad: de, campo: "persona.numero", valores: [numero] };
+        expect((await cambiar(n, v, cambio)).statusCode).toBe(200);
+        v = await hasta(n, id, quieta);
+      };
+      await corregir(entidad, "CC 61933158");
+      const otra = "apertura/comparecencia/persona:cc-61933158";
+      expect(v.minuta.find((b) => b.id === otra)).toMatchObject({ editado: true, revisar: true, parrafos });
+      await corregir("persona:cc-61933158", entidad.replace("persona:cc-", "CC "));
+      expect(v.minuta.find((b) => b.id === bloque)).toMatchObject({ editado: true, parrafos });
+    });
+
+    test("un valor de un billón o más se rechaza y dice hasta cuánto", async () => {
+      const { correo } = await s.notaria();
+      const n = await adentro(correo);
+      const v = await ver(n, await crear(n, ["compraventa"]));
+      const precio = { tipo: "responder", entidad: "negocio", campo: "negocio.precio" } as const;
+      const r = await cambiar(n, v, { ...precio, valores: ["1.000.000.000.000"] });
+      expect([r.statusCode, r.json().mensaje]).toEqual([422, expect.stringContaining("billón")]);
+      expect((await cambiar(n, v, { ...precio, valores: ["999.999.999.999"] })).statusCode).toBe(200);
+    });
+
     test("una minuta solo recibe los actos que admite", async () => {
       const { correo } = await s.notaria();
       const n = await adentro(correo);
@@ -409,6 +497,21 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
       const id = await crear(n, []);
       for (const _ of [1, 2]) await cargar(n, id, 55, (t) => t === "predial");
       expect((await hasta(n, id, quieta)).archivos).toHaveLength(1);
+    });
+
+    test("volver a subir un archivo que falló lo lee otra vez", async () => {
+      const { correo } = await s.notaria();
+      const n = await adentro(correo);
+      const id = await crear(n, []);
+      s.control.antes = () => {
+        throw Object.assign(new Error("no se pudo"), { status: 400 });
+      };
+      await cargar(n, id, 55, (t) => t === "predial");
+      expect((await hasta(n, id, quieta)).archivos.map((a) => a.estado)).toEqual(["fallo"]);
+      s.control.antes = undefined as never;
+      await cargar(n, id, 55, (t) => t === "predial");
+      const v = await hasta(n, id, quieta);
+      expect(v.archivos.map((a) => [a.estado, a.documentos.length])).toEqual([["leido", 1]]);
     });
 
     test("lo que no es una foto ni un PDF se rechaza al subirlo, con qué hacer", async () => {
@@ -639,7 +742,7 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
     expect((await entrar(CLAVE, "10.8.8.8")).statusCode).toBe(200);
   });
 
-  test("restablecer el acceso cierra las sesiones abiertas y deja constancia", async () => {
+  test("restablecer el acceso anula la contraseña, cierra las sesiones abiertas y deja constancia", async () => {
     const { id: notaria, correoNotario } = await s.notaria();
     await s.usuario("desarrollador", null, "dev-enlaces@notum.test");
     const dev = await adentro("dev-enlaces@notum.test");
@@ -651,6 +754,7 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
     expect((await notario.pedir("GET", "/api/notaria")).statusCode).toBe(200);
     await enlace();
     expect((await notario.pedir("GET", "/api/notaria")).statusCode).toBe(401);
+    expect((await navegador().entrar(correoNotario)).statusCode).toBe(401);
     const hechos = await withNotaria(s.servicios.bd, notaria, (tx) => tx.select().from(eventos));
     expect(hechos.map((e) => e.tipo)).toEqual(["dio enlace al notario", "dio enlace al notario"]);
   });

@@ -1,7 +1,10 @@
+import { fork } from "node:child_process";
 import { deflateSync } from "node:zlib";
 import sharp from "sharp";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { abrirArchivo, nitidez } from "./paginas.ts";
+
+vi.mock("node:child_process", { spy: true });
 
 const hoja = () => sharp({ create: { width: 300, height: 200, channels: 3, background: "#fff" } });
 
@@ -74,6 +77,20 @@ test("un PDF que al abrirse agota la memoria se rechaza sin tumbar ni congelar e
   );
   await cerrar();
 }, 90_000);
+
+test("muchos PDF a la vez esperan turno antes de abrir su proceso", async () => {
+  const pdf = pdfCon("BT /F 12 Tf (el texto visible de un documento cualquiera) Tj ET", 1);
+  vi.mocked(fork).mockClear();
+  const todos = Array.from({ length: 7 }, async () => {
+    const { paginas, cerrar } = await abrirArchivo({ clase: "pdf", contenido: pdf });
+    await cerrar();
+    return paginas.length;
+  });
+  await new Promise(setImmediate);
+  expect(fork).toHaveBeenCalledTimes(3);
+  expect(await Promise.all(todos)).toEqual(Array(7).fill(1));
+  expect(fork).toHaveBeenCalledTimes(7);
+}, 30_000);
 
 test("una foto con demasiados píxeles se rechaza al subirla, por poco que pese", async () => {
   const foto = await sharp({ create: { width: 16_000, height: 16_000, channels: 3, background: "#fff" } })

@@ -11,13 +11,13 @@ import { generateMinute } from "#sdk/generateMinute.ts";
 import { liquidar } from "#sdk/liquidar.ts";
 import { porReleer } from "#sdk/releer.ts";
 import { requisitosDe } from "#sdk/resolveRequirements.ts";
-import { confirmar, puedeFaltar, responder } from "#sdk/responder.ts";
+import { confirmar, idNuevo, puedeFaltar, responder } from "#sdk/responder.ts";
 import { dichos, IDENTIDAD, unirHechos } from "#sdk/unirHechos.ts";
 import { asignarPapeles, nombrar, validateCase } from "#sdk/validateCase.ts";
 import { normalizar, partir, type TipoCampo } from "#sdk/valores.ts";
 import type { ArchivoVista, Cambio, EntidadVista, Lugar, SolicitudVista } from "#shared/api.ts";
 import { type Caso, type Documento, ILEGIBLE, type Pendiente } from "#shared/caso.ts";
-import { type Bloque, type Entorno, enParrafos } from "#shared/minuta.ts";
+import { type Bloque, dejaHueco, type Entorno, enParrafos } from "#shared/minuta.ts";
 import { ErrorApi, noExiste } from "./errores.ts";
 
 // --- Catálogo desplegado --------------------------------------------------------------------------
@@ -141,6 +141,26 @@ export function calcular({ fila, archivos, caso, notaria, catalogo }: Abierta): 
   return { pendientes, minuta, estado };
 }
 
+/** La minuta y, al final, las cláusulas editadas que ahora no salen en ella: si vuelven, vuelven editadas. */
+function conApartadas(minuta: Bloque[], previa: Bloque[]): Bloque[] {
+  const salen = new Set(minuta.map((b) => b.id));
+  return [...minuta, ...previa.filter((b) => b.editado && !salen.has(b.id))];
+}
+
+/** Las cláusulas editadas de una entidad que cambió de id pasan a las de su id nuevo, si no estaban ya editadas. */
+function mudarEditadas(minuta: Bloque[], de: string, a: string): Bloque[] {
+  if (de === a) return minuta;
+  const editadas = new Set(minuta.filter((b) => b.editado).map((b) => b.id));
+  const destino = (b: Bloque) =>
+    b.editado && b.id.endsWith(`/${de}`) ? `${b.id.slice(0, -de.length)}${a}` : b.id;
+  const mudadas = minuta.flatMap((b) => {
+    const id = destino(b);
+    return id !== b.id && !editadas.has(id) ? [{ previa: b.id, bloque: { ...b, id } }] : [];
+  });
+  const sobran = new Set(mudadas.flatMap((m) => [m.previa, m.bloque.id]));
+  return [...minuta.filter((b) => !sobran.has(b.id)), ...mudadas.map((m) => m.bloque)];
+}
+
 /** Si a la IA le queda algo por hacer: releer lo dudoso que se usa o la revisión única. */
 export function faltaRepasar(a: Abierta, pendientes: Pendiente[]): boolean {
   if (a.archivos.some(leyendo) || !Object.keys(a.caso.documentos).length || !a.caso.actos.length)
@@ -174,7 +194,7 @@ export async function guardar(tx: Tx, a: Abierta, extra: Partial<Abierta["fila"]
     .set({
       ...extra,
       caso: sinDocumentos(a.caso),
-      minuta: calculo.minuta,
+      minuta: conApartadas(calculo.minuta, abierta.fila.minuta),
       catalogo: VERSION_CATALOGO,
       estado: calculo.estado,
       titulo: titular(abierta),
@@ -285,7 +305,7 @@ const EJEMPLO: Partial<Record<TipoCampo, string>> = {
   persona: "CC 1.234.567 o NIT 900.123.456-7",
   matricula: "50C-123456",
   inmueble: "50C-123456",
-  dinero: "250.000.000",
+  dinero: "250.000.000, y menos de un billón",
   fecha: "2026-05-31",
   titulo: "1234 del 2015-03-10",
   entero: "un número, sin letras",
@@ -374,7 +394,10 @@ export async function cambiar(tx: Tx, a: Abierta, cambio: Cambio, usuarioId: str
       ...a,
       fila: {
         ...a.fila,
-        minuta: minuta.map((b) => (b.id === id ? nuevo(b) : b)),
+        minuta: conApartadas(
+          minuta.map((b) => (b.id === id ? nuevo(b) : b)),
+          a.fila.minuta,
+        ),
         catalogo: VERSION_CATALOGO,
       },
     };
@@ -431,7 +454,9 @@ export async function cambiar(tx: Tx, a: Abierta, cambio: Cambio, usuarioId: str
         { entidad, campo },
         valores.map((v) => (ofrecidos.has(v) ? v : entender(def, v))),
       );
-      return { ...a, caso: IDENTIDAD.has(campo) ? sinPapelesSueltos(nuevo, catalogo) : nuevo };
+      if (!IDENTIDAD.has(campo)) return { ...a, caso: nuevo };
+      const minuta = mudarEditadas(a.fila.minuta, entidad, idNuevo(caso, nuevo, catalogo, entidad));
+      return { ...a, fila: { ...a.fila, minuta }, caso: sinPapelesSueltos(nuevo, catalogo) };
     }
     case "confirmar":
       existeDocumento(cambio.documento);
@@ -491,7 +516,13 @@ export async function cambiar(tx: Tx, a: Abierta, cambio: Cambio, usuarioId: str
         revisar: false,
       }));
     case "conservar":
-      return bloque(cambio.bloque, (b) => ({ ...b, revisar: false }));
+      return bloque(cambio.bloque, (b) => {
+        if (dejaHueco(b))
+          throw invalido(
+            "Tu texto todavía tiene un dato pendiente. Edítalo para completarlo o usa el nuevo.",
+          );
+        return { ...b, revisar: false };
+      });
     case "usar-nuevo":
       return bloque(cambio.bloque, (b) => ({
         ...b,

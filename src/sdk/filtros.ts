@@ -25,9 +25,10 @@ function hastaMillon(n: number): string {
   return `${miles ? `${miles === 1 ? "" : hastaMil(miles)} MIL` : ""} ${hastaMil(n % 1000)}`.trim();
 }
 
+const cabeEnLetras = (n: number): boolean => Number.isInteger(n) && n >= 1 && n < 1e12;
 /** Cantidad en letras, en la forma que va antes de un sustantivo: VEINTIÚN PESOS. */
 export function enLetras(n: number): string {
-  if (!Number.isInteger(n) || n < 1 || n >= 1e12) throw new Error(`No se puede escribir en letras: ${n}`);
+  if (!cabeEnLetras(n)) throw new Error(`No se puede escribir en letras: ${n}`);
   const millones = Math.floor(n / 1e6);
   const escritos = millones ? `${hastaMillon(millones)} ${millones === 1 ? "MILLÓN" : "MILLONES"}` : "";
   return `${escritos} ${hastaMillon(n % 1e6)}`.trim();
@@ -125,7 +126,7 @@ export function area(valor: string): string {
   // 1.250 no se sabe si son miles o decimales: `validateCase` lo pregunta.
   const dudoso = (!separador && /^\d+\.\d{3}$/.test(entera)) || (separador === "." && decimales.length === 3);
   const entero = Number(entera.replaceAll(".", ""));
-  if (!m || dudoso || !(entero > 0)) return valor;
+  if (!m || dudoso || !cabeEnLetras(entero)) return valor;
   const parte = Number(decimales);
   const ceros = "CERO ".repeat(/^0*/.exec(decimales)?.[0].length ?? 0);
   const letras = parte
@@ -162,7 +163,10 @@ export function enLetrasYCifras(texto: string, intactos: string[] = []): string 
   const buscar = new RegExp(`(?<![\\p{L}\\d])(?:(${[...tal, ESCRITO].join("|")})|${PLATA}|${NUMERO})`, "gu");
   return texto.replace(buscar, (todo, igual?: string, plata?: string, n?: string, por?: string) => {
     if (igual || UNIDAD.test(n ?? "")) return todo;
-    if (plata) return Number(plata.replace(/\D/g, "")) > 0 ? pesos(plata.replace(/\D/g, "")) : todo;
+    if (plata) {
+      const valor = plata.replace(/\D/g, "");
+      return cabeEnLetras(Number(valor)) ? pesos(valor) : todo;
+    }
     return `${leer(n ?? "", !por)}${por ? " POR CIENTO" : ""} (${todo})`;
   });
 }

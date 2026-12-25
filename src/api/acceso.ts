@@ -1,7 +1,7 @@
 // Usuarios y sesiones. Se consultan antes de saber la notaría, así que RLS no los cubre: solo este archivo los toca.
 import { argon2, createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
-import { and, count, eq, gt, lt, sql } from "drizzle-orm";
+import { and, count, eq, gt, sql } from "drizzle-orm";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { BD, Tx } from "#db/contexto.ts";
 import { notarias, sesiones, usuarios } from "#db/schema.ts";
@@ -139,8 +139,6 @@ async function usuarioDe(bd: BD, token: string): Promise<Usuario | null> {
   if (u.estado === "suspendida") throw suspendida();
   return quien(u);
 }
-
-export const borrarVencidas = (bd: BD) => bd.delete(sesiones).where(lt(sesiones.vence, new Date()));
 
 /** Exige que cada ruta diga quién puede usarla y lo hace cumplir. */
 export type Ruta = { method: string; url: string; config: { roles: Rol[] | "nadie" } };
@@ -337,7 +335,7 @@ export const crearTrabajador = (
     return crearEnlace(tx, await crearUsuario(tx, { ...d, notariaId, rol: "trabajador" }));
   });
 
-/** Un enlace nuevo; a quien se le había revocado, le devuelve el acceso. */
+/** Un enlace nuevo; la contraseña anterior deja de servir. A quien se le había revocado, le devuelve el acceso. */
 export const restablecer = (
   bd: BD,
   notariaId: string,
@@ -348,10 +346,8 @@ export const restablecer = (
     const suyo = and(eq(usuarios.id, usuarioId), eq(usuarios.notariaId, notariaId), eq(usuarios.rol, rol));
     const [u] = await tx.select({ activo: usuarios.activo }).from(usuarios).where(suyo);
     if (!u) throw noExiste();
-    if (!u.activo) {
-      if (rol === "trabajador") await exigirCupo(tx, notariaId);
-      await tx.update(usuarios).set({ activo: true }).where(suyo);
-    }
+    if (!u.activo && rol === "trabajador") await exigirCupo(tx, notariaId);
+    await tx.update(usuarios).set({ activo: true, clave: null }).where(suyo);
     return crearEnlace(tx, usuarioId);
   });
 

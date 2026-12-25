@@ -53,6 +53,8 @@ describe("normalizar", () => {
     ["dinero", "1.234,56", ILEGIBLE],
     ["dinero", "120,000.000", ILEGIBLE],
     ["dinero", "0", ILEGIBLE],
+    ["dinero", "$999.999.999.999", "999999999999"],
+    ["dinero", "$1.000.000.000.000", ILEGIBLE],
     ["numero", "1.234", "1234"],
     ["numero", "No. 0123", "123"],
     ["numero", "S/N", "S/N"],
