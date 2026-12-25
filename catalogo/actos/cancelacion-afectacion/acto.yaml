@@ -4,7 +4,7 @@ sinonimos: [levantar afectación, desafectar, levantamiento]
 codigo: "0843"
 tarifa: sin-cuantia
 orden: 11
-admite: [compraventa, permuta, hipoteca-abierta, cancelacion-hipoteca, cancelacion-patrimonio]
+admite: [compraventa, compraventa-rural, permuta, hipoteca-abierta, hipoteca-cerrada, cancelacion-hipoteca, cancelacion-patrimonio]
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62 (2026-12-23)" }
   - { id: sin-afectacion, mensaje: El certificado no muestra una afectación a vivienda familiar vigente. Quita este acto o carga un certificado reciente, si: "papeles.inmueble | ninguno: 'afectacion_vivienda'", efecto: bloquea, fuente: "Ley 258 de 1996, art. 4 (2026-12-23)" }
