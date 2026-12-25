@@ -3,6 +3,7 @@ PENDIENTES
 - bloquea: Falta: tiene hijos menores de edad (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: domicilio (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: razón para cancelar el patrimonio de familia.
+- bloquea: Falta: respuesta del Defensor de Familia.
 - bloquea: El certificado no muestra un patrimonio de familia vigente. Quita este acto o carga un certificado reciente.
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
@@ -34,7 +35,7 @@ Comparece **BERNARDO IVÁN CIFUENTES QUINTERO**, mayor de edad, de estado civil 
 
 PRIMERA. **CANCELACIÓN:** LA PARTE QUE CANCELA EL PATRIMONIO cancela en su totalidad el patrimonio de familia inscrito en el folio de matrícula, que queda sometido al derecho común. Lo hace por esta razón: [PENDIENTE: Razón para cancelar el patrimonio de familia].
 
-SEGUNDA. **CONSENTIMIENTOS:** LA PARTE QUE CANCELA EL PATRIMONIO declara bajo la gravedad de juramento que no tiene hijos menores de edad cuyo consentimiento deba aportarse. Con este instrumento se protocolizan la solicitud de cancelación, sus anexos y la actuación surtida.
+SEGUNDA. **CONSENTIMIENTOS:** LA PARTE QUE CANCELA EL PATRIMONIO declara bajo la gravedad de juramento que no tiene hijos menores de edad cuyo consentimiento deba aportarse. El notario comunicó la solicitud al Defensor de Familia. Su respuesta: [PENDIENTE: Respuesta del Defensor de Familia]. Con este instrumento se protocolizan la solicitud de cancelación, sus anexos y la actuación surtida.
 
 TERCERA. **REGISTRO:** Se solicita al Registrador de Instrumentos Públicos cancelar la inscripción del patrimonio de familia en el folio de matrícula.
 

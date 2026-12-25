@@ -145,6 +145,7 @@ menor-que-vende-con-autorizacion-vencida:
 # El certificado no dice si es rural: la dirección o el área lo dejan ver, y se avisa.
 parece-rural:
   actos: [compraventa]
+  datos: { negocio: { pago_recibido: Una parte del precio, pago_recibido_valor: "100000000" } }
   documentos:
     - tipo: certificado-tradicion
       fecha: "2026-12-01"
@@ -179,3 +180,8 @@ compra-un-municipio:
     persona:cc-1068880487: { estado_civil: divorciado, domicilio: BUCARAMANGA, sociedad_conyugal: Es un bien propio y no hace parte de ella }
     inmueble:300-5126799: { linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2; POR EL SUR, EN 6 METROS, CON LA CALLE 97" }
     negocio: { compradores: "persona:nit-900765432", precio: "289000000", forma_pago: "la suma de $289.000.000, de contado, a la firma de la escritura" }
+# Quien vende dice haber recibido más que el precio, y falta la prueba del amparo.
+vivienda-nueva-sin-constancia:
+  actos: [compraventa]
+  expediente: 10
+  datos: { negocio: { interes_social: "false", pago_recibido: Una parte del precio, pago_recibido_valor: "900000000000", amparo_vivienda: "true", amparo_constancia: "false", amparo_entidad: ASEGURADORA EJEMPLO S.A., amparo_valor: "350000000", amparo_vigencia: diez años desde el 15 de noviembre de 2026 } }

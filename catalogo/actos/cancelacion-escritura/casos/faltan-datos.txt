@@ -2,9 +2,9 @@ PENDIENTES
 - bloquea: Falta decir quién o qué es: parte otorgante (cancelación de contrato o de escritura).
 - bloquea: Falta: escritura que se cancela.
 - bloquea: Falta: contrato o declaración que contiene esa escritura y sobre qué, como «el contrato de arrendamiento de la maquinaria de un taller en Cali».
+- bloquea: Falta: qué contiene la escritura que se cancela.
 - bloquea: Falta: inmuebles de los que trata la escritura.
 - bloquea: Falta: qué acuerdan sobre lo que ya se cumplió o pagó; si no hay nada pendiente, dilo.
-- bloquea: Falta: qué contiene la escritura que se cancela.
 - bloquea: Falta: quiénes piden la cancelación.
 - bloquea: Falta: escritura anterior.
 - advierte: Compara quienes comparecen con quienes otorgaron la escritura. Si alguien murió o cedió su derecho, esta minuta no lo cubre.

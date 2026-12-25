@@ -6,6 +6,7 @@ PENDIENTES
 - bloquea: Falta: dueño del terreno donde están las mejoras: nombre y, si se conocen, documento y matrícula.
 - bloquea: Falta: mejoras que se venden: construcciones y cultivos, con sus medidas y ubicación.
 - bloquea: Falta: forma de pago.
+- bloquea: Falta: cuánto del precio declara haber recibido ya quien vende.
 - bloquea: Falta: certificado de tradición y libertad.
 - constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla.
 - advierte: ALBA RINCÓN MUESTRA tiene documento de identidad y no interviene en la minuta.
@@ -31,7 +32,9 @@ PRIMERA. **OBJETO:** LA PARTE VENDEDORA transfiere a título de compraventa a fa
 
 SEGUNDA. **DESCRIPCIÓN DE LAS MEJORAS:** [PENDIENTE: Mejoras que se venden: construcciones y cultivos, con sus medidas y ubicación].
 
-TERCERA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es [PENDIENTE: Precio], que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: [PENDIENTE: Forma de pago].
+TERCERA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es [PENDIENTE: Precio], que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: [PENDIENTE: Forma de pago]
+
+[PENDIENTE: Cuánto del precio declara haber recibido ya quien vende].
 
 CUARTA. **DECLARACIÓN SOBRE EL PRECIO:** Las partes declaran, bajo la gravedad de juramento, que el precio incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale un valor diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
 
@@ -39,7 +42,11 @@ QUINTA. **ENTREGA:** LA PARTE VENDEDORA entrega real y materialmente lo vendido 
 
 SEXTA. **ALCANCE DE LA VENTA:** LA PARTE COMPRADORA conoce que las mejoras acceden al terreno, que esta compra no la hace dueña de él y que, frente a su dueño, solo tiene los derechos que la ley reconoce a quien construye o siembra en suelo ajeno. LA PARTE VENDEDORA responde de la existencia de las mejoras y de su derecho sobre ellas, pero no del dominio del terreno.
 
-SÉPTIMA. **ACEPTACIÓN:** LA PARTE COMPRADORA acepta esta escritura y la venta que contiene, y recibirá lo vendido en la fecha de entrega.
+SÉPTIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE VENDEDORA sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que lo inscrito en el folio de matrícula [PENDIENTE: Folio de las mejoras] estaba afectado a vivienda familiar, afectación que se cancela por este mismo instrumento.
+
+Esta escritura no afecta a vivienda familiar lo que adquiere LA PARTE COMPRADORA. Si es una vivienda de interés social, la afectación puede constituirse en otra escritura.
+
+OCTAVA. **ACEPTACIÓN:** LA PARTE COMPRADORA acepta esta escritura y la venta que contiene, y recibirá lo vendido en la fecha de entrega.
 
 **OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
 

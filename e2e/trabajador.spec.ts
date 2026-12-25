@@ -4,6 +4,7 @@ import {
   abrirDatos,
   cabe,
   cargar,
+  contestarRecibo,
   entrar,
   expect,
   nueva,
@@ -18,7 +19,10 @@ const archivo = (page: Page, nombre: string) => page.getByRole("paragraph").filt
 const pregunta = (page: Page) => page.getByRole("article").getByRole("heading").first();
 const cabecera = async (d: Download) => (await readFile(await d.path())).subarray(0, 4).toString("latin1");
 
-test("un expediente sin dudas llega solo a la minuta y se descarga @telefono", async ({ page, sitio }) => {
+test("un expediente sin dudas solo pregunta qué se ha pagado, llega a la minuta y se descarga @telefono", async ({
+  page,
+  sitio,
+}) => {
   const { correo } = await sitio.notaria();
   await entrar(page, sitio, correo);
   await sinFallasDeAccesibilidad(page);
@@ -28,8 +32,9 @@ test("un expediente sin dudas llega solo a la minuta y se descarga @telefono", a
   await sinFallasDeAccesibilidad(page);
 
   await cargar(page, await piezas(55));
+  await contestarRecibo(page);
   await expect(estado(page)).toHaveText("Lista para descargar");
-  // Nadie tocó Preguntas: la minuta se abrió sola.
+  // Con la última respuesta, la minuta se abre sola.
   await expect(paso(page, "Minuta")).toHaveAttribute("data-state", "active");
   await expect(page.getByText("PRIMERA.").first()).toBeVisible();
   await cabe(page);
@@ -62,6 +67,7 @@ test("la tarifa pide lo que le falta y da el total sin frenar la minuta @telefon
   await entrar(page, sitio, correo);
   await nueva(page, "venta urbano");
   await cargar(page, await piezas(55));
+  await contestarRecibo(page);
   await expect(estado(page)).toHaveText("Lista para descargar");
   await page.getByRole("tab", { name: "Tarifa" }).click();
   const total = page.getByRole("row", { name: /^Total estimado/ });
@@ -84,7 +90,7 @@ test("en modo asistido basta un clic por documento @telefono", async ({ page, as
   await cargar(page, await piezas(55));
   await expect(page.getByText("8 archivos", { exact: true })).toBeVisible();
   await expect(estado(page)).toHaveText(/Faltan \d+ respuestas/);
-  await page.getByRole("button", { name: "Responder" }).click();
+  await contestarRecibo(page);
   await expect(page.getByRole("article").getByRole("img")).toBeVisible();
   await cabe(page);
   await sinFallasDeAccesibilidad(page);
@@ -142,6 +148,7 @@ test("una cláusula editada se conserva y avisa si cambia un dato", async ({ pag
   await entrar(page, sitio, correo);
   await nueva(page, "venta urbano");
   await cargar(page, await piezas(55));
+  await contestarRecibo(page);
   await expect(estado(page)).toHaveText("Lista para descargar");
 
   const precio = page.locator(".papel p", { hasText: "precio" }).first();
@@ -213,10 +220,10 @@ test("terminar de leer no aparta de las fotos sin enviar", async ({ page, sitio 
   const todas = await piezas(55);
   await page.getByLabel("Tomar foto").setInputFiles([todas[0] as never]);
   await cargar(page, todas);
-  await expect(estado(page)).toHaveText("Lista para descargar");
+  await expect(estado(page)).toHaveText(/Falta 1 respuesta/);
   await expect(page.getByRole("img", { name: /^Foto/ })).toBeVisible();
-  await page.getByRole("button", { name: "Ver la minuta" }).click();
-  await expect(paso(page, "Minuta")).toHaveAttribute("data-state", "active");
+  await page.getByRole("button", { name: "Responder" }).click();
+  await expect(paso(page, "Preguntas")).toHaveAttribute("data-state", "active");
 });
 
 test("dos personas en la misma solicitud: la segunda ve el aviso y no pisa el cambio", async ({

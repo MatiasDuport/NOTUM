@@ -72,6 +72,14 @@ const quieta = (v: SolicitudVista) => v.estado !== "leyendo";
 const cambiar = async (n: Navegador, v: SolicitudVista, cambio: Cambio): Promise<Respuesta> =>
   n.pedir("POST", `/api/solicitudes/${v.id}/cambios`, { version: v.version, cambio });
 
+/** Lo único que un expediente sin dudas pregunta en una venta. */
+const RECIBO = {
+  tipo: "responder",
+  entidad: "negocio",
+  campo: "negocio.pago_recibido",
+  valores: ["Todavía nada"],
+} satisfies Cambio;
+
 async function crear(n: Navegador, actos: string[]): Promise<string> {
   const r = await n.pedir("POST", "/api/solicitudes", { actos });
   expect(r.statusCode).toBe(201);
@@ -172,16 +180,19 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
   });
 
   describe("recorrido del trabajador", () => {
-    test("un expediente sin dudas llega solo a la minuta", async () => {
+    test("un expediente sin dudas solo pregunta qué se ha pagado y llega a la minuta", async () => {
       const notaria = "Notaría de Versiones";
       const { correo } = await s.notaria(notaria);
       const n = await adentro(correo);
       const id = await crear(n, ["compraventa"]);
       expect((await n.pedir("GET", `/api/solicitudes/${id}/minuta.docx`)).statusCode).toBe(409);
       await cargar(n, id, 55);
+      const duda = await hasta(n, id, quieta);
+      expect(duda.pendientes.map((p) => p.campo)).toEqual([RECIBO.campo]);
+      expect(duda.version).toBe(0);
+      expect((await cambiar(n, duda, RECIBO)).statusCode).toBe(200);
       const v = await hasta(n, id, (x) => x.estado === "lista");
       expect(v.pendientes).toEqual([]);
-      expect(v.version).toBe(0);
       expect(s.control.llamadas.filter((l) => l === "revisar")).toHaveLength(1);
       expect(v.minuta.map((b) => b.base).join()).not.toContain("PENDIENTE");
 
@@ -230,6 +241,7 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
       await cargar(n, id, 43);
       let v = await hasta(n, id, quieta);
       expect(v.estado).toBe("con preguntas");
+      v = (await cambiar(n, v, RECIBO)).json();
       expect(s.control.llamadas).not.toContain("revisar");
       const [p] = v.pendientes;
       expect(p).toMatchObject({ efecto: "bloquea", campo: "persona.sociedad_conyugal" });
@@ -250,7 +262,7 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
       expect((await cambiar(n, v, cambio)).statusCode).toBe(200);
       v = await hasta(n, id, (x) => x.estado === "lista");
       expect(s.control.llamadas.filter((l) => l === "revisar")).toHaveLength(1);
-      expect(v.version).toBe(1);
+      expect(v.version).toBe(2);
 
       // Una cláusula editada se conserva; si cambia su texto base, hay que revisarla.
       const precio = v.minuta.find((b) => b.id === "compraventa/precio");
@@ -376,7 +388,8 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
       await s.reiniciar();
       s.control.antes = undefined as never;
       soltar();
-      expect((await hasta(n, id, (v) => v.estado === "lista")).archivos.length).toBeGreaterThan(5);
+      const v = await hasta(n, id, quieta);
+      expect([v.pendientes.map((p) => p.campo), v.archivos.length > 5]).toEqual([[RECIBO.campo], true]);
     });
 
     test("volver a subir lo mismo en la solicitud no lo duplica", async () => {

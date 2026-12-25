@@ -1,5 +1,7 @@
 ---
 titulo: PRECIO Y FORMA DE PAGO
-fuente: "Decreto 960 de 1970, arts. 19 y 34; Código Civil, art. 1864 (2026-12-23)"
+fuente: "Decreto 960 de 1970, arts. 19 y 34; Código Civil, arts. 1864 y 1934 (2026-12-24)"
 ---
 El precio de la venta es {{ negocio.precio | pesos }}, que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: {{ negocio.forma_pago | forma_pago }}
+
+{% case negocio.pago_recibido %}{% when 'Todo el precio' %}LA PARTE VENDEDORA declara que ya recibió a satisfacción la totalidad del precio.{% when 'Una parte del precio' %}LA PARTE VENDEDORA declara que ya recibió a satisfacción, como parte del precio, la suma de {{ negocio.pago_recibido_valor | pesos }}.{% when 'Todavía nada' %}{% else %}{{ negocio.pago_recibido }}{% endcase %}

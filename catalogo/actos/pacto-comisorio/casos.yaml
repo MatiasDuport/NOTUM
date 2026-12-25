@@ -18,5 +18,5 @@ sin-resolucion-inmediata:
   documentos:
     - *aplazo
   datos: { negocio: { comisorio_inmediato: "false", comisorio_meses: "48" } }
-precio-pagado-y-plazo-largo: { actos: [compraventa, pacto-comisorio], expediente: 36, datos: { negocio: { comisorio_inmediato: "false", comisorio_meses: "60" } } }
+precio-pagado-y-plazo-largo: { actos: [compraventa, pacto-comisorio], expediente: 36, datos: { negocio: { comisorio_inmediato: "false", comisorio_meses: "60", pago_recibido: Todo el precio } } }
 faltan-datos: { actos: [compraventa, pacto-comisorio], expediente: 36, sin: [promesa-compraventa] }

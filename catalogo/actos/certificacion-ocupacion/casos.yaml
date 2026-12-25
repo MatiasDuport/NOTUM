@@ -17,7 +17,7 @@ en-la-misma-venta-de-una-etapa:
   actos: [compraventa, certificacion-ocupacion]
   expediente: 10
   documentos: [*licencia]
-  datos: { negocio: { ocupacion_lista: "true", ocupacion_fecha: "2026-11-15", ocupacion_supervisor: "Bruno Supuesto Ejemplo, cédula de ciudadanía 79123456, matrícula profesional 25202-12345", ocupacion_alcance: Una etapa, ocupacion_obra: Torre 2 del Conjunto Mirador de la Muestra, interes_social: "false" } }
+  datos: { negocio: { ocupacion_lista: "true", ocupacion_fecha: "2026-11-15", ocupacion_supervisor: "Bruno Supuesto Ejemplo, cédula de ciudadanía 79123456, matrícula profesional 25202-12345", ocupacion_alcance: Una etapa, ocupacion_obra: Torre 2 del Conjunto Mirador de la Muestra, interes_social: "false", pago_recibido: Todo el precio, amparo_vivienda: "true", amparo_constancia: "true", amparo_entidad: ASEGURADORA EJEMPLO S.A., amparo_valor: "350000000", amparo_vigencia: diez años desde el 15 de noviembre de 2026 } }
 faltan-datos: { actos: [certificacion-ocupacion], expediente: 10, sin: [promesa-compraventa] }
 sin-certificacion-y-otra-licencia:
   actos: [certificacion-ocupacion]

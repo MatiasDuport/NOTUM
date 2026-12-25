@@ -8,7 +8,10 @@ admite: [compraventa, permuta, hipoteca-abierta, cancelacion-hipoteca, cancelaci
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62; Decreto 19 de 2012, art. 86 (2026-12-23)" }
   - { id: sin-patrimonio, mensaje: El certificado no muestra un patrimonio de familia vigente. Quita este acto o carga un certificado reciente, si: "papeles.inmueble | ninguno: 'patrimonio_familia'", efecto: bloquea, fuente: "Ley 70 de 1931, art. 23 (2026-12-23)" }
-  - { id: cancelacion-anexos, mensaje: "Se protocolizan la solicitud, la escritura que constituyó el patrimonio, el certificado de tradición, el avalúo catastral y la actuación. La norma manda comunicar la solicitud al Defensor de Familia. Verifica que estén", si: "papeles.inmueble | alguno: 'patrimonio_familia'", efecto: advierte, fuente: "Decreto 19 de 2012, arts. 85 a 88 (2026-12-23)" }
+  - { id: cancelacion-anexos, mensaje: "Se protocolizan la solicitud, la escritura que constituyó el patrimonio, el certificado de tradición, el avalúo catastral y la actuación. Verifica que estén", si: "papeles.inmueble | alguno: 'patrimonio_familia'", efecto: advierte, fuente: "Decreto 19 de 2012, arts. 85 a 88 (2026-12-23)" }
+  # Sin hijos menores el trámite es del notario, con el Defensor; con ellos, del juez.
+  - { documento: concepto-defensor, si: [&sin-menores "papeles.titular | ninguno: 'hijos_menores'", "negocio.defensor_familia != 'No se pronunció dentro del plazo'"], efecto: bloquea, fuente: &defensor "Decreto 19 de 2012, art. 87; Consejo de Estado, concepto 2151 de 2013 (2026-12-24)" }
+  - { id: cancelacion-negada, mensaje: "El Defensor de Familia negó la cancelación, y el notario no puede autorizarla: decide el juez de familia", si: [*sin-menores, "negocio.defensor_familia == 'La negó'"], efecto: bloquea, fuente: *defensor }
 papeles:
   inmueble: { etiqueta: Inmueble que se libera, tipo: inmueble, origen: [compraventa.inmueble, hipoteca-abierta.inmueble, certificado-tradicion] }
   titular: { etiqueta: Parte que cancela el patrimonio, tipo: persona, origen: [inmueble.propietarios] }

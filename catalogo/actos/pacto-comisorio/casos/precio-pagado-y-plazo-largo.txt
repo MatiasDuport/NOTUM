@@ -1,6 +1,7 @@
 PENDIENTES
 - bloquea: El pacto comisorio prescribe a los cuatro años de la venta, aunque se escriba un plazo mayor. Escribe 48 meses o menos.
 - advierte: Un pago es de contado. Si con él se paga todo el precio, este pacto no tiene efecto: verifica que quede un saldo.
+- bloquea: Quien vende declara que ya recibió todo el precio, y este pacto es para cuando no se paga. Quítalo.
 
 MINUTA
 
@@ -40,11 +41,13 @@ SEGUNDA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en DG CIENTO VEINTIC
 
 TERCERA. **PROPIEDAD HORIZONTAL:** El inmueble con matrícula TRESCIENTOS GUION TRES MILLONES CIENTO SETENTA Y CUATRO MIL TRESCIENTOS SETENTA Y NUEVE (300-3174379) está sometido al régimen de propiedad horizontal, según la escritura pública número TRES MIL OCHOCIENTOS OCHENTA Y TRES (3.883) del veinte (20) de marzo de dos mil uno (2001), de NOTARIA CUATRO (4) DE BUCARAMANGA. Comprende, además del bien privado, el derecho sobre los bienes comunes en la proporción que señala el reglamento.
 
-CUARTA. **TRADICIÓN:** LA PARTE VENDEDORA adquirió el inmueble con matrícula TRESCIENTOS GUION TRES MILLONES CIENTO SETENTA Y CUATRO MIL TRESCIENTOS SETENTA Y NUEVE (300-3174379) por el título número TRESCIENTOS SESENTA Y SEIS (366) del quince (15) de septiembre de dos mil once (2011), de NOTARIA VEINTISIETE (27) DE BOGOTA D.C., inscrito en ese folio de matrícula inmobiliaria.
+CUARTA. **TRADICIÓN:** LA PARTE VENDEDORA adquirió el inmueble con matrícula TRESCIENTOS GUION TRES MILLONES CIENTO SETENTA Y CUATRO MIL TRESCIENTOS SETENTA Y NUEVE (300-3174379) por la escritura pública número TRESCIENTOS SESENTA Y SEIS (366) del quince (15) de septiembre de dos mil once (2011), otorgada en la NOTARIA VEINTISIETE (27) DE BOGOTA D.C., con inscripción en ese folio de matrícula inmobiliaria.
 
 QUINTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE VENDEDORA declara que el inmueble con matrícula TRESCIENTOS GUION TRES MILLONES CIENTO SETENTA Y CUATRO MIL TRESCIENTOS SETENTA Y NUEVE (300-3174379) está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio, salvo las limitaciones propias del régimen de propiedad horizontal. Declara también que lo posee materialmente y que no lo ha enajenado antes.
 
-SEXTA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es TRESCIENTOS OCHENTA Y NUEVE MILLONES DE PESOS ($389.000.000) MONEDA CORRIENTE, que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: la suma de TRESCIENTOS OCHENTA Y NUEVE MILLONES DE PESOS ($389.000.000) MONEDA CORRIENTE de contado, a la firma de la escritura pública.
+SEXTA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es TRESCIENTOS OCHENTA Y NUEVE MILLONES DE PESOS ($389.000.000) MONEDA CORRIENTE, que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: la suma de TRESCIENTOS OCHENTA Y NUEVE MILLONES DE PESOS ($389.000.000) MONEDA CORRIENTE de contado, a la firma de la escritura pública
+
+LA PARTE VENDEDORA declara que ya recibió a satisfacción la totalidad del precio.
 
 SÉPTIMA. **DECLARACIÓN SOBRE EL PRECIO:** Las partes declaran, bajo la gravedad de juramento, que el precio incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale un valor diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
 

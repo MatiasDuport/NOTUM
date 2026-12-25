@@ -28,6 +28,9 @@ export function automatico(): Catalogo {
   return catalogo;
 }
 
+/** Lo que ningún documento trae y toda venta pregunta: se da por contestado, salvo en un caso escrito sin `datos`. */
+const DE_TODA_VENTA = { "negocio.pago_recibido": "Todavía nada", "negocio.amparo_vivienda": "false" };
+
 /** Lo que una persona contestaría para que el caso quede sin preguntas. */
 const RESPUESTAS: Record<string, string> = {
   "persona.sociedad_conyugal": "Hace parte de la sociedad vigente",
@@ -38,6 +41,7 @@ const RESPUESTAS: Record<string, string> = {
   "negocio.vivienda_familiar": "No se destina a la vivienda de la familia",
   "negocio.otro_inmueble_afectado": "false",
   "negocio.interes_social": "false",
+  ...DE_TODA_VENTA,
 };
 
 /** Contesta lo que ningún documento trae y cierra los avisos: así llega un caso a la revisión con IA. */
@@ -100,6 +104,9 @@ export function armarCaso(d: Definicion, catalogo: Catalogo): Caso {
   let c = caso(Object.fromEntries(docs.map((x, i) => [`a${i + 1}/1`, x])), {
     actos: d.actos.map((id) => ({ id, ...(d.papeles?.[id] ? { papeles: d.papeles[id] } : {}) })),
   });
+  if (d.expediente !== undefined || d.datos)
+    for (const [campo, valor] of Object.entries(DE_TODA_VENTA))
+      c = escribir(c, catalogo, "negocio", { [campo]: [valor] });
   for (const [de, valores] of Object.entries(d.datos ?? {})) {
     const [acto = "", papel = ""] = de.split(".");
     const quienes = catalogo.actos[acto] ? new Contexto(c, catalogo, NOTARIA).papel(acto, papel) : [de];

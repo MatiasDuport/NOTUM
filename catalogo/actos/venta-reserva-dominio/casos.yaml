@@ -16,5 +16,5 @@ con-apoderado:
 pareja-que-quiere-afectarlo:
   actos: [venta-reserva-dominio]
   expediente: 51
-  datos: { negocio: { vivienda_familiar: Queda afectado } }
+  datos: { negocio: { vivienda_familiar: Queda afectado, pago_recibido: Todo el precio } }
 faltan-datos: { actos: [venta-reserva-dominio], expediente: 36, sin: [promesa-compraventa, certificado-tradicion] }
