@@ -416,12 +416,33 @@ function Catalogo() {
   const accion = useAccion();
   if (!actos) return error ? <Aviso>{error}</Aviso> : <p className="text-suave">Cargando…</p>;
   const suyos = actos.filter((a) => coincide(`${a.nombre} ${a.familia}`, texto.trim()));
-  const visibles = suyos.slice(0, cuantos);
+  const retirados = suyos.filter((a) => a.retirado);
+  const demas = suyos.filter((a) => !a.retirado);
+  const visibles = demas.slice(0, cuantos);
   const cambiar = (a: ActoAdmin) =>
     accion.correr(async () => {
       await pedir(a.retirado ? "DELETE" : "PUT", `/actos/${a.id}/retirado`);
       await cargar();
     });
+  const fila = (a: ActoAdmin) => (
+    <li key={a.id} className="flex min-h-15 flex-wrap items-center gap-x-6 py-2">
+      <span className="min-w-0 flex-1 basis-40">
+        <span className={cn("block", !a.disponible && "text-suave")}>{a.nombre}</span>
+        <span className="block text-sm text-suave">
+          {a.familia}
+          {a.descargas > 0 && `, ${a.descargas === 1 ? "1 minuta" : `${a.descargas} minutas`}`}
+        </span>
+      </span>
+      {a.disponible || a.retirado ? (
+        <Boton variante="suave" className="px-0" ocupado={accion.ocupado} onClick={() => cambiar(a)}>
+          {a.retirado ? "Devolver" : "Retirar"}
+          <span className="sr-only"> {a.nombre}</span>
+        </Boton>
+      ) : (
+        <span className="text-sm text-suave">No disponible</span>
+      )}
+    </li>
+  );
   return (
     <div className="space-y-8">
       <div>
@@ -446,32 +467,20 @@ function Catalogo() {
       </label>
       {accion.error && <Aviso>{accion.error}</Aviso>}
       {suyos.length === 0 && <p className="text-suave">Ningún acto coincide. Prueba con otra palabra.</p>}
-      {suyos.length > 0 && (
-        <ul className="panel divide-y divide-linea px-5 py-3 sm:px-7">
-          {visibles.map((a) => (
-            <li key={a.id} className="flex min-h-15 flex-wrap items-center gap-x-6 py-2">
-              <span className="min-w-0 flex-1 basis-40">
-                <span className={cn("block", !a.disponible && "text-suave")}>{a.nombre}</span>
-                <span className="block text-sm text-suave">
-                  {a.familia}
-                  {a.descargas > 0 && `, ${a.descargas === 1 ? "1 minuta" : `${a.descargas} minutas`}`}
-                </span>
-              </span>
-              {a.disponible || a.retirado ? (
-                <Boton variante="suave" className="px-0" ocupado={accion.ocupado} onClick={() => cambiar(a)}>
-                  {a.retirado ? "Devolver" : "Retirar"}
-                  <span className="sr-only"> {a.nombre}</span>
-                </Boton>
-              ) : (
-                <span className="text-sm text-suave">No disponible</span>
-              )}
-            </li>
-          ))}
-        </ul>
+      {retirados.length > 0 && (
+        <section aria-labelledby="retirados" className="panel px-5 pt-6 pb-3 sm:px-7">
+          <h2 id="retirados" className={H2}>
+            Retirados
+          </h2>
+          <ul className="mt-2 divide-y divide-linea">{retirados.map(fila)}</ul>
+        </section>
       )}
-      {suyos.length > visibles.length && (
-        <Boton className="font-bold" onClick={() => setCuantos(suyos.length)}>
-          Ver {suyos.length - visibles.length} más
+      {demas.length > 0 && (
+        <ul className="panel divide-y divide-linea px-5 py-3 sm:px-7">{visibles.map(fila)}</ul>
+      )}
+      {demas.length > visibles.length && (
+        <Boton className="font-bold" onClick={() => setCuantos(demas.length)}>
+          Ver {demas.length - visibles.length} más
         </Boton>
       )}
       {Boolean(versiones?.length) && (
