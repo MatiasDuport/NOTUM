@@ -140,7 +140,8 @@ describe("responder", () => {
   test("se puede escribir quién representa, aunque ningún documento lo nombre", () => {
     const c = escribir(armar(), catalogo, VENDEDOR, { "persona.apoderado": ["persona:cc-51234567"] });
     const con = escribir(c, catalogo, "persona:cc-51234567", { "persona.nombre": ["ALBA RINCÓN"] });
-    expect(con.correcciones[MANO]?.entidades).toHaveLength(2);
+    const escritas = con.correcciones[MANO]?.entidades.filter((e) => e.clase === "persona");
+    expect(escritas).toHaveLength(2);
     expect(texto(con)).toContain("Comparece **ALBA RINCÓN**");
   });
   test("rechaza un campo de otra clase", () => {

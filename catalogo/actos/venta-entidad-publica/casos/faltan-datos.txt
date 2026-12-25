@@ -6,6 +6,7 @@ PENDIENTES
 - bloquea: Falta: cómo se escogió a quien compra, con su artículo: la subasta pública adjudicada por la Resolución número…, del….
 - bloquea: Falta: derecho de los propietarios anteriores a comprar primero.
 - bloquea: Falta: forma de pago.
+- bloquea: Falta: cuánto del precio declara haber recibido ya quien vende.
 - bloquea: Falta: es una entidad pública, un Estado extranjero u otra persona que no tiene certificado de existencia y representación (MUNICIPIO DE MUESTRA).
 - bloquea: Falta: existencia y representación legal (MUNICIPIO DE MUESTRA).
 - bloquea: Falta: impuesto predial o Paz y salvo municipal (370-555222).
@@ -42,13 +43,15 @@ SEGUNDA. **OBJETO:** LA PARTE VENDEDORA transfiere a título de compraventa a fa
 
 TERCERA. **IDENTIFICACIÓN DEL INMUEBLE:** Inmueble ubicado en LOTE SIETE (7) BARRIO LA MUESTRA, municipio de CALI, identificado con la matrícula inmobiliaria TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL DOSCIENTOS VEINTIDÓS (370-555222) y con el código catastral SETECIENTOS SESENTA MILLONES DIEZ MIL TRES (760010003), con un área de CIENTO VEINTE METROS CUADRADOS (120 M2). Sus linderos son: POR EL NORTE, EN DIEZ (10) METROS, CON LA VÍA; POR EL SUR, EN DIEZ (10) METROS, CON EL LOTE OCHO (8).
 
-CUARTA. **TRADICIÓN:** LA PARTE VENDEDORA adquirió el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL DOSCIENTOS VEINTIDÓS (370-555222) por el título número OCHOCIENTOS DOCE (812) del cuatro (4) de mayo de dos mil dos (2002), de NOTARIA DOS (2) DE CALI, inscrito en ese folio de matrícula inmobiliaria.
+CUARTA. **TRADICIÓN:** LA PARTE VENDEDORA adquirió el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL DOSCIENTOS VEINTIDÓS (370-555222) por la escritura pública número OCHOCIENTOS DOCE (812) del cuatro (4) de mayo de dos mil dos (2002), otorgada en la NOTARIA DOS (2) DE CALI, con inscripción en ese folio de matrícula inmobiliaria.
 
 QUINTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE VENDEDORA declara que el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL DOSCIENTOS VEINTIDÓS (370-555222) está libre de embargos, demandas, hipotecas, usufructo, uso, habitación, patrimonio de familia y demás gravámenes y limitaciones del dominio. Declara también que lo posee materialmente y que no lo ha enajenado antes.
 
 SEXTA. **PROPIETARIOS ANTERIORES:** [PENDIENTE: Derecho de los propietarios anteriores a comprar primero].
 
-SÉPTIMA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es [PENDIENTE: Precio], que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: [PENDIENTE: Forma de pago].
+SÉPTIMA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es [PENDIENTE: Precio], que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: [PENDIENTE: Forma de pago]
+
+[PENDIENTE: Cuánto del precio declara haber recibido ya quien vende].
 
 OCTAVA. **DECLARACIÓN SOBRE EL PRECIO:** Las partes declaran, bajo la gravedad de juramento, que el precio incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale un valor diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
 

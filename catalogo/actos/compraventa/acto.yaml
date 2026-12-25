@@ -18,6 +18,8 @@ requisitos:
   - { id: afectacion-varios, mensaje: Solo queda afectado a vivienda familiar lo que compran uno o ambos cónyuges o compañeros. Cambia esa respuesta, si: ["papeles.adquirente.size > 2", "negocio.conocido.vivienda_familiar == 'Queda afectado'"], efecto: bloquea, fuente: "Ley 854 de 2003, art. 1; Instrucción SNR 01-46 de 2001 (2026-12-23)" }
   - { id: afectacion-en-comun, mensaje: Quienes compran no son cónyuges ni compañeros entre sí y el inmueble no queda afectado a vivienda familiar. Cambia esa respuesta, si: ["papeles.adquirente.size == 2", "negocio.conocido.vivienda_familiar == 'Queda afectado'", "papeles.adquirente[0].conyuge.numero != papeles.adquirente[1].numero"], efecto: bloquea, fuente: "Ley 854 de 2003, art. 1; Instrucción SNR 01-46 de 2001 (2026-12-23)" }
   - { id: certificacion-ocupacion, mensaje: "Si es una edificación nueva con licencia radicada desde la Ley 1796 de 2016, verifica que la certificación técnica de ocupación esté protocolizada e inscrita", si: ["not actos contains 'certificacion-ocupacion'", "papeles.transferente[0].tipo == 'juridica'"], efecto: advierte, fuente: "Ley 1796 de 2016, arts. 6, 10 y 34 (2026-12-23)" }
+  - { id: amparo-sin-constancia, mensaje: "Falta el documento que prueba la constitución y el pago del amparo. Sin él la escritura no se inscribe", si: [&nueva "papeles.transferente[0].tipo == 'juridica' or actos contains 'certificacion-ocupacion'", negocio.amparo_vivienda, negocio.amparo_constancia == false], efecto: bloquea, fuente: &amparo "Decreto 1077 de 2015, arts. 2.2.6.7.1.1.1 (Decreto 1617 de 2023, art. 1) y 2.2.6.7.2.1 (2026-12-24)" }
+  - { id: amparo-no-exigido, mensaje: "Respondiste que la venta no necesita amparo. Una vivienda nueva sí lo necesita si su licencia se radicó después del 31 de diciembre de 2021 en las aglomeraciones de Bogotá y Medellín, del 30 de junio de 2024 en las de Barranquilla, Bucaramanga, Cali, Cartagena y Cúcuta, o del 30 de junio de 2025 en el resto del país. Verifícalo", si: [*nueva, negocio.amparo_vivienda == false], efecto: advierte, fuente: *amparo }
   # Patrimonio de familia al comprar: solo por vivienda de interés social de una entidad o por crédito de al menos la mitad.
   - { id: patrimonio-sin-via, mensaje: &sinvia "En esta compra el patrimonio de familia necesita otro trámite: no es vivienda de interés social vendida por una entidad ni hay un crédito de vivienda de al menos la mitad del precio. Quítalo", si: ["actos contains 'patrimonio-familia'", "not actos contains 'hipoteca-abierta'", "papeles.transferente[0].tipo == 'natural'"], efecto: bloquea, fuente: &viafuente "Ley 9 de 1989, art. 60; Ley 546 de 1999, art. 22; Ley 70 de 1931, art. 11 (2026-12-23)" }
   - { id: patrimonio-sin-vis, mensaje: *sinvia, si: ["actos contains 'patrimonio-familia'", "not actos contains 'hipoteca-abierta'", "papeles.transferente[0].tipo == 'juridica'", "negocio.interes_social == false"], efecto: bloquea, fuente: *viafuente }
@@ -49,6 +51,7 @@ clausulas:
   - precio-real
   - entrega
   - saneamiento
+  - { usar: compraventa-amparo, si: [*nueva, negocio.amparo_vivienda] }
   - { usar: sociedad-conyugal, cada: transferente, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
   - compraventa-vivienda-familiar
   - compraventa-aceptacion

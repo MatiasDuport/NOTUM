@@ -49,10 +49,17 @@ un-comodato-inscrito:
     persona:cc-51234567: *de-alba
     persona:cc-51234568: *de-bruno
     negocio: { inmuebles_masa: null, cancelacion_otorgantes: *dos, escritura_cancelada: "titulo:1450-2024-08-12", cancelacion_clase: "Una hipoteca, un usufructo, un poder, un arrendamiento o comodato inscrito en el folio, u otro acto con cancelación propia", cancelacion_acuerdo: Todas las personas que otorgaron la escritura, cancelacion_contenido: el contrato de comodato de un local en Cali, cancelacion_efectos: Nada pendiente. }
-# Una venta de un inmueble, y falta quien compró.
+# Una venta, contestada con la opción anterior, que no distinguía si estaba inscrita: sigue frenada. Y falta quien compró.
 una-venta-y-falta-una-parte:
   actos: [cancelacion-escritura]
   documentos: [*alba, *escritura]
   datos:
     persona:cc-51234567: *de-alba
     negocio: { inmuebles_masa: null, cancelacion_otorgantes: "persona:cc-51234567", escritura_cancelada: "titulo:1450-2024-08-12", cancelacion_clase: Una transferencia de un inmueble, cancelacion_acuerdo: Falta alguna de ellas, cancelacion_contenido: la venta de un lote en Cali, cancelacion_efectos: Nada pendiente. }
+una-venta-que-nunca-se-inscribio:
+  actos: [cancelacion-escritura]
+  documentos: [*alba, *bruno, *escritura]
+  datos:
+    persona:cc-51234567: *de-alba
+    persona:cc-51234568: *de-bruno
+    negocio: { inmuebles_masa: null, cancelacion_otorgantes: *dos, escritura_cancelada: "titulo:1450-2024-08-12", cancelacion_clase: Una transferencia de un inmueble que nunca se inscribió, cancelacion_acuerdo: Todas las personas que otorgaron la escritura, cancelacion_contenido: "la compraventa del lote 4 de la calle 8 número 9-10 de Cali, con matrícula inmobiliaria 370-555111", cancelacion_efectos: "ALBA RINCÓN MUESTRA devolvió a BRUNO RINCÓN MUESTRA todo el precio el 1 de diciembre de 2026 y nadie debe nada." }

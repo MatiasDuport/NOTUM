@@ -6,7 +6,7 @@ simple:
       tipo: certificado-tradicion
       fecha: "2026-12-01"
       entidades:
-        inmueble i1: { matricula: 370-555111, direccion: LOTE LA PRADERA, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 200 METROS, CON LA VÍA; POR EL SUR, EN 200 METROS, CON EL RÍO", area: 20.000 M2, total_anotaciones: "1" }
+        inmueble i1: { matricula: 370-555111, direccion: LOTE LA PRADERA, municipio: CALI, codigo_catastral: "760010002", linderos: "POR EL NORTE, EN 200 METROS, CON LA VÍA; POR EL SUR, EN 200 METROS, CON EL RÍO", area: 20000 M2, total_anotaciones: "1" }
         persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
         persona p3: { numero: cc-51234569, nombre: CARLA EJEMPLO FICTICIA }
         titulo t1: { numero: "812", fecha: "2012-05-04", despacho: NOTARIA 2 DE CALI }

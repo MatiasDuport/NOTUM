@@ -7,6 +7,7 @@ PENDIENTES
 - bloquea: Falta: título por el que se adquirió la aeronave, con su artículo: la escritura pública número…, del…, de la Notaría….
 - bloquea: Falta: lo que se vende está libre de embargos, garantías mobiliarias, hipotecas y otros gravámenes.
 - bloquea: Falta: forma de pago.
+- bloquea: Falta: cuánto del precio declara haber recibido ya quien vende.
 - constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla.
 - advierte: ALBA RINCÓN MUESTRA tiene documento de identidad y no interviene en la minuta.
 - advierte: DARÍO SUPUESTO EJEMPLO tiene documento de identidad y no interviene en la minuta.
@@ -35,7 +36,9 @@ TERCERA. **TRADICIÓN:** LA PARTE VENDEDORA adquirió la aeronave por [PENDIENTE
 
 CUARTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE VENDEDORA declara que lo vendido está libre de embargos, garantías mobiliarias, hipotecas y otros gravámenes, y que no lo ha enajenado antes.
 
-QUINTA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es [PENDIENTE: Precio], que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: [PENDIENTE: Forma de pago].
+QUINTA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es [PENDIENTE: Precio], que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: [PENDIENTE: Forma de pago]
+
+[PENDIENTE: Cuánto del precio declara haber recibido ya quien vende].
 
 SEXTA. **DECLARACIÓN SOBRE EL PRECIO:** Las partes declaran, bajo la gravedad de juramento, que el precio incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale un valor diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
 

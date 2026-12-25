@@ -59,6 +59,15 @@ export async function nueva(page: Page, tipo: string): Promise<void> {
 export const paso = (page: Page, nombre: "Documentos" | "Preguntas" | "Minuta") =>
   page.getByRole("tablist", { name: "Pasos" }).getByRole("tab", { name: nombre });
 
+/** Lo único que un expediente sin dudas pregunta en una venta. */
+export async function contestarRecibo(page: Page): Promise<void> {
+  await expect(page.getByRole("status").first()).toHaveText(/Faltan? \d+ respuestas?/);
+  await paso(page, "Preguntas").click();
+  const nada = page.getByRole("button", { name: "Todavía nada" });
+  await nada.click();
+  await expect(nada).toHaveCount(0);
+}
+
 /** Abre los datos, junto a la minuta. En el teléfono empiezan cerrados. */
 export async function abrirDatos(page: Page): Promise<void> {
   await paso(page, "Minuta").click();

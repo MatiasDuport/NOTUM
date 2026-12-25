@@ -3,6 +3,7 @@ import { ILEGIBLE } from "#shared/caso.ts";
 import type { Entorno } from "#shared/minuta.ts";
 import type { Catalogo } from "./catalogo.ts";
 import { Contexto, claseDeEntidad, sePuedeUsar } from "./contexto.ts";
+import { medidaDudosa } from "./filtros.ts";
 import { armar } from "./generateMinute.ts";
 import { type Requisito, requisitosDe } from "./resolveRequirements.ts";
 import { resumen } from "./searchActs.ts";
@@ -37,6 +38,7 @@ export function validateCase(caso: Caso, catalogo: Catalogo, notaria: Entorno): 
     // Primero quién es quién, si ningún documento lo dice: de eso dependen las demás preguntas.
     ...papeles.filter((p) => p.id.startsWith("papel/")),
     ...deDatos(ctx, requisitos, dicho),
+    ...deMedidas(ctx),
     // Lo demás de los papeles sale de los documentos: antes se confirman ellos.
     ...deConfirmar(ctx, caso),
     ...papeles.filter((p) => !p.id.startsWith("papel/")),
@@ -171,6 +173,27 @@ function deDatos(ctx: Contexto, requisitos: Requisito[], dicho: Dicho[]): Pendie
         campo,
         ...(donde && h ? { documento: donde.documento } : {}),
         ...(opciones.length ? { opciones } : {}),
+      },
+    ];
+  });
+}
+
+/** Un área o un lindero de 12.500 metros: si son miles o decimales lo decide una persona. */
+function deMedidas(ctx: Contexto): Pendiente[] {
+  return [...ctx.leidos.values()].flatMap(({ entidad, campo }): Pendiente[] => {
+    if (!/(area|linderos)$/.test(campo)) return [];
+    const h = ctx.hecho(entidad, campo);
+    const duda = h && sePuedeUsar(h) ? medidaDudosa(h.valores[0] ?? "") : undefined;
+    if (!duda) return [];
+    const de = entidad === "negocio" ? "" : ` (${nombrar(ctx, entidad)})`;
+    return [
+      {
+        id: `dato/${entidad}/${campo}/${duda.medida}`,
+        efecto: "bloquea",
+        mensaje: `${ctx.catalogo.campos[campo]?.nombre}${de}: en «${duda.medida}» no se sabe si el punto separa miles o decimales. Elige cómo es.`,
+        entidad,
+        campo,
+        opciones: duda.opciones,
       },
     ];
   });

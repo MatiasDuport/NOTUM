@@ -1,5 +1,5 @@
 PENDIENTES
-- bloquea: Esa escritura transfirió un inmueble, y cancelarla aquí no lo devuelve. Usa la resciliación o, si se cumplió una condición resolutoria, la resolución.
+- bloquea: Esa escritura ya transfirió un inmueble, y cancelarla aquí no lo devuelve. Usa la resciliación o, si se cumplió una condición resolutoria, la resolución.
 - bloquea: La escritura solo se cancela si están de acuerdo y firman todas las personas que la otorgaron. Sin alguna, lo decide un juez.
 - advierte: Compara quienes comparecen con quienes otorgaron la escritura. Si alguien murió o cedió su derecho, esta minuta no lo cubre.
 

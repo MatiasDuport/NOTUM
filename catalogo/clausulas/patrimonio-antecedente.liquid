@@ -2,4 +2,4 @@
 titulo: ANTECEDENTE
 fuente: "Decreto 19 de 2012, art. 88, lit. b; Ley 1579 de 2012, art. 62 (2026-12-23)"
 ---
-El inmueble ubicado en {{ inmueble.direccion }}, municipio de {{ inmueble.municipio }}, con matrícula inmobiliaria {{ inmueble.matricula }}, código catastral {{ inmueble.codigo_catastral | default: "no registra" }}, tiene patrimonio de familia inembargable constituido por {% for titulo in inmueble.titulos_patrimonio %}{% unless forloop.first %} y {% endunless %}el título número {{ titulo.numero | numero }} del {{ titulo.fecha | fecha }}, de {{ titulo.despacho }}{% endfor %}, con inscripción en ese folio. Sus linderos son: {{ inmueble.linderos }}.
+El inmueble ubicado en {{ inmueble.direccion }}, municipio de {{ inmueble.municipio }}, con matrícula inmobiliaria {{ inmueble.matricula }}, código catastral {{ inmueble.codigo_catastral | default: "no registra" }}, tiene patrimonio de familia inembargable constituido por {% for titulo in inmueble.titulos_patrimonio %}{% unless forloop.first %} y {% endunless %}{{ titulo | titulo }}{% endfor %}, con inscripción en ese folio. Sus linderos son: {{ inmueble.linderos }}.

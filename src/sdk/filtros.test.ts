@@ -9,6 +9,7 @@ import {
   estadoCivil,
   fecha,
   formaPago,
+  medidaDudosa,
   numero,
   pesos,
   registrarFiltros,
@@ -95,8 +96,11 @@ test.each([
     "resolución LC GUION DOS MIL VEINTITRÉS GUION CERO CUATRO CINCO SEIS BARRA NUEVE (LC-2023-0456/9)",
   ],
   ["en 12,05 metros.", "en DOCE COMA CERO CINCO (12,05) metros."],
-  // No se sabe si son miles o decimales: se lee como está escrito.
-  ["72.500 M2", "SETENTA Y DOS PUNTO QUINIENTOS (72.500) M2"],
+  ["1.500 acciones", "MIL QUINIENTOS (1.500) acciones"],
+  ["la escritura 4.120.", "la escritura CUATRO MIL CIENTO VEINTE (4.120)."],
+  ["1.250,50 metros", "MIL DOSCIENTOS CINCUENTA COMA CINCUENTA (1.250,50) metros"],
+  // Un porcentaje no llega a miles: son decimales.
+  ["el 33.333 %", "el TREINTA Y TRES PUNTO TRESCIENTOS TREINTA Y TRES POR CIENTO (33.333 %)"],
   ["el 50 % y el 12,5%", "el CINCUENTA POR CIENTO (50 %) y el DOCE COMA CINCO POR CIENTO (12,5%)"],
   ["la Notaría 2a y el artículo 5º", "la Notaría SEGUNDA (2a) y el artículo QUINTO (5º)"],
   ["saldo de $ 1.500.000,00", "saldo de UN MILLÓN QUINIENTOS MIL PESOS ($1.500.000) MONEDA CORRIENTE"],
@@ -104,6 +108,35 @@ test.each([
   expect(enLetrasYCifras(texto)).toBe(dice);
   // Lo que ya está en letras no se repite.
   expect(enLetrasYCifras(dice)).toBe(dice);
+});
+
+test("una medida con un punto y tres cifras es dudosa; con otra forma, no", () => {
+  expect(medidaDudosa("Lote 12.500: Norte, en 12.500 mts con el lote 5")).toEqual({
+    medida: "12.500 mts",
+    opciones: [
+      "Lote 12.500: Norte, en 12500 mts con el lote 5",
+      "Lote 12.500: Norte, en 12,500 mts con el lote 5",
+    ],
+  });
+  expect(medidaDudosa("72.500 M2")?.opciones).toEqual(["72500 M2", "72,500 M2"]);
+  for (const t of ["72.50 M2", "72,500 M2", "72500 M2", "1.250.000 M2", "20.000,00 M2", "Lote 12.500"])
+    expect(medidaDudosa(t)).toBeUndefined();
+});
+
+test("el título se nombra según quién lo expidió", () => {
+  const liquid = new Liquid();
+  registrarFiltros(liquid, () => false);
+  const de = (despacho: string) => {
+    const datos: Record<string, string> = { numero: "366", fecha: "2015-03-10", despacho };
+    const titulo = { liquidMethodMissing: (c: string) => datos[c] };
+    return liquid.evalValueSync("t | titulo", { t: titulo });
+  };
+  const n = "número TRESCIENTOS SESENTA Y SEIS (366) del diez (10) de marzo de dos mil quince (2015)";
+  expect(de("NOTARIA 27 DE BOGOTA")).toBe(`la escritura pública ${n}, otorgada en la NOTARIA 27 DE BOGOTA`);
+  expect(de("JUZGADO 2 CIVIL DE CALI")).toBe(`la providencia judicial ${n}, del JUZGADO 2 CIVIL DE CALI`);
+  expect(de("INCORA DE CALI")).toBe(`la resolución ${n}, de INCORA DE CALI`);
+  // Lo que no se sabe no se afirma.
+  expect(de("ALCALDIA DE CALI")).toBe(`el título ${n}, de ALCALDIA DE CALI`);
 });
 
 test("deja igual lo ya escrito en letras, los pendientes y lo que se copia tal cual", () => {

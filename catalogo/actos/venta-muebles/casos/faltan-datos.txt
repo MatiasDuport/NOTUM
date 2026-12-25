@@ -6,6 +6,7 @@ PENDIENTES
 - bloquea: Falta: cómo adquirió esos bienes quien vende, y con qué documento.
 - bloquea: Falta: lo que se vende está libre de embargos, garantías mobiliarias, hipotecas y otros gravámenes.
 - bloquea: Falta: forma de pago.
+- bloquea: Falta: cuánto del precio declara haber recibido ya quien vende.
 - bloquea: Falta: alguno de los bienes necesita inscribirse en un registro para cambiar de dueño (como un vehículo).
 - advierte: ALBA RINCÓN MUESTRA tiene documento de identidad y no interviene en la minuta.
 - advierte: DARÍO SUPUESTO EJEMPLO tiene documento de identidad y no interviene en la minuta.
@@ -34,7 +35,9 @@ TERCERA. **PROCEDENCIA:** LA PARTE VENDEDORA declara que lo vendido es suyo y qu
 
 CUARTA. **LIBERTAD Y GRAVÁMENES:** LA PARTE VENDEDORA declara que lo vendido está libre de embargos, garantías mobiliarias, hipotecas y otros gravámenes, y que no lo ha enajenado antes.
 
-QUINTA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es [PENDIENTE: Precio], que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: [PENDIENTE: Forma de pago].
+QUINTA. **PRECIO Y FORMA DE PAGO:** El precio de la venta es [PENDIENTE: Precio], que LA PARTE COMPRADORA paga a LA PARTE VENDEDORA así: [PENDIENTE: Forma de pago]
+
+[PENDIENTE: Cuánto del precio declara haber recibido ya quien vende].
 
 SEXTA. **DECLARACIÓN SOBRE EL PRECIO:** Las partes declaran, bajo la gravedad de juramento, que el precio incluido en esta escritura es real y no ha sido objeto de pactos privados en los que se señale un valor diferente, y que no existen sumas que se hayan convenido o facturado por fuera de ella.
 

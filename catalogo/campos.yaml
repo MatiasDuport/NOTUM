@@ -83,6 +83,8 @@ negocio.compradores: { nombre: Compradores, tipo: persona, multiple: true, pide:
 negocio.inmuebles: { nombre: Inmuebles que se venden, tipo: inmueble, multiple: true, pide: "los inmuebles que se venden" }
 negocio.precio: { nombre: Precio, tipo: dinero, pide: "precio total de esta venta; no las arras, los abonos, el crédito ni el precio de una venta anterior" }
 negocio.forma_pago: { nombre: Forma de pago, tipo: texto, pide: "todos los pagos, copiados al pie de la letra y seguidos, con las palabras que presentan cada suma, como en: la suma de $9.000.000 como arras, hoy; la suma de $1.000.000 de contado, a la entrega. No copies quién paga ni la cláusula que explica las arras" }
+negocio.pago_recibido: { nombre: Cuánto del precio declara haber recibido ya quien vende, tipo: texto, opciones: [Todo el precio, Una parte del precio, Todavía nada] } # Código Civil, art. 1934: no se presume
+negocio.pago_recibido_valor: { nombre: Suma que quien vende declara haber recibido ya, tipo: dinero }
 negocio.credito_banco: { nombre: Entidad que presta, tipo: persona, pide: "la entidad que presta" }
 negocio.credito_valor: { nombre: Valor del crédito, tipo: dinero, pide: "valor del crédito aprobado" }
 negocio.credito_condiciones: { nombre: "Origen, plazo, intereses y forma de pago de la deuda", tipo: literal } # solo en la hipoteca de cuantía determinada: se insertan tal cual
@@ -97,7 +99,7 @@ negocio.union_dos_anos: { nombre: La unión marital de hecho lleva dos años o m
 negocio.interes_social: { nombre: Es vivienda de interés social, tipo: booleano } # Ley 9 de 1989, art. 60
 negocio.razon_cancelacion: { nombre: Razón para cancelar el patrimonio de familia, tipo: texto } # Decreto 19 de 2012, art. 88, lit. c
 negocio.autorizacion_judicial: { nombre: "Decisión del juez de familia que nombra curador y autoriza cancelar (juzgado, número y fecha)", tipo: texto } # solo con hijos menores: Consejo de Estado, concepto 2151 de 2013
-negocio.defensor_familia: { nombre: Respuesta del Defensor de Familia, tipo: texto, opciones: [Aceptó la cancelación, No se pronunció dentro del plazo, La negó o la condicionó] } # solo con hijos menores: Decreto 19 de 2012, art. 87
+negocio.defensor_familia: { nombre: Respuesta del Defensor de Familia, tipo: texto, opciones: [Aceptó la cancelación, La condicionó y ya se cumplió lo que pidió, No se pronunció dentro del plazo, La negó] } # sin hijos menores; con ellos decide el juez: Decreto 19 de 2012, art. 87; Consejo de Estado, concepto 2151 de 2013
 negocio.hipoteca_ampliacion: { nombre: Suma en que se amplía la hipoteca, tipo: dinero } # lo que se agrega, no el total
 negocio.hipoteca_liberada: { nombre: Valor de la garantía que corresponde a lo que se libera, tipo: dinero } # cancelación parcial; en propiedad horizontal, según el coeficiente: Decreto 1069 de 2015, art. 2.2.6.13.2.6.5
 negocio.clausulas_banco: { nombre: Cláusulas que exige el banco, tipo: literal, si_falta: null } # se insertan tal cual
@@ -238,7 +240,7 @@ negocio.condicion_texto: { nombre: "Cláusula de la compraventa con la condició
 negocio.condicion_hecho: { nombre: "Qué ocurrió para que se cumpliera la condición, con sus fechas, en una frase con punto final", tipo: texto }
 negocio.escritura_cancelada: { nombre: Escritura que se cancela, tipo: titulo }
 negocio.cancelacion_otorgantes: { nombre: Quienes otorgaron la escritura que se cancela, tipo: persona, multiple: true }
-negocio.cancelacion_clase: { nombre: Qué contiene la escritura que se cancela, tipo: texto, opciones: [Un contrato o una declaración que no transfirió inmuebles, Una transferencia de un inmueble, "Una hipoteca, un usufructo, un poder, un arrendamiento o comodato inscrito en el folio, u otro acto con cancelación propia", Un acto que la ley no permite revocar] } # Decreto 960 de 1970, art. 46
+negocio.cancelacion_clase: { nombre: Qué contiene la escritura que se cancela, tipo: texto, opciones: [Un contrato o una declaración que no transfirió inmuebles, Una transferencia de un inmueble ya inscrita en el folio, Una transferencia de un inmueble que nunca se inscribió, "Una hipoteca, un usufructo, un poder, un arrendamiento o comodato inscrito en el folio, u otro acto con cancelación propia", Un acto que la ley no permite revocar] } # Decreto 960 de 1970, art. 46
 negocio.cancelacion_acuerdo: { nombre: Quiénes piden la cancelación, tipo: texto, opciones: [Todas las personas que otorgaron la escritura, Falta alguna de ellas, La ordenó un juez] } # Decreto 960 de 1970, arts. 45 a 47
 negocio.cancelacion_contenido: { nombre: "Contrato o declaración que contiene esa escritura y sobre qué, como «el contrato de arrendamiento de la maquinaria de un taller en Cali»", tipo: texto }
 negocio.cancelacion_efectos: { nombre: "Qué acuerdan sobre lo que ya se cumplió o pagó; si no hay nada pendiente, dilo", tipo: literal }
@@ -623,6 +625,11 @@ negocio.ocupacion_supervisor: { nombre: "Supervisor técnico independiente que l
 negocio.ocupacion_fecha: { nombre: Fecha de la certificación técnica de ocupación, tipo: fecha }
 negocio.ocupacion_alcance: { nombre: Qué cubre la certificación, tipo: texto, opciones: [Toda la edificación, Una etapa, Una unidad estructuralmente independiente] } # Ley 1796 de 2016, art. 6 y par. 1
 negocio.ocupacion_obra: { nombre: "Nombre de la edificación, etapa o unidad que cubre la certificación", tipo: texto }
+negocio.amparo_vivienda: { nombre: "Es la primera venta de una vivienda nueva, obligada a tener amparo por si se arruina", tipo: booleano } # Ley 1796 de 2016, art. 8; Decreto 1077 de 2015, art. 2.2.6.7.1.1.1
+negocio.amparo_constancia: { nombre: Está el documento que prueba que el amparo se constituyó y se pagó, tipo: booleano } # Decreto 1077 de 2015, art. 2.2.6.7.2.1
+negocio.amparo_entidad: { nombre: Entidad que otorgó el amparo, tipo: texto }
+negocio.amparo_valor: { nombre: Valor del amparo, tipo: dinero }
+negocio.amparo_vigencia: { nombre: "Vigencia del amparo, como «diez años desde el 5 de marzo de 2026»", tipo: texto }
 negocio.poseedores: { nombre: Quienes poseen el inmueble y piden la declaración, tipo: persona, multiple: true } # Ley 1183 de 2008, art. 1
 negocio.estrato: { nombre: Estrato del inmueble, tipo: texto, opciones: [Uno, Dos, Otro] } # Ley 1183 de 2008, art. 1
 negocio.inmueble_en_circulo: { nombre: El inmueble está en el círculo de esta notaría, tipo: booleano } # Ley 1183 de 2008, art. 1

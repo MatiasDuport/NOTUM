@@ -53,8 +53,10 @@ const digitosEnLetras = (d: string): string =>
   /^0|^\d{13}/.test(d)
     ? [...d].map((x) => (x === "0" ? "CERO" : sueltoEnLetras(Number(x)))).join(" ")
     : sueltoEnLetras(Number(d));
+/** Un punto y tres cifras: 20.000. */
+const MILES = /(?<![\d.,])[1-9]\d{0,2}\.\d{3}(?!\d|\.\d)/g;
 /** Un número o un identificador, leído como está escrito: CINCUENTA C GUION CIENTO DOS. */
-const leer = (valor: string): string => {
+const leer = (valor: string, miles = true): string => {
   const orden = /^(\d{1,2})([oaºª])$/.exec(valor);
   if (orden && Number(orden[1]) > 0 && Number(orden[1]) < 60) {
     const femenino = ordinal(Number(orden[1]));
@@ -62,8 +64,9 @@ const leer = (valor: string): string => {
   }
   return (
     valor
-      // 51.234.567 es un solo número; con un solo grupo, como 72.500, no se sabe si son miles o decimales.
+      // 51.234.567 y 20.000 son un solo número. Un porcentaje de 33.333 % sí tiene decimales.
       .replace(/(?<!\d)\d{1,3}([.,])\d{3}(?:\1\d{3})+(?!\d)/g, (n) => n.replace(/\D/g, ""))
+      .replace(MILES, (n) => (miles ? n.replace(".", "") : n))
       .replace(/\d+|[-/.,]/g, (x) => ` ${SIGNOS[x] ?? digitosEnLetras(x)} `)
       .trim()
       .replace(/ {2,}/g, " ")
@@ -103,13 +106,23 @@ export function documento(valor: string): string {
 export const edad = (nacio: string, hoy: string): number =>
   Number(hoy.slice(0, 4)) - Number(nacio.slice(0, 4)) - (hoy.slice(5) < nacio.slice(5) ? 1 : 0);
 
+const UNA_MEDIDA =
+  /(?<![\d.,])[1-9]\d{0,2}\.\d{3}(?![\d.,]*\d)\s*(?:m\b|m[2²]|mts?\b|mts?[2²]|ml\b|metros?\b|h[aá]s?\b|hect[aá]reas?\b)/i;
+/** Una medida como 12.500 metros: no se sabe si son miles o decimales. Da la primera y el texto en cada caso. */
+export function medidaDudosa(texto: string): { medida: string; opciones: string[] } | undefined {
+  const medida = UNA_MEDIDA.exec(texto)?.[0];
+  if (!medida) return undefined;
+  const opciones = ["", ","].map((signo) => texto.replace(UNA_MEDIDA, medida.replace(".", signo)));
+  return { medida, opciones };
+}
+
 /** SETENTA Y DOS PUNTO CINCUENTA METROS CUADRADOS (72,50 M2); si no entiende el área, la deja igual. */
 export function area(valor: string): string {
   const m = /^(\d+|\d{1,3}(?:\.\d{3})+)(?:([.,])(\d{1,3}))?\s*(?:M2|M²|MTS2|MTS²|METROS CUADRADOS)\.?$/i.exec(
     valor.trim(),
   );
   const [, entera = "", separador, decimales = ""] = m ?? [];
-  // 1.250 no se sabe si son miles o decimales.
+  // 1.250 no se sabe si son miles o decimales: `validateCase` lo pregunta.
   const dudoso = (!separador && /^\d+\.\d{3}$/.test(entera)) || (separador === "." && decimales.length === 3);
   const entero = Number(entera.replaceAll(".", ""));
   if (!m || dudoso || !(entero > 0)) return valor;
@@ -119,6 +132,14 @@ export function area(valor: string): string {
     ? `${sueltoEnLetras(entero)} PUNTO ${ceros}${sueltoEnLetras(parte)}`
     : enLetras(entero);
   return `${letras} METROS CUADRADOS (${entera}${decimales ? `,${decimales}` : ""} M2)`;
+}
+
+function claseDeTitulo(despacho: string): [clase: string, de: string] {
+  if (/^notar[ií]a/i.test(despacho)) return ["la escritura pública", `otorgada en la ${despacho}`];
+  if (/^(juzgado|tribunal)/i.test(despacho)) return ["la providencia judicial", `del ${despacho}`];
+  if (/^(incora|incoder|agencia nacional de tierras)\b/i.test(despacho))
+    return ["la resolución", `de ${despacho}`];
+  return ["el título", `de ${despacho}`];
 }
 
 /** La forma de pago de una promesa, dicha en la escritura. */
@@ -142,7 +163,7 @@ export function enLetrasYCifras(texto: string, intactos: string[] = []): string 
   return texto.replace(buscar, (todo, igual?: string, plata?: string, n?: string, por?: string) => {
     if (igual || UNIDAD.test(n ?? "")) return todo;
     if (plata) return Number(plata.replace(/\D/g, "")) > 0 ? pesos(plata.replace(/\D/g, "")) : todo;
-    return `${leer(n ?? "")}${por ? " POR CIENTO" : ""} (${todo})`;
+    return `${leer(n ?? "", !por)}${por ? " POR CIENTO" : ""} (${todo})`;
   });
 }
 
@@ -181,6 +202,15 @@ export function registrarFiltros(liquid: Liquid, falta: (v: unknown) => boolean)
   registrar("fecha", fecha);
   registrar("documento", documento);
   registrar("area", area);
+  // La clase de título no se lee del certificado: la dice el despacho que lo expidió.
+  liquid.registerFilter("titulo", (t: { liquidMethodMissing(c: string): unknown }) => {
+    const dato = (campo: string, f: (v: string) => string) => {
+      const v = t.liquidMethodMissing(campo);
+      return falta(v) ? String((v as { valueOf(): unknown }).valueOf()) : f(String(v));
+    };
+    const [clase, de] = claseDeTitulo(dato("despacho", String));
+    return `${clase} número ${dato("numero", numero)} del ${dato("fecha", fecha)}, ${de}`;
+  });
   registrar("estado_civil", estadoCivil);
   registrar("mayusculas", (v) => v.toLocaleUpperCase("es"));
   registrar("forma_pago", formaPago);

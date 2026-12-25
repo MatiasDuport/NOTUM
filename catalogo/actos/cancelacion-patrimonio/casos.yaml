@@ -3,9 +3,19 @@ simple:
   actos: [cancelacion-patrimonio]
   expediente: 61
   sin: [promesa-compraventa, consentimiento-patrimonio]
+  documentos:
+    - &concepto { tipo: concepto-defensor, entidades: { persona p1: { nombre: ELENA SALAS RINCÓN } } }
   datos:
-    cancelacion-patrimonio.titular: { estado_civil: soltero, domicilio: CALI, hijos_menores: "false" }
-    negocio: { razon_cancelacion: ya no se necesita la protección }
+    cancelacion-patrimonio.titular: &sin-menores { estado_civil: soltero, domicilio: CALI, hijos_menores: "false" }
+    negocio: { razon_cancelacion: ya no se necesita la protección, defensor_familia: Aceptó la cancelación }
+el-defensor-la-nego:
+  actos: [cancelacion-patrimonio]
+  expediente: 61
+  sin: [promesa-compraventa, consentimiento-patrimonio]
+  documentos: [*concepto]
+  datos:
+    cancelacion-patrimonio.titular: *sin-menores
+    negocio: { razon_cancelacion: ya no se necesita la protección, defensor_familia: La negó }
 con-hijos-menores:
   actos: [cancelacion-patrimonio]
   expediente: 61
@@ -37,7 +47,7 @@ con-hipoteca-vigente:
     cancelacion-patrimonio.titular: { estado_civil: casado, conyuge: "persona:cc-51234567", domicilio: CALI, hijos_menores: "false" }
     cancelacion-patrimonio.inmueble: { autorizacion_acreedor: La dio por escrito y se protocoliza }
     persona:cc-51234567: { estado_civil: casado, domicilio: CALI }
-    negocio: { razon_cancelacion: ya no se necesita la protección }
+    negocio: { razon_cancelacion: ya no se necesita la protección, defensor_familia: No se pronunció dentro del plazo }
 sin-patrimonio: { actos: [cancelacion-patrimonio], expediente: 36, sin: [promesa-compraventa] }
 se-vende-con-conyuge:
   actos: [compraventa, cancelacion-patrimonio, cancelacion-hipoteca]
@@ -47,6 +57,8 @@ se-vende-con-conyuge:
     - tipo: identidad
       entidades:
         persona p1: { numero: cc-51234567, nombre: ALBA RINCÓN MUESTRA }
+    - *concepto
   datos:
     compraventa.transferente: { conyuge: "persona:cc-51234567", hijos_menores: "false", sociedad_conyugal: Hace parte de la sociedad vigente }
     persona:cc-51234567: { estado_civil: unión marital de hecho, domicilio: MEDELLÍN }
+    negocio: { defensor_familia: La condicionó y ya se cumplió lo que pidió }
