@@ -115,6 +115,12 @@ requisitos:
     - { id: predio-rural, mensaje: *esrural, cada: inmueble, si: [*noconsta, "inmueble.conocido.direccion | dice: 'finca'"], efecto: advierte, fuente: *rural }
     - { id: predio-rural, mensaje: *esrural, cada: inmueble, si: [*noconsta, "inmueble.conocido.area | dice: 'hect'"], efecto: advierte, fuente: *rural }
     - { id: predio-rural, mensaje: *esrural, cada: inmueble, si: [*noconsta, "inmueble.conocido.area | dice: ' ha'"], efecto: advierte, fuente: *rural }
+  hipoteca-rural: # hipotecar un predio que puede venir de un baldío; se reconoce como en `rural`
+    - { id: baldio-hipotecado, mensaje: "El predio es rural. Si se adjudicó como baldío hace menos de cinco años, solo puede hipotecarse para garantizar un crédito agropecuario de una entidad financiera: verifícalo en los títulos", cada: inmueble, si: inmueble.conocido.rural, efecto: advierte, fuente: &baldio "Ley 160 de 1994, art. 73 (2026-12-25)" }
+    - { id: baldio-hipotecado, mensaje: &parecerural "Parece un predio rural. Si se adjudicó como baldío hace menos de cinco años, solo puede hipotecarse para garantizar un crédito agropecuario de una entidad financiera: verifícalo en los títulos", cada: inmueble, si: [*noconsta, "inmueble.conocido.direccion | dice: 'vereda'"], efecto: advierte, fuente: *baldio }
+    - { id: baldio-hipotecado, mensaje: *parecerural, cada: inmueble, si: [*noconsta, "inmueble.conocido.direccion | dice: 'finca'"], efecto: advierte, fuente: *baldio }
+    - { id: baldio-hipotecado, mensaje: *parecerural, cada: inmueble, si: [*noconsta, "inmueble.conocido.area | dice: 'hect'"], efecto: advierte, fuente: *baldio }
+    - { id: baldio-hipotecado, mensaje: *parecerural, cada: inmueble, si: [*noconsta, "inmueble.conocido.area | dice: ' ha'"], efecto: advierte, fuente: *baldio }
   fraccionamiento: # dividir un terreno en lotes, con o sin parte restante
     - { documento: licencia-urbanistica, mensaje: "Falta la licencia urbanística. La división que ordena una sentencia o exige una obra de utilidad pública no la necesita, pero esta minuta no cubre esos casos", inicial: true, efecto: bloquea, fuente: "Ley 810 de 2003, art. 7; Decreto 1077 de 2015, art. 2.2.6.1.1.6, par. 3 (2026-12-23)" }
     - { documento: planos, inicial: true, efecto: advierte, fuente: "Decreto 1069 de 2015, arts. 2.2.6.1.2.11.2 y 2.2.6.1.2.11.4; Decreto 1077 de 2015, art. 2.2.6.1.2.1.10 (2026-12-23)" }

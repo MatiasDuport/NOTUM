@@ -1,5 +1,5 @@
 PENDIENTES
-- advierte: Parte compradora: SOCIEDAD DE MUESTRA S.A.S.. Pero los documentos dicen BERNARDO VÍCTOR ACOSTA CIFUENTES.
+- advierte: Parte compradora: SOCIEDAD DE MUESTRA S.A.S. Pero los documentos dicen BERNARDO VÍCTOR ACOSTA CIFUENTES.
 - bloquea: El derecho de una persona jurídica no puede ser vitalicio: escribe una fecha, a treinta años como máximo (SOCIEDAD DE MUESTRA S.A.S.).
 - advierte: BERNARDO VÍCTOR ACOSTA CIFUENTES tiene documento de identidad y no interviene en la minuta.
 
@@ -51,7 +51,7 @@ OCTAVA. **DURACIÓN:** El derecho dura toda la vida de **SOCIEDAD DE MUESTRA S.A
 
 NOVENA. **CAUCIÓN E INVENTARIO:** LA PARTE COMPRADORA prestará caución suficiente de conservación y restitución antes de entrar en el goce del usufructo. El inventario solemne del inmueble lo hará LA PARTE COMPRADORA, a su costa, antes de entrar en el goce.
 
-DÉCIMA. **GASTOS:** Mientras dure el usufructo, LA PARTE COMPRADORA paga las expensas ordinarias de conservación del inmueble y los impuestos periódicos que lo graven. Las obras mayores necesarias para su conservación corresponden a quien tenga la nuda propiedad.
+DÉCIMA. **GASTOS:** Mientras dure el usufructo, LA PARTE COMPRADORA paga las expensas ordinarias de conservación del inmueble y los impuestos periódicos que lo graven. Las obras mayores necesarias para su conservación corresponden a quien tenga la nuda propiedad, a quien LA PARTE COMPRADORA le paga, mientras dure el usufructo, el interés legal del dinero invertido en ellas.
 
 UNDÉCIMA. **ENTREGA:** LA PARTE VENDEDORA entrega real y materialmente lo vendido a LA PARTE COMPRADORA, con sus usos, costumbres y servidumbres, el día ________.
 

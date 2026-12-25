@@ -1,5 +1,5 @@
 PENDIENTES
-- advierte: Parte fiduciaria: FIDUCIARIA DE MUESTRA S.A.. Pero los documentos dicen BERNARDO IVÁN CIFUENTES QUINTERO.
+- advierte: Parte fiduciaria: FIDUCIARIA DE MUESTRA S.A. Pero los documentos dicen BERNARDO IVÁN CIFUENTES QUINTERO.
 - advierte: Verifica que quien recibe sea el fideicomitente o sus herederos. Si es otro beneficiario, usa la transferencia a título de beneficio.
 - advierte: El registro identifica el patrimonio autónomo con el NIT que la fiduciaria usa para sus fideicomisos, distinto del propio. Escríbelo en las otras estipulaciones.
 

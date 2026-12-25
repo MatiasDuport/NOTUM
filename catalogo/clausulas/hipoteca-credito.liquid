@@ -1,5 +1,6 @@
 ---
 titulo: VALOR DEL CRÉDITO
-fuente: "Ley 788 de 2002, art. 58 (2026-12-23)"
+fuente: "Ley 788 de 2002, art. 58; Decreto 1069 de 2015, art. 2.2.6.13.2.6.2 (2026-12-25)"
 ---
-Para liquidar el impuesto de registro se deja constancia de que el desembolso del crédito que hace LA PARTE ACREEDORA a {% if actos contains 'compraventa' or actos contains 'compraventa-rural' %}LA PARTE HIPOTECANTE{% elsif negocio.deuda_de_hipotecante == false %}LA PARTE DEUDORA{% else %}LA PARTE HIPOTECANTE{% endif %} es de {{ negocio.credito_valor | pesos }}{% if documentos contains 'carta-banco' %}, según la comunicación que se protocoliza con este instrumento{% endif %}. Este valor no limita la garantía.
+{% assign limite = false %}{% if actos contains 'hipoteca-limite' or negocio.conocido.hipoteca_clase contains 'con límite' %}{% assign limite = true %}{% endif %}
+Para liquidar {% if actos contains 'hipoteca-abierta' %}los derechos notariales y {% endif %}el impuesto de registro se deja constancia de que el desembolso del crédito que hace LA PARTE ACREEDORA a {% if actos contains 'compraventa' or actos contains 'compraventa-rural' %}LA PARTE HIPOTECANTE{% elsif negocio.deuda_de_hipotecante == false %}LA PARTE DEUDORA{% else %}LA PARTE HIPOTECANTE{% endif %} es de {{ negocio.credito_valor | pesos }}{% if documentos contains 'carta-banco' %}, según la comunicación que se protocoliza con este instrumento{% endif %}. {% if limite %}Este valor no cambia el límite de la garantía.{% else %}Este valor no limita la garantía.{% endif %}

@@ -7,7 +7,7 @@ simple:
     hipoteca-nuda-propiedad.inmueble: &usufructo { usufructuarios: "persona:ce-966948", titulo_usufructo: "titulo:3068-2005-09-13", linderos: "POR EL NORTE, EN 6 METROS, CON EL LOTE 2" }
     "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
     persona:cc-14838992: { estado_civil: casado, domicilio: MEDELLÍN, apoderado: null, sociedad_conyugal: Es un bien propio y no hace parte de ella }
-    negocio: { credito_banco: "persona:cc-51234567", hipoteca_clase: Abierta con límite de cuantía, hipoteca_valor: "70000000", deuda_de_hipotecante: "true" }
+    negocio: { credito_banco: "persona:cc-51234567", hipoteca_clase: Abierta con límite de cuantía, hipoteca_valor: "70000000", credito_valor: "70000000", deuda_de_hipotecante: "true" }
 sin-limite-y-sin-carta:
   actos: [hipoteca-nuda-propiedad]
   expediente: 16
@@ -15,6 +15,6 @@ sin-limite-y-sin-carta:
   documentos: [*alba]
   datos:
     hipoteca-nuda-propiedad.inmueble: *usufructo
-    negocio: { credito_banco: "persona:cc-51234567", hipoteca_clase: Abierta sin límite de cuantía, hipoteca_valor: "70000000", deuda_de_hipotecante: "true" }
+    negocio: { credito_banco: "persona:cc-51234567", hipoteca_clase: Abierta sin límite de cuantía, hipoteca_valor: "70000000", credito_valor: "70000000", deuda_de_hipotecante: "true" }
 sin-usufructo: { actos: [hipoteca-nuda-propiedad], expediente: 36, sin: [promesa-compraventa] }
 faltan-datos: { actos: [hipoteca-nuda-propiedad], expediente: 16, sin: [promesa-compraventa, consulta-redam] }

@@ -2,4 +2,4 @@
 titulo: GASTOS
 fuente: "Código Civil, arts. 854 a 857 (2026-12-23)"
 ---
-Mientras dure el usufructo, {% if actos contains 'venta-usufructo' %}LA PARTE COMPRADORA{% else %}LA PARTE USUFRUCTUARIA{% endif %} paga las expensas ordinarias de conservación del inmueble y los impuestos periódicos que lo graven. Las obras mayores necesarias para su conservación corresponden a quien tenga la nuda propiedad.
+Mientras dure el usufructo, {% if actos contains 'venta-usufructo' %}LA PARTE COMPRADORA{% else %}LA PARTE USUFRUCTUARIA{% endif %} paga las expensas ordinarias de conservación {% if papeles.inmueble.size > 1 %}de los inmuebles{% else %}del inmueble{% endif %} y los impuestos periódicos que {% if papeles.inmueble.size > 1 %}los{% else %}lo{% endif %} graven. Las obras mayores necesarias para su conservación corresponden a quien tenga la nuda propiedad, a quien {% if actos contains 'venta-usufructo' %}LA PARTE COMPRADORA{% else %}LA PARTE USUFRUCTUARIA{% endif %} le paga, mientras dure el usufructo, el interés legal del dinero invertido en ellas.

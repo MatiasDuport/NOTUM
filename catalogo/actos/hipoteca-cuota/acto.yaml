@@ -6,7 +6,7 @@ valor: negocio.hipoteca_valor
 tarifa: { regla: cuantia, norma: "arts. 24 y 25" }
 orden: 33
 admite: []
-incluye: [disposicion, deuda-ajena, hipoteca-especial]
+incluye: [disposicion, hipoteca-rural, deuda-ajena, hipoteca-especial]
 requisitos:
   - { id: hipoteca-quien-no-es-comunero, mensaje: "Quien hipoteca la cuota no aparece como propietario en el certificado de tradición", cada: hipotecante, si: "not papeles.inmueble[0].propietarios contains persona", efecto: bloquea, fuente: "Decreto 960 de 1970, art. 32; Código Civil, art. 2442 (2026-12-24)" }
   - { id: hipoteca-dueno-unico, mensaje: "Quien hipoteca es la única persona propietaria: no hay comunidad ni cuota. Usa una hipoteca de todo el inmueble", si: "papeles.inmueble[0].propietarios.size == 1", efecto: bloquea, fuente: "Código Civil, art. 2442 (2026-12-24)" }
@@ -27,6 +27,7 @@ clausulas:
   - hipoteca-especial-alcance
   - { usar: hipoteca-deuda-ajena, si: negocio.deuda_de_hipotecante == false }
   - hipoteca-especial-garantia
+  - { usar: hipoteca-credito, si: "negocio.hipoteca_clase contains 'Abierta'" }
   - { usar: hipoteca-cerrada-condiciones, si: "negocio.hipoteca_clase == 'De cuantía determinada'" }
   - hipoteca-extension
   - { usar: sociedad-conyugal, cada: hipotecante, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }

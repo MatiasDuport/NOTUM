@@ -6,4 +6,5 @@ fuente: "Código Civil, arts. 823, 824, 825, 852, 1849 y 1857 (2026-12-24)"
 {% if inmueble.usufructo %}LA PARTE VENDEDORA transfiere a título de compraventa a favor de LA PARTE COMPRADORA, que adquiere al mismo título, el derecho de usufructo que tiene sobre {{ predio }}. La venta no comprende la nuda propiedad.
 {% else %}LA PARTE VENDEDORA constituye y transfiere, a título de compraventa, a favor de LA PARTE COMPRADORA, que adquiere al mismo título, el derecho de usufructo sobre {{ predio }}, y conserva la nuda propiedad.
 {% endif %}
-LA PARTE COMPRADORA puede usar el inmueble y percibir sus frutos, con cargo de conservar su forma y sustancia y de restituirlo cuando el usufructo termine.
+{% assign consolida = false %}{% if papeles.titular.size == 1 and inmueble.propietarios.size == 1 and inmueble.propietarios contains papeles.titular[0] %}{% assign consolida = true %}{% endif %}
+{% unless consolida %}LA PARTE COMPRADORA puede usar el inmueble y percibir sus frutos, con cargo de conservar su forma y sustancia y de restituirlo cuando el usufructo termine.{% endunless %}

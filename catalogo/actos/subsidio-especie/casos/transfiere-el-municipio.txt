@@ -4,7 +4,7 @@ PENDIENTES
 - bloquea: Falta: domicilio (MUNICIPIO DE MUESTRA).
 - bloquea: Falta: cargo de quien firma por la entidad pública y documentos que lo prueban, con su artículo: alcaldesa, según el acta de posesión número…, del… (MUNICIPIO DE MUESTRA).
 - bloquea: Falta: domicilio (ELISA EJEMPLO FICTICIA).
-- advierte: Parte que transfiere: MUNICIPIO DE MUESTRA. Pero los documentos dicen FIDUCIARIA FICTICIA S.A..
+- advierte: Parte que transfiere: MUNICIPIO DE MUESTRA. Pero los documentos dicen FIDUCIARIA FICTICIA S.A.
 - advierte: Verifica y protocoliza los documentos de quien firma por la entidad pública: su nombramiento, su posesión y, si obra por delegación, el acto que la contiene (MUNICIPIO DE MUESTRA).
 - bloquea: Una entidad pública transfiere la vivienda con una resolución, que se inscribe en el registro, y no con esta escritura (MUNICIPIO DE MUESTRA).
 - advierte: Verifica en la resolución que comparezcan, en persona o por apoderado, todas las personas del hogar a quienes se asignó la vivienda.
@@ -65,9 +65,9 @@ Se solicita al Registrador de Instrumentos Públicos inscribir esta prohibición
 
 OCTAVA. **RESTITUCIÓN DE LA VIVIENDA:** LA PARTE BENEFICIARIA se obliga, de manera clara, expresa y exigible, a restituir la titularidad de la vivienda si se revoca el subsidio familiar de vivienda.
 
-NOVENA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a quien transfiere sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y este declaró bajo la gravedad de juramento que el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL TRESCIENTOS TREINTA Y TRES (370-555333) no está afectado a vivienda familiar.
+NOVENA. **AFECTACIÓN A VIVIENDA FAMILIAR:** Quien transfiere declaró bajo la gravedad de juramento que el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL TRESCIENTOS TREINTA Y TRES (370-555333) no está afectado a vivienda familiar.
 
-El notario hizo la misma indagación a quien adquiere, que declaró bajo la gravedad de juramento su estado civil: ELISA EJEMPLO FICTICIA, [PENDIENTE: Estado civil]; y que no tiene sociedad conyugal, matrimonio ni unión marital de hecho vigentes, ni otro inmueble afectado a vivienda familiar, por lo que lo adquirido no queda afectado.
+El notario indagó a quien adquiere sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y este declaró bajo la gravedad de juramento su estado civil: ELISA EJEMPLO FICTICIA, [PENDIENTE: Estado civil]; y que no tiene sociedad conyugal, matrimonio ni unión marital de hecho vigentes, ni otro inmueble afectado a vivienda familiar, por lo que lo adquirido no queda afectado.
 
 DÉCIMA. **ACEPTACIÓN:** LA PARTE BENEFICIARIA acepta esta escritura, la transferencia que contiene y las obligaciones que asume en ella.
 
@@ -83,7 +83,7 @@ CUARTA. **REGISTRO:** La constitución del patrimonio de familia debe inscribirs
 
 **COMPROBANTES FISCALES:** Sobre el inmueble con matrícula TRESCIENTOS SETENTA GUION QUINIENTOS CINCUENTA Y CINCO MIL TRESCIENTOS TREINTA Y TRES (370-555333) se protocolizan estos comprobantes fiscales: Paz y salvo municipal número CUATRO MIL CUATROCIENTOS CINCUENTA Y SEIS (4456), expedido el veinte (20) de noviembre de dos mil veintiséis (2026) por SECRETARÍA DE HACIENDA DE CALI, a nombre de FIDUCIARIA FICTICIA S.A., NIT NOVECIENTOS MILLONES CIENTO ONCE MIL DOSCIENTOS VEINTIDÓS GUION UNO (900.111.222-1), válido hasta el treinta y uno (31) de diciembre de dos mil veintiséis (2026).
 
-**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal; la hipoteca y el patrimonio de familia solo pueden inscribirse dentro de los noventa (90) días hábiles siguientes a su otorgamiento.
+**OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
 
 Esta escritura se otorgó en las hojas de papel notarial números ________.
 

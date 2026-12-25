@@ -3,6 +3,7 @@ PENDIENTES
 - bloquea: Falta: estado civil (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: domicilio (BERNARDO IVÁN CIFUENTES QUINTERO).
 - bloquea: Falta: cómo se devuelven el precio y el inmueble.
+- bloquea: Falta: se deja sin efecto porque la compraventa identificó un inmueble equivocado.
 - advierte: Falta: escritura anterior (300-3174379).
 - bloquea: Quien vendió y quien compró son la misma persona. Corrige a una de las partes.
 - advierte: Deben firmar todas las personas que vendieron y todas las que compraron en esa escritura. Verifica que estén.

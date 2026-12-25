@@ -33,7 +33,7 @@ abierta-de-los-dos: # hipotecan los dos, al banco, sin límite
   datos:
     persona:cc-51234568: *casado
     persona:cc-51234570: { cuota_hipotecada: LA MITAD (1/2), estado_civil: soltero, domicilio: CALI, apoderado: null }
-    negocio: { hipotecantes: "persona:cc-51234568 | persona:cc-51234570", credito_banco: "persona:nit-976288315", hipoteca_clase: Abierta sin límite de cuantía, hipoteca_valor: "50000000", deuda_de_hipotecante: "true" }
+    negocio: { hipotecantes: "persona:cc-51234568 | persona:cc-51234570", credito_banco: "persona:nit-976288315", hipoteca_clase: Abierta sin límite de cuantía, hipoteca_valor: "50000000", credito_valor: "50000000", deuda_de_hipotecante: "true" }
 quien-no-es-dueno:
   actos: [hipoteca-cuota]
   documentos: [*certificado, *alba, *bruno, { tipo: identidad, entidades: { persona p1: { numero: cc-79234568, nombre: BRUNO SALAS EJEMPLO } } }]

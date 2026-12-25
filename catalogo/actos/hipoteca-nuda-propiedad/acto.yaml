@@ -6,7 +6,7 @@ valor: negocio.hipoteca_valor
 tarifa: { regla: cuantia, norma: "arts. 24 y 25" }
 orden: 34
 admite: []
-incluye: [disposicion, deuda-ajena, hipoteca-especial]
+incluye: [disposicion, hipoteca-rural, deuda-ajena, hipoteca-especial]
 requisitos:
   - { id: sin-usufructo, mensaje: "El certificado no muestra un usufructo vigente, así que se tiene el dominio pleno. Usa una hipoteca del inmueble", cada: inmueble, si: inmueble.usufructo == false, efecto: bloquea, fuente: "Código Civil, arts. 824 y 2443 (2026-12-24)" }
 papeles:
@@ -22,6 +22,7 @@ clausulas:
   - hipoteca-especial-alcance
   - { usar: hipoteca-deuda-ajena, si: negocio.deuda_de_hipotecante == false }
   - hipoteca-especial-garantia
+  - { usar: hipoteca-credito, si: "negocio.hipoteca_clase contains 'Abierta'" }
   - { usar: hipoteca-cerrada-condiciones, si: "negocio.hipoteca_clase == 'De cuantía determinada'" }
   - hipoteca-extension
   - { usar: sociedad-conyugal, cada: hipotecante, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }

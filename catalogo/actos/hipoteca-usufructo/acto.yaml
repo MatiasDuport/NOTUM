@@ -6,7 +6,7 @@ valor: negocio.hipoteca_valor
 tarifa: { regla: cuantia, norma: "arts. 24 y 25" }
 orden: 35
 admite: []
-incluye: [disposicion, deuda-ajena, hipoteca-especial]
+incluye: [disposicion, hipoteca-rural, deuda-ajena, hipoteca-especial]
 requisitos:
   - { id: sin-usufructo, mensaje: "El certificado no muestra un usufructo vigente", cada: inmueble, si: inmueble.usufructo == false, efecto: bloquea, fuente: "Código Civil, art. 2443 (2026-12-24)" }
   - { id: usufructo-cesion, mensaje: "Verifica que el título del usufructo no prohíba cederlo, o que quien es propietario haya levantado la prohibición: hipotecarlo puede terminar en su venta", cada: inmueble, si: inmueble.usufructo, efecto: advierte, fuente: "Código Civil, art. 852 (2026-12-24)" }
@@ -23,6 +23,7 @@ clausulas:
   - hipoteca-especial-alcance
   - { usar: hipoteca-deuda-ajena, si: negocio.deuda_de_hipotecante == false }
   - hipoteca-especial-garantia
+  - { usar: hipoteca-credito, si: "negocio.hipoteca_clase contains 'Abierta'" }
   - { usar: hipoteca-cerrada-condiciones, si: "negocio.hipoteca_clase == 'De cuantía determinada'" }
   - { usar: sociedad-conyugal, cada: hipotecante, si: ["persona.tipo == 'natural'", "persona.estado_civil != 'soltero'"], una_vez: true }
   - hipoteca-vivienda-familiar

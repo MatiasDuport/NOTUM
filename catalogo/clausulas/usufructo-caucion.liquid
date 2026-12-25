@@ -8,4 +8,4 @@ fuente: "Código Civil, art. 834 (2026-12-23)"
 {% when false %}{{ quien }} prestará caución suficiente de conservación y restitución antes de entrar en el goce del usufructo.
 {% else %}Caución: {{ negocio.exonera_caucion }}.
 {% endcase %}{% endif %}
-El inventario solemne del inmueble lo hará {{ quien }}, a su costa, antes de entrar en el goce.
+El inventario solemne {% if papeles.inmueble.size > 1 %}de los inmuebles{% else %}del inmueble{% endif %} lo hará {{ quien }}, a su costa, antes de entrar en el goce.

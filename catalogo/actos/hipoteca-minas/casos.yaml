@@ -31,9 +31,9 @@ abierta-sin-limite:
   datos:
     hipoteca-minas.inmueble: *mina
     persona:cc-51234568: { estado_civil: casado, domicilio: CALI, apoderado: null, sociedad_conyugal: Hace parte de la sociedad vigente }
-    negocio: { credito_banco: "persona:nit-976288315", hipoteca_clase: Abierta sin límite de cuantía, hipoteca_valor: "300000000", deuda_de_hipotecante: "true" }
+    negocio: { credito_banco: "persona:nit-976288315", hipoteca_clase: Abierta sin límite de cuantía, hipoteca_valor: "300000000", credito_valor: "300000000", deuda_de_hipotecante: "true" }
 deudor-que-hipoteca:
   actos: [hipoteca-minas]
   documentos: [*certificado, *alba, *bruno]
-  datos: { negocio: { credito_banco: "persona:cc-51234567", hipoteca_clase: Abierta con límite de cuantía, hipoteca_valor: "300000000", deuda_de_hipotecante: "false", deudor: "persona:cc-51234568" } }
+  datos: { negocio: { credito_banco: "persona:cc-51234567", hipoteca_clase: Abierta con límite de cuantía, hipoteca_valor: "300000000", credito_valor: "300000000", deuda_de_hipotecante: "false", deudor: "persona:cc-51234568" } }
 faltan-datos: { actos: [hipoteca-minas], documentos: [*certificado] }

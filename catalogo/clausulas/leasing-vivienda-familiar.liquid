@@ -8,7 +8,7 @@ fuente: "Ley 258 de 1996, arts. 1 y 6 (Ley 854 de 2003); Instrucción SNR 01-46 
 {% if natural %}
 {% capture estados %}{% for persona in papeles.adquirente %}{% if persona.tipo == 'natural' %}{{ persona.nombre | mayusculas }}, {{ persona.estado_civil | estado_civil }}; {% endif %}{% endfor %}{% endcapture %}
 {% capture consienten %}{% for persona in papeles.conyuge %}{% unless forloop.first %} y {% endunless %}**{{ persona.nombre | mayusculas }}**{% endfor %}{% endcapture %}
-El notario indagó a LA PARTE ADQUIRENTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento{% if con_poder %}, quien comparece por apoderado(a) por medio de este(a) y según lo declarado en el poder,{% endif %} su estado civil: {{ estados }}
+El notario indagó a LA PARTE ADQUIRENTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta{% if con_poder %}, por medio de su apoderado(a) y según lo declarado en el poder,{% endif %} declaró bajo la gravedad de juramento su estado civil: {{ estados }}
 {% if pareja %}
 {% unless negocio.vivienda_familiar == 'Queda afectado' or negocio.vivienda_familiar == 'Ya tienen otro inmueble afectado' %}{% capture otro %}que {% unless negocio.otro_inmueble_afectado == true %}no {% endunless %}tiene otro inmueble afectado a vivienda familiar{% endcapture %}{% endunless %}
 {% case negocio.vivienda_familiar %}

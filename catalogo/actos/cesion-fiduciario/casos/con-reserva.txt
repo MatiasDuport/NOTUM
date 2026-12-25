@@ -1,5 +1,5 @@
 PENDIENTES
-- advierte: Parte fiduciaria que cede: FIDUCIARIA DE MUESTRA S.A.. Pero los documentos dicen CONSTRUCTORA FORERO FICTICIA S.A.S..
+- advierte: Parte fiduciaria que cede: FIDUCIARIA DE MUESTRA S.A. Pero los documentos dicen CONSTRUCTORA FORERO FICTICIA S.A.S.
 - advierte: Verifica que la fiduciaria que recibe esté autorizada por la Superintendencia Financiera (FIDUCIARIA EJEMPLO S.A.).
 - advierte: Verifica en el contrato que se pueda ceder y si además deben aceptarlo los beneficiarios, y que aquí firmen todos los fideicomitentes. Si el fideicomitente no quiere liberar a la fiduciaria que cede, debe decirlo ahora: escríbelo en las otras estipulaciones.
 - advierte: Verifica si se necesita permiso de la Superintendencia Financiera: lo exigen la renuncia de la fiduciaria y la cesión de más del 25 % de sus activos, pasivos y contratos. Si el cambio viene de una fusión, no es una cesión y no va por esta minuta.

@@ -6,7 +6,7 @@ simple: # hipoteca la dueña inscrita, ya viuda
   datos:
     "persona:cc-51234567": { estado_civil: soltero, domicilio: CALI, apoderado: null }
     persona:cc-67624471: { estado_civil: viudo, domicilio: CALI, apoderado: null, sociedad_conyugal: Hace parte de una sociedad disuelta y sin liquidar }
-    negocio: &datos { hipotecantes: "persona:cc-67624471", sociedad_disuelta: "la sociedad conyugal con CARLA EJEMPLO FICTICIA, disuelta por su muerte el 3 de marzo de 2026, según el registro civil de defunción de la Notaría Segunda de Cali que se protocoliza", credito_banco: "persona:cc-51234567", hipoteca_clase: Abierta con límite de cuantía, hipoteca_valor: "40000000", deuda_de_hipotecante: "true" }
+    negocio: &datos { hipotecantes: "persona:cc-67624471", sociedad_disuelta: "la sociedad conyugal con CARLA EJEMPLO FICTICIA, disuelta por su muerte el 3 de marzo de 2026, según el registro civil de defunción de la Notaría Segunda de Cali que se protocoliza", credito_banco: "persona:cc-51234567", hipoteca_clase: Abierta con límite de cuantía, hipoteca_valor: "40000000", credito_valor: "40000000", deuda_de_hipotecante: "true" }
 excompanera-que-no-es-duena: # el inmueble está a nombre de la otra persona
   actos: [hipoteca-gananciales]
   expediente: 43

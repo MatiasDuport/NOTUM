@@ -1,5 +1,6 @@
 PENDIENTES
 - advierte: Verifica que la autorización sea para esta venta y para quien compra, que debe reunir las condiciones de los programas de tierras (375-444111).
+- advierte: Verifica si el municipio está priorizado para la reforma agraria. Si lo está, la venta se informa a la Agencia Nacional de Tierras cuando el predio pasa de dos Unidades Agrícolas Familiares o su primera adjudicación tiene más de quince años (375-444111).
 
 MINUTA
 

@@ -1,6 +1,7 @@
 PENDIENTES
 - bloquea: El predio viene de tierras del Estado y falta la autorización de la autoridad de tierras, o la prueba de que se le ofreció primero. Sin ella el notario no puede autorizar la venta. Si se pidió y no hubo respuesta, esta minuta no lo cubre (375-444111).
 - bloquea: Nadie puede adquirir más de una Unidad Agrícola Familiar en tierras que adjudicó el Estado (375-444111).
+- advierte: Verifica si el municipio está priorizado para la reforma agraria. Si lo está, la venta se informa a la Agencia Nacional de Tierras cuando el predio pasa de dos Unidades Agrícolas Familiares o su primera adjudicación tiene más de quince años (375-444111).
 
 MINUTA
 

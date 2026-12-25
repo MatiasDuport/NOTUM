@@ -1,5 +1,5 @@
 PENDIENTES
-- advierte: Parte fiduciaria: FIDUCIARIA DE MUESTRA S.A.. Pero los documentos dicen CONSTRUCTORA FORERO FICTICIA S.A.S..
+- advierte: Parte fiduciaria: FIDUCIARIA DE MUESTRA S.A. Pero los documentos dicen CONSTRUCTORA FORERO FICTICIA S.A.S.
 - advierte: El valor del acto es menor que el avalúo catastral, y el registro liquida sobre el mayor (370-674453).
 - advierte: Verifica en el contrato que quien recibe es beneficiario, o que se le cedieron esos derechos, y que se cumplió lo que el contrato exige para transferirle. Si es el fideicomitente o sus herederos y la fiducia terminó, usa la restitución.
 - advierte: OLGA YEPES CORREDOR tiene documento de identidad y no interviene en la minuta.
@@ -46,9 +46,9 @@ QUINTA. **LIBERTAD Y GRAVÁMENES:** **FIDUCIARIA DE MUESTRA S.A.** declara que e
 
 SEXTA. **VALOR DEL ACTO:** Las partes fijan el valor de este acto en CIEN MILLONES DE PESOS ($100.000.000) MONEDA CORRIENTE.
 
-SÉPTIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a quien transfiere sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y este declaró bajo la gravedad de juramento que el inmueble con matrícula TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453) no está afectado a vivienda familiar.
+SÉPTIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** Quien transfiere declaró bajo la gravedad de juramento que el inmueble con matrícula TRESCIENTOS SETENTA GUION SEISCIENTOS SETENTA Y CUATRO MIL CUATROCIENTOS CINCUENTA Y TRES (370-674453) no está afectado a vivienda familiar.
 
-El notario hizo la misma indagación a quien adquiere, que declaró bajo la gravedad de juramento su estado civil: INÉS LAURA ARDILA SALDARRIAGA, casado(a); que no tiene otro inmueble afectado a vivienda familiar y que lo adquirido se destina a la habitación de la familia. En consecuencia, ese inmueble queda afectado a vivienda familiar por ministerio de la ley.
+El notario indagó a quien adquiere sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y este declaró bajo la gravedad de juramento su estado civil: INÉS LAURA ARDILA SALDARRIAGA, casado(a); que no tiene otro inmueble afectado a vivienda familiar y que lo adquirido se destina a la habitación de la familia. En consecuencia, ese inmueble queda afectado a vivienda familiar por ministerio de la ley.
 
 OCTAVA. **OTRAS ESTIPULACIONES:** Los gastos de esta escritura los paga LA PARTE BENEFICIARIA.
 
