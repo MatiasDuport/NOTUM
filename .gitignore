@@ -9,3 +9,5 @@ evals/resultados/*-simulado-*
 test-results/
 playwright-report/
 evals/memoria/
+# Contratos llenos o firmados: este repositorio es público
+privado/
