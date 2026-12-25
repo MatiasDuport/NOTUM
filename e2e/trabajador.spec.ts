@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import type { Download, Page } from "@playwright/test";
+import { cargarCatalogo } from "#sdk/catalogo.ts";
 import {
   abrirDatos,
   cabe,
@@ -251,6 +252,47 @@ test("dos personas en la misma solicitud: la segunda ve el aviso y no pisa el ca
   await casilla.click();
   await expect(casilla).toBeChecked();
   await expect(page.getByRole("alert")).toHaveCount(0);
+});
+
+test("cada minuta ofrece solo los actos que admite y salen los que elige la persona @telefono", async ({
+  page,
+  sitio,
+}) => {
+  const { actos } = cargarCatalogo();
+  const nombres = (ids: string[]) => ids.map((id) => actos[id]?.nombre ?? "").sort();
+  const { correo } = await sitio.notaria();
+  await entrar(page, sitio, correo);
+  await nueva(page, "venta urbano");
+  const casillas = page.getByRole("group", { name: "Actos de esta minuta" }).getByRole("checkbox");
+  await expect(casillas).toHaveCount(0);
+  await page.getByRole("button", { name: "Agregar otro acto" }).click();
+  const ofrecidos = (actos.compraventa?.admite ?? []).map((id) => actos[id]);
+  await expect(casillas).toHaveCount(ofrecidos.length);
+  for (const a of ofrecidos)
+    await expect(page.getByRole("checkbox", { name: a?.nombre ?? "" })).toBeVisible();
+  await cabe(page);
+  await sinFallasDeAccesibilidad(page);
+
+  const elegir = (id: string) => page.getByRole("checkbox", { name: actos[id]?.nombre ?? "" }).click();
+  const titulos = async () => {
+    await paso(page, "Minuta").click();
+    const texto = (await page.locator(".papel").innerText()).split("\n").map((l) => l.trim());
+    await paso(page, "Documentos").click();
+    return nombres(Object.keys(actos)).filter((n) => texto.includes(n.toLocaleUpperCase("es")));
+  };
+  await elegir("hipoteca-cerrada");
+  await expect(casillas.and(page.locator(":checked"))).toHaveCount(1);
+  await elegir("cancelacion-hipoteca");
+  await expect(casillas.and(page.locator(":checked"))).toHaveCount(2);
+  await expect.poll(titulos).toEqual(nombres(["compraventa", "hipoteca-cerrada", "cancelacion-hipoteca"]));
+  await elegir("hipoteca-cerrada");
+  await expect.poll(titulos).toEqual(nombres(["compraventa", "cancelacion-hipoteca"]));
+
+  // Un testamento va solo: no se ofrece agregar nada.
+  await page.goto(sitio.url);
+  await nueva(page, "testamento abierto");
+  await expect(casillas).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Agregar otro acto" })).toHaveCount(0);
 });
 
 test("cambiar el tipo conserva los archivos y desmarca lo que no admite, con aviso", async ({

@@ -383,8 +383,12 @@ export async function cambiar(tx: Tx, a: Abierta, cambio: Cambio, usuarioId: str
   switch (cambio.tipo) {
     case "actos": {
       const ids = [...new Set(cambio.actos)];
-      for (const id of ids)
+      const [tipo = ""] = ids;
+      for (const id of ids) {
         if (!catalogo.actos[id] && !catalogo.noDisponibles[id]) throw invalido("Ese acto no existe.");
+        if (id !== tipo && !catalogo.actos[tipo]?.admite.includes(id))
+          throw invalido("Esa minuta no admite uno de los actos.");
+      }
       return con({ actos: ids.map((id) => caso.actos.find((x) => x.id === id) ?? { id }) });
     }
     case "responder": {

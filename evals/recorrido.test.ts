@@ -29,7 +29,9 @@ describe("con los actos marcados y sin documentos", () => {
     ]);
     for (const c of [vacio, conPrecio]) {
       expect(validateCase(c, catalogo, NOTARIA).some((p) => p.efecto === "bloquea")).toBe(true);
-      expect(generateMinute(c, catalogo, NOTARIA).length).toBeGreaterThan(0);
+      // Salen los actos marcados y ningún otro.
+      const partes = generateMinute(c, catalogo, NOTARIA).map((b) => b.id.split("/")[0] ?? "");
+      expect(new Set(partes.filter((x) => catalogo.actos[x]))).toEqual(new Set(actos));
     }
   });
 });

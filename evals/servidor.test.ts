@@ -297,6 +297,17 @@ describe.runIf(hayBD)("servidor", { timeout: 60_000 }, () => {
       expect(JSON.stringify(rows)).not.toContain("999");
     });
 
+    test("una minuta solo recibe los actos que admite", async () => {
+      const { correo } = await s.notaria();
+      const n = await adentro(correo);
+      const mal = ["compraventa", "cancelacion-comodato"];
+      expect((await n.pedir("POST", "/api/solicitudes", { actos: mal })).statusCode).toBe(422);
+      const id = await crear(n, ["compraventa", "hipoteca-cerrada"]);
+      const v = await ver(n, id);
+      expect((await cambiar(n, v, { tipo: "actos", actos: mal })).statusCode).toBe(422);
+      expect((await ver(n, id)).actos.map((a) => a.id)).toEqual(["compraventa", "hipoteca-cerrada"]);
+    });
+
     test("sin leer: el archivo se conserva, se llena a mano y se puede quitar", async () => {
       const { correo } = await s.notaria();
       const n = await adentro(correo);
