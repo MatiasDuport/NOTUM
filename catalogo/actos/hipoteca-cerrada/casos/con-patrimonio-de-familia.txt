@@ -65,9 +65,15 @@ DÉCIMA. **SOCIEDAD CONYUGAL O PATRIMONIAL:** **ÓSCAR SERGIO JARAMILLO GAITÁN*
 
 UNDÉCIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE HIPOTECANTE sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de CÉSAR FORERO ARDILA es unión marital de hecho, que el estado civil de ÓSCAR SERGIO JARAMILLO GAITÁN es unión marital de hecho, y que el inmueble con matrícula CINCUENTA N GUION DOS MILLONES CUATROCIENTOS NOVENTA Y DOS MIL SETECIENTOS CUARENTA Y TRES (50N-2492743) no está afectado a vivienda familiar.
 
-DUODÉCIMA. **REGISTRO:** La hipoteca solo vale si se inscribe en el registro de instrumentos públicos, y solo puede inscribirse dentro de los noventa (90) días hábiles siguientes al otorgamiento de esta escritura. Su fecha se cuenta desde la inscripción.
+DUODÉCIMA. **CLÁUSULAS ADICIONALES DE LA PARTE ACREEDORA:** PRIMERO. ACELERACIÓN DEL PLAZO. El banco podrá exigir el pago total de la obligación si la parte hipotecante incurre en mora o si el inmueble es embargado.
 
-DÉCIMA TERCERA. **ACEPTACIÓN:** LA PARTE ACREEDORA acepta la hipoteca que se constituye a su favor.
+SEGUNDO. SEGUROS. La parte hipotecante mantendrá vigentes los seguros de incendio y terremoto, con el banco como beneficiario, por el valor comercial del inmueble.
+
+TERCERO. CESIÓN. La parte hipotecante acepta desde ahora la cesión que el banco haga de los créditos y de la garantía.
+
+DÉCIMA TERCERA. **REGISTRO:** La hipoteca solo vale si se inscribe en el registro de instrumentos públicos, y solo puede inscribirse dentro de los noventa (90) días hábiles siguientes al otorgamiento de esta escritura. Su fecha se cuenta desde la inscripción.
+
+DÉCIMA CUARTA. **ACEPTACIÓN:** LA PARTE ACREEDORA acepta la hipoteca que se constituye a su favor.
 
 **OTORGAMIENTO Y AUTORIZACIÓN:** Los comparecientes leyeron esta escritura, la aprobaron y la firman con el notario, que la autoriza. El notario les advirtió que deben verificar los nombres, los documentos de identidad, la matrícula y los demás datos, y que deben inscribirla en la Oficina de Registro de Instrumentos Públicos dentro del término legal.
 
@@ -81,9 +87,9 @@ cédula de ciudadanía número MIL CINCUENTA Y UN MILLONES OCHOCIENTOS OCHENTA Y
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera TREINTA Y DOS (32) No. TREINTA Y SIETE GUION TREINTA Y TRES (37-33) Teléfono: 3174372448
 
-Correo: ________ Ocupación: ________
+Correo: cesar.forero78@correo.example Ocupación: contador
 
 **ÓSCAR SERGIO JARAMILLO GAITÁN**
 
@@ -93,7 +99,7 @@ En nombre propio
 
 Dirección: ________ Teléfono: ________
 
-Correo: ________ Ocupación: ________
+Correo: ________ Ocupación: comerciante
 
 **CÉSAR JULIÁN PATIÑO BARRERA**
 

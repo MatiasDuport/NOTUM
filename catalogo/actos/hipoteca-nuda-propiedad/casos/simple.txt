@@ -1,4 +1,5 @@
 PENDIENTES
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (300-1924592).
 - advierte: JULIÁN GERMÁN FORERO SALDARRIAGA tiene documento de identidad y no interviene en la minuta.
 
 MINUTA

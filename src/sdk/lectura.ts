@@ -101,7 +101,12 @@ function alguienPorFuera(entidades: Entidad[], catalogo: Catalogo): boolean {
 
 /** Claude suele callar lo que no aplica: el estado civil de una empresa o el representante legal de una persona. */
 const SOLO_EMPRESA = ["persona.representante", "persona.naturaleza"];
-const SOLO_NATURAL = ["persona.apoderado", "persona.estado_civil", "persona.sociedad_conyugal"];
+const SOLO_NATURAL = [
+  "persona.apoderado",
+  "persona.estado_civil",
+  "persona.sociedad_conyugal",
+  "persona.ocupacion",
+];
 export const noAplica = (campo: string, numero: string | null | undefined): boolean =>
   !!numero &&
   numero !== ILEGIBLE &&
@@ -128,6 +133,21 @@ function desdeLaCita(cita: string, impreso: string): string {
   const [buscadas, hay] = [palabras(cita), palabras(impreso)];
   const i = hay.findIndex((_, j) => buscadas.every((p, k) => hay[j + k] === p));
   return i < 0 || !buscadas.length ? cita : hay.slice(i, i + buscadas.length + 25).join(" ");
+}
+
+/** Si cada párrafo está seguido en el documento, letra por letra; uno puede partirse entre dos páginas. */
+function copiado(valor: string, paginas: string[]): boolean {
+  const junto = (t: string) => palabras(t).join("");
+  const hojas = paginas.map(junto);
+  return valor.split("\n").every((parrafo) => {
+    const p = junto(parrafo);
+    if (hojas.some((h) => h.includes(p))) return true;
+    return hojas.some((h, i) => {
+      let n = p.length - 1;
+      while (n > 0 && !h.includes(p.slice(0, n))) n--;
+      return n > 0 && Boolean(hojas[i + 1]?.includes(p.slice(n)));
+    });
+  });
 }
 
 /** Un solo dato por campo y una sola entidad por ref; si se repiten con otro valor, no se sabe cuál vale. */
@@ -186,6 +206,7 @@ export function revisar(
     const impreso = paginas.has(pagina) ? paginas.get(pagina)?.texto : completo;
     if (visto === null || visto === "" || visto === ILEGIBLE || impreso == null) return true;
     const def = catalogo.campos[campo];
+    if (def?.tipo === "literal") return completo === null || copiado(visto, textos as string[]);
     const dentro = new Set(palabras(impreso));
     if (def && ["persona", "inmueble", "titulo"].includes(def.tipo)) {
       // Una lista puede ocupar varios renglones, o seguir en otra página.
@@ -204,7 +225,9 @@ export function revisar(
   );
   const revisadas = entidades.map((e) => {
     const datos: Dato[] = e.datos.map((d) => {
-      const valor = consta(d) ? d.valor : ILEGIBLE;
+      // Un texto que se copia tal cual no puede llevar un trozo sin leer.
+      const cortado = catalogo.campos[d.campo]?.tipo === "literal" && d.valor?.includes(ILEGIBLE);
+      const valor = !cortado && consta(d) ? d.valor : ILEGIBLE;
       return {
         campo: d.campo,
         valor,

@@ -11,6 +11,7 @@ PENDIENTES
 - bloquea: Falta: la oferta de compra está inscrita en el folio de matrícula.
 - bloquea: Falta: es una entidad pública, un Estado extranjero u otra persona que no tiene certificado de existencia y representación (MUNICIPIO DE MUESTRA).
 - bloquea: Falta: existencia y representación legal (MUNICIPIO DE MUESTRA).
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (300-5126799).
 - advierte: EDUARDO FELIPE MONTOYA BEDOYA tiene documento de identidad y no interviene en la minuta.
 
 MINUTA

@@ -112,6 +112,9 @@ test("dígito de verificación del NIT, incluidos 0 y 1", () => {
 describe("mismoValor", () => {
   test("los nombres ignoran tildes, mayúsculas y orden", () => {
     expect(mismoValor("nombre", "PÉREZ GÓMEZ ANA", "Ana Perez Gomez")).toBe(true);
+    expect(normalizar("texto", false, "El inmueble hace parte de ella")).toBe("hace parte de ella");
+    expect(normalizar("texto", false, "El inmueble no hace parte de ella")).toBe("no hace parte de ella");
+    expect(normalizar("texto", false, "El inmueble se entrega hoy")).toBe("El inmueble se entrega hoy");
     expect(mismoValor("nombre", "Ana Pérez", "Ana María Pérez")).toBe(false);
   });
   test("la sigla de una sociedad, con puntos o sin ellos, es la misma", () => {

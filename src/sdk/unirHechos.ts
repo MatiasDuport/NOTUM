@@ -589,12 +589,17 @@ function cabe(a: Aporte, valor: string): boolean {
 
 type Def = Catalogo["campos"][string];
 
+const todoTexto = (doc: Documento): boolean => doc.paginas.length > 0 && doc.paginas.every((p) => p.texto);
+
 const escrito = (a: Aporte): boolean => !a.dato.lecturas && !a.dato.calculo;
 
 /** El respaldo que un documento da por sí solo a lo que dice. */
 function respaldoPropio(a: Aporte, def: Def, catalogo: Catalogo): Respaldo {
   if (escrito(a)) return "persona";
   if (!a.origen.tipo) return null;
+  // `revisar` ya comprobó letra por letra que el texto del PDF lo trae.
+  if (def.tipo === "literal" && a.dato.valor && a.dato.valor !== ILEGIBLE && todoTexto(a.origen.doc))
+    return "calculo";
   if (a.dato.calculo) return anotacionesFirmes(a.origen.doc, a.dato.campo, catalogo) ? "calculo" : null;
   return firme(a.dato, def) ? "relectura" : null;
 }

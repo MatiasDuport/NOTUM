@@ -3,7 +3,7 @@ import { type Catalogo, cargarCatalogo } from "#sdk/catalogo.ts";
 import { Contexto, claseDeEntidad } from "#sdk/contexto.ts";
 import { caso, documento, entidad } from "#sdk/muestras.ts";
 import { escribir } from "#sdk/responder.ts";
-import { LECTURAS_IGUALES } from "#sdk/unirHechos.ts";
+import { LECTURAS_IGUALES, unirHechos } from "#sdk/unirHechos.ts";
 import { validateCase } from "#sdk/validateCase.ts";
 import { partir } from "#sdk/valores.ts";
 import type { Caso, Documento, Entidad } from "#shared/caso.ts";
@@ -50,7 +50,16 @@ export function contestar(leido: Caso, catalogo: Catalogo): Caso | null {
   for (let vuelta = 0; vuelta < 3; vuelta++)
     for (const { id, entidad, campo = "" } of validateCase(caso, catalogo, NOTARIA)) {
       const respuesta = RESPUESTAS[campo];
-      if (entidad && id.includes("sociedad-imposible"))
+      const arras = /([\d.]+)\)? como arras/.exec(
+        unirHechos(caso, catalogo).find((h) => h.campo === "negocio.forma_pago")?.valores[0] ?? "",
+      )?.[1];
+      // Las arras se pagan al firmar la promesa: decir que no ha recibido nada la contradiría.
+      if (campo === "negocio.pago_recibido" && arras)
+        caso = escribir(caso, catalogo, "negocio", {
+          "negocio.pago_recibido": ["Una parte del precio"],
+          "negocio.pago_recibido_valor": [arras.replaceAll(".", "")],
+        });
+      else if (entidad && id.includes("sociedad-imposible"))
         caso = escribir(caso, catalogo, entidad, {
           "persona.sociedad_conyugal": ["La sociedad está disuelta y liquidada"],
         });

@@ -1,5 +1,5 @@
 PENDIENTES
-- Ninguno
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (300-5126799).
 
 MINUTA
 
@@ -75,9 +75,9 @@ cédula de ciudadanía número MIL SESENTA Y OCHO MILLONES OCHOCIENTOS OCHENTA M
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera OCHENTA Y SIETE (87) No. SETENTA Y UNO GUION CUARENTA Y UNO (71-41) Teléfono: 3839662691
 
-Correo: ________ Ocupación: ________
+Correo: oscar.barrera74@correo.example Ocupación: ________
 
 **EDUARDO FELIPE MONTOYA BEDOYA**
 
@@ -85,9 +85,9 @@ cédula de ciudadanía número MIL SESENTA Y SIETE MILLONES TRESCIENTOS CUARENTA
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera DOS (2) No. OCHENTA Y NUEVE GUION OCHENTA Y OCHO (89-88) Teléfono: 3321515680
 
-Correo: ________ Ocupación: ________
+Correo: eduardo.felipe25@correo.example Ocupación: ________
 
 **ALBA RINCÓN MUESTRA**
 

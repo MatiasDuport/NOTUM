@@ -1,6 +1,7 @@
 PENDIENTES
 - bloquea: Los documentos no coinciden: estado civil (TOMÁS GALVIS ZÁRATE).
 - bloquea: Falta: linderos (300-1924592).
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (300-1924592).
 - bloquea: Esta minuta solo cubre la donación sin plazo, condición ni carga, de un inmueble determinado, que no abarque todos los bienes de quien dona ni una cuota de ellos.
 - bloquea: El inmueble ya tiene un usufructo inscrito. Si quien dona es quien lo tiene y quiere cederlo, esta minuta no lo cubre (300-1924592).
 - bloquea: La fecha en que termina el derecho ya pasó.

@@ -1,11 +1,12 @@
 # Diccionario de datos. Un campo nuevo se agrega aquí; el código no cambia.
-#   tipo: texto, nombre, direccion, documento, matricula, dinero, fecha, entero, codigo, catastral, booleano; literal (se pega a mano y se imprime igual, con sus párrafos; con `redacta`, la IA puede escribirlo a partir de una nota); o persona, inmueble, titulo (apuntan a otra entidad)
+#   tipo: texto, nombre, direccion, documento, matricula, dinero, fecha, entero, codigo, catastral, booleano; literal (se imprime igual, con sus párrafos; se pega a mano o, con `pide`, se copia del documento; con `redacta`, la IA puede escribirlo a partir de una nota); o persona, inmueble, titulo (apuntan a otra entidad)
 #   multiple: varios valores · identifica: sirve para reconocer a la entidad y se admite en cualquier documento
 #   nombre: cómo lo ve el trabajador · opciones: respuestas posibles cuando se pregunta
 #   pide: lo que se le pregunta a Claude; obligatorio en los campos que se leen
 #   cruza: lo respalda una persona ya respaldada que tenga ese mismo valor en ese campo
 #   amplia: número largo que casi ningún otro documento trae; en una imagen se confirma además en un recorte ampliado
 #   manda: qué documento vale si dos se contradicen; sin él, se pregunta · si_falta: null = si nadie lo trae, no existe; sin él, se pregunta
+#   sin_preguntar: si está en duda, queda como si nadie lo trajera; solo para lo que no cambia el negocio
 
 persona.numero: { nombre: Documento de identidad, tipo: documento, identifica: true, pide: "clase y número del documento: CC, CE, TI, PA (pasaporte) o NIT, y el número; en un NIT, también su dígito de verificación" } # clase y número: cc-123, ce-123, ti-123, pa-AB123, nit-900123456
 persona.nombre: { nombre: Nombre, tipo: nombre, identifica: true, manda: [identidad, registro-civil, existencia-representacion], pide: "primero los nombres y luego los apellidos, completos, aunque el documento imprima antes los apellidos; o la razón social con su sigla (S.A., S.A.S.)" }
@@ -18,6 +19,11 @@ persona.hijos_menores: { nombre: Tiene hijos menores de edad, tipo: booleano } #
 persona.curador: { nombre: Curador(a) de los hijos menores, tipo: persona } # lo nombra el juez de familia
 persona.defuncion_conyuge: { nombre: "Cónyuge o compañero(a) que murió: nombre completo y datos del registro civil de defunción", tipo: texto } # Ley 258 de 1996, art. 4, par. 2
 persona.domicilio: { nombre: Domicilio, tipo: texto, manda: [existencia-representacion], pide: "municipio donde está domiciliada; no el de expedición ni el de nacimiento" }
+# Van junto a la firma (Instrucción SNR 17 de 2016, num. 4.3.1.2)
+persona.direccion: { nombre: Dirección de la persona, tipo: direccion, si_falta: null, sin_preguntar: true, manda: &contacto [existencia-representacion, promesa-compraventa, solicitud-notarial, rut], pide: "dirección de residencia o de notificaciones de esta misma persona; no la del inmueble que se negocia ni la de otra persona" }
+persona.telefono: { nombre: Teléfono, tipo: texto, si_falta: null, sin_preguntar: true, manda: *contacto, pide: "un solo teléfono de esta misma persona: el celular o, si no hay, el primero" }
+persona.correo: { nombre: Correo electrónico, tipo: texto, si_falta: null, sin_preguntar: true, manda: *contacto, pide: "correo electrónico de esta misma persona" }
+persona.ocupacion: { nombre: Ocupación, tipo: texto, si_falta: null, sin_preguntar: true, manda: *contacto, pide: "profesión u ocupación, en palabras; null si solo trae un código" }
 persona.naturaleza: { nombre: Clase de persona jurídica, tipo: texto, pide: "clase de persona jurídica, como sociedad por acciones simplificada" } # de una persona jurídica (Decreto 960, art. 25)
 persona.poder: { nombre: Datos del poder, tipo: texto, pide: "en quien otorga el poder: qué poder es, ante quién y cuándo se autenticó o se otorgó, como en: Poder especial autenticado en la Notaría 2 de Cali el 5 de mayo de 2026" } # número, fecha y notaría, o quién lo autenticó; texto, porque uno privado no tiene número
 persona.poder_vivienda_familiar: { nombre: El poder trae la declaración que la ley exige sobre vivienda familiar, tipo: booleano } # Instrucción SNR 01-46 de 2001: sin eso el notario no autoriza
@@ -41,9 +47,12 @@ inmueble.matricula: { nombre: Matrícula inmobiliaria, tipo: matricula, identifi
 inmueble.direccion: { nombre: Dirección, tipo: direccion, identifica: true, manda: [certificado-tradicion], pide: "dirección del inmueble que se negocia, con torre, apartamento o lote; sin el municipio ni el departamento" }
 inmueble.codigo_catastral: { nombre: Código catastral, tipo: catastral, amplia: true, si_falta: null, manda: [certificado-tradicion, predial], pide: "código o cédula catastral actual, no el anterior" }
 inmueble.municipio: { nombre: Municipio, tipo: texto, manda: [certificado-tradicion], pide: "municipio donde está el inmueble" }
-inmueble.linderos: { nombre: Linderos, tipo: texto, manda: [escritura-anterior, certificado-tradicion], pide: "texto completo de los linderos, sin el área; null si solo remite a una escritura" }
-inmueble.area: { nombre: Área, tipo: texto, manda: [escritura-anterior, certificado-tradicion], pide: "área o cabida, con su unidad" }
+# Manda el folio: Registro devuelve la escritura cuyos linderos o área no coinciden con él (guía SNR de devoluciones, causales 1300 y 1301)
+inmueble.linderos: { nombre: Linderos, tipo: texto, manda: [certificado-tradicion, escritura-anterior], pide: "texto completo de los linderos, sin el área; null si solo remite a una escritura" }
+inmueble.area: { nombre: Área, tipo: texto, manda: [certificado-tradicion, escritura-anterior], pide: "área o cabida, con su unidad" }
 inmueble.total_anotaciones: { nombre: Total de anotaciones, tipo: entero, pide: "el total de anotaciones impreso al final del certificado; no las cuentes" }
+
+inmueble.certificado_fecha: { nombre: Fecha del certificado de tradición, tipo: fecha, si_falta: null, sin_preguntar: true, pide: "fecha en que se imprimió este certificado; no la de apertura del folio ni la de una anotación" }
 
 # Los calcula el código con las anotaciones del certificado (src/sdk/comprobar.ts)
 inmueble.propietarios: { nombre: Propietarios, tipo: persona, multiple: true, manda: [certificado-tradicion] }
@@ -102,7 +111,7 @@ negocio.autorizacion_judicial: { nombre: "Decisión del juez de familia que nomb
 negocio.defensor_familia: { nombre: Respuesta del Defensor de Familia, tipo: texto, opciones: [Aceptó la cancelación, La condicionó y ya se cumplió lo que pidió, No se pronunció dentro del plazo, La negó] } # sin hijos menores; con ellos decide el juez: Decreto 19 de 2012, art. 87; Consejo de Estado, concepto 2151 de 2013
 negocio.hipoteca_ampliacion: { nombre: Suma en que se amplía la hipoteca, tipo: dinero } # lo que se agrega, no el total
 negocio.hipoteca_liberada: { nombre: Valor de la garantía que corresponde a lo que se libera, tipo: dinero } # cancelación parcial; en propiedad horizontal, según el coeficiente: Decreto 1069 de 2015, art. 2.2.6.13.2.6.5
-negocio.clausulas_banco: { nombre: Cláusulas que exige el banco, tipo: literal, si_falta: null } # se insertan tal cual
+negocio.clausulas_banco: { nombre: Cláusulas que exige el banco, tipo: literal, si_falta: null, pide: "las cláusulas que el banco ordena incluir en la escritura de hipoteca, copiadas completas y palabra por palabra, con su número y su título, cada párrafo en su propio renglón. No incluyas la comparecencia, la constitución de la hipoteca, la descripción del inmueble, su tradición, la libertad de gravámenes, el valor del crédito, la aceptación ni las firmas, que la minuta ya trae; ni las condiciones del crédito que solo se informan al cliente. null si el documento no trae cláusulas para la escritura" } # se insertan tal cual
 # Hipotecas y garantías que no son la abierta sin límite ni la de cuantía determinada, y las que garantizan una deuda ajena
 negocio.deudor: { nombre: Personas que deben la obligación garantizada, tipo: persona, multiple: true } # si no son quienes hipotecan, se nombran y no comparecen (Código Civil, arts. 2439 y 2454)
 negocio.hipoteca_clase: { nombre: Clase de hipoteca, tipo: texto, opciones: [De cuantía determinada, Abierta con límite de cuantía, Abierta sin límite de cuantía] } # Resolución SNR RES-2026-001726-6, art. 9, par. 1
@@ -338,6 +347,9 @@ inmueble.municipal_oficina: { nombre: Entidad que expidió el paz y salvo munici
 inmueble.municipal_titular: { nombre: Contribuyente del paz y salvo municipal, tipo: nombre, cruza: persona.nombre, pide: "nombre del propietario o contribuyente" }
 inmueble.municipal_identificacion: { nombre: Identificación del contribuyente del paz y salvo municipal, tipo: documento, cruza: persona.numero, pide: "clase y número de identificación del propietario o contribuyente" }
 inmueble.municipal_vence: { nombre: Vencimiento del paz y salvo municipal, tipo: fecha, pide: "hasta cuándo es válido" }
+inmueble.valorizacion_numero: { nombre: Número del paz y salvo de valorización, tipo: texto, si_falta: null, pide: "número del paz y salvo o del certificado de valorización" }
+inmueble.valorizacion_fecha: { nombre: Fecha del paz y salvo de valorización, tipo: fecha, pide: "fecha en que se expidió" }
+inmueble.valorizacion_oficina: { nombre: Entidad que expidió el paz y salvo de valorización, tipo: texto, pide: "entidad que lo expidió" }
 inmueble.administracion_paz_y_salvo: { nombre: Fecha hasta la que cubre el paz y salvo de administración, tipo: fecha, pide: "fecha hasta la que está a paz y salvo por expensas comunes" } # hasta cuándo cubre
 
 inmueble.autorizacion_embargo: { nombre: Autorización para vender con embargo, tipo: texto, pide: "despacho que autoriza la venta y fecha con el mes en letras, como en: Juzgado 2 Civil de Cali, 5 de mayo de 2026" } # autorización para vender con embargo: despacho y fecha

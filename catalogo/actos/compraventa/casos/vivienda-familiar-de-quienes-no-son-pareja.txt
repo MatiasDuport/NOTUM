@@ -90,9 +90,9 @@ cédula de ciudadanía número MIL CUARENTA Y NUEVE MILLONES SETECIENTOS SETENTA
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera TREINTA Y NUEVE (39) No. SETENTA Y NUEVE GUION CUARENTA Y CUATRO (79-44) Teléfono: 3982979217
 
-Correo: ________ Ocupación: ________
+Correo: clara.helena25@correo.example Ocupación: ________
 
 **ANDRÉS FELIPE PATIÑO ARDILA**
 
@@ -100,9 +100,9 @@ cédula de ciudadanía número MIL SETENTA Y DOS MILLONES QUINIENTOS TREINTA Y U
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera CUARENTA Y OCHO (48) No. TREINTA Y OCHO GUION VEINTIUNO (38-21) Teléfono: 3864771963
 
-Correo: ________ Ocupación: ________
+Correo: andres.felipe48@correo.example Ocupación: ________
 
 **ANA EJEMPLO FICTICIA**
 

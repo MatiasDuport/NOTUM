@@ -89,6 +89,7 @@ test("aparecen todos los tipos de documento, los diseños de cédula y lo poco f
     "inventario-hijos",
     "inventario-particion",
     "licencia-urbanistica",
+    "paz-y-salvo-valorizacion",
     "planos",
     "solicitud-notarial",
   ]);

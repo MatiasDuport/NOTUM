@@ -1,4 +1,5 @@
 PENDIENTES
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (001-139662).
 - advierte: Quien vende debe avisar con al menos seis meses de anticipación: con un plazo de seis meses o menos, casi no podría recobrar el inmueble.
 
 MINUTA
@@ -89,9 +90,9 @@ cédula de ciudadanía número MIL SETENTA Y CINCO MILLONES OCHOCIENTOS OCHENTA 
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera TREINTA Y CINCO (35) No. OCHENTA Y NUEVE GUION CUARENTA Y OCHO (89-48) Teléfono: 3702165991
 
-Correo: ________ Ocupación: ________
+Correo: nicolas.tobon1@correo.example Ocupación: ________
 
 **ANA EJEMPLO FICTICIA**
 

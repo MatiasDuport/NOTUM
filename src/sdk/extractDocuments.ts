@@ -117,6 +117,9 @@ export async function extractDocuments(
       lecturas: { tipo: [tipo], fecha: [fecha] },
       paginas: [...visibles.values()].map(({ n, texto: t }) => {
         const recuadro = enFraccion(propias.find((p) => p.n === n)?.recuadro ?? [], medidas.get(n));
+        // Claude lo marca desde el título y deja fuera el membrete, que dice quién lo expidió.
+        const sola = leido.documentos.filter((d) => d.paginas.some((p) => p.n === n)).length === 1;
+        if (recuadro && sola && tipo !== "identidad") recuadro[1] = 0;
         return { n, texto: t !== null, ...(recuadro ? { recuadro } : {}) };
       }),
       entidades: sueltas

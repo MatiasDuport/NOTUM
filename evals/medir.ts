@@ -177,6 +177,17 @@ export type EnMinuta = {
  * Lo que ve la notaría: qué se le pregunta de más por no haber leído bien y, si no se le pregunta nada, en qué
  * difiere la minuta de la correcta. Una minuta distinta sin ninguna pregunta es el error que no puede pasar.
  */
+/** Los datos de contacto junto a la firma: si están en duda quedan en blanco, y eso no es equivocarse. */
+const CONTACTO = /(Dirección|Teléfono|Correo|Ocupación): .*?(?= Teléfono:| Ocupación:|\n|$)/g;
+export function mismoTexto(dice: string, era: string): boolean {
+  const igual = (a: string, b: string) => palabras(a).join(" ") === palabras(b).join(" ");
+  const ciertos = era.match(CONTACTO) ?? [];
+  return (
+    igual(dice.replace(CONTACTO, "$1"), era.replace(CONTACTO, "$1")) &&
+    (dice.match(CONTACTO) ?? []).every((c, i) => c.endsWith(": ________") || igual(c, ciertos[i] ?? ""))
+  );
+}
+
 export function enMinuta(
   leido: Caso,
   entregados: Entregado[],
@@ -189,7 +200,7 @@ export function enMinuta(
     const con = { ...c, actos };
     return {
       pendientes: new Set(validateCase(con, catalogo, notaria).map((p) => p.id)),
-      bloques: new Map(generateMinute(con, catalogo, notaria).map((b) => [b.id, palabras(b.base).join(" ")])),
+      bloques: new Map(generateMinute(con, catalogo, notaria).map((b) => [b.id, b.base])),
     };
   }) as [
     { pendientes: Set<string>; bloques: Map<string, string> },
@@ -205,7 +216,7 @@ export function enMinuta(
       ? []
       : [...ids]
           .map((id) => ({ bloque: id, dice: mio.bloques.get(id), era: suyo.bloques.get(id) }))
-          .filter((b) => b.dice !== b.era),
+          .filter((b) => b.dice === undefined || b.era === undefined || !mismoTexto(b.dice, b.era)),
   };
 }
 

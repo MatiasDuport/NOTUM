@@ -1,4 +1,5 @@
 PENDIENTES
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (001-139662).
 - advierte: Verifica que el acuerdo no trate del estado civil de las personas, sobre el que no se puede transigir, ni de alimentos futuros debidos por ley, que necesitan aprobación judicial.
 - advierte: Verifica que el proceso no haya terminado ya con una sentencia en firme: si alguna de las partes no lo sabe, la transacción es nula.
 - advierte: El poder debe ser especial para transigir y decir sobre qué bienes, derechos y acciones. Verifícalo (PATRICIA JIMENA JARAMILLO MAHECHA).

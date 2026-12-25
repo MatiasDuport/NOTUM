@@ -1,4 +1,5 @@
 PENDIENTES
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (300-1924592).
 - advierte: Verifica que el título del usufructo no prohíba cederlo, o que quien es propietario haya levantado la prohibición: hipotecarlo puede terminar en su venta (300-1924592).
 
 MINUTA

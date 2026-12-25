@@ -134,7 +134,12 @@ const minuscula = (s: string) => (/^\p{Lu}{2}/u.test(s) ? s : s.charAt(0).toLowe
 function deDatos(ctx: Contexto, requisitos: Requisito[], dicho: Dicho[]): Pendiente[] {
   const { campos } = ctx.catalogo;
   const porDato = Map.groupBy(dicho, (d) => `${d.entidad}\n${d.campo}`);
-  const dudas = ctx.hechos.filter((h) => IDENTIDAD.has(h.campo) && !sePuedeUsar(h));
+  // La fecha de un poder no es la de un título: sin número y sin que nadie lo nombre, no se usa en nada.
+  const ajeno = (e: string) =>
+    e.startsWith("titulo:?") &&
+    !ctx.hecho(e, "titulo.numero") &&
+    !ctx.hechos.some((h) => h.valores.includes(e));
+  const dudas = ctx.hechos.filter((h) => IDENTIDAD.has(h.campo) && !sePuedeUsar(h) && !ajeno(h.entidad));
   const datos = new Map([...ctx.faltan, ...dudas.map((h) => [`${h.entidad}\n${h.campo}`, h] as const)]);
   const vendra = porVenir(ctx, requisitos);
 

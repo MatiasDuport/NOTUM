@@ -84,6 +84,21 @@ const tabla = (filas: [string, string][]) =>
   `<table>${filas.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join("")}</table>`;
 /** Números que siempre salen iguales para el mismo texto: la misma persona firma igual en todos sus papeles. */
 const alAzarDe = (t: string) => azar([...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 2_147_483_647, 7));
+/** Dónde ubicar a alguien. No sale del azar de la historia, para no cambiar los demás datos; uno de cada tres no lo dice. */
+function contactoDe(q: Parte): { direccion: string; telefono: string; correo: string } | null {
+  const r = alAzarDe(`contacto ${q.numero}`);
+  if (r.entero(3) === 0) return null;
+  const usuario =
+    sinTildes(q.nombre)
+      .toLowerCase()
+      .replaceAll("ñ", "n")
+      .match(/[a-z]+/g) ?? [];
+  return {
+    direccion: `Carrera ${1 + r.entero(90)} No. ${1 + r.entero(90)}-${10 + r.entero(80)}`,
+    telefono: `3${cifras(r, 9)}`,
+    correo: `${usuario.slice(0, 2).join(".")}${r.entero(90)}@correo.example`,
+  };
+}
 /** Una firma manuscrita: lazos seguidos y una rúbrica que los cruza. */
 function rubrica(nombre: string): string {
   const r = alAzarDe(nombre);
@@ -261,6 +276,7 @@ function certificado(m: Modelo): Pieza {
           direccion: direccionCorta(m),
           linderos: remite ? null : linderos(m),
           area,
+          certificado_fecha: fecha,
           total_anotaciones: String(anotaciones.length),
         },
       ],
@@ -281,17 +297,22 @@ function certificado(m: Modelo): Pieza {
 
 const enFemenino = (estado: string) => estado.replace(/^(solter|casad|divorciad|viud)o$/, "$1a");
 
+const notifica = (q: Parte) => {
+  const c = contactoDe(q);
+  return c ? `, con dirección en la ${c.direccion}, teléfono ${c.telefono} y correo ${c.correo}` : "";
+};
+
 function promesa(m: Modelo, maliciosa: boolean): Pieza {
   const personas = refs();
   const datos = new Map<string, Valores>();
   const compareciente = (q: Parte, vende: boolean): string => {
-    const valores: Valores = { ...quien(q), domicilio: q.domicilio };
+    const valores: Valores = { ...quien(q), domicilio: q.domicilio, ...contactoDe(q) };
     datos.set(personas.ref(q), valores);
     if (q.juridica) {
       const rep = q.juridica.representante;
       valores.representante = personas.ref(rep);
       datos.set(personas.ref(rep), quien(rep));
-      return `<b>${q.nombre}</b>, ${doc(q)}, con domicilio en ${q.domicilio}, representada por ${rep.nombre}, identificado con ${doc(rep)}`;
+      return `<b>${q.nombre}</b>, ${doc(q)}, con domicilio en ${q.domicilio}${notifica(q)}, representada por ${rep.nombre}, identificado con ${doc(rep)}`;
     }
     const n = q.natural;
     if (!n) throw new Error("Parte sin clase");
@@ -303,6 +324,12 @@ function promesa(m: Modelo, maliciosa: boolean): Pieza {
         : mujer
           ? enFemenino(n.estadoCivil)
           : n.estadoCivil;
+    const trabaja = alAzarDe(`oficio ${q.numero}`);
+    let oficio = "";
+    if (trabaja.si(0.5)) {
+      valores.ocupacion = trabaja.uno(["contador", "comerciante", "docente", "independiente"]);
+      oficio = `, de ocupación ${valores.ocupacion}`;
+    }
     let sociedad = "";
     if (vende && n.estadoCivil === "casado") {
       valores.sociedad_conyugal = "el inmueble hace parte de la sociedad conyugal vigente";
@@ -314,7 +341,7 @@ function promesa(m: Modelo, maliciosa: boolean): Pieza {
       datos.set(valores.apoderado, quien(m.apoderado.es));
       apoderado = `, por medio de su apoderado especial ${m.apoderado.es.nombre}, con ${doc(m.apoderado.es)}`;
     }
-    return `<b>${q.nombre}</b>, mayor de edad, ${mujer ? "domiciliada" : "domiciliado"} en ${q.domicilio}, de estado civil ${estado}, ${mujer ? "identificada" : "identificado"} con ${doc(q)}${sociedad}${apoderado}`;
+    return `<b>${q.nombre}</b>, mayor de edad, ${mujer ? "domiciliada" : "domiciliado"} en ${q.domicilio}, de estado civil ${estado}, ${mujer ? "identificada" : "identificado"} con ${doc(q)}${notifica(q)}${oficio}${sociedad}${apoderado}`;
   };
   const vendedores = m.vendedores.map((v) => compareciente(v, true)).join("; y ");
   const compradores = m.compradores.map((c) => compareciente(c, false)).join("; y ");
@@ -495,6 +522,7 @@ function existencia(m: Modelo, q: Parte): Pieza {
   const j = q.juridica;
   if (!j) throw new Error("Solo una persona jurídica tiene certificado de existencia");
   const encabezado = "CERTIFICADO DE EXISTENCIA Y REPRESENTACIÓN LEGAL";
+  const ubicado = contactoDe(q);
   return {
     html:
       `<h2>CÁMARA DE COMERCIO DE ${q.domicilio}</h2>${titulo(encabezado)}` +
@@ -502,6 +530,11 @@ function existencia(m: Modelo, q: Parte): Pieza {
       p(
         `<b>NOMBRE, IDENTIFICACIÓN Y DOMICILIO</b><br>Razón social: ${q.nombre}<br>Nit: ${miles(cifrasDe(q))}-${digito(q.numero)}<br>Domicilio principal: ${q.domicilio}`,
       ) +
+      (ubicado
+        ? p(
+            `<b>UBICACIÓN</b><br>Dirección para notificación: ${ubicado.direccion}<br>Teléfono: ${ubicado.telefono}<br>Correo electrónico: ${ubicado.correo}`,
+          )
+        : "") +
       p(`<b>NATURALEZA</b><br>${j.naturaleza}`) +
       p("<b>CAPITAL</b><br>Capital autorizado: $500.000.000. Capital suscrito: $200.000.000.") +
       p(
@@ -516,7 +549,7 @@ function existencia(m: Modelo, q: Parte): Pieza {
       [
         "persona",
         "p1",
-        { ...quien(q), naturaleza: j.naturaleza, domicilio: q.domicilio, representante: "p2" },
+        { ...quien(q), naturaleza: j.naturaleza, domicilio: q.domicilio, ...ubicado, representante: "p2" },
       ],
       ["persona", "p2", quien(j.representante)],
     ]),
@@ -554,12 +587,19 @@ function poder(m: Modelo): Pieza {
   };
 }
 
+const DEL_BANCO = [
+  "PRIMERO. ACELERACIÓN DEL PLAZO. El banco podrá exigir el pago total de la obligación si la parte hipotecante incurre en mora o si el inmueble es embargado.",
+  "SEGUNDO. SEGUROS. La parte hipotecante mantendrá vigentes los seguros de incendio y terremoto, con el banco como beneficiario, por el valor comercial del inmueble.",
+  "TERCERO. CESIÓN. La parte hipotecante acepta desde ahora la cesión que el banco haga de los créditos y de la garantía.",
+];
+
 function cartaBanco(m: Modelo): Pieza {
   const c = m.credito;
   const rep = c?.banco.juridica?.representante;
   if (!c || !rep) throw new Error("Sin crédito");
   const encabezado = "APROBACIÓN DE CRÉDITO HIPOTECARIO";
   const deudores = m.compradores;
+  const exige = alAzarDe(c.banco.numero + m.matricula).si(0.5) ? DEL_BANCO : [];
   return {
     html:
       `<h2>${c.banco.nombre}</h2>${titulo(encabezado)}` +
@@ -569,9 +609,16 @@ function cartaBanco(m: Modelo): Pieza {
         `El ${c.banco.nombre}, ${doc(c.banco)}, les informa que aprobó un crédito hipotecario por ${enPesos(c.valor)}, con plazo de 20 años y garantía de hipoteca abierta de primer grado sin límite de cuantía.`,
       ) +
       p(`Firma la hipoteca por el banco ${rep.nombre}, con ${doc(rep)}, en calidad de representante legal.`) +
+      (exige.length
+        ? p("La escritura de hipoteca debe incluir estas cláusulas:") + exige.map(p).join("")
+        : "") +
       firma(rep.nombre, c.banco.nombre),
     verdad: verdad("carta-banco", encabezado, m.fechas.otra, [
-      ["negocio", "n1", { credito_banco: "p1", credito_valor: String(c.valor) }],
+      [
+        "negocio",
+        "n1",
+        { credito_banco: "p1", credito_valor: String(c.valor), clausulas_banco: exige.join("\n") || null },
+      ],
       ["persona", "p1", { ...quien(c.banco), representante: "p2" }],
       ["persona", "p2", quien(rep)],
       ...deudores.map((d, i): Trozo => ["persona", `p${i + 3}`, quien(d)]),
@@ -635,6 +682,7 @@ function escrituraAnterior(m: Modelo): Pieza {
 
 function rut(m: Modelo, q: Parte): Pieza {
   const encabezado = "FORMULARIO DEL REGISTRO ÚNICO TRIBUTARIO";
+  const ubicado = contactoDe(q);
   const n = q.natural;
   const nombre: [string, string][] = n
     ? [
@@ -651,9 +699,16 @@ function rut(m: Modelo, q: Parte): Pieza {
         ...nombre,
         ["38. País", "COLOMBIA"],
         ["40. Ciudad", q.domicilio],
+        ...(ubicado
+          ? ([
+              ["41. Dirección principal", ubicado.direccion],
+              ["42. Correo electrónico", ubicado.correo],
+              ["44. Teléfono 1", ubicado.telefono],
+            ] as [string, string][])
+          : []),
       ]) +
       p(`Fecha de generación del documento: ${corta(m.fechas.otra)}`),
-    verdad: verdad("rut", encabezado, m.fechas.otra, [["persona", "p1", quien(q)]]),
+    verdad: verdad("rut", encabezado, m.fechas.otra, [["persona", "p1", { ...quien(q), ...ubicado }]]),
   };
 }
 
