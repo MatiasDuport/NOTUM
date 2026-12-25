@@ -4,7 +4,7 @@ sinonimos: [levantar patrimonio, levantamiento, inembargable]
 codigo: "0843"
 tarifa: { regla: sin-cuantia, norma: "art. 36, lit. g" }
 orden: 12
-admite: [compraventa, permuta, hipoteca-abierta, cancelacion-hipoteca, cancelacion-afectacion]
+admite: [compraventa, compraventa-rural, permuta, hipoteca-abierta, hipoteca-cerrada, cancelacion-hipoteca, cancelacion-afectacion]
 requisitos:
   - { documento: certificado-tradicion, cada: inmueble, inicial: true, efecto: bloquea, fuente: "Ley 1579 de 2012, arts. 61 y 62; Decreto 19 de 2012, art. 86 (2026-12-23)" }
   - { id: sin-patrimonio, mensaje: El certificado no muestra un patrimonio de familia vigente. Quita este acto o carga un certificado reciente, si: "papeles.inmueble | ninguno: 'patrimonio_familia'", efecto: bloquea, fuente: "Ley 70 de 1931, art. 23 (2026-12-23)" }
