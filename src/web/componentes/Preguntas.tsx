@@ -4,7 +4,7 @@ import { mostrarValores, nombreDe } from "../formato.ts";
 import type { Contexto } from "../solicitud.ts";
 import { EditorDato, ElegirPapel, esEntidad } from "./Dato.tsx";
 import { Recorte } from "./Pagina.tsx";
-import { Aviso, Boton, CAJA, Campo, cn, Fila, useAccion } from "./ui.tsx";
+import { Aviso, Boton, CAJA, Campo, cn, Fila, Pastilla, useAccion } from "./ui.tsx";
 
 const clase = (p: PendienteVista) => p.id.slice(0, p.id.indexOf("/")) || p.id;
 
@@ -30,8 +30,8 @@ export function Preguntas({ ctx, verDatos }: { ctx: Contexto; verDatos: () => vo
   if (!p) return null;
 
   return (
-    <div className="space-y-6">
-      <article aria-labelledby="pregunta" className="rounded-lg border border-linea bg-panel">
+    <div className="space-y-12">
+      <article aria-labelledby="pregunta">
         <Una
           key={p.id}
           ctx={ctx}
@@ -44,39 +44,38 @@ export function Preguntas({ ctx, verDatos }: { ctx: Contexto; verDatos: () => vo
         />
       </article>
       {pendientes.length > 1 && (
-        <nav aria-label="Todas las preguntas">
-          <ol className="divide-y divide-linea border-y border-linea text-sm">
-            {pendientes.map((x) => (
-              <li key={x.id}>
-                <button
-                  type="button"
-                  aria-current={x.id === p.id ? "step" : undefined}
-                  onClick={() => {
-                    respondio.current = true;
-                    setElegida(x.id);
-                  }}
-                  className={cn(
-                    "flex w-full gap-3 px-2 py-2.5 text-left hover:bg-panel",
-                    x.id === p.id ? "text-texto" : "text-suave",
-                  )}
-                >
-                  <span
-                    aria-hidden="true"
-                    className={x.efecto === "bloquea" ? "text-pregunta" : "text-suave"}
+        <details>
+          <summary className="min-h-11 content-center text-suave underline decoration-1 underline-offset-4 hover:text-texto">
+            Ver todas las preguntas
+          </summary>
+          <nav aria-label="Todas las preguntas" className="panel mt-3 max-w-3xl p-3">
+            <ol>
+              {pendientes.map((x) => (
+                <li key={x.id}>
+                  <button
+                    type="button"
+                    aria-current={x.id === p.id ? "step" : undefined}
+                    onClick={() => {
+                      respondio.current = true;
+                      setElegida(x.id);
+                    }}
+                    className={cn(
+                      "min-h-12 w-full rounded-2xl px-4 py-2.5 text-left hover:bg-alto",
+                      x.id === p.id && "bg-alto/60 font-bold",
+                    )}
                   >
-                    {x.efecto === "bloquea" ? "●" : "○"}
-                  </span>
-                  <span>
                     {x.mensaje}
                     {x.efecto !== "bloquea" && (
-                      <span className="block text-suave">Aviso: no impide seguir si lo revisas</span>
+                      <span className="block text-sm font-normal text-suave">
+                        Aviso: no impide seguir si lo revisas
+                      </span>
                     )}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </nav>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </details>
       )}
     </div>
   );
@@ -103,16 +102,35 @@ function Una({
   }, [enfocar]);
   const lugar = p.lugar;
   return (
-    <div className={cn("grid grid-cols-[minmax(0,1fr)] gap-5 p-4 sm:p-5", lugar && "xl:grid-cols-2")}>
-      <div className="space-y-4">
-        <h2 id="pregunta" ref={titulo} tabIndex={-1} className="text-lg font-semibold outline-none">
-          {p.mensaje}
-        </h2>
+    <div
+      className={cn(
+        "grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-8",
+        lugar ? "lg:grid-cols-2" : "max-w-3xl",
+      )}
+    >
+      <div className="space-y-7">
+        <div className="space-y-4">
+          <p>
+            <Pastilla tono="ambar">
+              {ctx.vista.pendientes.length === 1
+                ? "Última pregunta"
+                : `Quedan ${ctx.vista.pendientes.length} preguntas`}
+            </Pastilla>
+          </p>
+          <h1
+            id="pregunta"
+            ref={titulo}
+            tabIndex={-1}
+            className="text-[clamp(1.6rem,2.6vw,2.3rem)] leading-[1.14] font-black tracking-tight outline-none wrap-anywhere"
+          >
+            {p.mensaje}
+          </h1>
+        </div>
         <Respuesta ctx={ctx} p={p} enfocar={enfocar} alResponder={alResponder} verDatos={verDatos} />
         {p.fuente && <p className="text-sm text-suave">Fuente: {p.fuente}</p>}
       </div>
       {lugar && (
-        <div className="max-xl:order-first xl:sticky xl:top-4 xl:self-start">
+        <div className="max-lg:order-first lg:sticky lg:top-6 lg:self-start">
           <Recorte
             key={`${lugar.archivo}/${lugar.pagina}`}
             solicitud={ctx.vista.id}
@@ -326,8 +344,10 @@ function ConfirmarDocumento({
         .filter((g) => !enUnRenglon(g))
         .map(([entidad, datos]) => (
           <div key={entidad}>
-            {entidad !== "negocio" && <h3 className="text-sm font-semibold">{nombreDe(entidad, vista)}</h3>}
-            <ul className="divide-y divide-linea text-sm">
+            {entidad !== "negocio" && (
+              <h3 className="mb-1 text-lg font-extrabold">{nombreDe(entidad, vista)}</h3>
+            )}
+            <ul>
               {datos.map((d) => {
                 const k = `${entidad} ${d.campo}`;
                 return (
@@ -346,7 +366,7 @@ function ConfirmarDocumento({
             </ul>
           </div>
         ))}
-      <ul className="divide-y divide-linea text-sm empty:hidden">
+      <ul className="empty:hidden">
         {grupos.filter(enUnRenglon).map(([entidad, datos]) => {
           const suyo = (campo: string) => datos.find((d) => d.campo === campo && d.valores.length);
           const anotacion = suyo("anotacion.numero");
@@ -381,7 +401,7 @@ function ConfirmarDocumento({
               abierta={(corrige ?? "").startsWith(`${entidad} `)}
               alPulsar={() => setCorrige(corrige?.startsWith(`${entidad} `) ? undefined : `${entidad} `)}
             >
-              <ul className="divide-y divide-linea border-l border-linea pl-3">
+              <ul className="border-linea border-l-2 pl-5">
                 {datos.map((d) => {
                   const k = `${entidad} ${d.campo}`;
                   return (
@@ -441,13 +461,13 @@ function LlenarArchivo({ ctx, archivo }: { ctx: Contexto; archivo: string }) {
       <Boton ocupado={ocupado} onClick={() => correr(solicitud.reintentar)}>
         Reintentar la lectura
       </Boton>
-      <label className="block text-sm text-suave">
+      <label className="block text-suave">
         O escribe sus datos. ¿Qué documento es?
         <select
           name="como"
           value={como}
           onChange={(e) => setComo(e.target.value)}
-          className={cn(CAJA, "mt-1 text-texto")}
+          className={cn(CAJA, "mt-1.5")}
         >
           <option value="">Elige uno</option>
           {Object.entries(catalogo.documentos).map(([id, d]) => (
@@ -484,7 +504,7 @@ export function Papeles({ ctx, acto }: { ctx: Contexto; acto: string }) {
   const [cambia, setCambia] = useState<string>();
   const suyo = vista.actos.find((a) => a.id === acto);
   return (
-    <ul className="divide-y divide-linea text-sm">
+    <ul>
       {Object.entries(catalogo.papeles[acto] ?? {}).map(([papel, def]) => (
         <Fila
           key={papel}

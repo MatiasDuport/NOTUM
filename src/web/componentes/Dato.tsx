@@ -4,6 +4,9 @@ import { mostrar, nombreDe } from "../formato.ts";
 import type { Contexto } from "../solicitud.ts";
 import { Aviso, Boton, CAJA, Campo, cn, useAccion } from "./ui.tsx";
 
+const CASILLA =
+  "chip flex min-h-14 cursor-pointer items-center gap-4 rounded-2xl px-5 py-2.5 has-checked:ring-2 has-checked:ring-current";
+
 export const esEntidad = (tipo: string) => ["persona", "inmueble", "titulo"].includes(tipo);
 const EJEMPLOS: Record<string, string> = {
   documento: "CC 1.234.567",
@@ -40,6 +43,7 @@ export function EditorDato({
   const id = useId();
   const { ocupado, error, setError, correr } = useAccion();
   const [marcados, setMarcados] = useState(actuales);
+  const [escribe, setEscribe] = useState(false);
   const [texto, setTexto] = useState(def && !def.multiple && !esEntidad(def.tipo) ? (actuales[0] ?? "") : "");
   if (!def) return null;
 
@@ -71,23 +75,32 @@ export function EditorDato({
     id,
     value: texto,
     className: CAJA,
-    autoFocus: Boolean(enfocar) && ofrecidas.length === 0,
+    autoFocus: escribe || (Boolean(enfocar) && ofrecidas.length === 0),
     required: !def.multiple,
     placeholder: EJEMPLOS[def.tipo],
   };
+
+  // Con opciones a la vista, escribir otra es la excepción.
+  const conCampo = def.multiple || (!fijas && (escribe || !ofrecidas.length));
+  const noHay = def.puedeFaltar && (
+    <Boton variante="suave" ocupado={ocupado} onClick={() => responder([])}>
+      No hay
+    </Boton>
+  );
+  const cortas = ofrecidas.every((o) => mostrar(def.tipo, o, vista).length < 12);
 
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: solo filtra la repetición de Enter.
     <div className="space-y-3" onKeyDown={sinRepetir}>
       {ofrecidas.length > 0 &&
         (def.multiple ? (
-          <fieldset className="space-y-1">
+          <fieldset className="space-y-3">
             <legend className="sr-only">{def.nombre}</legend>
             {ofrecidas.map((o) => (
-              <label key={o} className="flex min-h-9 items-center gap-2.5 text-sm">
+              <label key={o} className={CASILLA}>
                 <input
                   type="checkbox"
-                  className="size-4 accent-accion"
+                  className="size-5 shrink-0 accent-foco"
                   checked={marcados.includes(o)}
                   onChange={(e) =>
                     setMarcados(e.target.checked ? [...marcados, o] : marcados.filter((x) => x !== o))
@@ -98,7 +111,7 @@ export function EditorDato({
             ))}
           </fieldset>
         ) : (
-          <div className="flex flex-wrap gap-2">
+          <div className={cn("flex gap-3", cortas ? "flex-wrap" : "flex-col")}>
             {ofrecidas.map((o, i) => (
               <Boton
                 key={o}
@@ -106,7 +119,10 @@ export function EditorDato({
                 // Con una sola lectura, Enter la confirma. Entre varias hay que elegir.
                 autoFocus={Boolean(enfocar) && i === 0 && ofrecidas.length === 1}
                 aria-pressed={actuales.includes(o)}
-                className={cn("h-auto max-w-full py-2 text-left", actuales.includes(o) && "border-accion")}
+                className={cn(
+                  "h-auto min-h-14 max-w-full justify-start px-6 py-3 text-left text-lg font-bold wrap-anywhere",
+                  actuales.includes(o) && "ring-2 ring-current",
+                )}
                 onClick={() => responder([o])}
               >
                 {mostrar(def.tipo, o, vista)}
@@ -114,10 +130,10 @@ export function EditorDato({
             ))}
           </div>
         ))}
-      {(!fijas || def.multiple) && (
-        <form onSubmit={enviar} className="flex flex-wrap items-end gap-2">
+      {conCampo && (
+        <form onSubmit={enviar} className="flex flex-wrap items-end gap-3">
           <div className="min-w-56 flex-1">
-            <label htmlFor={id} className="mb-1 block text-sm text-suave">
+            <label htmlFor={id} className="mb-1.5 block text-suave">
               {ofrecidas.length ? "Otro" : def.nombre}
             </label>
             {def.seRedacta && (
@@ -163,12 +179,16 @@ export function EditorDato({
               Redactar con IA
             </Boton>
           )}
-          {def.puedeFaltar && (
-            <Boton variante="suave" ocupado={ocupado} onClick={() => responder([])}>
-              No hay
-            </Boton>
-          )}
+          {noHay}
         </form>
+      )}
+      {!conCampo && !fijas && (
+        <div className="flex flex-wrap gap-x-4">
+          <Boton variante="suave" onClick={() => setEscribe(true)}>
+            Es otra respuesta
+          </Boton>
+          {noHay}
+        </div>
       )}
       {error && <Aviso>{error}</Aviso>}
     </div>
@@ -232,8 +252,8 @@ export function NuevaEntidad({
     });
   };
   return (
-    <form onSubmit={crear} className="space-y-3 rounded-md border border-linea p-3">
-      <p className="text-sm font-semibold">{def.que}</p>
+    <form onSubmit={crear} className="space-y-4 rounded-[20px] bg-hondo/60 p-5">
+      <p className="font-bold">{def.que}</p>
       <div className="grid gap-3 sm:grid-cols-2">
         <Campo etiqueta={def.numero[0]} name="numero" placeholder={def.numero[1]} required autoFocus />
         {clase === "titulo" && <Campo etiqueta="Fecha" name="fecha" type="date" required />}
@@ -284,13 +304,13 @@ export function ElegirPapel({
   return (
     <div className="space-y-3">
       {candidatos.length > 0 && (
-        <fieldset>
+        <fieldset className="space-y-3">
           <legend className="sr-only">{def.etiqueta}</legend>
           {candidatos.map((id) => (
-            <label key={id} className="flex min-h-9 items-center gap-2.5 text-sm">
+            <label key={id} className={CASILLA}>
               <input
                 type="checkbox"
-                className="size-4 accent-accion"
+                className="size-5 shrink-0 accent-foco"
                 checked={marcados.includes(id)}
                 onChange={(e) =>
                   setMarcados(e.target.checked ? [...marcados, id] : marcados.filter((x) => x !== id))

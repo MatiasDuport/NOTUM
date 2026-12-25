@@ -1,4 +1,4 @@
-import { cabe, cargar, entrar, expect, nueva, piezas, sinFallasDeAccesibilidad, test } from "./base.ts";
+import { cabe, cargar, entrar, expect, nueva, paso, piezas, sinFallasDeAccesibilidad, test } from "./base.ts";
 
 test("un poder especial con una sola cédula, y las facultades redactadas con IA @telefono", async ({
   page,
@@ -12,6 +12,8 @@ test("un poder especial con una sola cédula, y las facultades redactadas con IA
   const campo = page.getByRole("article").getByRole("textbox");
   const guardar = page.getByRole("button", { name: "Guardar", exact: true });
 
+  await expect(page.getByRole("status").first()).toHaveText(/^Falta/);
+  await paso(page, "Preguntas").click();
   // La única cédula es la de quien da el poder: no se pregunta quién es.
   await expect(pregunta).toHaveText(/estado civil/);
   const respuestas: [RegExp, string][] = [
@@ -54,5 +56,5 @@ test("un poder especial con una sola cédula, y las facultades redactadas con IA
     await expect(pregunta.filter({ hasText: texto })).toHaveCount(0);
   }
   await expect(estado).toHaveText("Lista para descargar");
-  await expect(page.getByText("Recibir el precio.")).toBeVisible();
+  await expect(page.locator(".papel").getByText("Recibir el precio.")).toBeVisible();
 });

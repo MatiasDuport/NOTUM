@@ -35,16 +35,20 @@ export function Recorte({ solicitud, lugar, titulo }: { solicitud: string; lugar
   const [falla, setFalla] = useState(false);
   if (falla) return <p className="text-sm text-suave">No se pudo mostrar la página de {titulo}.</p>;
   return (
-    <figure>
-      <button type="button" onClick={() => setEntera(true)} className="block w-full overflow-hidden rounded">
+    <figure className="hoja">
+      <button
+        type="button"
+        onClick={() => setEntera(true)}
+        className="block w-full overflow-hidden rounded-md"
+      >
         <img
           src={direccion(solicitud, lugar)}
           onError={() => setFalla(true)}
           alt={`${titulo}, página ${lugar.pagina}. Ver la página entera`}
-          className="max-h-[28rem] min-h-24 w-full bg-alto object-contain"
+          className="max-h-[34rem] min-h-24 w-full object-contain"
         />
       </button>
-      <figcaption className="mt-1 text-sm text-suave">
+      <figcaption className="px-4 py-2.5 text-sm text-suave">
         {titulo}, página {lugar.pagina}
       </figcaption>
       {entera && (

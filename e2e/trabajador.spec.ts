@@ -1,6 +1,17 @@
 import { readFile } from "node:fs/promises";
 import type { Download, Page } from "@playwright/test";
-import { cabe, cargar, entrar, expect, nueva, piezas, sinFallasDeAccesibilidad, test } from "./base.ts";
+import {
+  abrirDatos,
+  cabe,
+  cargar,
+  entrar,
+  expect,
+  nueva,
+  paso,
+  piezas,
+  sinFallasDeAccesibilidad,
+  test,
+} from "./base.ts";
 
 const estado = (page: Page) => page.getByRole("status").first();
 const archivo = (page: Page, nombre: string) => page.getByRole("paragraph").filter({ hasText: nombre });
@@ -19,21 +30,21 @@ test("un expediente sin dudas llega solo a la minuta y se descarga @telefono", a
   await cargar(page, await piezas(55));
   await expect(estado(page)).toHaveText("Lista para descargar");
   // Nadie tocó Preguntas: la minuta se abrió sola.
-  await expect(page.getByRole("tab", { name: "Minuta" })).toHaveAttribute("data-state", "active");
+  await expect(paso(page, "Minuta")).toHaveAttribute("data-state", "active");
   await expect(page.getByText("PRIMERA.").first()).toBeVisible();
   await cabe(page);
   await sinFallasDeAccesibilidad(page);
 
   for (const [boton, firma] of [
-    ["Descargar Word", "PK\u0003\u0004"],
-    ["Descargar PDF", "%PDF"],
+    ["Descargar en Word", "PK\u0003\u0004"],
+    ["Descargar en PDF", "%PDF"],
   ] as const) {
     const baja = page.waitForEvent("download");
     await page.getByRole("button", { name: boton }).click();
     expect(await cabecera(await baja)).toBe(firma);
   }
 
-  await page.getByRole("tab", { name: "Todos los datos" }).click();
+  await abrirDatos(page);
   await cabe(page);
   await sinFallasDeAccesibilidad(page);
   await page
@@ -73,6 +84,7 @@ test("en modo asistido basta un clic por documento @telefono", async ({ page, as
   await cargar(page, await piezas(55));
   await expect(page.getByText("8 archivos", { exact: true })).toBeVisible();
   await expect(estado(page)).toHaveText(/Faltan \d+ respuestas/);
+  await page.getByRole("button", { name: "Responder" }).click();
   await expect(page.getByRole("article").getByRole("img")).toBeVisible();
   await cabe(page);
   await sinFallasDeAccesibilidad(page);
@@ -95,7 +107,9 @@ test("lo que falta se responde con el teclado", async ({ page, sitio }) => {
   await nueva(page, "venta urbano");
   await cargar(page, await piezas(55, (t) => t !== "promesa-compraventa"));
   await expect(estado(page)).toHaveText(/Faltan? \d+ respuestas?/);
+  await paso(page, "Preguntas").click();
   await expect(pregunta(page)).toBeVisible();
+  await page.getByText("Ver todas las preguntas").click();
   await sinFallasDeAccesibilidad(page);
 
   // Sin la promesa, quién compra y el precio los dice una persona.
@@ -118,9 +132,9 @@ test("lo que falta se responde con el teclado", async ({ page, sitio }) => {
   await precio.fill("250.000.000");
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "Falta: precio." })).toHaveCount(0);
-  await page.getByRole("tab", { name: "Minuta" }).click();
+  await paso(page, "Minuta").click();
   await expect(page.getByText(/DOSCIENTOS CINCUENTA MILLONES/i).first()).toBeVisible();
-  await expect(page.getByText("COMPRADORA FICTICIA DE PRUEBA").first()).toBeVisible();
+  await expect(page.locator(".papel").getByText("COMPRADORA FICTICIA DE PRUEBA").first()).toBeVisible();
 });
 
 test("una cláusula editada se conserva y avisa si cambia un dato", async ({ page, sitio }) => {
@@ -140,18 +154,19 @@ test("una cláusula editada se conserva y avisa si cambia un dato", async ({ pag
   await page.keyboard.type(" TEXTO PROPIO DE LA PRUEBA");
   await sinFallasDeAccesibilidad(page);
   // Salir de la cláusula la guarda.
-  await page.getByRole("tab", { name: "Todos los datos" }).click();
-  await page.getByRole("tab", { name: "Minuta" }).click();
+  await paso(page, "Documentos").click();
+  await paso(page, "Minuta").click();
   await expect(page.getByText("TEXTO PROPIO DE LA PRUEBA")).toBeVisible();
   await expect(estado(page)).toHaveText("Lista para descargar");
 
-  await page.getByRole("tab", { name: "Todos los datos" }).click();
+  await page.getByRole("button", { name: "Corregir Precio", exact: true }).click();
+  // El dato que se mira queda marcado en la minuta.
+  await expect(page.locator(".papel mark").first()).toBeInViewport();
   await page.getByRole("button", { name: "Corregir Forma de pago", exact: true }).click();
   await page.getByLabel("Forma de pago", { exact: true }).fill("de contado, a la firma");
   await page.keyboard.press("Enter");
   await expect(estado(page)).toHaveText("Hay 1 cláusula por revisar");
-  await expect(page.getByRole("button", { name: "Descargar Word" })).toHaveCount(0);
-  await page.getByRole("tab", { name: "Minuta" }).click();
+  await expect(page.getByRole("button", { name: "Descargar en Word" })).toHaveCount(0);
   await sinFallasDeAccesibilidad(page);
   await page.getByRole("button", { name: "Conservar mi texto" }).click();
   await expect(estado(page)).toHaveText("Lista para descargar");
@@ -165,7 +180,7 @@ test("las fotos del teléfono aparecen en el PC sin perder lo escrito", async ({
   const todas = await piezas(55);
   await cargar(page, todas.slice(0, 1));
   await expect(archivo(page, todas[0]?.name ?? "")).toBeVisible();
-  await page.getByRole("tab", { name: "Todos los datos" }).click();
+  await abrirDatos(page);
   await page.getByLabel("Agregar un dato", { exact: true }).selectOption({ label: "Forma de pago" });
   await page.getByLabel("Forma de pago", { exact: true }).fill("de contado, a la fi");
 
@@ -173,15 +188,35 @@ test("las fotos del teléfono aparecen en el PC sin perder lo escrito", async ({
   const telefono = await otro.newPage();
   await entrar(telefono, sitio, correo);
   await telefono.goto(page.url());
+  await paso(telefono, "Documentos").click();
   await telefono.getByLabel("Tomar foto").setInputFiles([todas[1] as never]);
   await telefono.getByLabel("Tomar foto").setInputFiles([todas[2] as never]);
   await expect(telefono.getByRole("img", { name: /^Foto/ })).toHaveCount(2);
+  // Cambiar de paso no pierde las fotos sin enviar.
+  await paso(telefono, "Minuta").click();
+  await paso(telefono, "Documentos").click();
   await telefono.getByRole("button", { name: "Leer 2 fotos" }).click();
   await expect(telefono.getByText("2 archivos", { exact: true })).toBeVisible();
 
-  await expect(page.getByRole("listitem").filter({ hasText: "2 fotos" })).toBeVisible();
+  // Llegan al paso Documentos mientras aquí se mira la minuta.
+  await expect(
+    page.getByRole("listitem", { includeHidden: true }).filter({ hasText: "2 fotos" }),
+  ).toHaveCount(1);
   await expect(page.getByLabel("Forma de pago", { exact: true })).toHaveValue("de contado, a la fi");
   await otro.close();
+});
+
+test("terminar de leer no aparta de las fotos sin enviar", async ({ page, sitio }) => {
+  const { correo } = await sitio.notaria();
+  await entrar(page, sitio, correo);
+  await nueva(page, "venta urbano");
+  const todas = await piezas(55);
+  await page.getByLabel("Tomar foto").setInputFiles([todas[0] as never]);
+  await cargar(page, todas);
+  await expect(estado(page)).toHaveText("Lista para descargar");
+  await expect(page.getByRole("img", { name: /^Foto/ })).toBeVisible();
+  await page.getByRole("button", { name: "Ver la minuta" }).click();
+  await expect(paso(page, "Minuta")).toHaveAttribute("data-state", "active");
 });
 
 test("dos personas en la misma solicitud: la segunda ve el aviso y no pisa el cambio", async ({
@@ -192,6 +227,7 @@ test("dos personas en la misma solicitud: la segunda ve el aviso y no pisa el ca
   await entrar(page, sitio, correo);
   await nueva(page, "venta urbano");
   const id = page.url().split("/").at(-1);
+  await page.getByRole("button", { name: "Agregar otro acto" }).click();
   const casilla = page.getByRole("checkbox", { name: /Hipoteca abierta/ });
   await expect(casilla).toBeEnabled();
   // Otra persona cambia la solicitud justo antes.
@@ -219,6 +255,7 @@ test("cambiar el tipo conserva los archivos y desmarca lo que no admite, con avi
   await nueva(page, "venta urbano");
   const [una] = await piezas(55, (t) => t === "predial");
   await cargar(page, [una as never]);
+  await page.getByRole("button", { name: "Agregar otro acto" }).click();
   const patrimonio = page.getByRole("checkbox", { name: /^Patrimonio de familia/ });
   await patrimonio.click();
   await expect(patrimonio).toBeChecked();
@@ -245,7 +282,7 @@ test("un archivo que no se pudo leer se llena a mano", async ({ page, sitio }) =
   } finally {
     sitio.control.antes = undefined as never;
   }
-  await page.getByRole("tab", { name: /Preguntas/ }).click();
+  await paso(page, "Preguntas").click();
   await page.getByLabel(/Qué documento es\?/).selectOption({ label: "Impuesto predial" });
   await sinFallasDeAccesibilidad(page);
   await page.getByLabel("Número del recibo predial").fill("12345");
@@ -272,13 +309,31 @@ test("buscar, abrir y borrar una solicitud", async ({ page, sitio }) => {
   await entrar(page, sitio, correo);
   await expect(page.getByText("Todavía no hay solicitudes")).toBeVisible();
   await nueva(page, "venta urbano");
-  await page.getByRole("link", { name: "NOTUM" }).click();
-  await page.getByLabel("Buscar solicitudes").fill("no existe esto");
+  await page.getByRole("link", { name: "Solicitudes" }).click();
+  const buscador = page.getByRole("searchbox", { name: /una solicitud$/ });
+  await buscador.fill("no existe esto");
   await expect(page.getByText("Ninguna solicitud coincide")).toBeVisible();
-  await page.getByLabel("Buscar solicitudes").fill("compraventa");
+  await buscador.fill("compraventa");
   await page.getByRole("link", { name: /Compraventa/ }).click();
   await page.getByRole("button", { name: "Más opciones" }).click();
   await page.getByRole("menuitem", { name: "Borrar la solicitud" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Borrar la solicitud" }).click();
   await expect(page.getByText("Todavía no hay solicitudes")).toBeVisible();
+});
+
+test("las minutas se encuentran por categoría y las que no se pueden hacer dicen por qué @telefono", async ({
+  page,
+  sitio,
+}) => {
+  const { correo } = await sitio.notaria();
+  await entrar(page, sitio, correo);
+  // Sin frecuentes todavía, las categorías están a la vista.
+  await page.getByRole("button", { name: /^Hipotecas y cancelaciones/ }).click();
+  await expect(page.getByText("No disponible")).toHaveCount(0);
+  await page.getByRole("button", { name: "Ver las que no se pueden hacer y por qué" }).click();
+  await expect(page.getByText(/se cede con una nota al pie/)).toBeVisible();
+  await cabe(page);
+  await sinFallasDeAccesibilidad(page);
+  await page.getByRole("button", { name: "Cancelación de hipoteca", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Cancelación de hipoteca" })).toBeVisible();
 });

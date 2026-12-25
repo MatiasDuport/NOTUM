@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { DatoVista, EntidadVista, Lugar } from "#shared/api.ts";
-import { mostrarValores, nombreDe } from "../formato.ts";
+import { mostrarValores, nombreDe, rastro } from "../formato.ts";
 import type { Contexto } from "../solicitud.ts";
 import { EditorDato, NuevaEntidad } from "./Dato.tsx";
 import { Hoja } from "./Pagina.tsx";
@@ -15,7 +15,13 @@ const RESPALDO: Record<NonNullable<DatoVista["respaldo"]>, string> = {
 };
 
 /** Todo lo que se sabe, de dónde salió y cómo corregirlo. */
-export function TodosLosDatos(ctx: Contexto) {
+export function TodosLosDatos({
+  alMirar,
+  ...ctx
+}: Contexto & {
+  /** Lo que hay que resaltar en la minuta al abrir un dato. */
+  alMirar: (textos: string[]) => void;
+}) {
   const { vista, catalogo } = ctx;
   const [hoja, setHoja] = useState<Lugar>();
   const de = (clase: string) => vista.entidades.filter((e) => e.id.startsWith(`${clase}:`));
@@ -25,21 +31,21 @@ export function TodosLosDatos(ctx: Contexto) {
     catalogo.tipos.flatMap((t) => [t, ...t.admite]).find((a) => a.id === id)?.nombre ?? id;
   const bloque = (titulo: string, entidades: EntidadVista[], clase?: string) => (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">{titulo}</h2>
+      <h3 className="text-lg font-extrabold">{titulo}</h3>
       {entidades.map((e) => (
-        <Entidad key={e.id} ctx={ctx} entidad={e} verHoja={setHoja} />
+        <Entidad key={e.id} ctx={ctx} entidad={e} verHoja={setHoja} alMirar={alMirar} />
       ))}
       {clase && <NuevaEntidad ctx={ctx} clase={clase} />}
     </section>
   );
   return (
-    <div className="max-w-3xl space-y-8">
+    <div className="space-y-8">
       {actos.length > 0 && (
         <section className="space-y-4">
-          <h2 className="text-lg font-semibold">Quién es quién</h2>
+          <h3 className="text-lg font-extrabold">Quién es quién</h3>
           {actos.map((a) => (
             <div key={a.id}>
-              <h3 className="font-semibold">{nombreActo(a.id)}</h3>
+              <h4 className="font-bold text-suave">{nombreActo(a.id)}</h4>
               <Papeles ctx={ctx} acto={a.id} />
             </div>
           ))}
@@ -65,10 +71,12 @@ function Entidad({
   ctx,
   entidad,
   verHoja,
+  alMirar,
 }: {
   ctx: Contexto;
   entidad: EntidadVista;
   verHoja: (l: Lugar) => void;
+  alMirar: (textos: string[]) => void;
 }) {
   const { vista, catalogo } = ctx;
   const [abierto, setAbierto] = useState<string>();
@@ -80,11 +88,14 @@ function Entidad({
   const cerrar = () => {
     setAbierto(undefined);
     setNuevo("");
+    alMirar([]);
   };
   return (
     <div>
-      {entidad.id !== "negocio" && <h3 className="font-semibold">{nombreDe(entidad.id, vista)}</h3>}
-      <ul className="divide-y divide-linea text-sm">
+      {entidad.id !== "negocio" && (
+        <h4 className="mb-1 font-bold text-foco">{nombreDe(entidad.id, vista)}</h4>
+      )}
+      <ul>
         {entidad.datos.map((d) => (
           <Fila
             key={d.campo}
@@ -94,14 +105,14 @@ function Entidad({
                 {d.enConflicto
                   ? "Los documentos no coinciden"
                   : mostrarValores(d.campo, d.valores, catalogo, vista)}
-                <span className="block text-suave">
+                <span className="block text-sm font-normal text-suave">
                   {d.respaldo ? RESPALDO[d.respaldo] : "Sin comprobar"}
                   {d.lugar && (
                     <>
                       {". "}
                       <button
                         type="button"
-                        className="text-accion hover:underline"
+                        className="text-left text-accion underline decoration-1 underline-offset-4 hover:text-texto"
                         onClick={() => d.lugar && verHoja(d.lugar)}
                       >
                         {tituloDe(ctx, d.lugar)}, página {d.lugar.pagina}
@@ -113,7 +124,11 @@ function Entidad({
             }
             boton="Corregir"
             abierta={abierto === d.campo}
-            alPulsar={() => setAbierto(abierto === d.campo ? undefined : d.campo)}
+            alPulsar={() => {
+              const abre = abierto !== d.campo;
+              setAbierto(abre ? d.campo : undefined);
+              alMirar(abre ? d.valores.flatMap((v) => rastro(v) ?? []) : []);
+            }}
           >
             <EditorDato
               ctx={ctx}
@@ -133,7 +148,7 @@ function Entidad({
             aria-label={`Agregar un dato${entidad.id === "negocio" ? "" : ` de ${nombreDe(entidad.id, vista)}`}`}
             value={nuevo}
             onChange={(e) => setNuevo(e.target.value)}
-            className={cn(CAJA, "max-w-sm text-suave")}
+            className={cn(CAJA, "max-w-sm")}
           >
             <option value="">Agregar un dato…</option>
             {faltan.map(([id, c]) => (
