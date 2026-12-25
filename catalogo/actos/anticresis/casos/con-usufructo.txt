@@ -7,6 +7,7 @@ PENDIENTES
 - bloquea: Falta: origen, plazo, intereses y forma de pago de la deuda.
 - bloquea: Falta: se exonera a la parte acreedora de prestar caución y suscribir inventario.
 - bloquea: Falta: situación del inmueble frente a la sociedad conyugal o patrimonial (TOMÁS GALVIS ZÁRATE).
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (300-1924592).
 - bloquea: El inmueble tiene usufructo: quien es propietario no tiene el goce y no puede entregarlo en anticresis. Esta minuta no cubre la anticresis del usufructo (300-1924592).
 - advierte: Verifica si hay hipotecas, arrendamientos u otros derechos anteriores: la anticresis no vale en perjuicio de ellos.
 - advierte: JULIÁN GERMÁN FORERO SALDARRIAGA tiene documento de identidad y no interviene en la minuta.

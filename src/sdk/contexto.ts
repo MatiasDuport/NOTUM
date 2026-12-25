@@ -36,7 +36,13 @@ export const sePuedeUsar = (h: Hecho): boolean => h.respaldo !== null && !h.enCo
 const APUNTAN: TipoCampo[] = ["persona", "inmueble", "titulo"];
 // Se imprimen tal cual, también con sus números: un nombre propio y lo que redacta una persona o un banco.
 const TAL_CUAL: TipoCampo[] = ["nombre", "literal"];
-const NOMBRES = ["negocio.ph_nombre", "negocio.sociedad_nombre", "negocio.urbanizacion_nombre"];
+const NOMBRES = [
+  "persona.telefono",
+  "persona.correo",
+  "negocio.ph_nombre",
+  "negocio.sociedad_nombre",
+  "negocio.urbanizacion_nombre",
+];
 
 export type Dato = { entidad: string; campo: string };
 
@@ -207,7 +213,7 @@ export class Contexto {
     if (campo === "persona.tipo" && !this.hecho(entidad, campo)) return this.leer(entidad, "persona.numero");
     this.leidos.set(llave(entidad, campo), { entidad, campo });
     const h = this.hecho(entidad, campo);
-    if (h && !sePuedeUsar(h)) return this.#falta(entidad, campo);
+    if (h && !sePuedeUsar(h)) return def.sin_preguntar ? null : this.#falta(entidad, campo);
     if (h && (h.valores.length || def.multiple)) return this.#valor(campo, h.valores);
     if (def.si_falta === undefined || (!h && this.#calculable(entidad, campo)))
       return this.#falta(entidad, campo);

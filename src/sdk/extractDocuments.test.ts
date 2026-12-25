@@ -83,6 +83,38 @@ test("en una página con texto no cuenta lo que el texto no dice", async () => {
   expect(await leer()).toEqual({ "persona.numero": "CC 1.234.567", "persona.nombre": "?" });
 });
 
+test("las cláusulas del banco se copian enteras, o no valen", async () => {
+  const hojas = [
+    "BANCO EJEMPLO. Cláusulas. PRIMERO. El deudor contrata los segu- ros del inmueble. SEGUNDO. El banco puede ceder Página 1",
+    "BANCO EJEMPLO. el crédito y la garantía. Firma",
+  ];
+  const leer = async (valor: string) => {
+    const { ia } = responde({
+      documentos: [
+        {
+          tipo: "carta-banco",
+          titulo: "MINUTA DE HIPOTECA",
+          fecha: null,
+          paginas: [1, 2].map((n) => ({ n, recuadro: [] })),
+          entidades: [
+            { ref: "n1", clase: "negocio", datos: [dato("negocio.clausulas_banco", valor, "PRIMERO.")] },
+          ],
+        },
+      ],
+    });
+    const [doc] = await extractDocuments(abierto(...hojas.map((t, i) => pagina(i + 1, t))), catalogo, ia);
+    return valores(doc)["negocio.clausulas_banco"];
+  };
+  const bien =
+    "PRIMERO. El deudor contrata los seguros del inmueble.\nSEGUNDO. El banco puede ceder el crédito y la garantía.";
+  expect(await leer(bien)).toBe(bien);
+  expect(await leer(bien.replace("\n", "\\n"))).toBe(bien.replace("\n", "\\n"));
+  // Las mismas palabras en otro orden, una cambiada o un trozo sin leer.
+  expect(await leer("PRIMERO. El banco contrata los seguros del inmueble.")).toBe(ILEGIBLE);
+  expect(await leer("SEGUNDO. El banco no puede ceder el crédito y la garantía.")).toBe(ILEGIBLE);
+  expect(await leer("PRIMERO. El deudor contrata los ? del inmueble.")).toBe(ILEGIBLE);
+});
+
 test("la cita puede terminar donde termina el renglón, y el valor seguir en el siguiente", async () => {
   const lejos = "según consta en los documentos que reposan en esta oficina ".repeat(5);
   const texto = `CÉDULA\nidentificada con el número\n1.234.567, IRENE\nPEREZ. ${lejos} 7.654.321`;
@@ -197,6 +229,20 @@ test("toda página queda en algún documento y los recuadros pasan a fracciones"
     ["identidad", [{ n: 1, texto: false, recuadro: [0.07, 0.07, 0.53, 0.43] }]],
     ["otro", [{ n: 2, texto: false }]],
   ]);
+});
+
+test("el recuadro de un documento solo en su página llega hasta el membrete", async () => {
+  const uno = (tipo: string) => ({
+    ...cedula([], [{ n: 1, recuadro: [100, 100, 500, 400] }]).documentos[0],
+    tipo,
+  });
+  const arriba = async (...tipos: string[]) => {
+    const { ia } = responde({ documentos: tipos.map(uno) });
+    return (await extractDocuments(abierto(pagina(1, null)), catalogo, ia))[0]?.paginas[0]?.recuadro?.[1];
+  };
+  expect(await arriba("predial")).toBe(0);
+  expect(await arriba("predial", "paz-y-salvo-municipal")).toBe(0.07);
+  expect(await arriba("identidad")).toBe(0.07);
 });
 
 test("el reverso suelto de una cédula y un documento ajeno no aportan nada", async () => {
@@ -465,8 +511,13 @@ describe("un número sin otro documento que lo respalde se confirma en un recort
     // Con margen alrededor, y cada vez con otro tono.
     expect(pedidas).toContainEqual(["ampliada", [0.05, 0.08, 0.35, 0.14], 2]);
   });
+  test("una lectura entera basta si las demás solo dudan de una cifra; si alguna lee otra, no", async () => {
+    expect((await leer([tapado, tapado, junto])).respaldo).toBe("relectura");
+    expect((await leer([tapado, "1 5 1 3 ? 0 8 9 1 9 9", junto])).respaldo).toBeNull();
+    expect((await leer([tapado, null, junto])).respaldo).toBeNull();
+  });
   test("si en el recorte no se distingue, se pregunta", async () => {
-    const { numero, respaldo, llamadas } = await leer([tapado, tapado, junto]);
+    const { numero, respaldo, llamadas } = await leer([tapado, tapado, tapado]);
     expect(respaldo).toBeNull();
     expect(numero?.lecturas).toHaveLength(6);
     expect(llamadas).toHaveLength(4);

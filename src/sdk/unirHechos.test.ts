@@ -737,3 +737,33 @@ describe("hallazgos de la revisión de la fase 0", () => {
     expect(h("persona:cc-1001", "persona.estado_civil")?.enConflicto).toBe(true);
   });
 });
+
+test("si la escritura y el folio traen distintos linderos, vale el folio; si el folio remite a ella, la escritura", () => {
+  const con = (tipo: string, linderos: string | null) =>
+    documento(tipo, [entidad("inmueble", "i1", { matricula: "50C-100", linderos }, 5)]);
+  const linderos = (delFolio: string | null) =>
+    unirHechos(
+      caso({
+        "a/1": con("escritura-anterior", "NORTE EN 6 METROS"),
+        "b/1": con("certificado-tradicion", delFolio),
+      }),
+      catalogo,
+    ).find((h) => h.campo === "inmueble.linderos");
+  expect(linderos("NORTE EN 7 METROS")).toMatchObject({
+    valores: ["NORTE EN 7 METROS"],
+    respaldo: "relectura",
+    enConflicto: false,
+  });
+  expect(linderos(null)).toMatchObject({ valores: ["NORTE EN 6 METROS"], respaldo: "relectura" });
+});
+
+test("un texto copiado de un PDF con texto no necesita relecturas; el de una foto, sí", () => {
+  const con = (texto: boolean) => ({
+    ...documento("carta-banco", [entidad("negocio", "n1", { clausulas_banco: "PRIMERO. Seguros." })]),
+    paginas: [{ n: 1, texto }],
+  });
+  const respaldo = (texto: boolean) =>
+    unirHechos(caso({ "a/1": con(texto) }), catalogo).find((h) => h.campo === "negocio.clausulas_banco")
+      ?.respaldo;
+  expect([respaldo(true), respaldo(false)]).toEqual(["calculo", null]);
+});

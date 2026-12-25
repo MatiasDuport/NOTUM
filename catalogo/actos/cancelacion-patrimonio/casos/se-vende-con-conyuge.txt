@@ -118,9 +118,9 @@ cédula de ciudadanía número TREINTA Y SEIS MILLONES CIENTO VEINTICINCO MIL OC
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera SETENTA Y CINCO (75) No. SESENTA Y TRES GUION SETENTA Y NUEVE (63-79) Teléfono: 3439783169
 
-Correo: ________ Ocupación: ________
+Correo: hernan.pinzon4@correo.example Ocupación: ________
 
 **ALBA RINCÓN MUESTRA**
 
@@ -138,9 +138,9 @@ cédula de ciudadanía número MIL DIECINUEVE MILLONES DOSCIENTOS SESENTA Y SEIS
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera DIECINUEVE (19) No. SESENTA Y DOS GUION TREINTA (62-30) Teléfono: 3389628108
 
-Correo: ________ Ocupación: ________
+Correo: olga.ines81@correo.example Ocupación: ________
 
 **ANA EJEMPLO FICTICIA**
 

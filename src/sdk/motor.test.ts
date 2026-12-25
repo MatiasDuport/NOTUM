@@ -7,6 +7,7 @@ import { enParrafos, ordinal, ordinales } from "#shared/minuta.ts";
 import { armarCaso, automatico, type Definicion, NOTARIA } from "../../evals/casos.ts";
 import { cargarCatalogo, sinRetirados } from "./catalogo.ts";
 import { generateMinute } from "./generateMinute.ts";
+import { documento, entidad } from "./muestras.ts";
 import { identifyVariants, resolveRequirements } from "./resolveRequirements.ts";
 import { confirmar, escribir, responder } from "./responder.ts";
 import { searchActs } from "./searchActs.ts";
@@ -358,6 +359,53 @@ describe("lo que exige la ley y no se puede dejar pasar", () => {
       `requisito/precio-menor-que-avaluo/${INMUEBLE}`,
     ]);
   });
+  test("un certificado de tradición de más de un mes se avisa", () => {
+    const de = (fecha: string) =>
+      ids(cambiar(armar(), "certificado-tradicion", "inmueble.certificado_fecha", Array(5).fill(fecha)));
+    expect(de("2026-11-23")).toEqual([]);
+    expect(de("2026-11-22")).toEqual([`requisito/certificado-antiguo/${INMUEBLE}`]);
+    // Si la fecha no se distingue, no se pregunta.
+    expect(ids(cambiar(armar(), "certificado-tradicion", "inmueble.certificado_fecha", ["?"]))).toEqual([]);
+  });
+  test("el paz y salvo de valorización solo se pide si el folio trae ese gravamen, y se cita al cargarlo", () => {
+    const c = armar();
+    const cert = Object.values(c.documentos).find((d) => d.tipo === "certificado-tradicion");
+    const ultima = cert?.entidades.filter((e) => e.clase === "anotacion").at(-1);
+    if (!cert || !ultima) throw new Error("Sin anotaciones");
+    const nueva = structuredClone(ultima);
+    const poner = (e: typeof nueva, campo: string, valor: string | null) => {
+      const d = e.datos.find((x) => x.campo === campo);
+      if (d) Object.assign(d, { valor, lecturas: Array(5).fill(valor) });
+    };
+    const n = String(Number(ultima.datos.find((d) => d.campo === "anotacion.numero")?.valor) + 1);
+    nueva.ref = "valorizacion";
+    poner(nueva, "anotacion.numero", n);
+    poner(nueva, "anotacion.codigo", "0212");
+    poner(nueva, "anotacion.nombre", "VALORIZACION");
+    poner(nueva, "anotacion.cancela", "");
+    cert.entidades.push(nueva);
+    for (const e of cert.entidades) poner(e, "inmueble.total_anotaciones", n);
+    const pide = `requisito/paz-y-salvo-valorizacion/${INMUEBLE}`;
+    expect(ids(armar())).not.toContain(pide);
+    expect(ids(c)).toContain(pide);
+    c.documentos["z/1"] = documento("paz-y-salvo-valorizacion", [
+      entidad(
+        "inmueble",
+        "i1",
+        {
+          matricula: "300-3174379",
+          direccion: null,
+          valorizacion_numero: "V-88",
+          valorizacion_fecha: "2026-12-20",
+          valorizacion_oficina: "IDU",
+        },
+        5,
+      ),
+    ]);
+    Object.assign(c.documentos["z/1"], { titulo: "PAZ Y SALVO DE VALORIZACIÓN" });
+    expect(ids(c)).not.toContain(pide);
+    expect(texto(c)).toMatch(/Paz y salvo de valorización número .*V-88.*, expedido el .* por IDU/);
+  });
   describe("lo que no cuadra entre documentos se avisa", () => {
     test("un documento sin reconocer, salvo si no tiene ninguna página suya", () => {
       const con = (paginas: { n: number; texto: boolean }[]) => {
@@ -516,6 +564,37 @@ describe("un menor de edad que actúa por sus padres", () => {
   });
 });
 
+test("el contacto sale de los documentos, y si está en duda queda en blanco sin preguntar", () => {
+  const con = (lecturas: string[]) => cambiar(armar(), "promesa-compraventa", "persona.correo", lecturas);
+  expect(texto(con(Array(5).fill("ana_1@correo.example")))).toContain("Correo: ana_1@correo.example ");
+  const dudoso = con(["a@b.co", "c@d.co", "?"]);
+  expect(ids(dudoso)).toEqual([]);
+  expect(texto(dudoso)).not.toMatch(/a@b|c@d/);
+});
+
+test("la fecha de un poder, leída como si fuera un título, no se pregunta", () => {
+  const c = armar();
+  const poder = (datos: Record<string, string>) => documento("poder", [entidad("titulo", "t1", datos, 1)]);
+  c.documentos["z/1"] = poder({ fecha: "2026-11-18", despacho: "Notaría 28 de Medellín" });
+  expect(ids(c)).toEqual([]);
+  // Con un número que no se entiende sí puede ser un título de la minuta.
+  c.documentos["z/1"] = poder({ numero: "?", fecha: "2026-11-18" });
+  expect(ids(c).some((id) => id.startsWith("dato/titulo:?z/1/t1/titulo.numero"))).toBe(true);
+});
+
+test("quien firma por una empresa lleva el contacto de la empresa", () => {
+  const c = armarCaso({ actos: ["compraventa"], expediente: 10 }, catalogo);
+  const empresa = Object.values(c.documentos)
+    .find((d) => d.tipo === "existencia-representacion")
+    ?.entidades.find((e) => e.ref === "p1");
+  for (const [campo, valor] of [["persona.telefono", "6015550000"]])
+    Object.assign(empresa?.datos.find((d) => d.campo === campo) ?? {}, {
+      valor,
+      lecturas: Array(5).fill(valor),
+    });
+  expect(texto(c)).toMatch(/En representación de [^\n]+\n+Dirección: [^\n]*Teléfono: 6015550000/);
+});
+
 test("todo número de la minuta va en letras y cifras, salvo en nombres y textos que se copian tal cual", () => {
   const { simple } = parse(readFileSync("catalogo/actos/arrendamiento/casos.yaml", "utf8"));
   const otras = "Entrega de 2 llaves";
@@ -527,7 +606,10 @@ test("todo número de la minuta va en letras y cifras, salvo en nombres y textos
     "TRESCIENTOS GUION TRES MILLONES CIENTO SETENTA Y CUATRO MIL TRESCIENTOS SETENTA Y NUEVE (300-3174379)",
   );
   expect(t).toContain(otras);
-  const sueltos = t.replace(otras, "").replace(/\([^()]*\)|\[[^\]]*\]/g, "");
+  const sueltos = t
+    .replace(otras, "")
+    .replace(/Teléfono: \d+|Correo: \S+/g, "")
+    .replace(/\([^()]*\)|\[[^\]]*\]/g, "");
   expect(sueltos.match(/.{0,30}\d+.{0,10}/g)).toBeNull();
 });
 

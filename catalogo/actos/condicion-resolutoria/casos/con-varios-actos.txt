@@ -1,6 +1,7 @@
 PENDIENTES
 - bloquea: Falta: la hipoteca garantizaba un crédito de vivienda (el título 7691 del 2003-06-07).
 - bloquea: Falta: existencia y representación legal (BANCO MUESTRA NACIONAL S.A.).
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (370-5867171).
 - advierte: Verifica que el hecho sea futuro, incierto, posible y lícito: si es imposible, ininteligible o lleva a algo ilegal, la condición se tiene por no escrita.
 
 MINUTA
@@ -123,9 +124,9 @@ cédula de ciudadanía número MIL SESENTA Y CUATRO MILLONES CUATROCIENTOS SESEN
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera SETENTA (70) No. UNO GUION TREINTA Y NUEVE (1-39) Teléfono: 3617378373
 
-Correo: ________ Ocupación: ________
+Correo: irene.fernanda12@correo.example Ocupación: ________
 
 **ANA EJEMPLO FICTICIA**
 

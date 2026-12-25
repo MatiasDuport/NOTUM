@@ -3,6 +3,7 @@ PENDIENTES
 - bloquea: Falta: quienes tienen el usufructo (300-5126799).
 - bloquea: Falta: linderos (300-5126799).
 - bloquea: Falta: situación del inmueble frente a la sociedad conyugal o patrimonial (ÓSCAR BARRERA CÁRDENAS).
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (300-5126799).
 - bloquea: Solo se afecta a vivienda familiar el inmueble adquirido en su totalidad y aquí se compra la nuda propiedad. Cambia esa respuesta.
 - bloquea: El inmueble no tiene usufructo inscrito: para vender solo la nuda propiedad, quien vende debe reservarse el usufructo (300-5126799). Marca reserva del usufructo.
 
@@ -76,9 +77,9 @@ cédula de ciudadanía número MIL SESENTA Y OCHO MILLONES OCHOCIENTOS OCHENTA M
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera OCHENTA Y SIETE (87) No. SETENTA Y UNO GUION CUARENTA Y UNO (71-41) Teléfono: 3839662691
 
-Correo: ________ Ocupación: ________
+Correo: oscar.barrera74@correo.example Ocupación: ________
 
 **EDUARDO FELIPE MONTOYA BEDOYA**
 
@@ -86,9 +87,9 @@ cédula de ciudadanía número MIL SESENTA Y SIETE MILLONES TRESCIENTOS CUARENTA
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera DOS (2) No. OCHENTA Y NUEVE GUION OCHENTA Y OCHO (89-88) Teléfono: 3321515680
 
-Correo: ________ Ocupación: ________
+Correo: eduardo.felipe25@correo.example Ocupación: ________
 
 **ANA EJEMPLO FICTICIA**
 

@@ -1,5 +1,6 @@
 PENDIENTES
 - bloquea: Falta: linderos (300-1924592).
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (300-1924592).
 
 MINUTA
 
@@ -47,7 +48,7 @@ SÉPTIMA. **GOCE DEL INMUEBLE Y CONSOLIDACIÓN:** LA PARTE COMPRADORA respeta el
 
 OCTAVA. **SANEAMIENTO:** LA PARTE VENDEDORA se obliga al saneamiento por evicción y por vicios redhibitorios en los términos de la ley.
 
-NOVENA. **SOCIEDAD CONYUGAL O PATRIMONIAL:** **TOMÁS GALVIS ZÁRATE** manifiesta sobre la situación del inmueble frente a la sociedad conyugal o patrimonial: el inmueble hace parte de la sociedad conyugal vigente.
+NOVENA. **SOCIEDAD CONYUGAL O PATRIMONIAL:** **TOMÁS GALVIS ZÁRATE** manifiesta sobre la situación del inmueble frente a la sociedad conyugal o patrimonial: hace parte de la sociedad conyugal vigente.
 
 DÉCIMA. **AFECTACIÓN A VIVIENDA FAMILIAR:** El notario indagó a LA PARTE VENDEDORA sobre la existencia de sociedad conyugal, matrimonio o unión marital de hecho vigentes, y esta declaró bajo la gravedad de juramento que el estado civil de TOMÁS GALVIS ZÁRATE es casado(a), y que el inmueble con matrícula TRESCIENTOS GUION UN MILLÓN NOVECIENTOS VEINTICUATRO MIL QUINIENTOS NOVENTA Y DOS (300-1924592) no está afectado a vivienda familiar.
 
@@ -83,7 +84,7 @@ En nombre propio
 
 Dirección: ________ Teléfono: ________
 
-Correo: ________ Ocupación: ________
+Correo: ________ Ocupación: docente
 
 **ANA EJEMPLO FICTICIA**
 

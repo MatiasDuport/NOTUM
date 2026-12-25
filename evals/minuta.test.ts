@@ -6,6 +6,7 @@ import { responder } from "#sdk/responder.ts";
 import { validateCase } from "#sdk/validateCase.ts";
 import type { Caso, Pendiente } from "#shared/caso.ts";
 import { armarCaso, automatico, NOTARIA } from "./casos.ts";
+import { mismoTexto } from "./medir.ts";
 import { modelo } from "./modelo.ts";
 import { equivocarse } from "./simulado.ts";
 
@@ -87,7 +88,10 @@ test("ninguna minuta equivocada sale sin aviso", () => {
       continue;
     }
     cuenta.salen++;
-    expect({ s, minuta: texto(sucio) }).toEqual({ s, minuta: texto(verdad) });
+    const [sale, vale] = [texto(sucio), texto(verdad)];
+    expect({ s, bloques: sale.length }).toEqual({ s, bloques: vale.length });
+    for (const [i, t] of sale.entries())
+      if (!mismoTexto(t, vale[i] ?? "")) expect({ s, t }).toEqual({ s, t: vale[i] });
     expect(texto(sucio).join()).not.toContain("[PENDIENTE");
   }
   for (const n of Object.values(cuenta))

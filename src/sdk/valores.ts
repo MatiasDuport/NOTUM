@@ -131,7 +131,8 @@ function uno(tipo: TipoCampo, v: string): string {
       return v === "true" || v === "false" ? v : ILEGIBLE;
     case "texto":
       // Claude separa así las partes de una lista; en un texto corrido, como los pagos, se lee mal.
-      return v.replaceAll(" | ", "; ");
+      // "El inmueble hace parte de la sociedad" dice lo mismo sin el sujeto, que unas lecturas copian y otras no.
+      return v.replaceAll(" | ", "; ").replace(/^(el )?inmueble (?=(no )?hace parte )/i, "");
     default:
       return v;
   }
@@ -143,7 +144,8 @@ export function normalizar(tipo: TipoCampo, multiple: boolean, valor: string | n
   if (tipo === "literal") {
     const parrafos = valor
       .normalize("NFC")
-      .split(/\r?\n/)
+      // Claude a veces escribe el salto con sus dos caracteres.
+      .split(/\r?\n|\\n/)
       .map((p) => p.replace(/\s+/g, " ").trim());
     return parrafos.filter(Boolean).join("\n") || ILEGIBLE;
   }
@@ -213,6 +215,7 @@ export function clave(tipo: TipoCampo, valor: string): string {
     case "catastral":
       return palabras(valor).join("");
     case "texto":
+    case "literal":
     case "numero":
       return palabras(valor).join(" ");
     default:

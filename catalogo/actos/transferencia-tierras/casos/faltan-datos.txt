@@ -5,6 +5,7 @@ PENDIENTES
 - bloquea: Falta: domicilio (ÓSCAR BARRERA CÁRDENAS).
 - bloquea: Falta: sentencia de restitución que ordena transferir el inmueble: juzgado o tribunal, radicado y fecha.
 - bloquea: Falta: linderos (300-5126799).
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (300-5126799).
 - advierte: EDUARDO FELIPE MONTOYA BEDOYA tiene documento de identidad y no interviene en la minuta.
 
 MINUTA

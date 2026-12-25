@@ -3,6 +3,7 @@ PENDIENTES
 - bloquea: Falta: situación del inmueble frente a la sociedad conyugal o patrimonial (FELIPE MAURICIO MAHECHA CÁRDENAS).
 - bloquea: Falta: quien compra tiene otro inmueble afectado a vivienda familiar.
 - bloquea: Falta: autorización para vender con embargo (300-7324125).
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (300-7324125).
 
 MINUTA
 
@@ -74,9 +75,9 @@ cédula de ciudadanía número MIL OCHENTA Y TRES MILLONES OCHOCIENTOS SETENTA Y
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera TREINTA Y SIETE (37) No. SETENTA Y OCHO GUION SETENTA Y CUATRO (78-74) Teléfono: 3891465943
 
-Correo: ________ Ocupación: ________
+Correo: felipe.mauricio72@correo.example Ocupación: ________
 
 **CECILIA DUQUE VILLAMIZAR**
 
@@ -84,9 +85,9 @@ cédula de ciudadanía número CUARENTA MILLONES SEISCIENTOS NOVENTA Y UN MIL SE
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera TREINTA Y UNO (31) No. VEINTICUATRO GUION SESENTA Y UNO (24-61) Teléfono: 3386640341
 
-Correo: ________ Ocupación: ________
+Correo: cecilia.duque39@correo.example Ocupación: ________
 
 **ANA EJEMPLO FICTICIA**
 

@@ -3,6 +3,7 @@ PENDIENTES
 - bloquea: Falta: domicilio (OSCAR BARRERA CÁRDENAS).
 - bloquea: Falta: linderos (300-5126799).
 - advierte: Verifica y protocoliza los documentos de quien firma por la entidad pública: su nombramiento, su posesión y, si obra por delegación, el acto que la contiene (MUNICIPIO DE MUESTRA).
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (300-5126799).
 - advierte: Esta minuta vende todo el inmueble. Si la obra solo necesita una parte, usa la venta parcial.
 - bloquea: Queda un saldo del precio y falta la garantía bancaria incondicional, que se entrega al otorgar la escritura.
 - bloquea: El inmueble o quien vende aparece en el registro de tierras despojadas, en un proceso de restitución o con una medida de protección. La ley entiende que no puede vender voluntariamente.

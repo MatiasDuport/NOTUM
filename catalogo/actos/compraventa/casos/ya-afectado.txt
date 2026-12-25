@@ -77,9 +77,9 @@ cédula de ciudadanía número NOVENTA Y NUEVE MILLONES SETECIENTOS MIL CUARENTA
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera VEINTICUATRO (24) No. OCHENTA Y NUEVE GUION VEINTICINCO (89-25) Teléfono: 3916953019
 
-Correo: ________ Ocupación: ________
+Correo: clara.natalia36@correo.example Ocupación: ________
 
 **TOMÁS GERMÁN HENAO ARDILA**
 
@@ -87,9 +87,9 @@ cédula de ciudadanía número SESENTA Y NUEVE MILLONES DOSCIENTOS CINCUENTA Y O
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera CUATRO (4) No. CUARENTA Y SEIS GUION OCHENTA Y CINCO (46-85) Teléfono: 3299848474
 
-Correo: ________ Ocupación: ________
+Correo: tomas.german53@correo.example Ocupación: ________
 
 **ANA EJEMPLO FICTICIA**
 

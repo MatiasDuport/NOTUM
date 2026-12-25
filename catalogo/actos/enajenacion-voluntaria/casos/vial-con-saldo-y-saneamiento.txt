@@ -1,5 +1,6 @@
 PENDIENTES
 - advierte: Verifica y protocoliza los documentos de quien firma por la entidad pública: su nombramiento, su posesión y, si obra por delegación, el acto que la contiene (MUNICIPIO DE MUESTRA).
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (300-5126799).
 - advierte: Esta minuta vende todo el inmueble. Si la obra solo necesita una parte, usa la venta parcial.
 - advierte: La entidad debe pedir que se cancele la inscripción de la oferta de compra: sin eso no se inscribe esta escritura.
 

@@ -5,7 +5,7 @@ import type { Abierto, Pagina } from "#sdk/paginas.ts";
 import type { Documento } from "#shared/caso.ts";
 import { automatico, NOTARIA } from "./casos.ts";
 import { type Expediente, expediente } from "./expediente.ts";
-import { comparar, type Entregado, enMinuta, procesar } from "./medir.ts";
+import { comparar, type Entregado, enMinuta, mismoTexto, procesar } from "./medir.ts";
 import { equivocarse, type Falla, iaSimulada } from "./simulado.ts";
 
 const catalogo = cargarCatalogo();
@@ -72,6 +72,13 @@ test("si Claude se equivoca a veces, ningún error se acepta sin preguntar", asy
   expect(malas / total).toBeLessThan(0.05);
   expect(dudas).toBeLessThan(semillas.length / 2);
 }, 30_000);
+
+test("un dato de contacto en blanco no es un error; uno distinto, sí", () => {
+  const era = "En nombre propio\n\nDirección: CL 1 Teléfono: 300\n\nCorreo: a@b.co Ocupación: docente";
+  expect(mismoTexto(era.replace("300", "________"), era)).toBe(true);
+  expect(mismoTexto(era.replace("300", "301"), era)).toBe(false);
+  expect(mismoTexto(era.replace("propio", "ajeno"), era)).toBe(false);
+});
 
 test("un error que se repite en todas las lecturas sí se cuenta como error", async () => {
   const mismo: Falla = (v, campo) => (campo === "negocio.precio" ? "999000000" : v);

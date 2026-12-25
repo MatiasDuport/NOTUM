@@ -125,9 +125,9 @@ cédula de ciudadanía número MIL CUARENTA Y UN MILLONES SETECIENTOS SETENTA Y 
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera SESENTA Y UNO (61) No. SETENTA Y SEIS GUION TREINTA Y DOS (76-32) Teléfono: 3842194181
 
-Correo: ________ Ocupación: ________
+Correo: ivan.cardenas41@correo.example Ocupación: ________
 
 **HELENA ALBA PATIÑO CÁRDENAS**
 
@@ -135,9 +135,9 @@ cédula de ciudadanía número MIL DIEZ MILLONES DOSCIENTOS CUARENTA Y DOS MIL T
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera DIECINUEVE (19) No. CUATRO GUION TREINTA Y DOS (4-32) Teléfono: 3675792439
 
-Correo: ________ Ocupación: ________
+Correo: helena.alba27@correo.example Ocupación: contador
 
 **ALBERTO NICOLÁS RESTREPO ZÁRATE**
 
@@ -145,9 +145,9 @@ cédula de ciudadanía número NOVENTA Y UN MILLONES SETECIENTOS TREINTA Y SIETE
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera SESENTA Y SIETE (67) No. CINCUENTA Y UNO GUION SESENTA (51-60) Teléfono: 3812276726
 
-Correo: ________ Ocupación: ________
+Correo: alberto.nicolas62@correo.example Ocupación: ________
 
 **AURORA PATRICIA VALBUENA LONDOÑO**
 

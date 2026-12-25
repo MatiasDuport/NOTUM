@@ -41,18 +41,23 @@ export async function ampliar(
       contenido: [imagen(await pagina.ampliada(recuadro, v))],
       esquema: Leido,
     });
-    const leido = cifras(r?.numero ?? "");
-    return !leido || leido.includes(ILEGIBLE) ? ILEGIBLE : leido;
+    return cifras(r?.numero ?? "");
   };
   const tanda = (desde: number) => Promise.all(Array.from({ length: VECES }, (_, i) => leer(desde + i)));
-  const iguales = (lecturas: string[]) => lecturas.filter((l) => l === cifras(valor)).length;
+  const entero = cifras(valor);
+  const iguales = (lecturas: string[]) => lecturas.filter((l) => l === entero).length;
+  const cabe = (l: string) =>
+    l.length === entero.length && [...l].every((c, i) => c === ILEGIBLE || c === entero[i]);
+  const enteras = (lecturas: string[]) => lecturas.map((l) => (!l || l.includes(ILEGIBLE) ? ILEGIBLE : l));
 
   const primeras = await tanda(0);
   if (iguales(primeras) >= 2) return null;
+  // Una lo lee entero y las demás solo dudan de alguna cifra, sin contradecirlo.
+  if (iguales(primeras) === 1 && primeras.every(cabe)) return null;
   // Si no se distingue, más lecturas no lo aclaran; si solo varió la transcripción, otra tanda decide.
-  if (primeras.filter((l) => l === ILEGIBLE).length >= 2) return primeras;
+  if (enteras(primeras).filter((l) => l === ILEGIBLE).length >= 2) return enteras(primeras);
   const todas = [...primeras, ...(await tanda(VECES))];
-  return iguales(todas) >= VECES ? null : todas;
+  return iguales(todas) >= VECES ? null : enteras(todas);
 }
 
 function conMargen(caja: number[], ancho: number, alto: number): Recuadro | null {

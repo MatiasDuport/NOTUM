@@ -96,9 +96,9 @@ cédula de ciudadanía número MIL CINCUENTA Y UN MILLONES OCHOCIENTOS OCHENTA Y
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera TREINTA Y DOS (32) No. TREINTA Y SIETE GUION TREINTA Y TRES (37-33) Teléfono: 3174372448
 
-Correo: ________ Ocupación: ________
+Correo: cesar.forero78@correo.example Ocupación: contador
 
 **ÓSCAR SERGIO JARAMILLO GAITÁN**
 
@@ -108,7 +108,7 @@ En nombre propio
 
 Dirección: ________ Teléfono: ________
 
-Correo: ________ Ocupación: ________
+Correo: ________ Ocupación: comerciante
 
 **LAURA CAMILA VILLAMIZAR MUÑOZ**
 
@@ -116,9 +116,9 @@ cédula de ciudadanía número MIL CATORCE MILLONES DOSCIENTOS CUARENTA Y SIETE 
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera SESENTA Y SIETE (67) No. TREINTA Y TRES GUION SESENTA Y DOS (33-62) Teléfono: 3171959075
 
-Correo: ________ Ocupación: ________
+Correo: laura.camila72@correo.example Ocupación: ________
 
 **LUCÍA OLGA QUINTERO ECHEVERRI**
 
@@ -126,9 +126,9 @@ cédula de ciudadanía número MIL TREINTA Y CINCO MILLONES CUATROCIENTOS CUAREN
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera CUARENTA (40) No. OCHENTA Y CUATRO GUION SESENTA Y TRES (84-63) Teléfono: 3875598765
 
-Correo: ________ Ocupación: ________
+Correo: lucia.olga14@correo.example Ocupación: ________
 
 **ANA EJEMPLO FICTICIA**
 

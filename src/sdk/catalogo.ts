@@ -16,6 +16,8 @@ const Campo = z.strictObject({
   /** Número que ningún otro documento trae: en una imagen se confirma además en un recorte ampliado. */
   amplia: z.boolean().default(false),
   si_falta: z.string().nullable().optional(),
+  /** Si está en duda queda en blanco, como si nadie lo trajera. */
+  sin_preguntar: z.boolean().default(false),
   pide: z.string().optional(),
   opciones: z.array(z.string()).optional(),
   /** Qué se espera de un campo `literal` que Claude puede redactar a partir de una nota. */

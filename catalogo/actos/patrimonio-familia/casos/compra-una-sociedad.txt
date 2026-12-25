@@ -1,5 +1,6 @@
 PENDIENTES
 - bloquea: Falta: situación del inmueble frente a la sociedad conyugal o patrimonial (LEONARDO ARTURO MAHECHA ARDILA).
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (300-643135).
 - bloquea: En esta compra el patrimonio de familia necesita otro trámite: no es vivienda de interés social vendida por una entidad ni hay un crédito de vivienda de al menos la mitad del precio. Quítalo.
 - bloquea: Solo una persona natural puede constituir patrimonio de familia (CONSTRUCTORA BEDOYA FICTICIA S.A.S.).
 
@@ -59,7 +60,7 @@ OCTAVA. **ENTREGA:** LA PARTE VENDEDORA entrega real y materialmente lo vendido 
 
 NOVENA. **SANEAMIENTO:** LA PARTE VENDEDORA se obliga al saneamiento por evicción y por vicios redhibitorios en los términos de la ley.
 
-DÉCIMA. **SOCIEDAD CONYUGAL O PATRIMONIAL:** **INÉS BARRERA NIÑO** manifiesta sobre la situación del inmueble frente a la sociedad conyugal o patrimonial: el inmueble hace parte de la sociedad conyugal vigente.
+DÉCIMA. **SOCIEDAD CONYUGAL O PATRIMONIAL:** **INÉS BARRERA NIÑO** manifiesta sobre la situación del inmueble frente a la sociedad conyugal o patrimonial: hace parte de la sociedad conyugal vigente.
 
 UNDÉCIMA. **SOCIEDAD CONYUGAL O PATRIMONIAL:** **LEONARDO ARTURO MAHECHA ARDILA** manifiesta sobre la situación del inmueble frente a la sociedad conyugal o patrimonial: [PENDIENTE: Situación del inmueble frente a la sociedad conyugal o patrimonial].
 
@@ -99,7 +100,7 @@ En nombre propio
 
 Dirección: ________ Teléfono: ________
 
-Correo: ________ Ocupación: ________
+Correo: ________ Ocupación: docente
 
 **LEONARDO ARTURO MAHECHA ARDILA**
 
@@ -107,9 +108,9 @@ cédula de ciudadanía número TREINTA Y NUEVE MILLONES SEISCIENTOS SESENTA MIL 
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera CINCUENTA Y DOS (52) No. SETENTA GUION DIECISÉIS (70-16) Teléfono: 3614926565
 
-Correo: ________ Ocupación: ________
+Correo: leonardo.arturo75@correo.example Ocupación: contador
 
 **JIMENA NATALIA NARANJO GAITÁN**
 

@@ -1,4 +1,5 @@
 PENDIENTES
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (370-5867171).
 - advierte: Deben firmar todas las personas que vendieron y todas las que compraron en esa escritura. Verifica que estén.
 - advierte: Verifica en el certificado que ese título sea una compraventa. Si es donación, permuta, adjudicación u otro, esta minuta no sirve.
 - advierte: Compara la condición que transcribe la minuta con la escritura de la compraventa y verifica que lo ocurrido sea justo lo que ella prevé.

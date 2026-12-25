@@ -1,5 +1,5 @@
 PENDIENTES
-- Ninguno
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (300-728229).
 
 MINUTA
 
@@ -131,9 +131,9 @@ cédula de ciudadanía número MIL CINCUENTA Y SEIS MILLONES OCHOCIENTOS CUARENT
 
 En nombre propio
 
-Dirección: ________ Teléfono: ________
+Dirección: Carrera TRECE (13) No. CUARENTA Y CUATRO GUION TREINTA Y SEIS (44-36) Teléfono: 3714390318
 
-Correo: ________ Ocupación: ________
+Correo: fernanda.marcela27@correo.example Ocupación: independiente
 
 **PATRICIA SOFÍA TOBÓN YEPES**
 

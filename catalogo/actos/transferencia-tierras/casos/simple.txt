@@ -1,5 +1,6 @@
 PENDIENTES
 - advierte: Verifica y protocoliza los documentos de quien firma por la entidad pública: su nombramiento, su posesión y, si obra por delegación, el acto que la contiene (UNIDAD ADMINISTRATIVA ESPECIAL DE MUESTRA PARA LA RESTITUCIÓN DE TIERRAS).
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (300-5126799).
 - advierte: Verifica que la sentencia esté en firme, ordene esta transferencia e identifique este inmueble, y protocolízala.
 
 MINUTA

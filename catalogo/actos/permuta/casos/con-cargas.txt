@@ -8,6 +8,7 @@ PENDIENTES
 - bloquea: Falta: la primera parte tiene otro inmueble afectado a vivienda familiar.
 - bloquea: Falta: documento de identidad (ALBA RINCÓN MUESTRA).
 - bloquea: Falta: autorización para vender con embargo (370-555111).
+- advierte: El certificado de tradición tiene más de un mes: después de esa fecha pudo inscribirse un embargo o una venta. Carga uno nuevo (300-1924592).
 - bloquea: Falta: impuesto predial o Paz y salvo municipal (370-555111).
 - constancia: Falta la consulta del REDAM. La ley la exige para enajenar: deja constancia solo si no fue posible hacerla (ALBA RINCÓN MUESTRA).
 - bloquea: El inmueble tiene usufructo inscrito y esta minuta no cubre permutar solo la nuda propiedad: cancélalo antes (300-1924592).
